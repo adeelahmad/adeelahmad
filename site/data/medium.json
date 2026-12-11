@@ -2,6 +2,21 @@
  "feed": "https://blog.adeelahmad.net/feed",
  "posts": [
   {
+   "id": "3bb349722993",
+   "title": "The Post-AI Web",
+   "url": "https://adeelahmadch.medium.com/the-post-ai-web-3bb349722993",
+   "date": "2026-12-11",
+   "slug": "the-post-ai-web-3bb349722993",
+   "topics": [
+    "artificial-intelligence",
+    "software-architecture",
+    "large-language-models",
+    "browsers",
+    "web-development"
+   ],
+   "excerpt": "I log into my electricity account to answer one question: is this quarter worse than the last one, and why? The page gives me three months of usage, a chart I can’t change, a banner for a solar product I didn’t ask for, and a…"
+  },
+  {
    "id": "9495cde75347",
    "title": "The Agentic Substrate of the Future Is Not a Machine",
    "url": "https://pub.towardsai.net/the-agentic-substrate-of-the-future-is-not-a-machine-9495cde75347",
