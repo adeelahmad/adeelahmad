@@ -18,6 +18,7 @@
   "2025",
   "2026 · January–June",
   "2026 · July–October",
+  "2026 · November–December",
   "Cross-period"
  ],
  "events": [
@@ -2787,9 +2788,48 @@
    "note": "",
    "links": [],
    "featured": false
+  },
+  {
+   "id": "milestone-132",
+   "date": "November 2026",
+   "period": "2026 · November–December",
+   "title": "Agent Gateway for Banking",
+   "body": "Built a prototype alone for an internal AI hackathon: a gateway that lets a customer’s own AI agent use their bank without their password, through scoped consent, approvals, a kill switch and an audit log.",
+   "skills": [
+    "Agent authorization",
+    "MCP",
+    "OAuth2",
+    "Policy-as-code",
+    "Agent security",
+    "Python"
+   ],
+   "kind": "Prototype",
+   "track": "AI & agents",
+   "evidence": "From my own repository",
+   "note": "The repository is private. The walkthrough shows its real screens with synthetic data.",
+   "links": [],
+   "featured": false,
+   "page": "projects/agent-gateway/",
+   "pageLabel": "Walk through the screens"
   }
  ],
  "projects": [
+  {
+   "name": "Agent Gateway for Banking",
+   "description": "A hackathon prototype: letting a customer’s own AI agent use their bank without their password. Shown one real screen at a time.",
+   "status": "Hackathon prototype, November 2026",
+   "eventIds": [
+    "milestone-132"
+   ],
+   "skills": [
+    "Agent authorization",
+    "MCP",
+    "OAuth2",
+    "Policy-as-code"
+   ],
+   "links": [],
+   "page": "projects/agent-gateway/"
+  },
   {
    "name": "AgentRC",
    "description": "Writing down what an agent needs, so a platform can decide what to allow.",

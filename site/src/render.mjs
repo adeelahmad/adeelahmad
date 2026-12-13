@@ -13,7 +13,7 @@ export const SITE = {
   portrait: { src: 'assets/adeel-portrait.webp', alt: 'Adeel Ahmad' },
   url: 'https://adeelahmad.net/',
   links: { github: 'https://github.com/adeelahmad', medium: 'https://blog.adeelahmad.net/', linkedin: 'https://www.linkedin.com/in/adeelahmadch/' },
-  updated: 'October 2026',
+  updated: 'December 2026',
   views: 'My own views, not my employer\u2019s.'
 };
 
@@ -37,7 +37,7 @@ export const CHAPTER_FIGURES = {
 
 // Project groups (names must match public-timeline.json → projects[].name)
 export const PROJECT_AREAS = [
-  ['Agents', ['AgentRC', 'agent-handoff', 'agentic-agile / aloop', 'CTXConfig', 'Versioned agent state', 'PiKVM agent interface', 'MacPilot']],
+  ['Agents', ['Agent Gateway for Banking', 'AgentRC', 'agent-handoff', 'agentic-agile / aloop', 'CTXConfig', 'Versioned agent state', 'PiKVM agent interface', 'MacPilot']],
   ['Training models', ['MLX training tooling', 'Model inspection']],
   ['Knowledge and media tools', ['Lens', 'anytopdf', 'Media ingestion', 'Python in documents']],
   ['Storage and networks', ['JuiceFS fork', 'OpenWrt trafficctl', 'rclone / Emby integration', 'Snapback', 'ReqWall', 'Developer workspaces']]
@@ -60,7 +60,7 @@ const THEME = "try{var t=localStorage.getItem('adeel-theme');if(t==='light'||t==
 const hash = s => "'sha256-" + crypto.createHash('sha256').update(s).digest('base64') + "'";
 export const MEDIUM_IMG_HOSTS = ['miro.medium.com', 'cdn-images-1.medium.com'];
 
-function layout({ title, description, body, root = '', label, canonical, ogType = 'website', remoteImages = false, frames = false, frameSrc = '', wide = false }) {
+function layout({ title, description, body, root = '', label, canonical, ogType = 'website', remoteImages = false, frames = false, frameSrc = '', wide = false, extra = '' }) {
   const csp = "default-src 'none'; script-src 'self' " + hash(THEME) + ' ' + gaCsp.script + "; style-src 'self'; font-src 'self'; manifest-src 'self'; " + (frames || frameSrc ? "frame-src " + (frames ? "'self'" : '') + (frames && frameSrc ? ' ' : '') + frameSrc + '; ' : '') + "img-src 'self' data: " + gaCsp.img + (remoteImages ? ' ' + MEDIUM_IMG_HOSTS.map(h => 'https://' + h).join(' ') : '') + '; connect-src ' + gaCsp.connect + "; object-src 'none'; base-uri 'none'; form-action 'none';";
   return `<!doctype html>
 <html lang="en">
@@ -89,7 +89,7 @@ ${canonical ? `<link rel="canonical" href="${esc(canonical)}">` : ''}
 <link rel="stylesheet" href="${root}styles.css">
 <script>${THEME}</script>
 <script src="${root}site.js" defer></script>
-</head>
+${extra}</head>
 <body>
 <div class="wrap${wide ? ' wrap--wide' : ''}">
 <a class="skip" href="#main">Skip to content</a>
@@ -129,6 +129,7 @@ function skillLinks(skills, root, sep = ', ') {
 export function renderEntry(e, root = '') {
   const permalink = `${root}#${e.id}`;
   const links = e.links.map(l => `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)} ↗</a> · `).join('');
+  const page = e.page ? `<p class="entry__page"><a href="${root}${esc(e.page)}">${esc(e.pageLabel || 'More')} →</a></p>` : '';
   const text = norm([e.date, e.title, e.body, e.kind, e.track, ...e.skills].join(' '));
   return `<article class="entry" id="${e.id}" data-period="${esc(e.period)}" data-kind="${esc(e.kind)}" data-skills="${esc(e.skills.join('|'))}" data-text="${esc(text)}">
   <div class="entry__when"><a href="${permalink}" title="Link to this entry">${esc(e.date)}</a><div class="entry__kind${e.kind === 'Merged' ? ' entry__kind--merged' : ''}">${esc(e.kind)}</div></div>
@@ -136,7 +137,7 @@ export function renderEntry(e, root = '') {
     <h4 class="entry__title">${esc(e.title)}</h4>
     <p>${esc(e.body)}</p>
     <p class="entry__skills">${skillLinks(e.skills, root)}</p>
-    <details class="notes"><summary>Notes &amp; links</summary><div>${esc(e.evidence)}.${e.note ? ' ' + esc(e.note) : ''} ${links}<a href="${permalink}">Link to this entry</a></div></details>
+    ${page}<details class="notes"><summary>Notes &amp; links</summary><div>${esc(e.evidence)}.${e.note ? ' ' + esc(e.note) : ''} ${links}<a href="${permalink}">Link to this entry</a></div></details>
   </div>
 </article>`;
 }
@@ -244,9 +245,9 @@ export function renderHome({ timeline: D, journey: J, medium: M, github: G }) {
 
 <section class="section" id="projects" aria-labelledby="projects-title">
   <h2 class="h2" id="projects-title">Projects</h2>
-  <p class="lede">Personal projects, separate from my employer. Many are experiments or still in progress.</p>
+  <p class="lede">Personal projects, separate from my employer, plus one hackathon prototype. Many are experiments or still in progress.</p>
   ${PROJECT_AREAS.map(([area, names]) => `<div class="pgroup"><h3 class="label">${esc(area)}</h3>${names.map(n => byName.get(n)).filter(Boolean).map(p => `<div class="project">
-    <h4>${p.links.length ? `<a class="q" href="${esc(p.links[0].url)}" rel="noopener">${esc(p.name)}</a>` : esc(p.name)}</h4>
+    <h4>${p.page ? `<a class="q" href="${esc(p.page)}">${esc(p.name)}</a>` : p.links.length ? `<a class="q" href="${esc(p.links[0].url)}" rel="noopener">${esc(p.name)}</a>` : esc(p.name)}</h4>
     <p>${esc(p.description)} <a class="qd" href="#${p.eventIds.length && D.events.find(e => e.id === p.eventIds[0]) ? periodId(D.events.find(e => e.id === p.eventIds[0]).period) : 'timeline'}" data-ids="${p.eventIds.join(' ')}">dated entries →</a></p>
     <span class="project__status${/merged/i.test(p.status) ? ' project__status--merged' : ''}">${esc(p.status)}</span>
   </div>`).join('')}<div class="hair"></div></div>`).join('\n')}
@@ -377,6 +378,41 @@ ${siteFooter(D, root)}`;
   return layout({ title: p.title + ' · ' + SITE.name, description: p.summary, body, root, label: `<a class="q" href="../">Publications</a>`, canonical: SITE.url + 'publications/' + p.id + '/', ogType: 'article', frameSrc: p.video ? YOUTUBE_EMBED : '' });
 }
 
+/* ---------- project walkthroughs ---------- */
+export function renderWalkthrough(W, { timeline: D }) {
+  const root = '../../';
+  const n = W.chapters.length;
+  const pad = i => String(i + 1).padStart(2, '0');
+  const body = `
+<main id="main">
+<article class="article">
+  <header class="article__head">
+    <p class="when">${esc(W.date)} · Hackathon prototype</p>
+    <h1>${esc(W.title)}</h1>
+    <p class="origin">${esc(W.summary)}</p>
+  </header>
+  <div class="prose">${W.about.map(t => `<p>${esc(t)}</p>`).join('')}</div>
+</article>
+<div class="wk">
+  <section class="wk-track" aria-label="Walkthrough of the screens">
+    <div class="wk-stage">
+      <div class="wk-hero"><h2>One screen at a time.</h2><p class="wk-sub">${n} screens, in the order a customer meets them.</p><p class="wk-hint">Scroll</p></div>
+      <div class="wk-tiles" aria-hidden="true"></div>
+      <div class="wk-win" aria-hidden="true"><div class="wk-bar"><i></i><i></i><i></i><span class="wk-where"></span></div><div class="wk-view"></div></div>
+      <ol class="wk-copy">
+${W.chapters.map((c, i) => `        <li class="wk-ch" id="${esc(c.id)}" data-where="${esc(c.where)}" data-focus="${c.focus.join(',')}"><figure><img src="${esc(c.image)}" width="1100" height="880" alt="${esc(c.alt)}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async"></figure><div class="wk-txt"><p class="wk-n">${pad(i)}</p><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><span class="wk-where">${esc(c.where)}</span></div></li>`).join('\n')}
+      </ol>
+      <nav class="wk-rail" aria-label="Screens"></nav>
+      <div class="wk-end"><h2>${esc(W.end)}</h2><p><a href="${root}#${esc(W.eventId)}">Timeline entry</a> · <a href="${root}#projects">All projects</a></p></div>
+    </div>
+  </section>
+</div>
+</main>
+${siteFooter(D, root)}`;
+  const extra = `<link rel="stylesheet" href="${root}walkthrough.css">\n<script src="${root}walkthrough.js" defer></script>\n`;
+  return layout({ title: W.title + ' · ' + SITE.name, description: W.summary, body, root, label: `<a class="q" href="${root}#projects">Projects</a>`, canonical: SITE.url + 'projects/' + W.slug + '/', ogType: 'article', extra });
+}
+
 /* ---------- CV ---------- */
 export function renderCV({ cvPdf }) {
   const root = '../';
@@ -395,6 +431,7 @@ export function renderSite(data) {
   out['index.html'] = renderHome(data);
   out['blog/index.html'] = renderWritingIndex(data);
   if (data.cvPdf) out['cv/index.html'] = renderCV(data);
+  (data.walkthroughs || []).forEach(W => { out[`projects/${W.slug}/index.html`] = renderWalkthrough(W, data); });
   if (data.publications) {
     out['publications/index.html'] = renderPublications(data);
     data.publications.items.forEach(p => { if (p.page) out[`publications/${p.id}/index.html`] = renderPublication(p, data); });
