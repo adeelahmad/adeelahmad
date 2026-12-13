@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {phraseHashes} from './scripts/terms.mjs';
 import {buildPages,sanitize} from './scripts/pages.mjs';
 import {renderSite} from './src/render.mjs';
+import {renderSvg} from './scripts/github-stats.mjs';
 const ROOT=path.dirname(fileURLToPath(import.meta.url));
 const read=p=>fs.readFileSync(path.join(ROOT,p),'utf8');
 const D=JSON.parse(read('data/public-timeline.json'));
@@ -13,6 +14,9 @@ const J=JSON.parse(read('data/journey.json'));
 const M=JSON.parse(read('data/medium.json'));
 const WL=JSON.parse(read('data/writing-links.json'));
 const P=JSON.parse(read('data/publications.json'));
+// Saved by scripts/fetch-github.mjs. Missing on a fresh checkout until CI first runs it; the section is then left out.
+const G=fs.existsSync(path.join(ROOT,'data/github.json'))?JSON.parse(read('data/github.json')):null;
+if(G&&(!/^\d{4}-\d{2}-\d{2}$/.test(G.asOf)||!Array.isArray(G.languages)||['repos','stars','contributions','pullRequests','issues','contributedTo'].some(k=>!Number.isInteger(G[k]))||G.languages.some(l=>!/^#[0-9a-f]{3,8}$/i.test(l.color))))throw Error('Invalid data/github.json.');
 const SITE_URL='https://adeelahmad.net/';
 const BLOG_URL='https://blog.adeelahmad.net/';
 const LINKEDIN_URL='https://www.linkedin.com/in/adeelahmadch/';
@@ -71,7 +75,7 @@ validate();
 const articles=Object.fromEntries(writing.filter(p=>p.local).map(p=>[p.id,sanitize(fs.readFileSync(path.join(ROOT,'data/medium-content',p.id+'.html'),'utf8'),p.title)]));
 const CV=JSON.parse(read('data/cv.json'));
 const cvPdf=fs.existsSync(path.join(ROOT,'static/cv.pdf'))?'../cv.pdf':'';
-const files=renderSite({timeline:D,journey:J,medium:{posts:writing},writingLinks:WL,articles,cv:CV,cvPdf,publications:P});
+const files=renderSite({timeline:D,journey:J,medium:{posts:writing},writingLinks:WL,articles,cv:CV,cvPdf,publications:P,github:G});
 // Everything that is published, not just the data, goes through the private-term check.
 const blocked=new Set(read('data/private-terms.sha256').split('\n').map(s=>s.trim()).filter(Boolean));
 for(const [rel,html] of Object.entries(files)){
@@ -82,6 +86,7 @@ const dist=path.join(ROOT,'dist');
 fs.rmSync(dist,{recursive:true,force:true});
 for(const [rel,html] of Object.entries(files)){const f=path.join(dist,rel);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html);}
 fs.cpSync(path.join(ROOT,'static'),dist,{recursive:true});
+if(G)fs.writeFileSync(path.join(dist,'github-stats.svg'),renderSvg(G));
 for(const f of ['styles.css','site.js'])fs.copyFileSync(path.join(ROOT,'src',f),path.join(dist,f));
 const md=['# Adeel Ahmad','','Last updated October 2026','',D.intro,'','## How it fits together',''];
 for(const c of J.chapters)md.push('### '+c.when+' — '+c.title,'',c.story,'');
