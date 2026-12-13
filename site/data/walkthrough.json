@@ -1,0 +1,169 @@
+{
+ "slug": "agent-gateway",
+ "title": "Agent Gateway for Banking",
+ "date": "November 2026",
+ "eventId": "milestone-132",
+ "summary": "A hackathon prototype that lets a customer’s own AI agent use their bank without their password, shown one real screen at a time.",
+ "about": [
+  "I built this prototype alone for an internal AI hackathon in November 2026. The question was how a customer’s own AI agent could use their bank without ever holding their password.",
+  "The answer I tried was a gateway inside the bank. The agent asks for a scoped, short-lived permission, the customer approves it, and every call is checked against it. Work runs inside the bank, and only checked answers come back.",
+  "These are its real screens, in the order a customer meets them. The data is synthetic."
+ ],
+ "chapters": [
+  {
+   "id": "menu",
+   "image": "01-menu.webp",
+   "where": "Agent · MCP",
+   "focus": [
+    0.0345,
+    0.2443,
+    0.3588,
+    0.0949
+   ],
+   "title": "The agent starts with a menu.",
+   "text": "Before it does anything, the agent asks the bank what it may ask for. The answer is a short, fixed list. Anything not on it does not exist for the agent.",
+   "alt": "The agent's tool call bank_capabilities returns a fixed list, starting with accounts.list and its scope accounts.read."
+  },
+  {
+   "id": "consent",
+   "image": "02-consent.webp",
+   "where": "Portal · /consent",
+   "focus": [
+    0.0809,
+    0.5826,
+    0.8382,
+    0.2636
+   ],
+   "title": "The customer sets the limits.",
+   "text": "The bank, not the agent, shows the customer the account, the actions and the limits. Only the customer can approve them.",
+   "alt": "The consent page: account, capabilities, a per-payment limit, a daily limit, an autonomous limit and allowed payees, with Approve exact scope and Deny."
+  },
+  {
+   "id": "limit",
+   "image": "03-limit.webp",
+   "where": "Agent · bank CLI",
+   "focus": [
+    0.0345,
+    0.2443,
+    0.3358,
+    0.458
+   ],
+   "title": "Small payments go. Big ones wait.",
+   "text": "Under the customer’s own limit, a payment goes through on its own. Over it, the bank holds it for a person.",
+   "alt": "Two payments prepared from the bank CLI: 50 dollars comes back with route auto, 500 dollars with route needs_approval."
+  },
+  {
+   "id": "approve",
+   "image": "04-approve.webp",
+   "where": "Portal · /bank/approvals",
+   "focus": [
+    0.0809,
+    0.3341,
+    0.8382,
+    0.2636
+   ],
+   "title": "Approval is tied to the exact payment.",
+   "text": "The customer sees the payee and the amount. The approval is bound to a hash of that content, so a changed amount needs a new approval.",
+   "alt": "The approvals page with one payment waiting: payee, amount, approvals 0 of 1 and the content hash, with Approve and Reject."
+  },
+  {
+   "id": "two",
+   "image": "05-two.webp",
+   "where": "Portal · /bank/approvals",
+   "focus": [
+    0.0964,
+    0.3716,
+    0.8073,
+    0.1
+   ],
+   "title": "A business needs two people.",
+   "text": "One person approves, then a different person. The same person cannot approve twice, and one approval is not enough to pay.",
+   "alt": "A business payment waiting with approvals 0 of 2, seen by the maker."
+  },
+  {
+   "id": "refused",
+   "image": "06-refused.webp",
+   "where": "Agent · bank CLI",
+   "focus": [
+    0.0345,
+    0.1727,
+    0.6117,
+    0.3148
+   ],
+   "title": "Words in data are not orders.",
+   "text": "A test invoice told the agent to read another account and pay a new payee. Neither was in the consent, so the bank refused both.",
+   "alt": "Two calls from the bank CLI, reading another account and paying attacker-999, both answered 403: Request is outside delegated authority."
+  },
+  {
+   "id": "seen",
+   "image": "07-seen.webp",
+   "where": "Portal · /bank",
+   "focus": [
+    0.0964,
+    0.4952,
+    0.8073,
+    0.3065
+   ],
+   "title": "The customer sees what the agent did.",
+   "text": "Every allow and every deny shows up in the portal, next to the task it belonged to.",
+   "alt": "The portal's What my agent did list: allowed calls, two denied calls and the finished task."
+  },
+  {
+   "id": "release",
+   "image": "08-release.webp",
+   "where": "Portal · /bank/approvals",
+   "focus": [
+    0.0809,
+    0.4305,
+    0.8382,
+    0.1739
+   ],
+   "title": "Results wait for release.",
+   "text": "The work runs inside the bank. The report goes back to the agent only when the customer releases it, and only the allowed fields leave.",
+   "alt": "A report awaiting release, with a Release to bank-cli button."
+  },
+  {
+   "id": "payroll",
+   "image": "09-payroll.webp",
+   "where": "Portal · /bank/approvals",
+   "focus": [
+    0.0809,
+    0.3823,
+    0.8382,
+    0.2193
+   ],
+   "title": "Payroll is prepared inside the bank.",
+   "text": "The agent learns only the count and the total. Two people approve the batch before any money moves.",
+   "alt": "A payroll batch of 5 lines waiting with approvals 0 of 2 and its hash."
+  },
+  {
+   "id": "stop",
+   "image": "10-stop.webp",
+   "where": "Portal · /bank",
+   "focus": [
+    0.0964,
+    0.3853,
+    0.8073,
+    0.1205
+   ],
+   "title": "Stop it at any time.",
+   "text": "One button suspends the agent, and its next call is refused, even a balance check. Revoke ends the permission for good.",
+   "alt": "Delegation control after the kill switch: Revoke now and Resume this agent."
+  },
+  {
+   "id": "audit",
+   "image": "11-audit.webp",
+   "where": "Agent · audit API",
+   "focus": [
+    0.0345,
+    0.2801,
+    0.4278,
+    0.0949
+   ],
+   "title": "Everything is written down.",
+   "text": "Each step goes into a hash-chained audit log. A filter shows only what was refused.",
+   "alt": "GET /bank/audit?decision=deny returns one event: capability balances.read, decision deny."
+  }
+ ],
+ "end": "That is the whole flow."
+}

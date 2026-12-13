@@ -30,8 +30,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Test safe Medium refresh
-        run: node --test tests/fetch-medium.test.mjs
+      - name: Test safe Medium refresh and GitHub numbers
+        run: node --test tests/fetch-medium.test.mjs tests/fetch-github-stats.test.mjs
+      - name: Count GitHub numbers
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/fetch-github-stats.mjs || echo "::warning::GitHub numbers unavailable; building without them"
       - name: Refresh Medium posts
         if: github.event_name != 'pull_request'
         run: node scripts/fetch-medium.mjs || echo "::warning::Medium feed unavailable; building with saved posts"

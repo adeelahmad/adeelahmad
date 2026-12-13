@@ -11,6 +11,7 @@ Only publication copy. The private working record (transcripts, exports, CV draf
 - `data/medium.json`: saved Medium posts, refreshed daily; safe index entries link to Medium when their full text cannot pass the privacy checks
 - `data/writing-links.json`: which Medium post belongs to which milestone
 - `data/publications.json`: talks and reports for `/publications/`; an item with a `page` also gets its own page (the talk recording plays from YouTube only when the reader presses play)
+- `data/walkthrough.json`: the scroll walkthrough at `/projects/<slug>/` (real screens, one at a time, with the part to zoom in on); its images are in `static/projects/<slug>/`
 - `data/private-terms.sha256`: hashed terms the build refuses to publish
 
 ## Build
@@ -33,6 +34,8 @@ echo "Term to block" | node scripts/hash-terms.mjs >> data/private-terms.sha256
 ```
 
 Browser checks: `python tests/smoke_test.py` (needs Playwright; set `CHROMIUM_PATH` if Chromium is not on PATH).
+
+GitHub numbers: `scripts/fetch-github-stats.mjs` counts a few totals (stars, commits, pull requests, contributions, streak) with the workflow's `GITHUB_TOKEN` and writes `data/github-stats.json` (gitignored) before each build; without it the home page leaves the "On GitHub" section out. Checks: `node --test tests/fetch-github-stats.test.mjs`.
 
 Feed regression checks: `node --test tests/fetch-medium.test.mjs` (offline fixtures, no install step).
 
