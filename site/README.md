@@ -35,8 +35,6 @@ echo "Term to block" | node scripts/hash-terms.mjs >> data/private-terms.sha256
 
 Browser checks: `python tests/smoke_test.py` (needs Playwright; set `CHROMIUM_PATH` if Chromium is not on PATH).
 
-GitHub numbers: `scripts/fetch-github-stats.mjs` counts a few totals (stars, commits, pull requests, contributions, streak) with the workflow's `GITHUB_TOKEN` and writes `data/github-stats.json` (gitignored) before each build; without it the home page leaves the "On GitHub" section out. Checks: `node --test tests/fetch-github-stats.test.mjs`.
-
 Feed regression checks: `node --test tests/fetch-medium.test.mjs` (offline fixtures, no install step).
 
 ## Publishing

@@ -3,6 +3,7 @@
    Every page carries a hashed Content-Security-Policy and Google Analytics. */
 import crypto from 'node:crypto';
 import { gaHead, gaCsp } from '../scripts/analytics.mjs';
+import { rows as githubRows } from '../scripts/github-stats.mjs';
 
 export const SITE = {
   name: 'Adeel Ahmad',
@@ -158,7 +159,24 @@ function renderChapter(c, i, D) {
 }
 
 /* ---------- home ---------- */
-export function renderHome({ timeline: D, journey: J, medium: M, githubStats: G }) {
+function renderGithub(G) {
+  if (!G) return '';
+  let x = 0;
+  const sum = G.languages.reduce((a, l) => a + l.share, 0) || 1;
+  const bar = G.languages.map(l => { const w = Math.max(0.4, l.share / sum * 100); const r = `<rect x="${x.toFixed(2)}" y="0" width="${w.toFixed(2)}" height="8" fill="${esc(l.color)}"/>`; x += w; return r; }).join('');
+  return `
+<section class="section" id="github" aria-labelledby="github-title">
+  <h2 class="h2" id="github-title">On GitHub</h2>
+  <p class="lede">Counted from GitHub each day. Public activity only, so work done for employers isn\u2019t in here. Last counted ${esc(G.asOf)}.</p>
+  <dl class="gh">${githubRows(G).map(([n, label, note]) => `<div class="gh__row"><dt>${esc(n)}</dt><dd>${esc(label)} <span class="gh__note">${esc(note)}</span></dd></div>`).join('')}</dl>
+  <h3 class="label gh__label">Languages, by share of code in my public repositories</h3>
+  <svg class="gh__bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">${bar}</svg>
+  <ul class="gh__langs">${G.languages.map(l => `<li><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="5" fill="${esc(l.color)}"/></svg>${esc(l.name)} <span class="count">${l.share}%</span></li>`).join('')}</ul>
+  <p class="more more--small"><a href="${SITE.links.github}" rel="noopener">Profile on GitHub \u2197</a></p>
+</section>`;
+}
+
+export function renderHome({ timeline: D, journey: J, medium: M, github: G }) {
   const skillMap = new Map();
   D.events.forEach(e => e.skills.forEach(s => { if (!skillMap.has(s)) skillMap.set(s, []); skillMap.get(s).push(e.id); }));
   const kinds = Array.from(new Set(D.events.map(e => e.kind))).sort();
@@ -180,7 +198,7 @@ export function renderHome({ timeline: D, journey: J, medium: M, githubStats: G 
   </div>
 </section>
 
-<nav class="toc" aria-label="On this page"><span>On this page</span><a href="#journey">How it fits together</a><a href="#timeline">Timeline</a><a href="#skills">Skills</a><a href="#projects">Projects</a>${G ? '<a href="#github">On GitHub</a>' : ''}<a href="#writing">Writing</a><a href="cv/">CV</a></nav>
+<nav class="toc" aria-label="On this page"><span>On this page</span><a href="#journey">How it fits together</a><a href="#timeline">Timeline</a><a href="#skills">Skills</a><a href="#projects">Projects</a>${G ? '<a href="#github">GitHub</a>' : ''}<a href="#writing">Writing</a><a href="cv/">CV</a></nav>
 
 <section class="section section--first" id="journey" aria-labelledby="journey-title">
   <h2 class="h2" id="journey-title">How it fits together</h2>
@@ -234,8 +252,7 @@ export function renderHome({ timeline: D, journey: J, medium: M, githubStats: G 
     <span class="project__status${/merged/i.test(p.status) ? ' project__status--merged' : ''}">${esc(p.status)}</span>
   </div>`).join('')}<div class="hair"></div></div>`).join('\n')}
 </section>
-
-${renderGithubStats(G)}
+${renderGithub(G)}
 <section class="section section--writing" id="writing" aria-labelledby="writing-title">
   <h2 class="h2" id="writing-title">Writing</h2>
   <p class="lede">Things I've written, newest first. Each first appeared on Medium; readable copies live here.</p>
@@ -359,28 +376,6 @@ export function renderPublication(p, { timeline: D }) {
 </main>
 ${siteFooter(D, root)}`;
   return layout({ title: p.title + ' · ' + SITE.name, description: p.summary, body, root, label: `<a class="q" href="../">Publications</a>`, canonical: SITE.url + 'publications/' + p.id + '/', ogType: 'article', frameSrc: p.video ? YOUTUBE_EMBED : '' });
-}
-
-/* ---------- GitHub numbers ---------- */
-// data/github-stats.json is written by scripts/fetch-github-stats.mjs when the site is built in CI; without it there is no section.
-const n0 = v => Number(v).toLocaleString('en-AU');
-export const GITHUB_STATS = [
-  ['stars', 'Stars on my repositories', n0],
-  ['commitsYear', 'Commits, past year', n0],
-  ['pullRequests', 'Pull requests', n0],
-  ['contributionsYear', 'Contributions, past year', n0],
-  ['streak', 'Current streak', v => n0(v) + (Number(v) === 1 ? ' day' : ' days')],
-  ['perDay', 'Contributions a day, on average', v => Number(v).toFixed(1)],
-  ['thisWeek', 'Contributions this week', n0]
-];
-function renderGithubStats(G) {
-  if (!G) return '';
-  const rows = GITHUB_STATS.filter(([k]) => Number.isFinite(Number(G[k])));
-  return `<section class="section" id="github" aria-labelledby="github-title">
-  <h2 class="h2" id="github-title">On GitHub</h2>
-  <p class="lede">Counted from GitHub on ${esc(longDate(G.asOf))}, when this page was last built. <a href="${SITE.links.github}" rel="noopener">My profile ↗</a></p>
-  <dl class="ghstats">${rows.map(([k, label, fmt]) => `<div><dt>${esc(label)}</dt><dd>${esc(fmt(G[k]))}</dd></div>`).join('')}</dl>
-</section>`;
 }
 
 /* ---------- project walkthroughs ---------- */

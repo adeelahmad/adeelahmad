@@ -14,7 +14,7 @@ A few personal projects, from different corners:
 - Networking: a [traffic-shaping fix](https://github.com/YusDyr/luci-app-trafficctl/pull/27) merged into an OpenWrt app.
 - Desktop automation: [MacPilot](https://github.com/adeelahmad/MacPilot), controlling a Mac with plain language.
 
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=adeelahmad&layout=compact&hide_border=true&langs_count=6" alt="Languages I use most on GitHub" height="150">
+<a href="https://adeelahmad.net/#github"><img src="https://adeelahmad.net/github-stats.svg" alt="My public GitHub activity and the languages I use most, counted daily" width="640"></a>
 
 [Website](https://adeelahmad.net/) · [Writing](https://blog.adeelahmad.net/) · [LinkedIn](https://www.linkedin.com/in/adeelahmadch/) · [Hugging Face](https://huggingface.co/adeelahmad) · [X](https://www.twitter.com/adeelahmad)
 

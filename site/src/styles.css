@@ -131,6 +131,18 @@ mark{background:var(--highlight);color:inherit}
 .project p{flex:999 1 min(100%,240px);margin:0;font-size:15px;line-height:1.5;color:var(--text-secondary)}
 .project__status{margin-left:auto;font:400 12px/1.6 var(--font-mono);color:var(--text-secondary)}.project__status--merged{color:var(--green-dark)}
 
+/* On GitHub */
+.gh{margin:24px 0 0}
+.gh__row{display:flex;flex-wrap:wrap;gap:2px 20px;align-items:baseline;padding:12px 0;border-top:1px solid var(--border)}
+.gh__row dt{flex:0 0 90px;font:600 17px/1.4 var(--font-mono);text-align:right}
+.gh__row dd{flex:999 1 min(100%,260px);margin:0;font-size:15px;line-height:1.5}
+.gh__note{color:var(--text-secondary)}
+.gh__label{display:block;margin-top:32px;padding-bottom:10px}
+.gh__bar{display:block;width:100%;height:8px;border-radius:4px}
+.gh__langs{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;padding:0;margin:12px 0 0;font-size:14px}
+.gh__langs li{display:flex;align-items:center;gap:6px}
+.gh__langs .count{font:400 12px var(--font-mono);color:var(--text-secondary)}
+
 /* Writing lists */
 .post{display:flex;flex-wrap:wrap;gap:4px 24px;padding:14px 0;border-top:1px solid var(--border)}
 .post time{flex:0 0 150px;font:400 13px/1.6 var(--font-mono);color:var(--text-secondary)}
@@ -203,12 +215,6 @@ mark{background:var(--highlight);color:inherit}
 .video__text{display:flex;flex-direction:column;gap:4px;font:500 17px/1.4 var(--font-sans)}
 .video__note{font:400 13px/1.5 var(--font-sans);color:var(--text-secondary)}
 .video iframe{display:block;width:100%;height:100%;border:0}
-
-/* On GitHub: a few counted totals, refreshed on every build */
-.ghstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 32px;margin:0;border-top:1px solid var(--border)}
-.ghstats div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--border)}
-.ghstats dt{color:var(--text-secondary)}
-.ghstats dd{margin:0;font:500 15px/1.4 var(--font-mono);color:var(--text-primary);font-variant-numeric:tabular-nums}
 
 /* A timeline entry with its own page (a project walkthrough) */
 .entry__page{margin:8px 0 0;font:400 13px/1.5 var(--font-mono)}

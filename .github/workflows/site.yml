@@ -30,25 +30,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Test safe Medium refresh and GitHub numbers
-        run: node --test tests/fetch-medium.test.mjs tests/fetch-github-stats.test.mjs
-      - name: Count GitHub numbers
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: node scripts/fetch-github-stats.mjs || echo "::warning::GitHub numbers unavailable; building without them"
+      - name: Test safe Medium refresh
+        run: node --test tests/fetch-medium.test.mjs
       - name: Refresh Medium posts
         if: github.event_name != 'pull_request'
         run: node scripts/fetch-medium.mjs || echo "::warning::Medium feed unavailable; building with saved posts"
+      - name: Test GitHub numbers
+        run: node --test tests/github-stats.test.mjs
+      - name: Refresh GitHub numbers
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/fetch-github.mjs || echo "::warning::GitHub API unavailable; building with saved numbers"
       - name: Build and check public content
         run: node build.mjs
       - name: Save new Medium posts
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
         run: |
-          git add data/medium.json data/medium-content
+          git add data/medium.json data/medium-content data/github.json
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Update saved Medium posts'
+            git commit -m 'Update saved Medium posts and GitHub numbers'
             git push
           fi
       - uses: actions/upload-pages-artifact@v3
