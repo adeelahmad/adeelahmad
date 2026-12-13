@@ -1,0 +1,42 @@
+{
+ "asOf": "2026-12-13",
+ "since": "2010",
+ "repos": 42,
+ "stars": 117,
+ "contributions": 6027,
+ "pullRequests": 1279,
+ "issues": 33,
+ "contributedTo": 9,
+ "languages": [
+  {
+   "name": "Python",
+   "share": 36.9,
+   "color": "#3572A5"
+  },
+  {
+   "name": "Rust",
+   "share": 28.8,
+   "color": "#dea584"
+  },
+  {
+   "name": "TypeScript",
+   "share": 23.8,
+   "color": "#3178c6"
+  },
+  {
+   "name": "Go",
+   "share": 5,
+   "color": "#00ADD8"
+  },
+  {
+   "name": "JavaScript",
+   "share": 1.9,
+   "color": "#f1e05a"
+  },
+  {
+   "name": "Shell",
+   "share": 1.4,
+   "color": "#89e051"
+  }
+ ]
+}
