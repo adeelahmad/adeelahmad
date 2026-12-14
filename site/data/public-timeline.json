@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "edition": "",
- "asOf": "2026-10-05",
+ "asOf": "2026-12-14",
  "author": "Adeel Ahmad",
  "title": "Systems, AI & Security",
  "location": "Melbourne, Australia",
@@ -2681,6 +2681,81 @@
    "featured": false
   },
   {
+   "id": "milestone-133",
+   "date": "9 July 2026",
+   "period": "2026 · July–October",
+   "title": "gadgetcast: a browser as a USB webcam and microphone",
+   "body": "Started a Raspberry Pi tool that shows up on a computer as an ordinary USB webcam, microphone and speaker, fed from any browser on the network. Because the computer only sees standard USB devices, it needs no drivers or software there. Audio works in software; video is still being built.",
+   "skills": [
+    "Go",
+    "Linux USB gadgets",
+    "WebRTC",
+    "GStreamer",
+    "Raspberry Pi"
+   ],
+   "kind": "Development",
+   "track": "Systems",
+   "evidence": "From my public repository",
+   "note": "",
+   "links": [
+    {
+     "label": "Code on GitHub",
+     "url": "https://github.com/adeelahmad/gadgetcast"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "id": "milestone-134",
+   "date": "10 October 2026",
+   "period": "2026 · July–October",
+   "title": "Tether: lending my signed-in browser to agents",
+   "body": "Agents and scripts kept stopping at pages behind a login I had already done in my own browser. Tether attaches to Chrome over its DevTools Protocol, with no extension, and offers a tab as an HTTP proxy, a WebDriver endpoint or an MCP server.",
+   "skills": [
+    "Go",
+    "Chrome DevTools Protocol",
+    "MCP",
+    "WebDriver",
+    "HTTP proxies"
+   ],
+   "kind": "Development",
+   "track": "AI & agents",
+   "evidence": "From my public repository",
+   "note": "",
+   "links": [
+    {
+     "label": "Code on GitHub",
+     "url": "https://github.com/adeelahmad/Tether"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "id": "milestone-135",
+   "date": "10 October 2026",
+   "period": "2026 · July–October",
+   "title": "Mock: rehearsing interviews out loud",
+   "body": "Reading my notes was not the same as answering out loud, on time, with follow-ups. Mock has a voice interviewer ask the questions, and after each answer a coach checks it against my own stories and numbers. It runs as one binary, with free speech engines by default or any model I choose.",
+   "skills": [
+    "TypeScript",
+    "Voice AI",
+    "Speech to text",
+    "LLM evaluation",
+    "Self-hosting"
+   ],
+   "kind": "Development",
+   "track": "Products",
+   "evidence": "From my public repository",
+   "note": "",
+   "links": [
+    {
+     "label": "Code on GitHub",
+     "url": "https://github.com/adeelahmad/Mock"
+    }
+   ],
+   "featured": false
+  },
+  {
    "id": "milestone-099",
    "date": "Various dates",
    "period": "Cross-period",
@@ -2811,6 +2886,88 @@
    "featured": false,
    "page": "projects/agent-gateway/",
    "pageLabel": "Walk through the screens"
+  },
+  {
+   "id": "milestone-136",
+   "date": "23 November 2026",
+   "period": "2026 · November–December",
+   "title": "A desktop app template in Rust",
+   "body": "I kept rebuilding the same parts for local desktop apps, so I pulled them into a Tauri template: local embeddings, embedded Postgres with vector and keyword search, local models, speech, an MCP server and more, each a yes/no choice. Prebuilt Postgres extensions sit in their own repository so an app can fetch and check them on first run.",
+   "skills": [
+    "Rust",
+    "Tauri",
+    "Postgres",
+    "pgvector",
+    "ONNX Runtime",
+    "llama.cpp",
+    "MCP"
+   ],
+   "kind": "Built",
+   "track": "Developer tools",
+   "evidence": "From my public repository",
+   "note": "",
+   "links": [
+    {
+     "label": "Template on GitHub",
+     "url": "https://github.com/adeelahmad/tauri-desktop-template"
+    },
+    {
+     "label": "Postgres extensions",
+     "url": "https://github.com/adeelahmad/pg-extensions"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "id": "milestone-137",
+   "date": "11 December 2026",
+   "period": "2026 · November–December",
+   "title": "Zoraxy Mesh: one reverse-proxy setup across nodes",
+   "body": "Started an experimental tool that copies Zoraxy reverse-proxy settings between my own nodes over mutually authenticated TLS, so more than one node can serve the same rules. It is alpha and meant for test setups.",
+   "skills": [
+    "Go",
+    "Replication",
+    "Mutual TLS",
+    "Reverse proxies",
+    "High availability"
+   ],
+   "kind": "Experiment",
+   "track": "Systems",
+   "evidence": "From my public repository",
+   "note": "",
+   "links": [
+    {
+     "label": "Code on GitHub",
+     "url": "https://github.com/adeelahmad/zoraxy-mesh"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "id": "milestone-138",
+   "date": "13 December 2026",
+   "period": "2026 · November–December",
+   "title": "Fusion: helping AI learn what I know, on my own machine",
+   "body": "Started a local-first app that takes in my recordings, videos, pictures, documents and email, understands them with models on my computer, connects them around the people in them, and turns my corrections into datasets for models I own. It is a public alpha.",
+   "skills": [
+    "Rust",
+    "Local AI",
+    "Speech to text",
+    "Face and voice recognition",
+    "Datasets",
+    "Fine-tuning"
+   ],
+   "kind": "Development",
+   "track": "Products",
+   "evidence": "From my public repository",
+   "note": "",
+   "links": [
+    {
+     "label": "Code on GitHub",
+     "url": "https://github.com/adeelahmad/fusion.app"
+    }
+   ],
+   "featured": false
   }
  ],
  "projects": [
@@ -2847,6 +3004,10 @@
    ],
    "links": [
     {
+     "label": "Code on GitHub",
+     "url": "https://github.com/adeelahmad/agentrc"
+    },
+    {
      "label": "Public post",
      "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7478720397790687232"
     }
@@ -2867,6 +3028,10 @@
    ],
    "links": [
     {
+     "label": "Code on GitHub",
+     "url": "https://github.com/adeelahmad/package"
+    },
+    {
      "label": "Public post",
      "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7505913245740744704"
     }
@@ -2874,8 +3039,8 @@
   },
   {
    "name": "agentic-agile / aloop",
-   "description": "Test-first workflows, review stages and explicit handoff.",
-   "status": "Published plugin / evolving workflow",
+   "description": "Test-first agent workflows with review gates: a task is done only when a check sees it. There is now a version on the Strands Harness SDK too.",
+   "status": "Published plugin, in active development",
    "eventIds": [
     "milestone-097",
     "milestone-116"
@@ -2891,6 +3056,14 @@
     "Context handoff"
    ],
    "links": [
+    {
+     "label": "Code on GitHub",
+     "url": "https://github.com/adeelahmad/aloop"
+    },
+    {
+     "label": "Strands version",
+     "url": "https://github.com/adeelahmad/aloop-strands"
+    },
     {
      "label": "Public post",
      "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7471139939909271552"
@@ -2915,6 +3088,10 @@
    ],
    "links": [
     {
+     "label": "GRPO framework",
+     "url": "https://github.com/adeelahmad/mlx-grpo-rl"
+    },
+    {
      "label": "Training repository",
      "url": "https://github.com/adeelahmad/mlx-grpo-trainer"
     }
@@ -2923,7 +3100,7 @@
   {
    "name": "Model inspection",
    "description": "Layer-wise predictions and comparison of adapted models.",
-   "status": "Research tooling",
+   "status": "Published tool",
    "eventIds": [
     "milestone-094"
    ],
@@ -2935,7 +3112,12 @@
     "CLI/TUI",
     "Mechanistic interpretability"
    ],
-   "links": []
+   "links": [
+    {
+     "label": "Code on GitHub",
+     "url": "https://github.com/adeelahmad/mlx-lm-lens"
+    }
+   ]
   },
   {
    "name": "JuiceFS fork",
@@ -3017,8 +3199,8 @@
   },
   {
    "name": "Snapback",
-   "description": "Read-only backup history and copy-back restoration.",
-   "status": "Design",
+   "description": "Restoring files from Restic backups through a read-only .snapshot folder in each directory.",
+   "status": "Early development",
    "eventIds": [
     "milestone-115"
    ],
@@ -3031,7 +3213,12 @@
     "Filesystems",
     "Backup and restore"
    ],
-   "links": []
+   "links": [
+    {
+     "label": "Code on GitHub",
+     "url": "https://github.com/adeelahmad/snapback"
+    }
+   ]
   },
   {
    "name": "Lens",
@@ -3050,11 +3237,16 @@
     "OAuth2",
     "Automation"
    ],
-   "links": []
+   "links": [
+    {
+     "label": "Code on GitHub",
+     "url": "https://github.com/adeelahmad/lense"
+    }
+   ]
   },
   {
    "name": "anytopdf",
-   "description": "Turning media and files into searchable documents.",
+   "description": "Turning photos, scans, audio, video, chats and Office files into searchable PDFs I can search and ask questions of, offline. Now written in Rust.",
    "status": "In development",
    "eventIds": [
     "milestone-123"
@@ -3069,7 +3261,12 @@
     "Plugin architecture",
     "RAG"
    ],
-   "links": []
+   "links": [
+    {
+     "label": "Code on GitHub",
+     "url": "https://github.com/adeelahmad/anytopdf-rs"
+    }
+   ]
   },
   {
    "name": "MacPilot",
@@ -3086,7 +3283,12 @@
     "Computer-use automation",
     "Async orchestration"
    ],
-   "links": []
+   "links": [
+    {
+     "label": "Code on GitHub",
+     "url": "https://github.com/adeelahmad/MacPilot"
+    }
+   ]
   },
   {
    "name": "ReqWall",
@@ -3195,6 +3397,139 @@
     "Developer tools"
    ],
    "links": []
+  },
+  {
+   "name": "Fusion",
+   "description": "Taking in my own recordings, pictures, documents and email, and turning my corrections into datasets for models I own.",
+   "status": "Public alpha",
+   "eventIds": [
+    "milestone-138"
+   ],
+   "skills": [
+    "Rust",
+    "Local AI",
+    "Speech to text",
+    "Face and voice recognition",
+    "Datasets",
+    "Fine-tuning"
+   ],
+   "links": [
+    {
+     "label": "Code on GitHub",
+     "url": "https://github.com/adeelahmad/fusion.app"
+    }
+   ]
+  },
+  {
+   "name": "Tether",
+   "description": "Lending my signed-in Chrome to an agent or script, with no extension.",
+   "status": "In development",
+   "eventIds": [
+    "milestone-134"
+   ],
+   "skills": [
+    "Go",
+    "Chrome DevTools Protocol",
+    "MCP",
+    "WebDriver",
+    "HTTP proxies"
+   ],
+   "links": [
+    {
+     "label": "Code on GitHub",
+     "url": "https://github.com/adeelahmad/Tether"
+    }
+   ]
+  },
+  {
+   "name": "Mock",
+   "description": "Practising interviews out loud with a voice interviewer and a coach.",
+   "status": "In development",
+   "eventIds": [
+    "milestone-135"
+   ],
+   "skills": [
+    "TypeScript",
+    "Voice AI",
+    "Speech to text",
+    "LLM evaluation",
+    "Self-hosting"
+   ],
+   "links": [
+    {
+     "label": "Code on GitHub",
+     "url": "https://github.com/adeelahmad/Mock"
+    }
+   ]
+  },
+  {
+   "name": "gadgetcast",
+   "description": "A Raspberry Pi that turns any browser into a USB webcam and microphone.",
+   "status": "Early development",
+   "eventIds": [
+    "milestone-133"
+   ],
+   "skills": [
+    "Go",
+    "Linux USB gadgets",
+    "WebRTC",
+    "GStreamer",
+    "Raspberry Pi"
+   ],
+   "links": [
+    {
+     "label": "Code on GitHub",
+     "url": "https://github.com/adeelahmad/gadgetcast"
+    }
+   ]
+  },
+  {
+   "name": "Desktop app template",
+   "description": "The parts I kept rebuilding for local desktop apps, as a Rust and Tauri template.",
+   "status": "Published template",
+   "eventIds": [
+    "milestone-136"
+   ],
+   "skills": [
+    "Rust",
+    "Tauri",
+    "Postgres",
+    "pgvector",
+    "ONNX Runtime",
+    "llama.cpp",
+    "MCP"
+   ],
+   "links": [
+    {
+     "label": "Template on GitHub",
+     "url": "https://github.com/adeelahmad/tauri-desktop-template"
+    },
+    {
+     "label": "Postgres extensions",
+     "url": "https://github.com/adeelahmad/pg-extensions"
+    }
+   ]
+  },
+  {
+   "name": "Zoraxy Mesh",
+   "description": "Keeping reverse-proxy settings in step across my own nodes.",
+   "status": "Experiment",
+   "eventIds": [
+    "milestone-137"
+   ],
+   "skills": [
+    "Go",
+    "Replication",
+    "Mutual TLS",
+    "Reverse proxies",
+    "High availability"
+   ],
+   "links": [
+    {
+     "label": "Code on GitHub",
+     "url": "https://github.com/adeelahmad/zoraxy-mesh"
+    }
+   ]
   }
  ],
  "domains": {
