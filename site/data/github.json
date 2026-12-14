@@ -1,10 +1,10 @@
 {
- "asOf": "2026-12-13",
+ "asOf": "2026-12-14",
  "since": "2010",
  "repos": 42,
  "stars": 117,
- "contributions": 6032,
- "pullRequests": 1281,
+ "contributions": 6170,
+ "pullRequests": 1296,
  "issues": 33,
  "contributedTo": 9,
  "languages": [
@@ -15,12 +15,12 @@
   },
   {
    "name": "Rust",
-   "share": 28.8,
+   "share": 28.7,
    "color": "#dea584"
   },
   {
    "name": "TypeScript",
-   "share": 23.8,
+   "share": 23.7,
    "color": "#3178c6"
   },
   {
