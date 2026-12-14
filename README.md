@@ -7,12 +7,14 @@ I've worked across software, networks, storage, security, cloud and AI, mostly b
 A few personal projects, from different corners:
 
 - Agents: [AgentRC](https://github.com/adeelahmad/agentrc), a draft spec for declaring what an AI agent may use.
+- Developer tools: [aloop](https://github.com/adeelahmad/aloop), test-first agent workflows where a task is done only when a check sees it.
 - Model research: [mlx-lm-lens](https://github.com/adeelahmad/mlx-lm-lens), for seeing what fine-tuning changed inside a model.
-- Personal AI: [Lens](https://github.com/adeelahmad/lense), a self-hosted hub for my notes, files and recordings.
-- Media: [anytopdf](https://github.com/adeelahmad/anytopdf-rs), turning audio, video and images into searchable documents.
-- Storage: [Snapback](https://github.com/adeelahmad/snapback), browsing restic backup history in any folder.
+- Personal AI: [Lens](https://github.com/adeelahmad/lense), a self-hosted hub for my notes, files and recordings, and [Fusion](https://github.com/adeelahmad/fusion.app), which turns my corrections into datasets for models I own.
+- Media: [anytopdf](https://github.com/adeelahmad/anytopdf-rs), turning photos, scans, audio and video into searchable PDFs.
+- Storage: [Snapback](https://github.com/adeelahmad/snapback), restoring files from restic backups through a `.snapshot` folder.
 - Networking: a [traffic-shaping fix](https://github.com/YusDyr/luci-app-trafficctl/pull/27) merged into an OpenWrt app.
 - Desktop automation: [MacPilot](https://github.com/adeelahmad/MacPilot), controlling a Mac with plain language.
+- Hardware: [gadgetcast](https://github.com/adeelahmad/gadgetcast), a Raspberry Pi that turns a browser into a USB webcam and microphone.
 
 <a href="https://adeelahmad.net/#github"><img src="https://adeelahmad.net/github-stats.svg" alt="My public GitHub activity and the languages I use most, counted daily" width="640"></a>
 
