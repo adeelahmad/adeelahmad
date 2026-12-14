@@ -3,29 +3,29 @@
  "since": "2010",
  "repos": 42,
  "stars": 117,
- "contributions": 6170,
- "pullRequests": 1296,
+ "contributions": 6278,
+ "pullRequests": 1314,
  "issues": 33,
  "contributedTo": 9,
  "languages": [
   {
    "name": "Python",
-   "share": 36.9,
+   "share": 36.2,
    "color": "#3572A5"
   },
   {
    "name": "Rust",
-   "share": 28.7,
+   "share": 30.1,
    "color": "#dea584"
   },
   {
    "name": "TypeScript",
-   "share": 23.7,
+   "share": 23.3,
    "color": "#3178c6"
   },
   {
    "name": "Go",
-   "share": 5,
+   "share": 4.9,
    "color": "#00ADD8"
   },
   {
