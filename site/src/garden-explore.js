@@ -1,0 +1,76 @@
+// Garden explorer: search, topic and site filters, a bar per month, cards, and standout title words by year.
+(() => {
+const D = JSON.parse(document.getElementById('gx-data').textContent), $ = i => document.getElementById(i), N = n => n.toLocaleString('en');
+const el = (t, p = {}, ...k) => { const e = document.createElement(t); for (const a in p) e.setAttribute(a, p[a]); e.append(...k); return e; };
+const root = '../../';
+const L = D.links.map(([title, url, h, month, cat, topic, desc, img, page], i) => ({ i, title, url, host: D.hosts[h][0], icon: D.hosts[h][1], month, cat, topic, desc, img, page, text: (title + ' ' + desc + ' ' + topic).toLowerCase() }));
+const mlabel = m => new Date(m + '-01T00:00:00Z').toLocaleDateString('en-AU', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+// Months from the first dated link to the last, with no gaps.
+const dated = L.filter(x => x.month).map(x => x.month).sort(), months = [];
+if (dated.length) { let [y, m] = dated[0].split('-').map(Number); const [ey, em] = dated[dated.length - 1].split('-').map(Number); while (y < ey || (y === ey && m <= em)) { months.push(y + '-' + String(m).padStart(2, '0')); if (++m > 12) { m = 1; y++; } } }
+// Start at the first year with a real run of links, so a handful of very old ones don't squash the bars.
+const counts = {}; for (const x of L) if (x.month) counts[x.month.slice(0, 4)] = (counts[x.month.slice(0, 4)] || 0) + 1;
+const firstYear = Object.keys(counts).sort().find(y => counts[y] >= 20) || (months[0] || '').slice(0, 4);
+const shownMonths = months.filter(m => m >= firstYear);
+D.cats.forEach((c, i) => $('gx-cat').append(el('option', { value: String(i) }, c)));
+const hc = {}; L.forEach(x => { hc[x.host] = (hc[x.host] || 0) + 1; });
+Object.entries(hc).sort((a, b) => b[1] - a[1]).filter(([, n]) => n >= 3).forEach(([h, n]) => $('gx-host').append(el('option', { value: h }, h + ' (' + n + ')')));
+let month = '', shown = 60;
+const words = q => q.toLowerCase().split(/\s+/).filter(Boolean);
+function filtered(skipMonth) {
+  const q = words($('gx-q').value), cat = $('gx-cat').value, h = $('gx-host').value;
+  return L.filter(x => (!cat || x.cat === +cat) && (!h || x.host === h) && (skipMonth || !month || x.month === month) && q.every(w => x.text.includes(w)));
+}
+function card(x) {
+  const icon = x.icon ? el('img', { class: 'gd__icon', src: root + 'garden/icon/' + x.icon, alt: '', width: '16', height: '16', loading: 'lazy' }) : '';
+  const pic = x.img ? el('img', { class: 'gd__pic', src: root + 'garden/img/' + x.img, alt: '', width: '480', height: '252', loading: 'lazy', decoding: 'async' })
+    : el('span', { class: 'gd__pic gd__pic--none', 'aria-hidden': 'true' }, x.icon ? el('img', { src: root + 'garden/icon/' + x.icon, alt: '', width: '32', height: '32', loading: 'lazy' }) : el('b', {}, x.host.charAt(0).toUpperCase()), el('span', {}, x.host));
+  const meta = el('span', { class: 'gd__meta' }, icon, x.host + (x.month ? ' · ' + mlabel(x.month) : ''));
+  const body = el('span', { class: 'gd__body' }, el('span', { class: 'gd__title' }, x.title), ...(x.desc ? [el('span', { class: 'gd__desc' }, x.desc)] : []), meta);
+  const topic = el('a', { class: 'gx-topic', href: root + 'garden/' + x.page }, D.cats[x.cat] + (x.topic ? ' / ' + x.topic : ''));
+  return el('li', { class: 'gd__card' }, el('a', { class: 'gd__link', href: x.url, rel: 'noopener' }, pic, body), topic);
+}
+function bars() {
+  const all = filtered(true), m = {}; all.forEach(x => { if (x.month) m[x.month] = (m[x.month] || 0) + 1; });
+  const mx = Math.max(1, ...shownMonths.map(k => m[k] || 0));
+  $('gx-months').replaceChildren(...shownMonths.map(k => {
+    const n = m[k] || 0, b = el('button', { type: 'button', class: 'gx-m' + (k === month ? ' is-on' : '') + (n ? '' : ' is-empty'), title: mlabel(k) + ': ' + n + (n === 1 ? ' link' : ' links'), 'aria-pressed': String(k === month), 'aria-label': mlabel(k) + ', ' + n + ' links' });
+    const i = el('i'); i.style.height = n ? Math.max(4, n / mx * 100) + '%' : '0'; b.append(i);
+    b.onclick = () => { month = month === k ? '' : k; shown = 60; draw(); };
+    return b;
+  }));
+  $('gx-axis').replaceChildren(...shownMonths.map(k => el('span', {}, k.endsWith('-01') ? k.slice(0, 4) : '')));
+}
+function list() {
+  const r = filtered(false), s = $('gx-sort').value;
+  r.sort((a, b) => s === 'az' ? a.title.localeCompare(b.title) : s === 'old' ? (a.month || '9999').localeCompare(b.month || '9999') : (b.month || '').localeCompare(a.month || ''));
+  const old = L.filter(x => x.month && x.month < firstYear).length;
+  $('gx-count').textContent = `Showing ${N(Math.min(shown, r.length))} of ${N(r.length)} matching links${r.length !== L.length ? ` (${N(L.length)} in all)` : ''}${month ? ', saved in ' + mlabel(month) : ''}.${!month && old ? ` The bars start in ${firstYear}; ${old} older links are still in the list.` : ''}`;
+  $('gx-list').replaceChildren(...r.slice(0, shown).map(card));
+  $('gx-more').hidden = r.length <= shown;
+}
+const draw = () => { bars(); list(); };
+$('gx-more').onclick = () => { shown += 60; list(); };
+['gx-cat', 'gx-host', 'gx-sort'].forEach(id => { $(id).onchange = () => { shown = 60; draw(); }; });
+let t; $('gx-q').oninput = () => { clearTimeout(t); t = setTimeout(() => { shown = 60; draw(); }, 150); };
+$('gx-clear').onclick = () => { $('gx-q').value = ''; $('gx-cat').value = ''; $('gx-host').value = ''; month = ''; shown = 60; draw(); };
+// Standout words: how much more often a title word appears in one year than across all years.
+const STOP = new Set('a an the and or of to in on for with by from at as is are be was were it its this that these those your you my our how what why when which who into over under vs via using use used new your guide part step best top ways way get make can will not more than most just about all one two three do does i we us so if up out no yes 2019 2020 2021 2022 2023 2024 2025 2026 medium'.split(' '));
+const tok = s => s.toLowerCase().replace(/[^a-z0-9+#.-]+/g, ' ').split(' ').map(w => w.replace(/^[.-]+|[.-]+$/g, '')).filter(w => w.length > 2 && !STOP.has(w) && !/^\d+$/.test(w));
+const per = {}, tot = {}; let all = 0;
+for (const x of L) { if (!x.month) continue; const y = x.month.slice(0, 4); per[y] = per[y] || { n: 0, w: {} }; per[y].n++; all++; for (const w of new Set(tok(x.title))) { per[y].w[w] = (per[y].w[w] || 0) + 1; tot[w] = (tot[w] || 0) + 1; } }
+const years = Object.keys(per).filter(y => per[y].n >= 20).sort();
+let year = years[years.length - 1];
+function cloud() {
+  const P = per[year]; if (!P) return;
+  const list = Object.entries(P.w).filter(([, n]) => n >= 3).map(([w, n]) => [w, n, (n / P.n) / (tot[w] / all)]).filter(x => x[2] >= 1.5).sort((a, b) => b[2] * Math.log(b[1] + 1) - a[2] * Math.log(a[1] + 1)).slice(0, 36);
+  const mx = Math.max(1, ...list.map(x => x[1]));
+  $('gx-cloud').replaceChildren(...(list.length ? list.sort((a, b) => a[0].localeCompare(b[0])).map(([w, n, r]) => {
+    const b = el('button', { type: 'button', class: 'gx-w gx-w' + Math.min(5, Math.ceil(n / mx * 5)), title: `${n} links in ${year}, ${r.toFixed(1)}× usual` }, w);
+    b.onclick = () => { $('gx-q').value = w; month = ''; shown = 60; draw(); $('gx-q').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+    return b;
+  }) : [el('p', {}, 'Nothing stood out that year.')]));
+  $('gx-years').replaceChildren(...years.map(y => { const b = el('button', { type: 'button', 'aria-pressed': String(y === year) }, y + ' (' + per[y].n + ')'); b.onclick = () => { year = y; cloud(); }; return b; }));
+}
+draw(); cloud();
+})();

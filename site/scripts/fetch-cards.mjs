@@ -5,11 +5,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {loadGarden} from './garden.mjs';
+import {isSpam,pageText} from './spam.mjs';
 const ROOT=path.join(path.dirname(fileURLToPath(import.meta.url)),'..');
 const FILE=path.join(ROOT,'data/link-cards.json');
 const args=process.argv.slice(2);
 const limit=+(args[args.indexOf('--limit')+1]||0)||(args.includes('--limit')?0:400);
 const cards=fs.existsSync(FILE)?JSON.parse(fs.readFileSync(FILE,'utf8')):{};
+const GONE=path.join(ROOT,'data/link-gone.json'),gone=new Set(fs.existsSync(GONE)?JSON.parse(fs.readFileSync(GONE,'utf8')):[]);
 const decode=s=>s.replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16))).replace(/&quot;/g,'"').replace(/&apos;|&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&');
 export function clean(s,max=240){
   let t=decode(decode(String(s||'').replace(/<[^>]+>/g,' ')).replace(/<[^>]+>/g,' ')).replace(/<[^>]*>?|[<>]|&\w+\.\.\./g,' ').replace(/[\u0000-\u001f]+/g,' ').replace(/\s+/g,' ').trim();
@@ -32,11 +34,11 @@ async function get(url){
     if(!r.ok||!/html/i.test(r.headers.get('content-type')||''))return null;
     const reader=r.body.getReader();let n=0,chunks=[];
     while(n<400000){const {done,value}=await reader.read();if(done)break;chunks.push(value);n+=value.length;}
-    ctl.abort();return describe(Buffer.concat(chunks).toString('utf8'));
+    ctl.abort();const html=Buffer.concat(chunks).toString('utf8');if(isSpam(pageText(html))){gone.add(url);return null;}return describe(html);
   }catch{return null;}finally{clearTimeout(timer);}
 }
 if(import.meta.url===pathToFileURL(process.argv[1]).href){
-for(const [u,c] of Object.entries(cards))if(c){const d=clean(c.d);cards[u]=d?{d}:null;}
+for(const [u,c] of Object.entries(cards))if(c){const d=clean(c.d);if(isSpam(d))gone.add(u);cards[u]=d&&!isSpam(d)?{d}:null;}
 const links=[...new Set(loadGarden(path.join(ROOT,'garden')).flatMap(t=>t.links.map(l=>l.url)))];
 const wi=args.indexOf('--wallabag');
 if(wi>=0){for(const a of JSON.parse(fs.readFileSync(args[wi+1],'utf8'))){const u=a.url||a.given_url;if(!links.includes(u)||cards[u])continue;const d=clean((a.content||'').replace(/<(script|style)[\s\S]*?<\/\1>/gi,''));if(d)cards[u]={d};}}
@@ -45,6 +47,7 @@ const todo=links.filter(u=>!(u in cards)&&!/^https:\/\/medium\.com\//.test(u)).s
 let i=0,got=0;
 await Promise.all(Array.from({length:8},async()=>{while(i<todo.length){const u=todo[i++];const d=await get(u);cards[u]=d?{d}:null;if(d)got++;}}));
 for(const u of Object.keys(cards))if(!links.includes(u))delete cards[u];
+fs.writeFileSync(GONE,JSON.stringify([...gone].filter(u=>links.includes(u)).sort(),null,1)+'\n');
 fs.writeFileSync(FILE,JSON.stringify(Object.fromEntries(Object.entries(cards).sort()),null,1)+'\n');
 console.log(JSON.stringify({links:links.length,tried:todo.length,got,withText:Object.values(cards).filter(Boolean).length}));
 }

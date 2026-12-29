@@ -311,3 +311,51 @@ html:not(.js) .ix-js{display:none}
   .ix-more{padding-left:0}
   .ix-era{grid-template-columns:minmax(0,1fr) 84px;gap:6px 16px}.ix-era>div:nth-child(n+3){grid-column:1/-1}
   .ix-era__r{display:block}.ix-era__r a{margin-right:14px;display:inline-block;padding:3px 0}}
+
+/* ---------- garden link cards: self-hosted picture or icon tile, title, description, site and date ---------- */
+.gd__cards{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.gd__card{display:flex;flex-direction:column;min-width:0}
+.gd__link{display:flex;flex-direction:column;height:100%;border:1px solid var(--border);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none;background:var(--background);transition:border-color .15s,transform .15s}
+.gd__link:hover{border-color:var(--blue);transform:translateY(-2px)}
+.gd__link:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.gd__pic{display:block;width:100%;height:auto;aspect-ratio:480/252;object-fit:cover;background:var(--surface-neutral)}
+.gd__pic--none{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:color-mix(in srgb,var(--blue) 9%,var(--background));color:var(--text-secondary);font-size:13px}
+.gd__pic--none img{width:32px;height:32px;border-radius:6px}
+.gd__pic--none b{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--blue);color:var(--background);font-size:18px}
+.gd__body{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px;flex:1}
+.gd__title{font-weight:700;font-size:15.5px;line-height:1.35;color:var(--text-primary);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gd__link:hover .gd__title{color:var(--blue)}
+.gd__card .gd__desc{margin:0;font-size:13.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gd__card .gd__meta{margin-top:auto;display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-secondary)}
+.gd__icon{width:16px;height:16px;border-radius:3px}
+.gd__card .gd__note{margin-top:6px;font-size:13.5px}
+
+/* ---------- garden explorer ---------- */
+html:not(.js) .gx-js{display:none}
+.gx-filters{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 18px}
+.gx-filters input,.gx-filters select,.gx-filters button{font:inherit;font-size:15px;min-height:42px;padding:0 12px;border:1px solid var(--border);border-radius:8px;background:var(--background);color:var(--text-primary)}
+.gx-filters input{flex:1 1 260px}
+.gx-filters select{flex:0 1 220px;max-width:100%}
+.gx-filters button{cursor:pointer}.gx-filters button:hover{border-color:var(--blue)}
+.gx-filters :focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.gx-months{display:flex;align-items:flex-end;gap:1px;height:96px;border-bottom:1px solid var(--border)}
+.gx-m{flex:1 1 0;min-width:0;height:100%;padding:0;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end}
+.gx-m i{display:block;background:color-mix(in srgb,var(--blue) 55%,var(--background));border-radius:2px 2px 0 0}
+.gx-m:hover i,.gx-m.is-on i{background:var(--blue)}
+.gx-m.is-empty{cursor:default}
+.gx-m:focus-visible{outline:2px solid var(--blue)}
+.gx-axis{display:flex;gap:1px;font-size:12px;color:var(--text-secondary);font-variant-numeric:tabular-nums;margin-top:4px}
+.gx-axis span{flex:1 1 0;min-width:0;white-space:nowrap;overflow:visible}
+.gx-count{margin:14px 0 0;font-size:15px;color:var(--text-strong)}
+.gx-topic{display:block;margin-top:6px;font-size:12.5px;color:var(--text-secondary)}
+.gx-topic:hover{color:var(--blue)}
+.gx-more{font:inherit;font-size:15px;min-height:42px;padding:0 18px;border:1px solid var(--border);border-radius:21px;background:none;color:var(--text-primary);cursor:pointer;margin-top:18px}
+.gx-more:hover{border-color:var(--blue)}
+.gx-cloud{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-top:10px;max-width:900px}
+.gx-w{font:inherit;background:none;border:0;padding:2px 0;cursor:pointer;color:var(--text-primary);line-height:1.2}
+.gx-w:hover{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.gx-w1{font-size:14px;color:var(--text-secondary)}.gx-w2{font-size:17px}.gx-w3{font-size:21px}.gx-w4{font-size:26px;color:var(--blue)}.gx-w5{font-size:32px;font-weight:700;color:var(--blue)}
+/* Links with no picture of their own get a slim strip with the site's icon instead of an empty image box. */
+.gd__pic--none{aspect-ratio:auto;height:44px;flex-direction:row;justify-content:flex-start;padding:0 14px;gap:10px}
+.gd__pic--none img{width:22px;height:22px;border-radius:5px}
+.gd__pic--none b{width:24px;height:24px;border-radius:6px;font-size:13px}
