@@ -58,23 +58,6 @@
    "featured": false
   },
   {
-   "id": "milestone-003",
-   "date": "2007–2011",
-   "period": "2007–2012",
-   "title": "Computer-science education",
-   "body": "Studied computer science at the Institute of Management Sciences in Lahore while working.",
-   "skills": [
-    "Computer science",
-    "Software engineering"
-   ],
-   "kind": "Education",
-   "track": "Career",
-   "evidence": "From my own notes",
-   "note": "",
-   "links": [],
-   "featured": false
-  },
-  {
    "id": "milestone-004",
    "date": "May 2007–February 2009",
    "period": "2007–2012",
@@ -91,6 +74,23 @@
    "kind": "Role",
    "track": "Career",
    "evidence": "Employment record",
+   "note": "",
+   "links": [],
+   "featured": false
+  },
+  {
+   "id": "milestone-003",
+   "date": "2008–2012",
+   "period": "2007–2012",
+   "title": "Computer-science education",
+   "body": "Studied computer science at the Institute of Management Sciences in Lahore while working.",
+   "skills": [
+    "Computer science",
+    "Software engineering"
+   ],
+   "kind": "Education",
+   "track": "Career",
+   "evidence": "From my own notes",
    "note": "",
    "links": [],
    "featured": false
