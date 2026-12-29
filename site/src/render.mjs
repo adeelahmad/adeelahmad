@@ -84,11 +84,11 @@ export function shortTitle(t, max = 60) {
   return parts.join(' · ');
 }
 
-function layout({ title, description, body, root = '', label, canonical, ogType = 'website', remoteImages = false, frames = false, frameSrc = '', wide = false, extra = '', noindex = false }) {
+function layout({ title, description, body, root = '', label, canonical, ogType = 'website', remoteImages = false, frames = false, frameSrc = '', wide = false, extra = '', noindex = false, wasm = false }) {
   title = shortTitle(title);
   description = String(description || '').replace(/\s+/g, ' ').trim();
   if (description.length > 160) description = description.slice(0, 157).replace(/\s+\S*$/, '') + '\u2026';
-  const csp = "default-src 'none'; script-src 'self' " + hash(THEME) + ' ' + gaCsp.script + "; style-src 'self'; font-src 'self'; manifest-src 'self'; " + (frames || frameSrc ? "frame-src " + (frames ? "'self'" : '') + (frames && frameSrc ? ' ' : '') + frameSrc + '; ' : '') + "img-src 'self' data: " + gaCsp.img + (remoteImages ? ' ' + MEDIUM_IMG_HOSTS.map(h => 'https://' + h).join(' ') : '') + '; connect-src ' + gaCsp.connect + "; object-src 'none'; base-uri 'none'; form-action 'none';";
+  const csp = "default-src 'none'; script-src 'self' " + (wasm ? "'wasm-unsafe-eval' " : '') + hash(THEME) + ' ' + gaCsp.script + "; style-src 'self'; font-src 'self'; manifest-src 'self'; " + (frames || frameSrc ? "frame-src " + (frames ? "'self'" : '') + (frames && frameSrc ? ' ' : '') + frameSrc + '; ' : '') + "img-src 'self' data: " + gaCsp.img + (remoteImages ? ' ' + MEDIUM_IMG_HOSTS.map(h => 'https://' + h).join(' ') : '') + '; connect-src ' + (wasm ? "'self' " : '') + gaCsp.connect + "; object-src 'none'; base-uri 'none'; form-action 'none';";
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -877,7 +877,7 @@ ${graphViewer ? `  <section class="kg-host js-only" aria-label="Graph explorer">
   <div class="hair"></div>
 </main>
 ${siteFooter(D, root)}`;
-  return layout({ title: 'Graph · ' + SITE.name, description: 'How ' + SITE.name + '\u2019s skills, work, writing, readings and GitHub stars connect.', body, root, label: '<span>Graph</span>', canonical: SITE.url + 'graph/', wide: true, extra: graphViewer ? `<link rel="stylesheet" href="${root}graph.css">\n<link rel="stylesheet" href="graph-viewer.css">\n<script type="module" src="graph-viewer.js"></script>\n` : `<link rel="stylesheet" href="${root}graph.css">\n<script src="${root}graph.js" defer></script>\n` });
+  return layout({ title: 'Graph · ' + SITE.name, description: 'How ' + SITE.name + '\u2019s skills, work, writing, readings and GitHub stars connect.', body, root, label: '<span>Graph</span>', canonical: SITE.url + 'graph/', wide: true, wasm: graphViewer, extra: graphViewer ? `<link rel="stylesheet" href="${root}graph.css">\n<link rel="stylesheet" href="graph-viewer.css">\n<script type="module" src="graph-viewer.js"></script>\n` : `<link rel="stylesheet" href="${root}graph.css">\n<script src="${root}graph.js" defer></script>\n` });
 }
 
 // GitHub Pages serves this for any missing path, so its links start at the site root.

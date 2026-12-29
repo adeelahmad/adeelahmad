@@ -1,8 +1,9 @@
 import React, { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { formatSourceDate } from "./SourceMeta";
 import ForceGraph2D, { ForceGraphMethods } from "react-force-graph-2d";
 import { forceCollide, forceX, forceY } from "d3";
-import { GraphNode, GraphEdge } from "../types";
-import { Maximize2, Minimize2, Compass, Download, Footprints, Pause, Play, X, ZoomIn, ZoomOut } from "lucide-react";
+import { GraphNode, GraphEdge, Document } from "../types";
+import { Maximize2, Minimize2, Compass, Download, Footprints, GitMerge, MousePointer2, Pause, Play, X, ZoomIn, ZoomOut } from "lucide-react";
 import {
   Direction, LOOSE_ENDS, Traversal, TreeOrientation, adjacency, bfs, bfsQueue, clusterGraph, dfs, endId, linksByPair, nextSteps, nodeRadius,
   pathTo, reach, treePositions,
@@ -10,8 +11,13 @@ import {
 import GraphWalkPanel from "./GraphWalkPanel";
 import GraphExplorePanel, { WalkMode } from "./GraphExplorePanel";
 import GraphClusterPanel from "./GraphClusterPanel";
+import DuplicatesPanel from "./DuplicatesPanel";
+import SelectionActions, { ALL_NAMESPACES, SelectionUnit, membersOf } from "./SelectionActions";
+import SelectionBox from "./SelectionBox";
 
 interface GraphCanvasProps {
+  /** Positions are kept per namespace; a new namespace lays out from scratch. */
+  namespaceId: string;
   nodes: GraphNode[];
   edges: GraphEdge[];
   selectedNodeId?: string | null;
@@ -19,14 +25,65 @@ interface GraphCanvasProps {
   searchQuery: string;
   fullView: boolean;
   onToggleFullView: () => void;
-  /** Colour of each node type (the site's palette). */
-  colorOf: (type: string) => string;
-  /** Where the graph starts: walks and trees use it as their first root. */
-  startId?: string;
-  /** Asked from outside (the list, the detail pane) to walk from an item. */
-  walkRequest?: { id: string; n: number } | null;
+  /** Bumped after every committed graph fetch, so the rules view refetches too. */
+  graphVersion: number;
+  /** YouTube-style stats box over the canvas, toggled from the background right-click menu. */
+  nerdStats: boolean;
+  onToggleNerdStats: () => void;
+  /** Called after a rename or merge, so the app refetches the graph. */
+  onGraphChanged: () => void;
 }
 
+type HiddenCounts = { owner: number; listed: number; type_words: number; calendar: number; short: number; min_docs: number; documents: number };
+interface FrequentEntity { id: string; name: string; type: string; doc_count: number; hidden: boolean }
+interface RulesView {
+  nodes: GraphNode[];
+  edges: GraphEdge[];
+  documents: Document[];
+  totals: { entities: number; documents: number; edges: number };
+  hidden: HiddenCounts;
+  view: { min_docs: number };
+  /** Set by the All namespaces route when nodes were capped. */
+  capped?: { shown: number; total: number; cap: number };
+}
+
+function hiddenSummary(h: HiddenCounts, minDocs: number): string {
+  const parts: [number, string][] = [
+    [h.owner, "owner"],
+    [h.listed, "ticked"],
+    [h.type_words, "type words"],
+    [h.calendar, "days/months"],
+    [h.short, "short"],
+    [h.min_docs, `in <${minDocs} docs`],
+    [h.documents, "documents"],
+  ];
+  const shown = parts.filter(([n]) => n > 0).map(([n, label]) => `${n.toLocaleString()} ${label}`);
+  return shown.length ? `hidden: ${shown.join(", ")}` : "nothing hidden";
+}
+
+const typeColors: Record<string, string> = {
+  person: "#e11d48",
+  organization: "#2563eb",
+  location: "#059669",
+  "product/tool": "#7c3aed",
+  technology: "#7c3aed",
+  project: "#c026d3",
+  concept: "#d97706",
+  event: "#0891b2",
+  // This site's own kinds of item.
+  theme: "#2563eb",
+  skill: "#059669",
+  reading: "#d97706",
+  section: "#64748b",
+  default: "#4b5563",
+};
+
+function getNodeColor(type: string): string {
+  const t = type.toLowerCase().trim();
+  if (typeColors[t]) return typeColors[t];
+  for (const key in typeColors) if (t.includes(key)) return typeColors[key];
+  return typeColors.default;
+}
 
 type Layout = "force" | TreeOrientation | "clusters";
 const LAYOUTS: { value: Layout; label: string }[] = [
@@ -50,6 +107,8 @@ const CLUSTER_COLORS = [
 ];
 const clusterColor = (id: number) => (id === LOOSE_ENDS ? "#94a3b8" : CLUSTER_COLORS[id % CLUSTER_COLORS.length]);
 const GHOST = "rgba(203,213,225,0.35)";
+const NS_COLORS = ["#0f766e", "#b45309", "#7c3aed", "#be123c", "#1d4ed8", "#4d7c0f", "#a21caf", "#0369a1"];
+const nsColor = (ns: string) => NS_COLORS[[...ns].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % NS_COLORS.length];
 const EXPLORE_PANEL_PX = 412;
 
 type GNode = GraphNode & { x?: number; y?: number; vx?: number; vy?: number; fx?: number; fy?: number; degree: number };
@@ -71,29 +130,61 @@ function download(url: string, filename: string) {
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
 
 export default function GraphCanvas({
-  nodes: allNodes, edges: allEdges, selectedNodeId, onSelectNode, searchQuery, fullView, onToggleFullView, colorOf: getNodeColor, startId, walkRequest,
+  namespaceId, nodes: allNodes, edges: allEdges, selectedNodeId, onSelectNode, searchQuery, fullView, onToggleFullView, graphVersion,
+  nerdStats, onToggleNerdStats, onGraphChanged,
 }: GraphCanvasProps) {
-  const namespaceId = "site";
+  const isAll = namespaceId === ALL_NAMESPACES;
   const containerRef = useRef<HTMLDivElement>(null);
   const fgRef = useRef<ForceGraphMethods<GNode, GLink>>(undefined);
   const [size, setSize] = useState({ width: 800, height: 600 });
-  const [minDegree, setMinDegree] = useState(1);
+  const [minDegree, setMinDegree] = useState(2);
   const deferredMinDegree = useDeferredValue(minDegree);
   const [hiddenTypes, setHiddenTypes] = useState<Set<string>>(new Set());
   const [layout, setLayout] = useState<Layout>("force");
   const [showLabels, setShowLabels] = useState(true);
+  // Colour by the server's stored GraphRAG communities (level 0) instead of node type.
+  const [storedCommunities, setStoredCommunities] = useState<Map<string, number> | null>(null);
+  const toggleStoredCommunities = async (on: boolean) => {
+    if (!on) return setStoredCommunities(null);
+    try {
+      const j = await (await fetch(`/api/namespaces/${encodeURIComponent(namespaceId)}/communities/membership?level=0`)).json();
+      if (j.success) setStoredCommunities(new Map(Object.entries(j.data.membership as Record<string, number>)));
+    } catch { setStoredCommunities(null); }
+  };
+  useEffect(() => setStoredCommunities(null), [namespaceId]);
   const [running, setRunning] = useState(true);
   const [focusId, setFocusId] = useState<string | null>(null);
   // node: null is the background menu
   const [menu, setMenu] = useState<{ x: number; y: number; node: GNode | null } | null>(null);
-  const oldView = true;
+  // View rules are applied by the server; the old view shows the full graph with the min-links slider.
+  const [oldView, setOldView] = useState(false);
+  const [minDocs, setMinDocs] = useState(2);
+  const deferredMinDocs = useDeferredValue(minDocs);
+  const [includeDocuments, setIncludeDocuments] = useState(false);
+  const [hideOwner, setHideOwner] = useState(true);
+  const [hideTypeWords, setHideTypeWords] = useState(true);
+  const [hideShort, setHideShort] = useState(true);
+  const [hideListed, setHideListed] = useState(true);
+  const [hideCalendar, setHideCalendar] = useState(true);
+  const [frequent, setFrequent] = useState<{ documents: number; entities: FrequentEntity[] } | null>(null);
+  const [frequentTicks, setFrequentTicks] = useState<Set<string>>(new Set());
+  const [frequentOpen, setFrequentOpen] = useState(false);
+  const [frequentSaving, setFrequentSaving] = useState(false);
+  const [listedVersion, setListedVersion] = useState(0);
+  const [view, setView] = useState<RulesView | null>(null);
+  const [viewError, setViewError] = useState("");
+  const [docFilter, setDocFilter] = useState<string | null>(null);
+  const [docQuery, setDocQuery] = useState("");
+  const [docListOpen, setDocListOpen] = useState(false);
   // Traversal settings shared by the tree layouts and the step-by-step walk.
   const [traversal, setTraversal] = useState<Traversal>("bfs");
   const [follow, setFollow] = useState<Direction>("any");
   const [maxDepth, setMaxDepth] = useState(3);
-  const [rootId, setRootId] = useState<string | null>(startId ?? null);
+  const [rootId, setRootId] = useState<string | null>(null);
   const [crossLinks, setCrossLinks] = useState(false);
   const [walkOpen, setWalkOpen] = useState(false);
+  // The duplicates list and the walk share the right-hand side, so opening one closes the other.
+  const [duplicatesOpen, setDuplicatesOpen] = useState(false);
   const [walkStep, setWalkStep] = useState(0);
   const [walkPlaying, setWalkPlaying] = useState(false);
   const [walkSpeed, setWalkSpeed] = useState(1200);
@@ -110,8 +201,13 @@ export default function GraphCanvas({
   const targetsRef = useRef<Map<string, { x: number; y: number }> | null>(null);
   const followActiveRef = useRef(false);
   const defaultLinkStrengthRef = useRef<unknown>(null);
+  const fittedRef = useRef(false);
+  const labelsRef = useRef<{ text: string; x: number; y: number; strong: boolean; rank: number }[]>([]);
   const halosRef = useRef<{ id: number; x: number; y: number; r: number }[]>([]);
   const prevLayoutRef = useRef<Layout>("force");
+  // Multi-selection for the selection actions; clusters are kept as units.
+  const [selection, setSelection] = useState<SelectionUnit[]>([]);
+  const [selectMode, setSelectMode] = useState(false);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -122,12 +218,70 @@ export default function GraphCanvas({
   }, []);
 
   useEffect(() => {
-    setFocusId(null); setHiddenTypes(new Set());
-    setRootId(startId ?? null); setWalkOpen(false); setWalkPlaying(false); setTrail([]); setActiveClusterKey(null); pinnedRef.current = new Map();
+    setFocusId(null); setHiddenTypes(new Set()); setDocFilter(null); setDocQuery(""); setView(null);
+    setRootId(null); setWalkOpen(false); setWalkPlaying(false); setTrail([]); setActiveClusterKey(null); pinnedRef.current = new Map();
+    setSelection([]);
   }, [namespaceId]);
 
-  const nodes = allNodes;
-  const edges = allEdges;
+  useEffect(() => {
+    if (oldView) return;
+    const ctrl = new AbortController();
+    const params = new URLSearchParams({
+      min_docs: String(deferredMinDocs),
+      include_documents: String(includeDocuments),
+      hide_owner: String(hideOwner),
+      hide_type_words: String(hideTypeWords),
+      hide_short: String(hideShort),
+      hide_listed: String(hideListed),
+      hide_calendar: String(hideCalendar),
+    });
+    fetch(`/api/namespaces/${namespaceId}/graph?${params}`, { signal: ctrl.signal })
+      .then(r => r.json())
+      .then(data => {
+        if (!data.success) throw new Error(data.error || "Failed to load graph view");
+        setView(data.data);
+        setViewError("");
+      })
+      .catch(err => { if (!ctrl.signal.aborted) setViewError(err.message); });
+    return () => ctrl.abort();
+  }, [oldView, namespaceId, graphVersion, deferredMinDocs, includeDocuments, hideOwner, hideTypeWords, hideShort, hideListed, hideCalendar, listedVersion]);
+
+  // Frequent entities are candidates only: nothing is hidden until the user ticks it and saves.
+  useEffect(() => {
+    if (!frequentOpen) return;
+    const ctrl = new AbortController();
+    fetch(`/api/namespaces/${namespaceId}/frequent-entities`, { signal: ctrl.signal })
+      .then(r => r.json())
+      .then(data => {
+        if (!data.success) throw new Error(data.error || "Failed to load frequent entities");
+        setFrequent(data.data);
+        setFrequentTicks(new Set(data.data.hidden_names));
+      })
+      .catch(err => { if (!ctrl.signal.aborted) setViewError(err.message); });
+    return () => ctrl.abort();
+  }, [frequentOpen, namespaceId, listedVersion]);
+
+  const saveFrequentTicks = async () => {
+    if (!frequent) return;
+    setFrequentSaving(true);
+    try {
+      // The ticks start from every saved name, so names that have dropped below the threshold stay hidden.
+      const res = await fetch(`/api/namespaces/${namespaceId}/hidden-names`, {
+        method: "PUT", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ names: [...frequentTicks] }),
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.error || "Failed to save hidden names");
+      setListedVersion(v => v + 1);
+    } catch (err: any) {
+      setViewError(err.message);
+    } finally {
+      setFrequentSaving(false);
+    }
+  };
+
+  const nodes = oldView ? allNodes : view?.nodes ?? [];
+  const edges = oldView ? allEdges : view?.edges ?? [];
 
   const allTypes = useMemo(() => {
     const counts = new Map<string, number>();
@@ -213,6 +367,29 @@ export default function GraphCanvas({
   const pickCluster = (id: number | null) => setActiveClusterKey(clustering?.clusters.find(c => c.id === id)?.members[0] ?? null);
   followActiveRef.current = walkOpen && walkFollow;
 
+  const selectedSet = useMemo(() => new Set(selection.flatMap(membersOf)), [selection]);
+  const clusterUnit = (id: number): SelectionUnit | null => {
+    const c = clustering?.clusters.find(x => x.id === id);
+    if (!c) return null;
+    const rep = c.members.find(m => nodeById.get(m)?.type !== "Document") ?? c.members[0];
+    return { kind: "cluster", key: `cluster:${c.members[0]}`, name: c.name, members: c.members, rep };
+  };
+  const unitKey = (u: SelectionUnit) => (u.kind === "node" ? u.id : u.key);
+  const toggleUnits = (units: SelectionUnit[], additive: boolean) => setSelection(prev => {
+    if (!additive) return units;
+    const keys = new Set(prev.map(unitKey));
+    const adding = units.filter(u => !keys.has(unitKey(u)));
+    // A single additive click on something already selected removes it.
+    if (units.length === 1 && !adding.length) return prev.filter(u => unitKey(u) !== unitKey(units[0]));
+    return [...prev, ...adding];
+  });
+  // Drop units whose nodes left the view (after a merge, a refetch or a filter change).
+  useEffect(() => {
+    setSelection(prev => {
+      const next = prev.filter(u => nodeById.has(u.kind === "node" ? u.id : u.rep));
+      return next.length === prev.length ? prev : next;
+    });
+  }, [nodeById]);
   const nodePoints = () => {
     const fg = fgRef.current;
     if (!fg) return [];
@@ -225,6 +402,15 @@ export default function GraphCanvas({
     const n = nodeById.get(id), fg = fgRef.current;
     return n?.x !== undefined && n.y !== undefined && fg ? fg.graph2ScreenCoords(n.x, n.y) : null;
   };
+
+  // A selection the rules hide (opened from a link, a chapter or search) lowers "Seen in N+ documents" just enough to show it.
+  useEffect(() => {
+    if (oldView || !view || !selectedNodeId || view.nodes.some(n => n.id === selectedNodeId)) return;
+    const n = allNodes.find(x => x.id === selectedNodeId);
+    if (!n) return;
+    const docs = n.doc_ids?.length ?? 0;
+    if (docs < minDocs) setMinDocs(docs);
+  }, [selectedNodeId, view, oldView, allNodes, minDocs]);
 
   useEffect(() => {
     if (!focusId) return;
@@ -251,6 +437,15 @@ export default function GraphCanvas({
       fg.d3Force("clusterX", null);
       fg.d3Force("clusterY", null);
       link?.distance(50).strength(defaultLinkStrengthRef.current);
+    }
+    // A light pull to the middle keeps nodes with no drawn link from drifting off and shrinking every fit
+    // (the inventory's problem 6).
+    if (!isTree(layout)) {
+      fg.d3Force("gravityX", forceX<GNode>(0).strength(clustering ? 0 : 0.04));
+      fg.d3Force("gravityY", forceY<GNode>(0).strength(clustering ? 0 : 0.04));
+    } else {
+      fg.d3Force("gravityX", null);
+      fg.d3Force("gravityY", null);
     }
     const switched = prevLayoutRef.current !== layout;
     prevLayoutRef.current = layout;
@@ -288,6 +483,7 @@ export default function GraphCanvas({
     return () => cancelAnimationFrame(raf);
   }, [layout, graphData, clustering, walk, nodeById]);
 
+  useEffect(() => { fittedRef.current = false; }, [graphData, layout]);
   // Free layouts settle, then fit.
   useEffect(() => {
     if (isTree(layout)) return;
@@ -390,6 +586,7 @@ export default function GraphCanvas({
     if (explicit) setRootId(explicit);
     setWalkStep(0);
     setWalkOpen(true);
+    setDuplicatesOpen(false);
   };
   const switchMode = (m: WalkMode) => {
     if (m === walkMode) return;
@@ -400,16 +597,16 @@ export default function GraphCanvas({
     setWalkStep(0);
     setWalkMode(m);
   };
-  // The list and the detail pane outside the canvas can start a walk too.
-  useEffect(() => { if (walkRequest && nodeById.has(walkRequest.id)) openWalk(walkRequest.id); }, [walkRequest]);
   const closeWalk = useCallback(() => { setWalkOpen(false); setWalkPlaying(false); }, []);
   const q = searchQuery.trim().toLowerCase();
-  const inDoc = (_n: GNode) => true;
+  const activeDocFilter = oldView ? null : docFilter;
+  const inDoc = (n: GNode) =>
+    !activeDocFilter || !!n.doc_ids?.includes(activeDocFilter) || (n.type === "Document" && n.source_document_id === activeDocFilter);
   const isLit = (n: GNode) =>
     (!highlight || highlight.has(n.id)) && inDoc(n) && (!q || n.name.toLowerCase().includes(q) || n.type.toLowerCase().includes(q)) &&
     (activeCluster === null || clustering?.of.get(n.id) === activeCluster);
   const baseColor = (n: GNode) => (clustering ? clusterColor(clustering.of.get(n.id) ?? LOOSE_ENDS)
-    : getNodeColor(n.type));
+    : storedCommunities ? clusterColor(storedCommunities.get(n.id) ?? LOOSE_ENDS) : getNodeColor(n.type));
   const nodeFill = (n: GNode) => {
     // Explore marks win over search, document and cluster dimming; the tour's visited nodes still respect them.
     const w = guide?.mark(n.id);
@@ -418,6 +615,22 @@ export default function GraphCanvas({
     if (w === "unvisited") return GHOST;
     return isLit(n) ? baseColor(n) : GHOST;
   };
+  // Once a document is picked its title fills the box; the list then shows every document again.
+  const docMatches = useMemo(() => {
+    const docs = view?.documents ?? [];
+    const dq = docQuery.trim().toLowerCase();
+    const picked = docs.find(d => d.id === docFilter)?.title.toLowerCase() === dq;
+    return (picked || !dq ? docs : docs.filter(d => d.title.toLowerCase().includes(dq))).slice(0, 200);
+  }, [view, docQuery, docFilter]);
+  // Tooltip: the source-date span of a node's documents (from their parsed metadata).
+  const docDates = useMemo(() => new Map((view?.documents ?? []).map(d => [d.id, d.metadata?.source_date ?? null])), [view]);
+  const docSpan = (ids?: string[]) => {
+    const dates = (ids ?? []).map(id => docDates.get(id)).filter((x): x is string => Boolean(x)).sort();
+    if (!dates.length) return "";
+    const a = formatSourceDate(dates[0]), b = formatSourceDate(dates.at(-1));
+    return ` · ${a}${b !== a ? ` – ${b}` : ""}`;
+  };
+  const docHighlighted = activeDocFilter ? graphData.nodes.filter(n => n.doc_ids?.includes(activeDocFilter)).length : 0;
 
   const toggleType = (t: string) =>
     setHiddenTypes(prev => { const s = new Set(prev); if (s.has(t)) s.delete(t); else s.add(t); return s; });
@@ -454,7 +667,7 @@ export default function GraphCanvas({
     <div ref={containerRef} data-graph-canvas className="relative w-full h-full min-h-[420px] bg-white overflow-hidden" onClick={() => setMenu(null)}>
       {allNodes.length === 0 || nodes.length === 0 ? (
         <div className="absolute inset-0 flex items-center justify-center text-sm text-gray-400">
-          {"No graph data yet."}
+          {allNodes.length === 0 ? "No graph data yet." : viewError ? `Graph view failed: ${viewError}` : view ? "No entities match these rules." : "Loading…"}
         </div>
       ) : (
         <ForceGraph2D<GNode, GLink>
@@ -464,8 +677,14 @@ export default function GraphCanvas({
           graphData={graphData}
           backgroundColor="#ffffff"
           cooldownTicks={running || isTree(layout) ? 200 : 0}
+          onEngineStop={() => {
+            // Refit once the layout has settled, so the first fit (taken while it still moves) is not the last word.
+            if (fittedRef.current || isTree(layout) || followActiveRef.current || walkOpen) return;
+            fittedRef.current = true;
+            fgRef.current?.zoomToFit(500, 40);
+          }}
           nodeId="id"
-          nodeLabel={n => `${esc(n.name)} (${esc(n.type)}) · ${n.degree} links`}
+          nodeLabel={n => `${esc(n.name)} (${esc(n.type)}) · ${n.degree} links${n.doc_count !== undefined ? ` · ${n.doc_count} docs` : ""}${docSpan(n.doc_ids)}`}
           nodeRelSize={1}
           nodeVal={n => nodeRadius(n.degree) ** 2}
           nodeColor={nodeFill}
@@ -486,17 +705,47 @@ export default function GraphCanvas({
             else if (w === "queued") ring("#d97706", 1.5, 1);
             else if (w === "choice") ring("#d97706", 2, 2);
             if (selected) ring("#4f46e5", 2, w === "current" ? 8 : 3);
+            if (selectedSet.has(n.id)) ring("#f59e0b", 2.5, selected ? 6 : 3);
+            // In All namespaces, a small square in the namespace's colour marks where each node lives.
+            if (isAll) {
+              const s = Math.max(2.5, 4 / scale);
+              ctx.fillStyle = nsColor(n.namespace_id);
+              ctx.fillRect(n.x! + r * 0.6, n.y! - r * 0.6 - s, s, s);
+            }
             // Labels only where readable: hubs first, everything once zoomed in. The walk labels its current hop.
-            const hop = !!guide?.labelled.has(n.id);
+            const hop = !!guide?.labelled.has(n.id) || (selectedSet.size <= 30 && selectedSet.has(n.id));
             const lit = w ? w !== "unvisited" : isLit(n);
-            const readable = n.degree * scale * scale >= 6 || (isTree(layout) && (scale >= 0.85 || n.id === walk?.steps[0].id));
+            const readable = n.degree * scale * scale >= 2 || (isTree(layout) && (scale >= 0.85 || n.id === walk?.steps[0].id));
             if (!hop && !selected && (!showLabels || !lit || !readable)) return;
             const strong = selected || hop;
-            ctx.font = `${strong ? 600 : 500} ${(strong ? 12 : 11) / scale}px sans-serif`;
-            ctx.fillStyle = strong ? "#4338ca" : "#1f2937";
-            ctx.fillText(n.name, n.x! + r + 3 / scale, n.y! + 3 / scale);
+            // Labels are queued here and drawn after every circle, best-linked first, skipping any that would
+            // overlap one already drawn (the inventory's problem 1: labels under circles and on top of each other).
+            labelsRef.current.push({ text: n.name, x: n.x! + r + 3 / scale, y: n.y! + 3 / scale, strong, rank: (selected ? 2e6 : strong ? 1e6 : 0) + n.degree });
+            if (isAll) {
+              const x = n.x! + r + 3 / scale + ctx.measureText(n.name).width + 4 / scale;
+              ctx.font = `600 ${8 / scale}px sans-serif`;
+              ctx.fillStyle = nsColor(n.namespace_id);
+              ctx.fillText(n.namespace_id, x, n.y! + 3 / scale);
+            }
+          }}
+          onRenderFramePost={(ctx, scale) => {
+            const placed: { x0: number; y0: number; x1: number; y1: number }[] = [];
+            const labels = labelsRef.current.sort((a, b) => b.rank - a.rank);
+            for (const l of labels) {
+              ctx.font = `${l.strong ? 600 : 500} ${(l.strong ? 12 : 11) / scale}px Inter, sans-serif`;
+              const w = ctx.measureText(l.text).width, h = (l.strong ? 13 : 12) / scale;
+              const box = { x0: l.x - 1 / scale, y0: l.y - h * 0.8, x1: l.x + w + 1 / scale, y1: l.y + h * 0.25 };
+              if (placed.length && placed.some(p => box.x0 < p.x1 && box.x1 > p.x0 && box.y0 < p.y1 && box.y1 > p.y0)) continue;
+              placed.push(box);
+              ctx.lineWidth = 3 / scale; ctx.strokeStyle = "rgba(255,255,255,0.92)"; ctx.lineJoin = "round";
+              ctx.strokeText(l.text, l.x, l.y);
+              ctx.fillStyle = l.strong ? "#4338ca" : "#1f2937";
+              ctx.fillText(l.text, l.x, l.y);
+            }
+            labelsRef.current = [];
           }}
           onRenderFramePre={(ctx, scale) => {
+            labelsRef.current = [];
             if (!clustering) { halosRef.current = []; return; }
             // A soft circle around each cluster, labelled when it is big enough on screen.
             const halos: { id: number; x: number; y: number; r: number }[] = [];
@@ -548,6 +797,9 @@ export default function GraphCanvas({
           linkDirectionalParticleColor={() => "#4f46e5"}
           linkLabel={l => `${esc((l.source as GNode).name)} → ${esc(l.relationship_type)} → ${esc((l.target as GNode).name)}`}
           onNodeClick={(n, e) => {
+            const additive = e.shiftKey || e.metaKey || e.ctrlKey;
+            toggleUnits([{ kind: "node", id: n.id }], additive);
+            if (additive) return;
             onSelectNode(allNodes.find(x => x.id === n.id) ?? n);
             // In Explore a click on a next step takes it; in the tour it jumps to that node's step.
             const m = guide?.mark(n.id);
@@ -560,12 +812,20 @@ export default function GraphCanvas({
             const r = containerRef.current!.getBoundingClientRect();
             setMenu({ x: e.clientX - r.left, y: e.clientY - r.top, node: n });
           }}
+          onBackgroundRightClick={e => {
+            e.preventDefault();
+            const r = containerRef.current!.getBoundingClientRect();
+            setMenu({ x: e.clientX - r.left, y: e.clientY - r.top, node: null });
+          }}
           onBackgroundClick={e => {
-            onSelectNode(null);
+            const additive = e.shiftKey || e.metaKey || e.ctrlKey;
+            if (!additive) { onSelectNode(null); setSelection([]); }
             if (!clustering || !fgRef.current) return;
             const p = fgRef.current.screen2GraphCoords(e.offsetX, e.offsetY);
             const hit = halosRef.current.filter(h => Math.hypot(h.x - p.x, h.y - p.y) <= h.r).sort((a, b) => a.r - b.r)[0];
-            pickCluster(hit ? hit.id : null);
+            const unit = hit ? clusterUnit(hit.id) : null;
+            if (unit) toggleUnits([unit], additive);
+            if (!additive) pickCluster(hit ? hit.id : null);
           }}
           onNodeDragEnd={n => {
             n.fx = n.x; n.fy = n.y;
@@ -574,7 +834,15 @@ export default function GraphCanvas({
         />
       )}
 
-      {menu && menu.node && (() => { const node = menu.node!; return (
+      {menu && !menu.node && (
+        <div className="absolute z-20 bg-white border border-gray-200 rounded-lg shadow-lg text-xs py-1" style={{ left: menu.x, top: menu.y }}>
+          <button className="block w-full text-left px-3 py-1.5 hover:bg-indigo-50" onClick={() => { onToggleNerdStats(); setMenu(null); }}>
+            {nerdStats ? "Hide stats for nerds" : "Stats for nerds"}
+          </button>
+        </div>
+      )}
+
+      {menu && menu.node && (() => { const node = menu.node; return (
         <div className="absolute z-20 bg-white border border-gray-200 rounded-lg shadow-lg text-xs py-1" style={{ left: menu.x, top: menu.y }}>
           <div className="px-3 py-1 font-bold text-gray-500 max-w-[220px] truncate">{node.name}</div>
           <button className="block w-full text-left px-3 py-1.5 hover:bg-indigo-50" onClick={() => { openWalk(node.id); setMenu(null); }}>
@@ -638,14 +906,110 @@ export default function GraphCanvas({
           title="Walk from entity to entity, choosing each next step">
           <Footprints size={12} /> Walk through
         </button>
+        <button className={`${btn} ${selectMode ? "!bg-indigo-600 !text-white !border-indigo-600" : ""}`} onClick={() => setSelectMode(m => !m)}
+          title="Select mode: drag a box, Alt+drag a lasso, click to pick; hold Shift or Cmd to add. Outside it, Shift/Cmd-click adds nodes; click a cluster halo to select it as a unit.">
+          <MousePointer2 size={12} /> Select
+        </button>
+        <button className={`${btn} ${duplicatesOpen ? "!bg-indigo-600 !text-white !border-indigo-600" : ""}`}
+          onClick={() => { if (!duplicatesOpen) closeWalk(); setDuplicatesOpen(o => !o); }}
+          title="Pairs of entities that may be one thing under two names">
+          <GitMerge size={12} /> Possible duplicates
+        </button>
+        {oldView ? (
           <div className={btn} title="Hide nodes with fewer connections than this">
             <label htmlFor="min-degree" className="whitespace-nowrap">Min links {minDegree}</label>
             <input id="min-degree" type="range" min={0} max={30} value={minDegree} disabled={!!focusId}
               onChange={e => setMinDegree(Number(e.target.value))} className="w-20 accent-indigo-600" />
             <span className="text-gray-400 tabular-nums">{graphData.nodes.length}/{nodes.length}</span>
           </div>
+        ) : (
+          <>
+            <div className={btn} title="Show entities mentioned in at least this many documents">
+              <label htmlFor="min-docs" className="whitespace-nowrap">Seen in {minDocs}+ documents</label>
+              <input id="min-docs" type="range" min={0} max={20} value={minDocs} disabled={!!focusId}
+                onChange={e => setMinDocs(Number(e.target.value))} className="w-20 accent-indigo-600" />
+              {view && <span className="text-gray-400 tabular-nums">{graphData.nodes.length}/{view.totals.entities + view.totals.documents}</span>}
+              {view?.capped && view.capped.total > view.capped.shown && (
+                <span className="text-amber-600 font-normal" title="All namespaces shows the best-linked entities only">
+                  capped to {view.capped.shown.toLocaleString()} of {view.capped.total.toLocaleString()}
+                </span>
+              )}
+            </div>
+            <details className="relative">
+              <summary className={`${btn} cursor-pointer list-none`}>Rules</summary>
+              <div className="absolute mt-1 bg-white border border-gray-200 rounded-lg shadow-lg p-2 text-xs space-y-1 w-64">
+                <label className="flex items-center gap-1.5"><input type="checkbox" checked={includeDocuments} onChange={e => setIncludeDocuments(e.target.checked)} /> Show document nodes</label>
+                <label className="flex items-center gap-1.5"><input type="checkbox" checked={hideOwner} onChange={e => setHideOwner(e.target.checked)} /> Hide owner names</label>
+                <label className="flex items-center gap-1.5"><input type="checkbox" checked={hideTypeWords} onChange={e => setHideTypeWords(e.target.checked)} /> Hide type words as names</label>
+                <label className="flex items-center gap-1.5"><input type="checkbox" checked={hideShort} onChange={e => setHideShort(e.target.checked)} /> Hide 1-2 character names</label>
+                <label className="flex items-center gap-1.5"><input type="checkbox" checked={hideCalendar} onChange={e => setHideCalendar(e.target.checked)} /> Hide day and month names</label>
+                <label className="flex items-center gap-1.5"><input type="checkbox" checked={hideListed} onChange={e => setHideListed(e.target.checked)} /> Hide ticked frequent entities</label>
+                <button type="button" onClick={() => setFrequentOpen(o => !o)} className="text-indigo-600 hover:underline">
+                  {frequentOpen ? "Close frequent entities" : "Review frequent entities…"}
+                </button>
+                {frequentOpen && (
+                  <div className="border-t border-gray-100 pt-1 space-y-1">
+                    {!frequent ? <p className="text-gray-400">Loading…</p> : <>
+                      <p className="text-[10px] text-gray-500">In more than 25% of {frequent.documents} documents. Tick what to hide.</p>
+                      <div className="max-h-56 overflow-y-auto space-y-0.5">
+                        {frequent.entities.map(e => (
+                          <label key={e.id} className="flex items-center gap-1.5">
+                            <input type="checkbox" checked={[...frequentTicks].some(t => t.toLowerCase() === e.name.toLowerCase())} onChange={ev => setFrequentTicks(prev => {
+                              const next = new Set(prev);
+                              for (const t of prev) if (t.toLowerCase() === e.name.toLowerCase()) next.delete(t);
+                              if (ev.target.checked) next.add(e.name);
+                              return next;
+                            })} />
+                            <span className="truncate flex-1" title={`${e.name} (${e.type})`}>{e.name}</span>
+                            <span className="text-gray-400 tabular-nums">{e.doc_count}</span>
+                          </label>
+                        ))}
+                        {frequent.entities.length === 0 && <p className="text-gray-400">None.</p>}
+                      </div>
+                      <button type="button" disabled={frequentSaving} onClick={saveFrequentTicks}
+                        className="w-full mt-1 px-2 py-1 rounded bg-indigo-600 text-white disabled:opacity-50">
+                        {frequentSaving ? "Saving…" : `Hide ${frequentTicks.size} ticked`}
+                      </button>
+                    </>}
+                  </div>
+                )}
+                <p className="text-[10px] text-gray-400 pt-1">Owner names are set in the namespace configuration.</p>
+              </div>
+            </details>
+            <div className="relative">
+              <input aria-label="Filter by document" value={docQuery} placeholder="Document…"
+                onFocus={() => setDocListOpen(true)} onBlur={() => setDocListOpen(false)}
+                onChange={e => { setDocQuery(e.target.value); setDocListOpen(true); if (!e.target.value) setDocFilter(null); }}
+                className={`${btn} w-44 font-normal`} />
+              {docListOpen && docMatches.length > 0 && (
+                <ul className="absolute mt-1 w-80 max-h-64 overflow-y-auto bg-white border border-gray-200 rounded-lg shadow-lg text-xs py-1 z-30">
+                  {docMatches.map(d => (
+                    <li key={d.id}>
+                      <button className={`block w-full text-left px-3 py-1.5 truncate hover:bg-indigo-50 ${d.id === docFilter ? "font-bold text-indigo-700" : ""}`}
+                        title={d.title}
+                        onMouseDown={e => { e.preventDefault(); setDocFilter(d.id); setDocQuery(d.title); setDocListOpen(false); }}>
+                        {d.title}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            {activeDocFilter && (
+              <button className={`${btn} !bg-indigo-600 !text-white !border-indigo-600`} onClick={() => { setDocFilter(null); setDocQuery(""); }}>
+                <X size={12} /> {docHighlighted} in document
+              </button>
+            )}
+          </>
+        )}
+        <label className={btn} title="Show the whole graph with the old min-links filter">
+          <input type="checkbox" checked={oldView} onChange={e => setOldView(e.target.checked)} /> Full graph (old view)
+        </label>
         <label className={btn}>
           <input type="checkbox" checked={showLabels} onChange={e => setShowLabels(e.target.checked)} /> Labels
+        </label>
+        <label className={btn} title="Colour nodes by the stored GraphRAG communities (build them in Ask the graph)">
+          <input type="checkbox" checked={Boolean(storedCommunities)} onChange={e => toggleStoredCommunities(e.target.checked)} /> Stored communities
         </label>
         {!isTree(layout) && (
           <button className={btn} onClick={() => setRunning(r => !r)} title={running ? "Freeze layout" : "Resume layout"}>
@@ -667,6 +1031,22 @@ export default function GraphCanvas({
         )}
       </div>
 
+      {selectMode && nodes.length > 0 && (
+        <SelectionBox points={nodePoints} onSelect={(ids, additive) => {
+          toggleUnits(ids.map(id => ({ kind: "node" as const, id })), additive);
+          if (ids.length === 1 && !additive) { const n = allNodes.find(x => x.id === ids[0]); if (n) onSelectNode(n); }
+        }} />
+      )}
+      <SelectionActions units={selection} nodeOf={id => nodeById.get(id) ?? allNodes.find(n => n.id === id)} screenPos={screenPos}
+        onChanged={onGraphChanged} onClear={() => setSelection([])} />
+      {isAll && (
+        <div className="absolute z-10 top-[5.5rem] right-3 bg-white/95 border border-gray-200 rounded-lg shadow-sm px-2 py-1 text-[10px] space-y-0.5">
+          {[...new Set(nodes.map(n => n.namespace_id))].sort().map(ns => (
+            <div key={ns} className="flex items-center gap-1.5"><span className="w-2 h-2" style={{ background: nsColor(ns) }} />{ns}</div>
+          ))}
+          <div className="flex items-center gap-1.5 text-amber-700"><span className="w-3 border-t border-dashed border-amber-600" />same entity</div>
+        </div>
+      )}
       {touring && walk && (
         <GraphWalkPanel namespaceId={namespaceId} walk={walk} step={walkStep} onStep={setWalkStep} playing={walkPlaying} onPlaying={setWalkPlaying}
           speedMs={walkSpeed} onSpeed={setWalkSpeed} follow={walkFollow} onFollow={setWalkFollow} nameOf={nameOf} typeOf={typeOf} onClose={closeWalk}
@@ -677,12 +1057,25 @@ export default function GraphCanvas({
           allOnTrail={explore.allOnTrail} nameOf={nameOf} typeOf={typeOf} linksOf={id => pairs?.get(id)?.size ?? 0} docsOf={id => nodeById.get(id)?.doc_count}
           follow={walkFollow} onFollow={setWalkFollow} mode={walkMode} onMode={switchMode} onClose={closeWalk} />
       )}
+      {duplicatesOpen && (
+        <DuplicatesPanel key={namespaceId} namespaceId={namespaceId} onClose={() => setDuplicatesOpen(false)}
+          onSelect={id => { const n = allNodes.find(x => x.id === id); if (n) onSelectNode(n); }} />
+      )}
+
       {clustering && (
         <GraphClusterPanel clustering={clustering} active={activeCluster} colorOf={clusterColor} onPick={id => {
           pickCluster(id);
+          const unit = id === null ? null : clusterUnit(id);
+          setSelection(unit ? [unit] : []);
           const c = clustering.clusters.find(x => x.id === id);
           if (c) { const ids = new Set(c.members); fgRef.current?.zoomToFit(600, 60, n => ids.has(n.id as string)); }
         }} />
+      )}
+
+      {!oldView && view && (
+        <div className="absolute bottom-3 right-3 z-10 bg-white/95 border border-gray-200 rounded-lg shadow-sm px-2 py-1 text-[11px] text-gray-500 tabular-nums">
+          {hiddenSummary(view.hidden, view.view.min_docs)}
+        </div>
       )}
 
       {nodes.length > 0 && (

@@ -108,3 +108,5 @@ html.js .gx.js-only{display:block}
 .gx__rowsub{grid-column:1/-1;color:var(--text-muted);font-size:12px;padding-left:16px}
 @media (max-width:640px){.gx__tools{margin-left:0}}
 html.js .kg-host.js-only{display:block}
+/* The ported viewer is an app of its own: give it the width of the window, not of the text column. */
+html.js .kg-host.js-only{--kgw:min(1720px,calc(100vw - 24px));width:var(--kgw);margin:8px 0 24px calc((100% - var(--kgw)) / 2)}

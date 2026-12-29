@@ -1,4 +1,3 @@
-import { evidenceFetch } from "../staticData";
 import React, { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { ArrowLeft, ChevronDown, ChevronRight, X } from "lucide-react";
 import { LinkLike, NextStep, endId } from "../graphLayout";
@@ -20,9 +19,9 @@ function useEdgeEvidence(namespaceId: string) {
     if ((known && known !== "error") || pending.current.has(id)) return;
     const gen = generation.current;
     pending.current.add(id);
-    evidenceFetch(id)
+    fetch(`/api/namespaces/${namespaceId}/edges/${encodeURIComponent(id)}/evidence`)
       .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
-      .then((data: any) => {
+      .then(data => {
         if (!data.success) throw new Error(data.error || "evidence failed");
         const row = Array.isArray(data.data) ? data.data.find((x: { quote?: string }) => x.quote) : null;
         return row ? { quote: String(row.quote), document_title: String(row.document_title ?? "") } : "none" as const;
@@ -128,9 +127,9 @@ export default function GraphExplorePanel<L extends LinkLike & { relationship_ty
         “{hit.quote.length > 220 ? `${hit.quote.slice(0, 220)}…` : hit.quote}” <span className="not-italic text-gray-400">· {hit.document_title}</span>
       </>;
     }
-    if (states.some(x => x === undefined)) return <span className="not-italic text-gray-400">Loading…</span>;
-    if (states.every(x => x === "error")) return <span className="not-italic text-red-500">Could not load the note.</span>;
-    return null;
+    if (states.some(x => x === undefined)) return <span className="not-italic text-gray-400">Loading evidence…</span>;
+    if (states.every(x => x === "error")) return <span className="not-italic text-red-500">Could not load the evidence.</span>;
+    return <span className="not-italic text-gray-400">No stored evidence sentence for this link.</span>;
   };
 
   const docs = docsOf(current);
@@ -178,7 +177,7 @@ export default function GraphExplorePanel<L extends LinkLike & { relationship_ty
               <span className="font-semibold text-gray-900">{nameOf(s.id)}</span>
               <span className="text-gray-400">({typeOf(s.id)})</span>
               <span className="ml-auto text-gray-400 tabular-nums whitespace-nowrap">
-                {linksOf(s.id)} links
+                {s.shared} shared doc{s.shared === 1 ? "" : "s"}{s.weight > 1 ? ` · ${s.weight} links` : ""}
               </span>
             </div>
             <div className="text-gray-600">{relation(s)}</div>
