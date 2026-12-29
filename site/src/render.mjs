@@ -5,6 +5,7 @@ import crypto from 'node:crypto';
 import { gaHead, gaCsp } from '../scripts/analytics.mjs';
 import { rows as githubRows } from '../scripts/github-stats.mjs';
 import { addJsonLd } from './seo.mjs';
+import { icon, linkKind } from './icons.mjs';
 
 export const SITE = {
   name: 'Adeel Ahmad',
@@ -149,12 +150,17 @@ ${body}
 
 // Pages that exist in this build; renderSite fills it in before rendering, so the nav only links pages that are there.
 export const PAGES = { graph: false, interests: false, garden: false };
+const navIcon = k => icon(k, 15);
+// Default icons for outside links with no site icon of their own, cloned by site.js when a site icon fails to load.
+export const KINDS = ['article', 'video', 'code', 'paper', 'tool', 'podcast', 'web'];
+const kindTemplate = () => `<template id="link-kinds">${KINDS.map(k => `<span data-k="${k}">${icon(k, 32, 'kicon')}</span>`).join('')}</template>`;
+
 function navLinks(root, canonical = '') {
   const here = String(canonical || '').replace(SITE.url, '/');
   const items = [['projects', 'Projects', root + '#projects'], ['blog', 'Writing', root + 'blog/'], ['publications', 'Talks', root + 'publications/'],
     PAGES.garden && ['garden', 'Garden', root + 'garden/'], PAGES.interests && ['interests', 'Interests', root + 'interests/'],
     PAGES.graph && ['graph', 'Graph', root + 'graph/'], ['cv', 'CV', root + 'cv/']].filter(Boolean);
-  return items.map(([k, t, h]) => `<a href="${h}"${here.startsWith('/' + k + '/') ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+  return items.map(([k, t, h]) => `<a href="${h}"${here.startsWith('/' + k + '/') ? ' aria-current="page"' : ''}>${navIcon(k)}${t}</a>`).join('');
 }
 
 function siteFooter(D, root = '') {
@@ -336,15 +342,15 @@ function graphDots() {
 }
 function renderDoors({ interests: I, garden: GD, publications: P, medium: M, graphCounts }) {
   const doors = [];
-  if (PAGES.graph) doors.push(`<a class="door door--key" href="graph/"><h3>Explore the graph</h3>${graphDots()}<p>${graphCounts ? esc(graphCounts) + '. ' : ''}Skills, projects, writing, readings and stars, drawn as one map of how they connect.</p><span class="door__go">Open the graph \u2192</span></a>`);
+  if (PAGES.graph) doors.push(`<a class="door door--key" href="graph/"><h3>${icon('graph', 28)}Explore the graph</h3>${graphDots()}<p>${graphCounts ? esc(graphCounts) + '. ' : ''}Skills, projects, writing, readings and stars, drawn as one map of how they connect.</p><span class="door__go">Open the graph \u2192</span></a>`);
   if (PAGES.garden && GD) {
     const tree = gardenTree(GD, I);
     const total = tree.reduce((n, c) => n + c.count, 0);
-    doors.push(`<a class="door" href="garden/"><h3>Garden</h3>${spark(tree.map(c => c.count))}<p>${num(total)} links I saved to read, in ${tree.length} topics.</p><span class="door__go">What I read \u2192</span></a>`);
+    doors.push(`<a class="door" href="garden/"><h3>${icon('garden', 28)}Garden</h3>${spark(tree.map(c => c.count))}<p>${num(total)} links I saved to read, in ${tree.length} topics.</p><span class="door__go">What I read \u2192</span></a>`);
   }
-  if (PAGES.interests && I) doors.push(`<a class="door" href="interests/"><h3>Interests</h3>${spark(I.years.map(y => y.total), 18)}<p>${num(I.total)} GitHub repositories I starred since ${I.years[0].year}, by theme and year.</p><span class="door__go">What I was curious about \u2192</span></a>`);
-  if (P) doors.push(`<a class="door" href="publications/"><h3>Talks and reports</h3><p>${P.items.length} public talks and reports, with the recording where there is one.</p><span class="door__go">Publications \u2192</span></a>`);
-  doors.push(`<a class="door" href="cv/"><h3>CV</h3><p>The full CV as a PDF, to read here or download.</p><span class="door__go">Open the CV \u2192</span></a>`);
+  if (PAGES.interests && I) doors.push(`<a class="door" href="interests/"><h3>${icon('interests', 28)}Interests</h3>${spark(I.years.map(y => y.total), 18)}<p>${num(I.total)} GitHub repositories I starred since ${I.years[0].year}, by theme and year.</p><span class="door__go">What I was curious about \u2192</span></a>`);
+  if (P) doors.push(`<a class="door" href="publications/"><h3>${icon('publications', 28)}Talks and reports</h3><p>${P.items.length} public talks and reports, with the recording where there is one.</p><span class="door__go">Publications \u2192</span></a>`);
+  doors.push(`<a class="door" href="cv/"><h3>${icon('cv', 28)}CV</h3><p>The full CV as a PDF, to read here or download.</p><span class="door__go">Open the CV \u2192</span></a>`);
   return `
 <section class="section" id="explore" aria-labelledby="explore-title">
   <h2 class="h2" id="explore-title">Go deeper</h2>
@@ -681,11 +687,11 @@ export function gardenTree(G, I) {
 // A link card: the page's own picture when we saved one (served from this site), else a tile with the site's icon.
 function gardenItem(x, G, root) {
   const c = G.cards[x.url], im = (G.images && G.images.links) || {}, ic = (G.images && G.images.icons) || {};
-  const h = host(x.url), icon = ic[h] ? `<img class="gd__icon" src="${root}garden/icon/${esc(ic[h])}" alt="" width="16" height="16" loading="lazy">` : '';
+  const h = host(x.url), k = linkKind(x.url), small = ic[h] ? `<img class="gd__icon" src="${root}garden/icon/${esc(ic[h])}" alt="" width="16" height="16" loading="lazy">` : icon(k, 16, 'gd__icon kicon');
   const pic = im[x.url]
     ? `<img class="gd__pic" src="${root}garden/img/${esc(im[x.url])}" alt="" width="480" height="252" loading="lazy" decoding="async">`
-    : `<span class="gd__pic gd__pic--none" aria-hidden="true">${ic[h] ? `<img src="${root}garden/icon/${esc(ic[h])}" alt="" width="32" height="32" loading="lazy">` : `<b>${esc(h.charAt(0).toUpperCase())}</b>`}<span>${esc(h)}</span></span>`;
-  return `<li class="gd__card"><a class="gd__link" href="${esc(x.url)}" rel="noopener">${pic}<span class="gd__body"><span class="gd__title">${esc(x.title)}</span>${c && c.d ? `<span class="gd__desc">${esc(c.d)}</span>` : ''}<span class="gd__meta">${icon}${esc(h)}${x.month ? ' · ' + esc(monthLabel(x.month)) : ''}</span></span></a>${x.note ? `<span class="gd__note">${esc(x.note)}</span>` : ''}</li>`;
+    : `<span class="gd__pic gd__pic--none" aria-hidden="true">${ic[h] ? `<img src="${root}garden/icon/${esc(ic[h])}" alt="" width="32" height="32" loading="lazy">` : icon(k, 32, 'kicon')}<span>${esc(h)}</span></span>`;
+  return `<li class="gd__card" data-kind="${k}"><a class="gd__link" href="${esc(x.url)}" rel="noopener">${pic}<span class="gd__body"><span class="gd__title">${esc(x.title)}</span>${c && c.d ? `<span class="gd__desc">${esc(c.d)}</span>` : ''}<span class="gd__meta">${small}${esc(h)}${x.month ? ' · ' + esc(monthLabel(x.month)) : ''}</span></span></a>${x.note ? `<span class="gd__note">${esc(x.note)}</span>` : ''}</li>`;
 }
 function gardenLinks(links, G, root) {
   const groups = new Map();
@@ -703,9 +709,9 @@ export function renderGardenExplore({ timeline: D, garden: G, interests: I }) {
   tree.forEach((c, ci) => [{ slug: '', title: c.title, links: c.links }, ...c.topics].forEach(t => t.links.forEach(x => {
     const h = host(x.url); if (!hi.has(h)) { hi.set(h, hosts.length); hosts.push([h, ic[h] || '']); }
     const d = G.cards[x.url];
-    links.push([x.title, x.url, hi.get(h), x.month || '', ci, t.slug ? t.title : '', d && d.d ? d.d : '', im[x.url] || '', c.slug + '/' + (t.slug ? t.slug + '/' : '')]);
+    links.push([x.title, x.url, hi.get(h), x.month || '', ci, t.slug ? t.title : '', d && d.d ? d.d : '', im[x.url] || '', c.slug + '/' + (t.slug ? t.slug + '/' : ''), KINDS.indexOf(linkKind(x.url))]);
   })));
-  const data = JSON.stringify({ cats, hosts, links }).replace(/</g, '\\u003c');
+  const data = JSON.stringify({ cats, hosts, links, kinds: KINDS }).replace(/</g, '\\u003c');
   const body = `
 <main id="main" class="gx">
   <h1 class="h2 page-title">Explore the garden</h1>
@@ -734,6 +740,7 @@ export function renderGardenExplore({ timeline: D, garden: G, interests: I }) {
   <div class="hair"></div>
 </main>
 <script id="gx-data" type="application/json">${data}</script>
+${kindTemplate()}
 <script src="${root}garden-explore.js" defer></script>
 ${siteFooter(D, root)}`;
   return layout({ title: 'Explore the garden · ' + SITE.name, description: 'Search and explore every link in ' + SITE.name + '\u2019s garden by topic, site and month.', body, root, label: `<a class="q" href="../">Garden</a><span aria-hidden="true">/</span><span>Explore</span>`, canonical: SITE.url + 'garden/explore/', wide: true });
@@ -759,6 +766,7 @@ export function renderGardenIndex({ timeline: D, garden: G, interests: I }) {
   </section>
   <div class="hair"></div>
 </main>
+${kindTemplate()}
 ${siteFooter(D, root)}`;
   return layout({ title: 'Garden · ' + SITE.name, description: num(total) + ' articles, papers and tools ' + SITE.name + ' saved to read, sorted into ' + tree.length + ' topics, each with a short summary.', body, root, label: '<span>Garden</span>', canonical: SITE.url + 'garden/' });
 }
@@ -773,6 +781,7 @@ export function renderGardenCategory(c, { timeline: D, garden: G }) {
   <p class="more more--small"><a href="${root}garden/">All topics</a> · <a href="${root}interests/#heatmap">This theme in my GitHub stars</a> · ${editLink(c.file)}</p>
   <div class="hair"></div>
 </main>
+${kindTemplate()}
 ${siteFooter(D, root)}`;
   return layout({ title: c.title + ' · Garden · ' + SITE.name, description: num(c.count) + ' links on ' + lower(c.title) + ' that ' + SITE.name + ' saved to read, sorted by topic, each with a short summary.', body, root, label: `<a class="q" href="${root}garden/">Garden</a>`, canonical: SITE.url + 'garden/' + c.slug + '/' });
 }
@@ -788,6 +797,7 @@ export function renderGardenTopic(t, c, { timeline: D, garden: G }) {
   <p class="more more--small"><a href="../">${esc(c.title)}</a> · <a href="${root}garden/">All topics</a> · ${editLink(t.file)}</p>
   <div class="hair"></div>
 </main>
+${kindTemplate()}
 ${siteFooter(D, root)}`;
   return layout({ title: t.title + ' · Garden · ' + SITE.name, description: t.links.length + ' links on ' + lower(t.title) + ' (' + lower(c.title) + ') that ' + SITE.name + ' saved to read, each with a short summary.', body, root, label: `<a class="q" href="${root}garden/">Garden</a><span aria-hidden="true">/</span><a class="q" href="../">${esc(c.title)}</a>`, canonical: SITE.url + 'garden/' + c.slug + '/' + t.slug + '/' });
 }

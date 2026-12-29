@@ -55,6 +55,23 @@ button{font:inherit;color:inherit}
 .top__end{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
 .top__nav{display:flex;flex-wrap:wrap;gap:4px 18px;font:400 14px/1.4 var(--font-ui)}
 .top__nav a{color:var(--text-secondary);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+/* The site's icon family (src/icons.mjs). Menu: 15px, quiet; strokes draw in and the node dot pops on hover. */
+.top__nav a,.chips a.chip{display:inline-flex;align-items:center;gap:5px;flex:none}
+.nicon{flex:none;stroke-width:1.75;opacity:.55;transition:opacity .2s}
+.nicon .nd,.kicon .nd{transform-box:fill-box;transform-origin:center}
+.top__nav a:hover .nicon,.top__nav a:focus-visible .nicon,.top__nav a[aria-current] .nicon,.chips a.chip:hover .nicon{opacity:.95}
+.top__nav a[aria-current] .nicon .nd{color:var(--blue)}
+.chips a.chip .nicon{opacity:.7}
+.kicon{flex:none;color:var(--text-secondary)}
+.kicon .nd{color:var(--blue)}
+.gd__pic--none .kicon{width:32px;height:32px}
+@media (prefers-reduced-motion:no-preference){
+  .top__nav a:hover .nicon .ln,.top__nav a:focus-visible .nicon .ln,.chips a.chip:hover .nicon .ln,.top__nav a[aria-current] .nicon .ln{stroke-dasharray:1;animation:ic-draw .7s cubic-bezier(.3,.7,.2,1) both}
+  .top__nav a:hover .nicon .nd,.top__nav a:focus-visible .nicon .nd,.chips a.chip:hover .nicon .nd,.top__nav a[aria-current] .nicon .nd{animation:ic-node .55s .25s cubic-bezier(.3,1.6,.5,1) both}
+  .door:hover .nicon .nd{animation:ic-node .55s cubic-bezier(.3,1.6,.5,1) both}
+}
+@keyframes ic-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes ic-node{0%{transform:scale(.2)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
 .top__nav a:hover{color:var(--blue)}.top__nav a[aria-current]{color:var(--text-primary);border-bottom-color:var(--blue)}
 .top__nav .top__new{color:var(--blue)}
 .top__social{display:flex;align-items:center;gap:12px}
@@ -167,7 +184,9 @@ button{font:inherit;color:inherit}
 .doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:8px}
 .door{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px;border:1px solid var(--border);border-radius:14px;color:inherit;text-decoration:none;min-height:220px;transition:border-color .15s,box-shadow .15s}
 .door:hover{border-color:var(--blue);box-shadow:var(--shadow);color:inherit}
-.door h3{font:500 26px/1.1 var(--font-serif)}
+.door h3{font:500 26px/1.1 var(--font-serif);display:flex;align-items:center;gap:10px}
+.door h3 .nicon{opacity:.8;stroke-width:1.4;color:var(--blue)}
+.door--key h3 .nicon{color:currentColor}
 .door p{margin:0;color:var(--text-secondary);font-size:15px;line-height:1.5}
 .door__go{margin-top:auto;color:var(--blue);font-size:15px}
 .door--key{background:var(--blue);border-color:var(--blue);color:var(--background)}
@@ -546,7 +565,7 @@ html:not(.js) .gx-js{display:none}
 .gx-w1{font-size:14px;color:var(--text-secondary)}.gx-w2{font-size:17px}.gx-w3{font-size:21px}.gx-w4{font-size:26px;color:var(--blue)}.gx-w5{font-size:32px;font-weight:700;color:var(--blue)}
 /* Links with no picture of their own get a slim strip with the site's icon instead of an empty image box. */
 .gd__pic--none{aspect-ratio:auto;height:44px;flex-direction:row;justify-content:flex-start;padding:0 14px;gap:10px}
-.gd__pic--none img{width:22px;height:22px;border-radius:5px}
+.gd__pic--none img,.gd__pic--none .kicon{width:22px;height:22px;border-radius:5px}
 .gd__pic--none b{width:24px;height:24px;border-radius:6px;font-size:13px}
 /* Area icons */
 .aicon{flex:0 0 auto;vertical-align:-3px}

@@ -6,7 +6,7 @@ const root = '../../';
 // GA4 events through site.js (no-op if analytics is blocked).
 const T = (n, p) => { if (typeof window.trackEvent === 'function') window.trackEvent(n, Object.assign({ search_area: 'garden' }, p)); };
 const opt = id => { const e = $(id); return e.value ? e.options[e.selectedIndex].text : 'all'; };
-const L = D.links.map(([title, url, h, month, cat, topic, desc, img, page], i) => ({ i, title, url, host: D.hosts[h][0], icon: D.hosts[h][1], month, cat, topic, desc, img, page, text: (title + ' ' + desc + ' ' + topic).toLowerCase() }));
+const L = D.links.map(([title, url, h, month, cat, topic, desc, img, page, kind], i) => ({ i, title, url, host: D.hosts[h][0], icon: D.hosts[h][1], kind: (D.kinds || [])[kind] || 'web', month, cat, topic, desc, img, page, text: (title + ' ' + desc + ' ' + topic).toLowerCase() }));
 const mlabel = m => new Date(m + '-01T00:00:00Z').toLocaleDateString('en-AU', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 // Months from the first dated link to the last, with no gaps.
 const dated = L.filter(x => x.month).map(x => x.month).sort(), months = [];
@@ -24,14 +24,16 @@ function filtered(skipMonth) {
   const q = words($('gx-q').value), cat = $('gx-cat').value, h = $('gx-host').value;
   return L.filter(x => (!cat || x.cat === +cat) && (!h || x.host === h) && (skipMonth || !month || x.month === month) && q.every(w => x.text.includes(w)));
 }
+// The site's default icon for a kind of link, cloned from the page's template (see src/icons.mjs).
+const kindIcon = (k, size, cls) => { const t = document.getElementById('link-kinds'), s = t && t.content.querySelector('[data-k="' + k + '"] svg'); if (!s) return ''; const c = s.cloneNode(true); c.setAttribute('width', size); c.setAttribute('height', size); if (cls) c.setAttribute('class', cls); return c; };
 function card(x) {
-  const icon = x.icon ? el('img', { class: 'gd__icon', src: root + 'garden/icon/' + x.icon, alt: '', width: '16', height: '16', loading: 'lazy' }) : '';
+  const icon = x.icon ? el('img', { class: 'gd__icon', src: root + 'garden/icon/' + x.icon, alt: '', width: '16', height: '16', loading: 'lazy' }) : kindIcon(x.kind, 16, 'gd__icon kicon');
   const pic = x.img ? el('img', { class: 'gd__pic', src: root + 'garden/img/' + x.img, alt: '', width: '480', height: '252', loading: 'lazy', decoding: 'async' })
-    : el('span', { class: 'gd__pic gd__pic--none', 'aria-hidden': 'true' }, x.icon ? el('img', { src: root + 'garden/icon/' + x.icon, alt: '', width: '32', height: '32', loading: 'lazy' }) : el('b', {}, x.host.charAt(0).toUpperCase()), el('span', {}, x.host));
+    : el('span', { class: 'gd__pic gd__pic--none', 'aria-hidden': 'true' }, x.icon ? el('img', { src: root + 'garden/icon/' + x.icon, alt: '', width: '32', height: '32', loading: 'lazy' }) : kindIcon(x.kind, 32, 'kicon'), el('span', {}, x.host));
   const meta = el('span', { class: 'gd__meta' }, icon, x.host + (x.month ? ' · ' + mlabel(x.month) : ''));
   const body = el('span', { class: 'gd__body' }, el('span', { class: 'gd__title' }, x.title), ...(x.desc ? [el('span', { class: 'gd__desc' }, x.desc)] : []), meta);
   const topic = el('a', { class: 'gx-topic', href: root + 'garden/' + x.page }, D.cats[x.cat] + (x.topic ? ' / ' + x.topic : ''));
-  return el('li', { class: 'gd__card', 'data-track-section': 'garden_explorer' }, el('a', { class: 'gd__link', href: x.url, rel: 'noopener', 'data-track-label': x.title }, pic, body), topic);
+  return el('li', { class: 'gd__card', 'data-kind': x.kind, 'data-track-section': 'garden_explorer' }, el('a', { class: 'gd__link', href: x.url, rel: 'noopener', 'data-track-label': x.title }, pic, body), topic);
 }
 function bars() {
   const all = filtered(true), m = {}; all.forEach(x => { if (x.month) m[x.month] = (m[x.month] || 0) + 1; });

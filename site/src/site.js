@@ -104,6 +104,18 @@
 
 
   /* ---------- a remote card picture that fails to load becomes a title card ---------- */
+  /* ---------- a link card whose site icon fails to load gets the site's default icon for that kind of link ---------- */
+  document.addEventListener('error', function (e) {
+    var img = e.target, card = img && img.tagName === 'IMG' && img.closest && img.closest('[data-kind]'), t = document.getElementById('link-kinds');
+    if (!card || !t || img.classList.contains('gd__pic')) return;
+    var s = t.content.querySelector('[data-k="' + card.getAttribute('data-kind') + '"] svg');
+    if (!s) return;
+    var c = s.cloneNode(true), size = img.getAttribute('width') || '16';
+    c.setAttribute('width', size); c.setAttribute('height', size);
+    if (img.classList.contains('gd__icon')) c.setAttribute('class', 'gd__icon kicon');
+    img.replaceWith(c);
+  }, true);
+
   document.addEventListener('error', function (e) {
     var img = e.target;
     if (!img || img.tagName !== 'IMG' || img.dataset.fallback === undefined) return;
