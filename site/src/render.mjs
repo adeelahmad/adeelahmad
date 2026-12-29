@@ -568,12 +568,70 @@ export function renderCV({ cvPdf }) {
 }
 
 /* ---------- everything ---------- */
+/* ---------- graph: how skills, work, writing, readings and stars connect (data from scripts/graph.mjs) ---------- */
+const GRAPH_TYPES = [['theme', 'Themes'], ['skill', 'Skills'], ['entry', 'Timeline'], ['project', 'Projects'], ['post', 'Writing'], ['talk', 'Talks and reports'], ['reading', 'Reading topics']];
+export function renderGraph({ timeline: D, graph: g }) {
+  const root = '../';
+  const adj = g.nodes.map(() => []);
+  g.edges.forEach(([a, b]) => { adj[a].push(b); adj[b].push(a); });
+  const href = n => !n.href ? '' : /^https:\/\//.test(n.href) ? n.href : root + n.href;
+  const a = n => href(n) ? `<a href="${esc(href(n))}"${/^https:/.test(n.href) ? ' rel="noopener"' : ''}>${esc(n.label)}</a>` : esc(n.label);
+  const of = (i, type) => adj[i].map(j => g.nodes[j]).filter(n => n.type === type);
+  const themes = g.nodes.map((n, i) => [n, i]).filter(([n]) => n.type === 'theme');
+  const list = themes.map(([t, i]) => {
+    const skills = of(i, 'skill').sort((x, y) => y.n - x.n || x.label.localeCompare(y.label));
+    const skillIdx = new Set(adj[i].filter(j => g.nodes[j].type === 'skill'));
+    const projects = [...new Set([...skillIdx].flatMap(j => adj[j]).filter(j => g.nodes[j].type === 'project'))].map(j => g.nodes[j]);
+    const entries = new Set([...skillIdx].flatMap(j => adj[j]).filter(j => g.nodes[j].type === 'entry'));
+    const posts = of(i, 'post'), reads = of(i, 'reading');
+    const row = (label, xs) => xs.length ? `<p><span class="gx__k">${label}</span> ${xs.map(a).join(', ')}</p>` : '';
+    return `<details class="gx__theme" id="list-${esc(slug(t.label))}">
+  <summary><span class="gx__name">${esc(t.label)}</span> <span class="count">${skills.length} skills · ${entries.size} timeline entries · ${num(t.reads)} links read · ${num(t.stars)} stars</span></summary>
+  ${row('Skills:', skills)}${row('Projects:', projects)}${row('Writing:', posts)}${row('Reading topics:', reads)}
+  <p class="more more--small">${t.href ? `<a href="${esc(root + t.href)}">Everything I saved on this theme →</a>` : ''}</p>
+</details>`;
+  }).join('\n');
+  const data = JSON.stringify({ asOf: g.asOf, nodes: g.nodes, edges: g.edges }).replace(/</g, '\\u003c');
+  const chips = GRAPH_TYPES.map(([k, l]) => `<label class="gx__chip gx--${k}"><input type="checkbox" value="${k}" checked> ${esc(l)}</label>`).join('');
+  const body = `
+<main id="main">
+  <h1 class="h2 page-title">Graph</h1>
+  <p class="lede page-lede">How the parts of this site connect. Pick a theme, a skill or a project and the graph moves to it, showing what sits next to it: where I used it on the timeline, what I built and wrote, what I read about it and how much I starred on GitHub. The same connections are listed as plain text below the graph.</p>
+
+  <section class="gx js-only" aria-label="Graph explorer" data-graph>
+    <div class="gx__bar">
+      <label class="field gx__find"><span class="sr-only">Find in the graph</span><input class="input" type="search" placeholder="Find a skill, project, post or topic" autocomplete="off" data-graph-find></label>
+      <ul class="gx__hits" data-graph-hits hidden></ul>
+      <fieldset class="gx__chips"><legend class="sr-only">Show</legend>${chips}</fieldset>
+    </div>
+    <nav class="gx__trail" aria-label="Where you have been" data-graph-trail></nav>
+    <div class="gx__stage">
+      <svg class="gx__svg" data-graph-svg role="img" aria-label="Graph around the selected item"></svg>
+      <aside class="gx__panel" data-graph-panel aria-live="polite"></aside>
+    </div>
+  </section>
+  <script type="application/json" id="graph-data">${data}</script>
+
+  <section class="section" id="list" aria-labelledby="list-title">
+    <h2 class="h2" id="list-title">By theme, as a list</h2>
+    <p class="lede">Each theme with the skills that belong to it, the projects and writing that use them, and the topics I read about. Open one to see it.</p>
+    <div class="gx__list">${list}</div>
+  </section>
+
+  <p class="more more--small">Built from the timeline, the blog, the <a href="${root}garden/">garden</a> and my <a href="${root}interests/">GitHub stars</a>, and rebuilt whenever one of them changes${g.asOf ? `; stars last counted on ${esc(g.asOf)}` : ''}. A skill joins a theme by the words in its name, or else by where it is listed on the home page, so a few sit in an odd place.</p>
+  <div class="hair"></div>
+</main>
+${siteFooter(D, root)}`;
+  return layout({ title: 'Graph · ' + SITE.name, description: 'How ' + SITE.name + '\u2019s skills, work, writing, readings and GitHub stars connect.', body, root, label: '<span>Graph</span>', canonical: SITE.url + 'graph/', wide: true, extra: `<link rel="stylesheet" href="${root}graph.css">\n<script src="${root}graph.js" defer></script>\n` });
+}
+
 export function renderSite(data) {
   const out = {};
   out['index.html'] = renderHome(data);
   out['blog/index.html'] = renderWritingIndex(data);
   if (data.cvPdf) out['cv/index.html'] = renderCV(data);
   if (data.interests) out['interests/index.html'] = renderInterests(data);
+  if (data.graph) out['graph/index.html'] = renderGraph(data);
   if (data.garden && data.garden.topics.length) {
     out['garden/index.html'] = renderGardenIndex(data);
     gardenTree(data.garden, data.interests).forEach(c => {
