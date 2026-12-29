@@ -407,3 +407,31 @@ button{font:inherit;color:inherit}
 
 .toolbar>.field{flex:0 0 auto}
 .wk-hero h2,.wk-end h2,.wk-txt h3{font-family:var(--font-serif);font-weight:500;letter-spacing:-.01em}
+
+.card__img{object-fit:contain;background:#fff}
+.card__title{display:flex;align-items:center;gap:10px}
+.card__logo{flex:0 0 32px;width:32px;height:32px;border-radius:8px;object-fit:contain}
+.card__logo--none{display:inline-flex;align-items:center;justify-content:center;background:var(--surface-neutral);border:1px solid var(--border);color:var(--text-muted);font:500 18px/1 var(--font-serif)}
+
+.card__img--cover{object-fit:cover}
+/* Timeline explorer */
+.toolbar{flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:10px 12px;padding:14px}
+.toolbar>.field{flex:3 1 260px}
+.toolbar__row{display:contents}.toolbar__row .field{flex:1 1 150px}
+.toolbar .status{flex:1 0 100%}
+.pbars{display:flex;gap:4px;align-items:flex-end;margin:22px 0 6px}
+.pbar{flex:1 1 0;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:4px 2px;border:0;border-radius:6px;background:none;cursor:pointer;text-align:left}
+.pbar__bar{display:block;height:84px;border-bottom:1px solid var(--border)}
+.pbar__bar svg{display:block;width:100%;height:100%}.pbar__bar rect{fill:var(--c3)}
+.pbar:hover .pbar__bar rect,.pbar[aria-pressed="true"] .pbar__bar rect{fill:var(--blue)}
+.pbar[aria-pressed="true"]{background:var(--highlight)}
+.pbar__n{font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}
+.pbar__label{font-size:12px;line-height:1.25;color:var(--text-secondary)}
+.cloudbox{margin:18px 0 8px;padding:18px 20px;border:1px solid var(--border);border-radius:14px}
+.cloud{margin:8px 0 0;line-height:1.5;max-width:none}
+.cloud__w{display:inline-block;margin:0 14px 2px 0;color:var(--text-primary);text-decoration:none;font-family:var(--font-serif);font-weight:500}
+.cloud__w:hover{color:var(--blue);text-decoration:underline}
+.cloud--1{font-size:16px;color:var(--text-secondary)}.cloud--2{font-size:19px}.cloud--3{font-size:23px}.cloud--4{font-size:28px;color:var(--blue)}.cloud--5{font-size:34px;color:var(--blue)}
+@media (max-width:760px){.pbars{overflow-x:auto;scrollbar-width:none}.pbar{flex:0 0 58px}.pbar__bar{height:60px}}
+html.js .jump{display:none}
+@media (max-width:760px){.cloud--1{font-size:14px}.cloud--2{font-size:16px}.cloud--3{font-size:19px}.cloud--4{font-size:22px}.cloud--5{font-size:26px}.cloud__w{margin-right:10px}}

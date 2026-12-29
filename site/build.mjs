@@ -104,10 +104,14 @@ for(const p of D.projects){
   if(p.page==='projects/'+W.slug+'/')projectImages[p.name]='projects/'+W.slug+'/'+W.chapters[0].image;
   else if(fs.existsSync(path.join(ROOT,'static/projects/cards',cardSlug(p.name)+'.webp')))projectImages[p.name]='projects/cards/'+cardSlug(p.name)+'.webp';
 }
+// Project logos: each project's own icon from its public repository, in static/projects/logos/<slug>.webp or .svg (see README).
+const projectLogos={};
+for(const p of D.projects)for(const ext of ['webp','svg'])if(!projectLogos[p.name]&&fs.existsSync(path.join(ROOT,'static/projects/logos',cardSlug(p.name)+'.'+ext)))projectLogos[p.name]='projects/logos/'+cardSlug(p.name)+'.'+ext;
+for(const f of fs.readdirSync(path.join(ROOT,'static/projects/logos')).filter(f=>f.endsWith('.svg')))if(/<script|\bon\w+=|(?:href|src)=["']?(?:https?:|\/\/|javascript:)/i.test(fs.readFileSync(path.join(ROOT,'static/projects/logos',f),'utf8')))throw Error('Project logo '+f+' has a script or an outside link.');
 // Writing cards: the first picture in each saved post, if it is on Medium's image hosts.
 const covers={};
 for(const p of writing.filter(p=>p.local)){const m=/<img[^>]+src="(https:\/\/[^"]+)"/.exec(articles[p.id]);if(m&&['miro.medium.com','cdn-images-1.medium.com'].includes(new URL(m[1]).hostname))covers[p.id]=m[1];}
-const files=renderSite({projectImages,covers,timeline:D,journey:J,medium:{posts:writing},writingLinks:WL,articles,cv:CV,cvPdf,publications:P,walkthroughs:[W],github:G,interests:I,garden:GD});
+const files=renderSite({projectImages,projectLogos,covers,timeline:D,journey:J,medium:{posts:writing},writingLinks:WL,articles,cv:CV,cvPdf,publications:P,walkthroughs:[W],github:G,interests:I,garden:GD});
 // Everything that is published, not just the data, goes through the private-term check.
 const blocked=new Set(read('data/private-terms.sha256').split('\n').map(s=>s.trim()).filter(Boolean));
 for(const [rel,html] of Object.entries(files)){

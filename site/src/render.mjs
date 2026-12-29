@@ -234,6 +234,20 @@ function renderWorkMap(D) {
 </section>`;
 }
 
+// Timeline explorer: a bar per period that narrows the list, and the skills that stood out in the chosen period.
+function renderExplore(D, counts) {
+  const max = Math.max(...D.periods.map(p => counts[p] || 0));
+  const cloud = (es, key) => {
+    const c = new Map(); es.forEach(e => e.skills.forEach(s => c.set(s, (c.get(s) || 0) + 1)));
+    const top = [...c.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 28);
+    const hi = top.length ? top[0][1] : 1;
+    top.sort((a, b) => a[0].localeCompare(b[0]));
+    return `<p class="cloud" data-cloud="${esc(key)}"${key ? ' hidden' : ''}>${top.map(([s, n]) => `<a class="cloud__w cloud--${Math.max(1, Math.ceil(n / hi * 5))}" href="skills/${slug(s)}/" data-skill="${esc(s)}" title="${esc(s)}: ${n} ${n === 1 ? 'entry' : 'entries'}">${esc(s)}</a>`).join(' ')}</p>`;
+  };
+  return `<div class="pbars js-only" role="group" aria-label="Narrow the timeline to one period" hidden>${D.periods.map(p => `<button type="button" class="pbar" data-set-period="${esc(p)}" aria-pressed="false" data-tip="${esc(p)}|${counts[p]} ${counts[p] === 1 ? 'entry' : 'entries'}"><span class="pbar__bar">${vbar((counts[p] || 0) / max)}</span><span class="pbar__n">${counts[p]}</span><span class="pbar__label">${esc(shortPeriod(p))}</span></button>`).join('')}</div>
+  <div class="cloudbox"><p class="label" data-cloud-label>What stood out, across everything</p>${cloud(D.events, '')}${D.periods.map(p => cloud(D.events.filter(e => e.period === p), p)).join('')}</div>`;
+}
+
 function renderEra(c, i, D, max) {
   const fig = CHAPTER_FIGURES[c.id];
   const es = c.eventIds.map(id => D.events.find(e => e.id === id)).filter(Boolean);
@@ -246,13 +260,13 @@ function renderEra(c, i, D, max) {
 </li>`;
 }
 
-function projectCard(p, area, D, img) {
+function projectCard(p, area, D, img, logo) {
   const href = p.page || (p.links[0] && p.links[0].url) || '';
   const first = D.events.find(e => e.id === p.eventIds[0]);
   return `<article class="card" data-area="${esc(area)}">
-  ${img ? `<img class="card__img" src="${esc(img)}" alt="" loading="lazy" width="800" height="400">` : `<div class="card__img card__img--blank" aria-hidden="true"><span>${esc(p.name)}</span></div>`}
+  ${img ? `<img class="card__img${/^projects\/cards\//.test(img) ? '' : ' card__img--cover'}" src="${esc(img)}" alt="" loading="lazy" width="800" height="400">` : `<div class="card__img card__img--blank" aria-hidden="true"><span>${esc(p.name)}</span></div>`}
   <div class="card__body"><span class="card__kicker">${esc(area)}</span>
-    <h3>${href ? `<a href="${esc(href)}"${p.page ? '' : ' rel="noopener"'}>${esc(p.name)}</a>` : esc(p.name)}</h3>
+    <h3 class="card__title">${logo ? `<img class="card__logo" src="${esc(logo)}" alt="" width="32" height="32" loading="lazy">` : `<span class="card__logo card__logo--none" aria-hidden="true">${esc(p.name.slice(0, 1))}</span>`}${href ? `<a href="${esc(href)}"${p.page ? '' : ' rel="noopener"'}>${esc(p.name)}</a>` : `<span>${esc(p.name)}</span>`}</h3>
     <p>${esc(p.description)}</p>
     <p class="card__foot"><span class="status${/merged/i.test(p.status) ? ' status--merged' : ''}">${esc(p.status)}</span> &nbsp;<a class="qd" href="#${first ? first.id : 'timeline'}" data-ids="${p.eventIds.join(' ')}">Dated entries</a></p>
   </div>
@@ -286,7 +300,7 @@ function renderDoors({ interests: I, garden: GD, publications: P, medium: M, gra
 }
 
 export function renderHome(data) {
-  const { timeline: D, journey: J, medium: M, github: G, projectImages: PI = {}, covers = {} } = data;
+  const { timeline: D, journey: J, medium: M, github: G, projectImages: PI = {}, projectLogos: PL = {}, covers = {} } = data;
   const skillMap = new Map();
   D.events.forEach(e => e.skills.forEach(s => { if (!skillMap.has(s)) skillMap.set(s, []); skillMap.get(s).push(e.id); }));
   const kinds = Array.from(new Set(D.events.map(e => e.kind))).sort();
@@ -323,9 +337,9 @@ ${renderWorkMap(D)}
 
 <section class="section" id="projects" aria-labelledby="projects-title">
   <h2 class="h2" id="projects-title">Projects</h2>
-  <p class="lede">Personal projects, separate from my employer, plus one hackathon prototype. Many are experiments or still in progress. The pictures are each repository\u2019s card from GitHub.</p>
+  <p class="lede">Personal projects, separate from my employer, plus one hackathon prototype. Many are experiments or still in progress. Logos and pictures come from each project\u2019s own repository: its banner where it has one, otherwise its card on GitHub.</p>
   <div class="chips js-only" role="group" aria-label="Filter projects" data-filter="projects"><button type="button" class="chip" aria-pressed="true" data-value="">Everything <span class="count">${projects.length}</span></button>${PROJECT_AREAS.map(([a, ns]) => `<button type="button" class="chip" aria-pressed="false" data-value="${esc(a)}">${esc(a)} <span class="count">${ns.filter(n => byName.has(n)).length}</span></button>`).join('')}</div>
-  <div class="cards" data-filter-list="projects">${projects.map(([p, a]) => projectCard(p, a, D, PI[p.name])).join('\n')}</div>
+  <div class="cards" data-filter-list="projects">${projects.map(([p, a]) => projectCard(p, a, D, PI[p.name], PL[p.name])).join('\n')}</div>
 </section>
 
 <section class="section" id="writing" aria-labelledby="writing-title">
@@ -348,6 +362,7 @@ ${renderDoors(data)}
     </div>
     <div class="status"><span><span aria-live="polite" data-status>${D.events.length} entries · oldest first</span> <a href="#timeline" data-clear hidden>Clear filters</a></span><button type="button" class="linkbtn" data-order>Newest first ↑</button></div>
   </form>
+  ${renderExplore(D, counts)}
   <p class="jump"><span>Jump to</span>${D.periods.map(p => `<a href="#${periodId(p)}">${esc(p)} <span class="count">${counts[p]}</span></a>`).join('')}</p>
   <div class="empty" data-empty hidden><p><strong>Nothing matches</strong></p><p>Try another word or clear a filter. <a href="#timeline" data-clear>Show everything</a></p></div>
   <div class="timeline__list" data-timeline>

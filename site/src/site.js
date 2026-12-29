@@ -152,6 +152,10 @@
     if (clearBtn) clearBtn.hidden = !active();
     if (empty) empty.hidden = shown !== 0;
     if (orderBtn) orderBtn.textContent = state.order === 'oldest' ? 'Newest first ↑' : 'Oldest first ↓';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-set-period]'), function (b) { b.setAttribute('aria-pressed', b.dataset.setPeriod === state.period ? 'true' : 'false'); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-cloud]'), function (c) { c.hidden = c.dataset.cloud !== state.period; });
+    var cl = document.querySelector('[data-cloud-label]');
+    if (cl) cl.textContent = state.period ? 'What stood out in ' + state.period : 'What stood out, across everything';
     if (q && q.value !== state.q) q.value = state.q;
     if (selPeriod) selPeriod.value = state.period;
     if (selKind) selKind.value = state.kind;
@@ -173,6 +177,15 @@
     if (selPeriod) selPeriod.addEventListener('change', function () { state.period = selPeriod.value; state.ids = null; apply(); });
     if (selKind) selKind.addEventListener('change', function () { state.kind = selKind.value; state.ids = null; apply(); });
     if (selSkill) selSkill.addEventListener('change', function () { state.skill = selSkill.value; state.ids = null; apply(); });
+  }
+  var pbars = document.querySelector('.pbars');
+  if (pbars) {
+    pbars.hidden = false;
+    pbars.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-set-period]');
+      if (!b) return;
+      state.period = state.period === b.dataset.setPeriod ? '' : b.dataset.setPeriod; state.ids = null; apply();
+    });
   }
   if (clearBtn) clearBtn.addEventListener('click', function (e) { e.preventDefault(); reset(); apply(); });
   if (orderBtn) orderBtn.addEventListener('click', function () { state.order = state.order === 'oldest' ? 'newest' : 'oldest'; apply(); });

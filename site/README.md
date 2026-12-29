@@ -25,7 +25,8 @@ No install step. The build validates the data, renders the pages with `src/rende
 - `src/render.mjs`: page templates. `SITE`, `CHAPTER_FIGURES` and `PROJECT_AREAS` at the top hold the intro line, the chapter photo and the project groups.
 - `src/styles.css`: all styling, light and dark.
 - `src/site.js`: optional enhancements (theme toggle, timeline search and filters, skill filtering, old `#event=` links).
-- `static/projects/cards/<slug>.webp`: the picture on each project card, which is the repository's card from GitHub (`https://opengraph.githubassets.com/1/<owner>/<repo>`, resized to 800px wide). A project without one gets a title card.
+- `static/projects/logos/<slug>.webp|svg`: each project's own icon, copied from its public repository (app icon, favicon or brand mark). Projects without one show a plain grey initial. SVGs are refused if they hold a script or an outside link.
+- `static/projects/cards/<slug>.webp`: the picture on each project card: the banner or social preview from the project's own repository where it has one, otherwise the repository's card from GitHub (`https://opengraph.githubassets.com/1/<owner>/<repo>`, resized to 800px wide). A project without one gets a title card.
 - `static/`: copied as is (images, fonts, favicons and web manifest, share image, CNAME). `static/cv.pdf`, when present, becomes `/cv/`: the header, a download button and the PDF, full width.
 
 To block a new term without writing it into the repo:
