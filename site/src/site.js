@@ -43,6 +43,64 @@
     box.replaceChildren(f);
   });
 
+
+  /* ---------- a remote card picture that fails to load becomes a title card ---------- */
+  document.addEventListener('error', function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== 'IMG' || img.dataset.fallback === undefined) return;
+    var d = document.createElement('div');
+    d.className = 'card__img card__img--blank card__img--post';
+    d.setAttribute('aria-hidden', 'true');
+    var sp = document.createElement('span'); sp.textContent = img.dataset.fallback; d.appendChild(sp);
+    img.replaceWith(d);
+  }, true);
+
+  /* ---------- tooltip for cells with data-tip="Title|detail" ---------- */
+  var tip = document.createElement('div');
+  tip.className = 'tip'; tip.hidden = true; tip.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(tip);
+  document.addEventListener('pointerover', function (e) {
+    var c = e.target.closest && e.target.closest('[data-tip]');
+    if (!c) { tip.hidden = true; return; }
+    var parts = c.dataset.tip.split('|');
+    var st = document.createElement('strong'); st.textContent = parts[0];
+    tip.replaceChildren(st, document.createTextNode(parts[1] || ''));
+    tip.hidden = false;
+  });
+  document.addEventListener('pointermove', function (e) {
+    if (tip.hidden) return;
+    var x = Math.min(e.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
+    tip.style.left = x + 'px'; tip.style.top = (e.clientY + 16) + 'px';
+  });
+
+  /* ---------- chip filters: [data-filter=name] buttons show matching [data-area] cards in [data-filter-list=name] ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-filter]'), function (group) {
+    var listEl = document.querySelector('[data-filter-list="' + group.dataset.filter + '"]');
+    group.hidden = false;
+    group.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-value]');
+      if (!b || !listEl) return;
+      Array.prototype.forEach.call(group.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      Array.prototype.forEach.call(listEl.children, function (c) { c.hidden = !!b.dataset.value && c.dataset.area !== b.dataset.value; });
+    });
+  });
+
+  /* ---------- work map: a row opens its recent entries and dims the others ---------- */
+  var wm = document.querySelector('.wm');
+  if (wm) wm.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-wm]');
+    if (!b) return;
+    var open = b.getAttribute('aria-expanded') !== 'true';
+    Array.prototype.forEach.call(wm.querySelectorAll('[data-wm]'), function (x) {
+      var on = open && x === b;
+      x.setAttribute('aria-expanded', on ? 'true' : 'false');
+      var row = x.closest('.wm__row');
+      Array.prototype.forEach.call(row.querySelectorAll('.wm__cell'), function (c) { c.classList.toggle('off', open && !on); });
+      var more = wm.querySelector('[data-wm-more="' + x.dataset.wm.replace(/"/g, '\\"') + '"]');
+      if (more) more.hidden = !on;
+    });
+  });
+
   /* ---------- timeline ---------- */
   var list = document.querySelector('[data-timeline]');
   if (!list) return;
@@ -58,13 +116,14 @@
   var clearBtn = document.querySelector('[data-clear]');
   var orderBtn = document.querySelector('[data-order]');
   var empty = document.querySelector('[data-empty]');
-  var state = { q: '', period: '', kind: '', skill: '', ids: null, order: 'oldest' };
+  var state = { q: '', period: '', kind: '', skill: '', track: '', ids: null, order: 'oldest' };
 
   function norm(s) { return String(s || '').normalize('NFKD').toLowerCase(); }
-  function active() { return !!(state.q || state.period || state.kind || state.skill || state.ids); }
+  function active() { return !!(state.q || state.period || state.kind || state.skill || state.track || state.ids); }
   function matches(el) {
     if (state.period && el.dataset.period !== state.period) return false;
     if (state.kind && el.dataset.kind !== state.kind) return false;
+    if (state.track && el.dataset.track !== state.track) return false;
     if (state.skill && el.dataset.skills.split('|').indexOf(state.skill) < 0) return false;
     if (state.ids && state.ids.indexOf(el.id) < 0) return false;
     if (state.q && norm(el.dataset.text).indexOf(norm(state.q)) < 0) return false;
@@ -88,7 +147,7 @@
       shown += n;
     });
     if (status) status.textContent = active()
-      ? shown + ' of ' + total + ' entries' + (state.skill ? ' · ' + state.skill : '') + (state.ids ? ' · selected' : '')
+      ? shown + ' of ' + total + ' entries' + (state.skill ? ' · ' + state.skill : '') + (state.track ? ' · ' + state.track : '') + (state.ids ? ' · selected' : '')
       : total + ' entries · ' + state.order + ' first';
     if (clearBtn) clearBtn.hidden = !active();
     if (empty) empty.hidden = shown !== 0;
@@ -99,7 +158,7 @@
     if (selSkill) selSkill.value = selSkill.querySelector('option[value="' + state.skill.replace(/"/g, '\\"') + '"]') ? state.skill : '';
   }
   function reset(patch) {
-    state.q = ''; state.period = ''; state.kind = ''; state.skill = ''; state.ids = null;
+    state.q = ''; state.period = ''; state.kind = ''; state.skill = ''; state.track = ''; state.ids = null;
     Object.assign(state, patch || {});
   }
   function scrollTo(id) {
@@ -120,9 +179,10 @@
 
   // Skill tags and "dated entries" links filter in place; their hrefs still work without JS.
   document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[data-skill], a[data-ids], a[data-clear]');
+    var a = e.target.closest('a[data-skill], a[data-ids], a[data-track], a[data-clear]');
     if (!a) return;
     if (a.dataset.skill !== undefined) { e.preventDefault(); reset({ skill: a.dataset.skill }); apply(); scrollTo('timeline'); }
+    else if (a.dataset.track !== undefined) { e.preventDefault(); reset({ track: a.dataset.track }); apply(); scrollTo('timeline'); }
     else if (a.dataset.ids !== undefined) { e.preventDefault(); reset({ ids: a.dataset.ids.split(' ') }); apply(); scrollTo('timeline'); }
   });
 
