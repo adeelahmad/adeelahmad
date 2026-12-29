@@ -37,11 +37,18 @@ export default function App() {
   const [walkRequest, setWalkRequest] = useState<{ id: string; n: number } | null>(null);
   const [chapter, setChapter] = useState<number | null>(null);
 
+  // GA4 events through the site's site.js (no-op if analytics is blocked).
+  const track = (name: string, p: Record<string, string> = {}) => {
+    const t = (window as unknown as { trackEvent?: (n: string, p: Record<string, string>) => void }).trackEvent;
+    if (typeof t === "function") t(name, { search_area: "graph", ...p });
+  };
   // The address keeps the selected item, so a view can be shared and the back button works.
   const select = (id: string | null, push = true) => {
     setSelected(id);
     const h = id ? "#" + encodeURIComponent(id).replace(/%3A/g, ":").replace(/%2F/g, "/") : "";
     if (push && location.hash !== h) history.pushState(null, "", h || location.pathname);
+    const n = id ? byId.get(id) : null;
+    if (push && n) track("graph_select", { link_text: n.label, filter: n.type });
   };
   useEffect(() => {
     const on = () => setSelected(byId.has(idFromHash()) ? idFromHash() : null);
@@ -65,10 +72,15 @@ export default function App() {
     .filter(n => n.type !== "Start" && (!listType || n.type === listType) && (!q || n.name.toLowerCase().includes(q) || (n.description ?? "").toLowerCase().includes(q)))
     .sort((a, b) => (links.get(b.id)?.length ?? 0) - (links.get(a.id)?.length ?? 0) || a.name.localeCompare(b.name)), [nodes, listType, q, links]);
   useEffect(() => setLimit(LIST_STEP), [listType, q]);
+  useEffect(() => {
+    if (q.length < 2) return;
+    const t = setTimeout(() => track("search", { search_term: q }), 1500);
+    return () => clearTimeout(t);
+  }, [q]);
 
   const sel = selected ? byId.get(selected) : null;
-  const walkFrom = (id: string) => { select(id); setWalkRequest({ id, n: Date.now() }); document.querySelector("[data-graph-canvas]")?.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
-  const showChapter = (i: number) => { setChapter(i); select(site.tour[i].node); };
+  const walkFrom = (id: string) => { track("graph_walk", { link_text: byId.get(id)?.label ?? id }); select(id); setWalkRequest({ id, n: Date.now() }); document.querySelector("[data-graph-canvas]")?.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
+  const showChapter = (i: number) => { track("graph_tour", { link_text: String(i + 1) }); setChapter(i); select(site.tour[i].node); };
 
   return (
     <div className="kg font-sans text-gray-800">
@@ -97,7 +109,7 @@ export default function App() {
       )}
       <div className={`kg-canvas rounded-2xl border border-gray-200 overflow-hidden bg-white ${full ? "kg-canvas--full" : ""}`}>
         <GraphCanvas nodes={nodes} edges={edges} selectedNodeId={selected} onSelectNode={(n: GraphNode | null) => select(n ? n.id : null)}
-          searchQuery={search} fullView={full} onToggleFullView={() => setFull(f => !f)} colorOf={colorOf} startId="me" walkRequest={walkRequest} />
+          searchQuery={search} fullView={full} onToggleFullView={() => { if (!full) track("graph_fullscreen"); setFull(f => !f); }} colorOf={colorOf} startId="me" walkRequest={walkRequest} />
       </div>
 
       <div className="kg-lower mt-4 grid gap-4 rounded-2xl border border-gray-200 bg-white overflow-hidden">
@@ -106,9 +118,9 @@ export default function App() {
           <input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search skills, projects, posts, topics…"
             aria-label="Search the graph" className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:border-[#1d2bd8]" />
           <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
-            <button onClick={() => setListType(null)} className={`px-2.5 py-1 rounded-full border ${!listType ? "bg-[#1d2bd8] text-white border-[#1d2bd8]" : "border-gray-200"}`}>All kinds</button>
+            <button onClick={() => { setListType(null); track("graph_filter", { filter: "kind", link_text: "all" }); }} className={`px-2.5 py-1 rounded-full border ${!listType ? "bg-[#1d2bd8] text-white border-[#1d2bd8]" : "border-gray-200"}`}>All kinds</button>
             {types.map(([t, c]) => (
-              <button key={t} onClick={() => setListType(listType === t ? null : t)} className={`px-2.5 py-1 rounded-full border inline-flex items-center gap-1.5 ${listType === t ? "bg-[#1d2bd8] text-white border-[#1d2bd8]" : "border-gray-200"}`}>
+              <button key={t} onClick={() => { setListType(listType === t ? null : t); track("graph_filter", { filter: "kind", link_text: listType === t ? "all" : t }); }} className={`px-2.5 py-1 rounded-full border inline-flex items-center gap-1.5 ${listType === t ? "bg-[#1d2bd8] text-white border-[#1d2bd8]" : "border-gray-200"}`}>
                 <span className="w-2 h-2 rounded-full" style={{ background: colorOf(t) }} />{t} <span className="opacity-60 tabular-nums">{c}</span>
               </button>
             ))}
