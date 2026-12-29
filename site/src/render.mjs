@@ -584,23 +584,41 @@ export function renderGraph({ timeline: D, graph: g }) {
   <p class="more more--small">${t.href ? `<a href="${esc(root + t.href)}">Everything I saved on this theme →</a>` : ''}</p>
 </details>`;
   }).join('\n');
-  const data = JSON.stringify({ asOf: g.asOf, nodes: g.nodes, edges: g.edges }).replace(/</g, '\\u003c');
-  const chips = GRAPH_TYPES.map(([k, l]) => `<label class="gx__chip gx--${k}"><input type="checkbox" value="${k}" checked> ${esc(l)}</label>`).join('');
+  const data = JSON.stringify({ asOf: g.asOf, nodes: g.nodes, edges: g.edges, tour: g.tour || [] }).replace(/</g, '\\u003c');
+  const chips = GRAPH_TYPES.map(([k, l]) => `<label class="gx__chip gx--${k}"><input type="checkbox" value="${k}" checked> ${esc(l)} <span class="count" data-graph-n="${k}">${g.nodes.filter(n => n.type === k).length}</span></label>`).join('');
   const body = `
 <main id="main">
   <h1 class="h2 page-title">Graph</h1>
-  <p class="lede page-lede">How the parts of this site connect. Pick a theme, a skill or a project and the graph moves to it, showing what sits next to it: where I used it on the timeline, what I built and wrote, what I read about it and how much I starred on GitHub. The same connections are listed as plain text below the graph.</p>
+  <p class="lede page-lede">How the parts of this site connect. Pick a theme, a skill or a project and the graph moves to it, showing what sits next to it: where I used it on the timeline, what I built and wrote, what I read about it and how much I starred on GitHub. Switch the view to see it as a tree or a whole map, or press Walk through to follow the journey one chapter at a time. The same connections are listed as plain text below the graph.</p>
 
   <section class="gx js-only" aria-label="Graph explorer" data-graph>
     <div class="gx__bar">
       <label class="field gx__find"><span class="sr-only">Find in the graph</span><input class="input" type="search" placeholder="Find a skill, project, post or topic" autocomplete="off" data-graph-find></label>
       <ul class="gx__hits" data-graph-hits hidden></ul>
-      <fieldset class="gx__chips"><legend class="sr-only">Show</legend>${chips}</fieldset>
+      <label class="gx__ctl"><span>View</span><select data-graph-view>
+        <option value="around">Around one item</option><option value="radial">Radial tree</option><option value="tree">Tree, left to right</option><option value="force">Whole map</option><option value="clusters">Clusters by theme</option>
+      </select></label>
+      <button type="button" class="gx__btn gx__btn--tour" data-graph-tour>Walk through</button>
     </div>
+    <div class="gx__bar gx__bar--tools">
+      <label class="gx__ctl gx__min"><span>At least</span><input type="range" min="1" max="12" value="1" data-graph-min><span><b data-graph-minval>1</b> links</span><output class="gx__count" data-graph-count></output></label>
+      <label class="gx__ctl"><input type="checkbox" checked data-graph-labels> Labels</label>
+      <span class="gx__tools">
+        <button type="button" class="gx__btn" data-graph-zoom="in" aria-label="Zoom in" title="Zoom in">+</button><button type="button" class="gx__btn" data-graph-zoom="out" aria-label="Zoom out" title="Zoom out">−</button><button type="button" class="gx__btn" data-graph-zoom="reset" title="Fit to view">Fit</button><button type="button" class="gx__btn" data-graph-pause hidden>Pause</button><button type="button" class="gx__btn" data-graph-export="png">PNG</button><button type="button" class="gx__btn" data-graph-export="svg">SVG</button><button type="button" class="gx__btn" data-graph-full>Full screen</button>
+      </span>
+    </div>
+    <fieldset class="gx__chips"><legend class="sr-only">Show these kinds of item</legend>${chips}</fieldset>
+    <div class="gx__tour" data-graph-tourbox hidden aria-live="polite"></div>
     <nav class="gx__trail" aria-label="Where you have been" data-graph-trail></nav>
     <div class="gx__stage">
       <svg class="gx__svg" data-graph-svg role="img" aria-label="Graph around the selected item"></svg>
       <aside class="gx__panel" data-graph-panel aria-live="polite"></aside>
+    </div>
+    <div class="gx__all">
+      <h2 class="h3 gx__alltitle">Everything in the graph</h2>
+      <label class="field"><span class="sr-only">Filter the list</span><input class="input" type="search" placeholder="Filter by name" autocomplete="off" data-graph-filter></label>
+      <ul class="gx__rows" data-graph-rows></ul>
+      <p><button type="button" class="gx__btn" data-graph-more hidden>Show more</button></p>
     </div>
   </section>
   <script type="application/json" id="graph-data">${data}</script>

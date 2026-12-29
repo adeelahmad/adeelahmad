@@ -108,7 +108,7 @@ if(IT){
   if(!ok)throw Error('Invalid data/interest-topics.json.');
 }
 // The graph explorer joins the timeline, writing, publications, garden and stars; it changes when any of them does.
-const GR=buildGraph({timeline:D,medium:{posts:writing},writingLinks:WL,publications:P,interests:I,garden:GD,gardenTree});
+const GR=buildGraph({journey:J,timeline:D,medium:{posts:writing},writingLinks:WL,publications:P,interests:I,garden:GD,gardenTree});
 const files=renderSite({graph:GR,timeline:D,journey:J,medium:{posts:writing},writingLinks:WL,articles,cv:CV,cvPdf,publications:P,walkthroughs:[W],github:G,interests:I,interestTopics:IT,garden:GD});
 // Everything that is published, not just the data, goes through the private-term check.
 const blocked=new Set(read('data/private-terms.sha256').split('\n').map(s=>s.trim()).filter(Boolean));

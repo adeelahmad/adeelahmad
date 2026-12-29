@@ -40,7 +40,7 @@ export function placeSkill(name, { domain, tracks = [] } = {}) {
 
 // Returns {nodes, edges, asOf}. A node is {id, type, label, href?, sub?, text?, n?, links?}; an edge is [from, to] by index.
 // Hrefs are relative to the site root, or https:// links that are already public on the site.
-export function buildGraph({ timeline: D, medium: M, writingLinks: WL = {}, publications: P, interests: I, garden: G, gardenTree, projectsPage = '#projects' }) {
+export function buildGraph({ journey: J, timeline: D, medium: M, writingLinks: WL = {}, publications: P, interests: I, garden: G, gardenTree, projectsPage = '#projects' }) {
   const nodes = [], index = new Map(), edges = new Set();
   const add = (id, o) => { if (!index.has(id)) { index.set(id, nodes.length); nodes.push(Object.assign({ id }, o)); } return id; };
   const link = (a, b) => { if (a === b || !index.has(a) || !index.has(b)) return; const [x, y] = [index.get(a), index.get(b)].sort((p, q) => p - q); edges.add(x + ',' + y); };
@@ -124,8 +124,16 @@ export function buildGraph({ timeline: D, medium: M, writingLinks: WL = {}, publ
     }
   }
 
-  // A skill that only one entry mentions and no theme claims would float alone: tie it to that entry only (already done).
-  return { asOf: (I && I.asOf) || D.asOf || '', nodes, edges: [...edges].map(s => s.split(',').map(Number)) };
+  const list = [...edges].map(s => s.split(',').map(Number));
+  // "Walk through": one stop per chapter of the journey, at the chapter's best connected entry.
+  const deg = nodes.map(() => 0); list.forEach(([a, b]) => { deg[a]++; deg[b]++; });
+  const tour = (J && J.chapters || []).map(c => {
+    const ids = c.eventIds.map(x => 'entry:' + x).filter(x => index.has(x));
+    if (!ids.length) return null;
+    const best = ids.reduce((a, b) => deg[index.get(b)] > deg[index.get(a)] ? b : a);
+    return { when: c.when, title: c.title, text: clip(c.story, 320), node: best };
+  }).filter(Boolean);
+  return { asOf: (I && I.asOf) || D.asOf || '', nodes, edges: list, tour };
 }
 
 // Neighbours of a node, by type, for the page that works without JavaScript.
