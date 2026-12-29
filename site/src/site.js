@@ -115,9 +115,12 @@
     if (!card || !t || img.classList.contains('gd__pic')) return;
     var s = t.content.querySelector('[data-k="' + card.getAttribute('data-kind') + '"] svg');
     if (!s) return;
-    var c = s.cloneNode(true), size = img.getAttribute('width') || '16';
+    var pic = img.parentNode && img.parentNode.classList.contains('gc-tile--pic');
+    var c = s.cloneNode(true), size = pic ? '26' : img.getAttribute('width') || '16';
     c.setAttribute('width', size); c.setAttribute('height', size);
+    if (pic) img.parentNode.classList.remove('gc-tile--pic');
     if (img.classList.contains('gd__icon')) c.setAttribute('class', 'gd__icon kicon');
+    if (img.classList.contains('gc-fav')) c.setAttribute('class', 'gc-fav kicon');
     img.replaceWith(c);
   }, true);
 

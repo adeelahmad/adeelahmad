@@ -79,7 +79,7 @@ export function sitemap({site,files,posts=[],today}){
 
 // Garden topic pages for llms.txt, by title.
 export function gardenPages(files,site){
-  return Object.entries(files).filter(([rel])=>/^garden\/[^/]+\/[^/]+\/index\.html$/.test(rel)||/^garden\/[^/]+\/index\.html$/.test(rel)).sort(([a],[b])=>a.localeCompare(b))
+  return Object.entries(files).filter(([rel])=>/^garden\/[^/]+\/[^/]+\/index\.html$/.test(rel)||/^garden\/[^/]+\/index\.html$/.test(rel)&&rel!=='garden/explore/index.html').sort(([a],[b])=>a.localeCompare(b))
     .map(([rel,html])=>'- ['+((html.match(/<title>([^<·]+)/)||[])[1]||rel).trim()+']('+site+rel.replace(/index\.html$/,'')+')');
 }
 

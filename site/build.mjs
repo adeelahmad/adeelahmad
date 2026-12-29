@@ -5,7 +5,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {phraseHashes} from './scripts/terms.mjs';
 import {buildPages,sanitize} from './scripts/pages.mjs';
-import {renderSite,gardenTree,usageText} from './src/render.mjs';
+import {renderSite,gardenTree,usageText,gardenLinksJs} from './src/render.mjs';
 import {renderSvg} from './scripts/github-stats.mjs';
 import {loadGarden} from './scripts/garden.mjs';
 import {buildGraph} from './scripts/graph.mjs';
@@ -141,6 +141,7 @@ const ogImages=fs.existsSync(path.join(ROOT,'static/og'))?fs.readdirSync(path.jo
 const files=renderSite({ogImages,graph:GR,graphViewer,projectImages,projectLogos,covers,timeline:D,journey:J,medium:{posts:writing},writingLinks:WL,articles,cv:CV,cvPdf,publications:P,walkthroughs:[W],github:G,interests:I,interestTopics:IT,starredTopics:(()=>{const f=path.join(ROOT,'data/starred-topics.json');if(!fs.existsSync(f))return null;const S=JSON.parse(read('data/starred-topics.json'));if(!Array.isArray(S.topics)||!S.topics.every(t=>Array.isArray(t)&&/^[a-z0-9][a-z0-9-]{0,49}$/.test(t[0])&&Number.isInteger(t[1])&&(t[2]===undefined||/^\d{4}-\d{2}$/.test(t[2]))))throw Error('Invalid data/starred-topics.json.');return S;})(),interestNotes:fs.existsSync(path.join(ROOT,'data/interest-notes.json'))?JSON.parse(read('data/interest-notes.json')):{},garden:GD});
 // Everything that is published, not just the data, goes through the private-term check.
 const blocked=new Set(read('data/private-terms.sha256').split('\n').map(s=>s.trim()).filter(Boolean));
+if(GD.topics.length)files['garden/links.js']=gardenLinksJs({garden:GD,interests:I});
 for(const [rel,html] of Object.entries(files)){
   const text=html.replace(/<[^>]+>/g,' ');
   if([...phraseHashes(text)].some(h=>blocked.has(h)))throw Error('Private term found in rendered page '+rel+'. Remove it before publishing.');
@@ -151,7 +152,7 @@ for(const [rel,html] of Object.entries(files)){const f=path.join(dist,rel);fs.mk
 fs.cpSync(path.join(ROOT,'static'),dist,{recursive:true});
 if(G)fs.writeFileSync(path.join(dist,'github-stats.svg'),renderSvg(G));
 if(graphViewer&&files['graph/index.html'])for(const f of ['graph-viewer.js','graph-viewer.css','sql-wasm.wasm'])if(fs.existsSync(path.join(VIEWER,f)))fs.copyFileSync(path.join(VIEWER,f),path.join(dist,'graph',f));
-for(const f of ['styles.css','site.js','walkthrough.css','walkthrough.js','interests.js','graph.css','graph.js','garden-explore.js'])fs.copyFileSync(path.join(ROOT,'src',f),path.join(dist,f));
+for(const f of ['styles.css','site.js','walkthrough.css','walkthrough.js','interests.js','graph.css','graph.js','garden.js'])fs.copyFileSync(path.join(ROOT,'src',f),path.join(dist,f));
 const md=['# Adeel Ahmad','','Last updated December 2026','',D.intro,'','## How it fits together',''];
 for(const c of J.chapters)md.push('### '+c.when+' — '+c.title,'',c.story,'');
 md.push('# Timeline','');

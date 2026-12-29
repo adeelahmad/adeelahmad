@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 import { gaHead, gaCsp } from '../scripts/analytics.mjs';
 import { rows as githubRows } from '../scripts/github-stats.mjs';
 import { addJsonLd } from './seo.mjs';
-import { icon, linkKind } from './icons.mjs';
+import { icon, linkKind, ICONS as GLYPHS } from './icons.mjs';
 
 export const SITE = {
   name: 'Adeel Ahmad',
@@ -735,122 +735,131 @@ export function gardenTree(G, I) {
   list.forEach(c => c.topics.sort((a, b) => b.links.length - a.links.length || a.title.localeCompare(b.title)));
   return list;
 }
-// A link card: the page's own picture when we saved one (served from this site), else a tile with the site's icon.
-function gardenItem(x, G, root) {
-  const c = G.cards[x.url], im = (G.images && G.images.links) || {}, ic = (G.images && G.images.icons) || {};
-  const h = host(x.url), k = linkKind(x.url), small = ic[h] ? `<img class="gd__icon" src="${root}garden/icon/${esc(ic[h])}" alt="" width="16" height="16" loading="lazy">` : icon(k, 16, 'gd__icon kicon');
-  const pic = im[x.url]
-    ? `<img class="gd__pic" src="${root}garden/img/${esc(im[x.url])}" alt="" width="480" height="252" loading="lazy" decoding="async">`
-    : `<span class="gd__pic gd__pic--none" aria-hidden="true">${ic[h] ? `<img src="${root}garden/icon/${esc(ic[h])}" alt="" width="32" height="32" loading="lazy">` : icon(k, 32, 'kicon')}<span>${esc(h)}</span></span>`;
-  return `<li class="gd__card" data-kind="${k}"><a class="gd__link" href="${esc(x.url)}" rel="noopener">${pic}<span class="gd__body"><span class="gd__title">${esc(x.title)}</span>${c && c.d ? `<span class="gd__desc">${esc(c.d)}</span>` : ''}<span class="gd__meta">${small}${esc(h)}${x.month ? ' · ' + esc(monthLabel(x.month)) : ''}</span></span></a>${x.note ? `<span class="gd__note">${esc(x.note)}</span>` : ''}</li>`;
+// A link card, laid out like a catalogue: a tile with the page's picture (or its site's icon) and a kind tag on top,
+// then the title, a three-line excerpt, and the site and month.
+const JUNK = /\b(we use cookies|this site uses cookies|enable javascript|javascript is disabled|javascript to run this app|access denied|just a moment)\b/i;
+const descOf = (G, u) => { const c = G.cards[u]; return c && c.d && !JUNK.test(c.d) ? c.d : ''; };
+const KIND_LABEL = { article: 'Article', video: 'Video', code: 'Code', paper: 'Paper', tool: 'Tool', podcast: 'Podcast', web: 'Web' };
+function gardenItem(x, G, root, where = '') {
+  const d = descOf(G, x.url), im = (G.images && G.images.links) || {}, ic = (G.images && G.images.icons) || {};
+  const h = host(x.url), k = linkKind(x.url);
+  const siteIcon = ic[h] ? `<img src="${root}garden/icon/${esc(ic[h])}" alt="" width="28" height="28" loading="lazy">` : icon(k, 26, 'kicon');
+  const tile = im[x.url]
+    ? `<span class="gc-tile gc-tile--pic"><img src="${root}garden/img/${esc(im[x.url])}" alt="" width="84" height="44" loading="lazy" decoding="async"></span>`
+    : `<span class="gc-tile">${siteIcon}</span>`;
+  const small = im[x.url] ? (ic[h] ? `<img class="gc-fav" src="${root}garden/icon/${esc(ic[h])}" alt="" width="14" height="14" loading="lazy">` : icon(k, 14, 'gc-fav kicon')) : '';
+  return `<li class="gc-card" data-kind="${k}"><a class="gc-link" href="${esc(x.url)}" rel="noopener"><span class="gc-top">${tile}<span class="gc-tag">${KIND_LABEL[k] || 'Web'}</span></span><span class="gc-name">${esc(x.title)}</span>${d ? `<span class="gc-desc">${esc(d)}</span>` : ''}<span class="gc-meta">${small}<span>${esc(h)}${x.month ? ' · ' + esc(monthLabel(x.month)) : ''}</span></span></a>${x.note ? `<span class="gc-note">${esc(x.note)}</span>` : ''}${where}</li>`;
 }
-function gardenLinks(links, G, root) {
-  const groups = new Map();
-  links.forEach(x => { const y = x.month ? x.month.slice(0, 4) : 'Undated'; if (!groups.has(y)) groups.set(y, []); groups.get(y).push(x); });
-  const order = [...groups.keys()].sort((a, b) => a === 'Undated' ? 1 : b === 'Undated' ? -1 : b.localeCompare(a));
-  return order.map(y => `<section class="gd__year" aria-label="${esc(y)}"><h3 class="label">${esc(y)} <span class="count">${groups.get(y).length}</span></h3><ul class="gd__cards">${groups.get(y).map(x => gardenItem(x, G, root)).join('')}</ul></section>`).join('\n');
-}
-const gardenIntro = t => t.intro ? `<p class="lede page-lede">${esc(t.intro)}</p>` : '';
+const byNewest = links => [...links].sort((a, b) => (b.month || '').localeCompare(a.month || ''));
+const gardenCards = (links, G, root) => `<ul class="gc-cards">${byNewest(links).map(x => gardenItem(x, G, root)).join('')}</ul>`;
 const editLink = file => `<a class="q" href="${EDIT}${esc(file)}" rel="noopener">Edit this page</a>`;
-// Explore every garden link: search, filters, a bar per month, and the words that stood out each year.
-export function renderGardenExplore({ timeline: D, garden: G, interests: I }) {
-  const root = '../../';
+const catIcon = (slugName, size = 18) => icon(GLYPHS[slugName] ? slugName : 'garden', size, 'nicon gc-ic');
+
+// Every garden page shares one frame: a topic list that stays in view, a banner for the chosen topic, then cards.
+function gardenShell({ tree, total, root, cat = null, topic = null, banner, content, search = 'local' }) {
+  const here = topic || cat, isCat = c => !!cat && c.slug === cat.slug, isTop = t => !!topic && t.slug === topic.slug;
+  const side = `<details class="gc-side" open>
+    <summary class="gc-pick">${here ? catIcon(cat.slug) : catIcon('garden')}<span>${esc(here ? here.title : 'All links')}</span><span class="count">${num(here ? (topic ? topic.links.length : cat.count) : total)}</span></summary>
+    <nav class="gc-nav" aria-label="Garden topics"><ul>
+      <li><a class="gc-cat${!cat ? ' is-on' : ''}" href="${root}garden/"${!cat ? ' aria-current="page"' : ''}>${catIcon('garden')}<span class="gc-cat__t">All links</span><span class="count">${num(total)}</span></a></li>
+      ${tree.map(c => `<li><a class="gc-cat${isCat(c) ? ' is-on' : ''}" href="${root}garden/${c.slug}/"${isCat(c) && !topic ? ' aria-current="page"' : ''}>${catIcon(c.slug)}<span class="gc-cat__t">${esc(c.title)}</span><span class="count">${num(c.count)}</span></a>${isCat(c) && c.topics.length ? `<ul class="gc-subs">${c.topics.map(t => `<li><a class="gc-subt${isTop(t) ? ' is-on' : ''}" href="${root}garden/${c.slug}/${t.slug}/"${isTop(t) ? ' aria-current="page"' : ''}>${esc(t.title)}<span class="count">${t.links.length}</span></a></li>`).join('')}</ul>` : ''}</li>`).join('')}
+    </ul></nav>
+  </details>`;
+  const tools = `<div class="gc-tools">
+      <form class="gc-search" role="search" action="${root}garden/" method="get"><input id="gc-q" name="q" type="search" placeholder="Search ${search === 'all' ? num(total) + ' links' : 'this topic'}" aria-label="Search links" autocomplete="off"></form>
+      <div class="gc-seg gc-jsonly" role="group" aria-label="Layout"><button type="button" data-view="grid" aria-pressed="true">${gcGlyph('grid')}Grid</button><button type="button" data-view="list" aria-pressed="false">${gcGlyph('list')}List</button></div>
+      <button type="button" class="gc-wide gc-jsonly" aria-pressed="false">${gcGlyph('wide')}Wide</button>
+    </div>`;
+  return `
+<main id="main" class="gc" data-search="${search}">
+  <div class="gc-head">
+    <p class="gc-title"><a href="${root}garden/">Garden</a> <span class="gc-sub">${tree.length} topics · ${num(total)} links</span></p>
+    ${tools}
+  </div>
+  <div class="gc-body">
+    ${side}
+    <div class="gc-main">
+      <header class="gc-banner"><span class="gc-banner__ic">${here ? catIcon(cat.slug, 26) : catIcon('garden', 26)}</span><div><h1 class="gc-banner__h">${esc(banner.title)}</h1>${banner.text ? `<p class="gc-banner__p">${banner.text}</p>` : ''}</div><span class="gc-count">${num(banner.count)} links</span></header>
+      ${content}
+      ${search === 'local' ? `<p class="gc-none" id="gc-none" hidden>Nothing here matches. <a id="gc-all" href="${root}garden/">Search all ${num(total)} links</a></p>` : ''}
+    </div>
+  </div>
+</main>`;
+}
+// Small stroked glyphs for the layout switches, in the site's icon style.
+function gcGlyph(k) {
+  const d = { grid: 'M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z', list: 'M4 6h16M4 12h16M4 18h16', wide: 'M4 12h16M7.5 8.5L4 12l3.5 3.5M16.5 8.5L20 12l-3.5 3.5' }[k];
+  return `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+}
+const gardenFoot = (D, root) => `${kindTemplate()}\n<script src="${root}garden.js" defer></script>\n${siteFooter(D, root)}`;
+
+// The explorer's data: every link as a row, loaded as a script on /garden/ only.
+export function gardenLinksJs({ garden: G, interests: I }) {
   const tree = gardenTree(G, I), im = (G.images && G.images.links) || {}, ic = (G.images && G.images.icons) || {};
-  const cats = tree.map(c => c.title), hosts = [], hi = new Map(), links = [];
+  const cats = tree.map(c => [c.title, c.slug]), hosts = [], hi = new Map(), links = [];
   tree.forEach((c, ci) => [{ slug: '', title: c.title, links: c.links }, ...c.topics].forEach(t => t.links.forEach(x => {
     const h = host(x.url); if (!hi.has(h)) { hi.set(h, hosts.length); hosts.push([h, ic[h] || '']); }
-    const d = G.cards[x.url];
-    links.push([x.title, x.url, hi.get(h), x.month || '', ci, t.slug ? t.title : '', d && d.d ? d.d : '', im[x.url] || '', c.slug + '/' + (t.slug ? t.slug + '/' : ''), KINDS.indexOf(linkKind(x.url))]);
+    links.push([x.title, x.url, hi.get(h), x.month || '', ci, t.slug ? t.title : '', descOf(G, x.url), im[x.url] || '', c.slug + '/' + (t.slug ? t.slug + '/' : ''), KINDS.indexOf(linkKind(x.url))]);
   })));
-  const data = JSON.stringify({ cats, hosts, links, kinds: KINDS }).replace(/</g, '\\u003c');
-  const body = `
-<main id="main" class="gx">
-  <h1 class="h2 page-title">Explore the garden</h1>
-  <p class="lede page-lede">All ${num(links.length)} links in one place. Search titles and descriptions, pick a topic or a site, or click a month to see what I saved then. Dates are the month I saved a link, where the export kept one.</p>
-  <noscript><p>Exploring needs JavaScript. Every link is also on its <a href="../">topic page</a>.</p></noscript>
-  <div class="gx-js">
-    <div class="gx-filters" role="search">
-      <input id="gx-q" type="search" placeholder="Search ${num(links.length)} links" aria-label="Search links">
-      <select id="gx-cat" aria-label="Topic"><option value="">All topics</option></select>
-      <select id="gx-host" aria-label="Site"><option value="">All sites</option></select>
-      <select id="gx-sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Title A to Z</option></select>
-      <button type="button" id="gx-clear">Clear</button>
-    </div>
-    <div class="gx-months" id="gx-months" role="group" aria-label="Links saved per month; click a month to narrow"></div>
-    <div class="gx-axis" id="gx-axis" aria-hidden="true"></div>
-    <p class="gx-count" id="gx-count" aria-live="polite"></p>
-    <ul class="gd__cards" id="gx-list"></ul>
-    <p><button type="button" class="gx-more" id="gx-more">Show more</button></p>
-    <section class="section" aria-labelledby="gx-words-title">
-      <h2 class="h2" id="gx-words-title">Words that stood out</h2>
-      <p class="lede" id="gx-words-note">Words in the titles I saved that year, more often than usual. Bigger means more links. Click a word to search for it.</p>
-      <div class="ix-chips" id="gx-years" role="group" aria-label="Year"></div>
-      <div class="gx-cloud" id="gx-cloud"></div>
-    </section>
-  </div>
-  <div class="hair"></div>
-</main>
-<script id="gx-data" type="application/json">${data}</script>
-${kindTemplate()}
-<script src="${root}garden-explore.js" defer></script>
-${siteFooter(D, root)}`;
-  return layout({ title: 'Explore the garden · ' + SITE.name, description: 'Search and explore every link in ' + SITE.name + '\u2019s garden by topic, site and month.', body, root, label: `<a class="q" href="../">Garden</a><span aria-hidden="true">/</span><span>Explore</span>`, canonical: SITE.url + 'garden/explore/', wide: true });
+  return 'window.GARDEN=' + JSON.stringify({ cats, hosts, links, kinds: KINDS, labels: KINDS.map(k => KIND_LABEL[k]) }).replace(/</g, '\\u003c') + ';\n';
 }
 
+// /garden/: every link. The newest are on the page as plain cards; the explorer (search, filters, months, words) takes over with JavaScript.
 export function renderGardenIndex({ timeline: D, garden: G, interests: I }) {
   const root = '../';
   const tree = gardenTree(G, I);
   const total = tree.reduce((n, c) => n + c.count, 0);
-  const recent = G.topics.flatMap(t => t.links).filter(x => x.month).sort((a, b) => b.month.localeCompare(a.month)).slice(0, 10);
-  const body = `
-<main id="main">
-  <h1 class="h2 page-title">Garden</h1>
-  <p class="lede page-lede">What I read and keep coming back to, sorted by topic. Each topic is one plain text file; when I save something new I add a line to the file and the site picks it up on its next build. Saving a link means I wanted to read it, not that I agree with it.</p>
-  <p class="more more--small">${num(total)} links in ${tree.reduce((n, c) => n + 1 + c.topics.length, 0)} topics. <a href="explore/">Search and explore them all</a>, by topic, site and month. The repositories I starred are on <a href="${root}interests/">Interests</a>.</p>
-  <section class="section section--first" aria-labelledby="gd-topics">
-    <h2 class="h2" id="gd-topics">Topics</h2>
-    <ul class="gd__tree">${tree.map(c => `<li><a class="gd__cat" href="${c.slug}/">${esc(c.title)}</a> <span class="count">${num(c.count)}</span>${c.topics.length ? `<ul>${c.topics.map(t => `<li><a href="${c.slug}/${t.slug}/">${esc(t.title)}</a> <span class="count">${t.links.length}</span></li>`).join('')}</ul>` : ''}</li>`).join('')}</ul>
-  </section>
-  <section class="section" aria-labelledby="gd-recent">
-    <h2 class="h2" id="gd-recent">Recently saved</h2>
-    <ul class="gd__cards">${recent.map(x => gardenItem(x, G, root)).join('')}</ul>
-  </section>
-  <div class="hair"></div>
-</main>
-${kindTemplate()}
-${siteFooter(D, root)}`;
-  return layout({ title: 'Garden · ' + SITE.name, description: num(total) + ' articles, papers and tools ' + SITE.name + ' saved to read, sorted into ' + tree.length + ' topics, each with a short summary.', body, root, label: '<span>Garden</span>', canonical: SITE.url + 'garden/' });
+  const all = tree.flatMap(c => [{ slug: '', title: '', links: c.links, c }, ...c.topics.map(t => ({ ...t, c }))].flatMap(t => t.links.map(x => ({ x, c: t.c, t }))));
+  const recent = all.filter(e => e.x.month).sort((a, b) => b.x.month.localeCompare(a.x.month)).slice(0, 60);
+  const where = e => `<a class="gc-where" href="${e.c.slug}/${e.t.slug ? e.t.slug + '/' : ''}">${esc(e.c.title)}${e.t.slug ? ' / ' + esc(e.t.title) : ''}</a>`;
+  const content = `
+      <div class="gx gc-jsonly" id="gx">
+        <div class="gx-filters">
+          <select id="gx-cat" aria-label="Topic"><option value="">All topics</option></select>
+          <select id="gx-host" aria-label="Site"><option value="">All sites</option></select>
+          <select id="gx-sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Title A to Z</option></select>
+          <button type="button" id="gx-clear">Clear</button>
+        </div>
+        <div class="gx-months" id="gx-months" role="group" aria-label="Links saved per month; click a month to narrow"></div>
+        <div class="gx-axis" id="gx-axis" aria-hidden="true"></div>
+        <p class="gx-count" id="gx-count" aria-live="polite"></p>
+      </div>
+      <h2 class="gc-h" id="gc-recent">Recently saved <span class="count">60 of ${num(total)}</span></h2>
+      <ul class="gc-cards" id="gx-list">${recent.map(e => gardenItem(e.x, G, root, where(e))).join('')}</ul>
+      <p class="gc-jsonly"><button type="button" class="gx-more" id="gx-more" hidden>Show more</button></p>
+      <noscript><p class="gc-hint">Every link is also on its topic page, in the list on the left.</p></noscript>
+      <section class="gx-words gc-jsonly" aria-labelledby="gx-words-title">
+        <h2 class="gc-h" id="gx-words-title">Words that stood out</h2>
+        <p class="gc-hint">Words in the titles I saved that year, more often than usual. Bigger means more links. Click a word to search for it.</p>
+        <div class="ix-chips" id="gx-years" role="group" aria-label="Year"></div>
+        <div class="gx-cloud" id="gx-cloud"></div>
+      </section>`;
+  const body = gardenShell({ tree, total, root, search: 'all', content,
+    banner: { title: 'All links', count: total, text: 'What I read and keep coming back to, sorted by topic. Each topic is one plain text file; when I save something new I add a line and the site picks it up on its next build. Saving a link means I wanted to read it, not that I agree with it. Search, pick a topic or a site, or click a month to see what I saved then. The repositories I starred are on <a href="' + root + 'interests/">Interests</a>.' } });
+  return layout({ title: 'Garden · ' + SITE.name, description: num(total) + ' articles, papers and tools ' + SITE.name + ' saved to read, sorted into ' + tree.length + ' topics, each with a short summary.', body: body + `\n<script src="${root}garden/links.js" defer></script>\n` + gardenFoot(D, root), root, label: '<span>Garden</span>', canonical: SITE.url + 'garden/', wide: true });
 }
-export function renderGardenCategory(c, { timeline: D, garden: G }) {
+// The old explorer address now lands on /garden/, which does everything it did.
+export function renderGardenExploreRedirect({ timeline: D }) {
+  const body = `\n<main id="main"><h1 class="h2 page-title">Garden</h1><p class="lede page-lede">The explorer is now part of the <a href="../">garden</a>.</p></main>\n${siteFooter(D, '../../')}`;
+  return layout({ title: 'Garden · ' + SITE.name, description: 'The garden explorer moved to /garden/.', body, root: '../../', label: '<a class="q" href="../">Garden</a>', canonical: SITE.url + 'garden/', noindex: true, extra: '<meta http-equiv="refresh" content="0; url=../">\n' });
+}
+export function renderGardenCategory(c, { timeline: D, garden: G, interests: I }) {
   const root = '../../';
-  const body = `
-<main id="main">
-  <h1 class="h2 page-title">${esc(c.title)}</h1>
-  ${gardenIntro(c)}
-  ${c.topics.length ? `<nav class="toc" aria-label="Topics"><span>Topics</span>${c.topics.map(t => `<a href="${t.slug}/">${esc(t.title)} <span class="count">${t.links.length}</span></a>`).join('')}</nav>` : ''}
-  ${c.links.length ? `<h2 class="h2 gd__h">Other links</h2>${gardenLinks(c.links, G, root)}` : ''}
-  <p class="more more--small"><a href="${root}garden/">All topics</a> · <a href="${root}interests/#heatmap">This theme in my GitHub stars</a> · ${editLink(c.file)}</p>
-  <div class="hair"></div>
-</main>
-${kindTemplate()}
-${siteFooter(D, root)}`;
-  return layout({ title: c.title + ' · Garden · ' + SITE.name, description: num(c.count) + ' links on ' + lower(c.title) + ' that ' + SITE.name + ' saved to read, sorted by topic, each with a short summary.', body, root, label: `<a class="q" href="${root}garden/">Garden</a>`, canonical: SITE.url + 'garden/' + c.slug + '/' });
+  const tree = gardenTree(G, I), total = tree.reduce((n, x) => n + x.count, 0);
+  const sections = c.topics.map(t => `<section class="gc-sec" aria-labelledby="t-${t.slug}"><h2 class="gc-h" id="t-${t.slug}"><a href="${t.slug}/">${esc(t.title)}</a> <span class="count">${t.links.length}</span></h2>${t.intro ? `<p class="gc-hint">${esc(t.intro)}</p>` : ''}${gardenCards(t.links, G, root)}</section>`);
+  if (c.links.length) sections.push(`<section class="gc-sec" aria-labelledby="t-other"><h2 class="gc-h" id="t-other">${c.topics.length ? 'Other links' : 'Links'} <span class="count">${c.links.length}</span></h2>${gardenCards(c.links, G, root)}</section>`);
+  const content = `${sections.join('\n')}
+      <p class="more more--small"><a href="${root}interests/#heatmap">This theme in my GitHub stars</a> · ${editLink(c.file)}</p>`;
+  const body = gardenShell({ tree, total, root, cat: c, content, banner: { title: c.title, count: c.count, text: c.intro ? esc(c.intro) : '' } });
+  return layout({ title: c.title + ' · Garden · ' + SITE.name, description: num(c.count) + ' links on ' + lower(c.title) + ' that ' + SITE.name + ' saved to read, sorted by topic, each with a short summary.', body: body + gardenFoot(D, root), root, label: `<a class="q" href="${root}garden/">Garden</a>`, canonical: SITE.url + 'garden/' + c.slug + '/', wide: true });
 }
-export function renderGardenTopic(t, c, { timeline: D, garden: G }) {
+export function renderGardenTopic(t, c, { timeline: D, garden: G, interests: I }) {
   const root = '../../../';
-  const siblings = c.topics.filter(x => x !== t);
-  const body = `
-<main id="main">
-  <h1 class="h2 page-title">${esc(t.title)}</h1>
-  ${gardenIntro(t)}
-  <p class="more more--small">${t.links.length} links, newest first.${siblings.length ? ` Also in ${`<a href="../">${esc(c.title.toLowerCase())}</a>`}: ${siblings.map(x => `<a href="../${x.slug}/">${esc(x.title.toLowerCase())}</a>`).join(', ')}.` : ''}</p>
-  ${gardenLinks(t.links, G, root)}
-  <p class="more more--small"><a href="../">${esc(c.title)}</a> · <a href="${root}garden/">All topics</a> · ${editLink(t.file)}</p>
-  <div class="hair"></div>
-</main>
-${kindTemplate()}
-${siteFooter(D, root)}`;
-  return layout({ title: t.title + ' · Garden · ' + SITE.name, description: t.links.length + ' links on ' + lower(t.title) + ' (' + lower(c.title) + ') that ' + SITE.name + ' saved to read, each with a short summary.', body, root, label: `<a class="q" href="${root}garden/">Garden</a><span aria-hidden="true">/</span><a class="q" href="../">${esc(c.title)}</a>`, canonical: SITE.url + 'garden/' + c.slug + '/' + t.slug + '/' });
+  const tree = gardenTree(G, I), total = tree.reduce((n, x) => n + x.count, 0);
+  const content = `${gardenCards(t.links, G, root)}
+      <p class="more more--small"><a href="../">All of ${esc(lower(c.title))}</a> · ${editLink(t.file)}</p>`;
+  const body = gardenShell({ tree, total, root, cat: c, topic: t, content, banner: { title: t.title, count: t.links.length, text: (t.intro ? esc(t.intro) + ' ' : '') + `Part of <a href="../">${esc(lower(c.title))}</a>.` } });
+  return layout({ title: t.title + ' · Garden · ' + SITE.name, description: t.links.length + ' links on ' + lower(t.title) + ' (' + lower(c.title) + ') that ' + SITE.name + ' saved to read, each with a short summary.', body: body + gardenFoot(D, root), root, label: `<a class="q" href="${root}garden/">Garden</a><span aria-hidden="true">/</span><a class="q" href="../">${esc(c.title)}</a>`, canonical: SITE.url + 'garden/' + c.slug + '/' + t.slug + '/', wide: true });
 }
 
 /* ---------- CV ---------- */
@@ -965,7 +974,7 @@ export function renderSite(data) {
   if (data.graph) out['graph/index.html'] = renderGraph(data);
   if (data.garden && data.garden.topics.length) {
     out['garden/index.html'] = renderGardenIndex(data);
-    out['garden/explore/index.html'] = renderGardenExplore(data);
+    out['garden/explore/index.html'] = renderGardenExploreRedirect(data);
     gardenTree(data.garden, data.interests).forEach(c => {
       out[`garden/${c.slug}/index.html`] = renderGardenCategory(c, data);
       c.topics.forEach(t => { out[`garden/${c.slug}/${t.slug}/index.html`] = renderGardenTopic(t, c, data); });
