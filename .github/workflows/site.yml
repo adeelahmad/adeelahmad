@@ -46,7 +46,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/fetch-github.mjs || echo "::warning::GitHub API unavailable; building with saved numbers"
       - name: Test interests from stars
-        run: node --test tests/interests.test.mjs tests/readings.test.mjs tests/sitemap.test.mjs tests/topics.test.mjs tests/graph.test.mjs tests/garden-images.test.mjs
+        run: node --test tests/interests.test.mjs tests/readings.test.mjs tests/sitemap.test.mjs tests/topics.test.mjs tests/graph.test.mjs tests/markdown.test.mjs tests/garden-images.test.mjs
       - name: Refresh interests from stars
         env:
           GITHUB_TOKEN: ${{ github.token }}

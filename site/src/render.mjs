@@ -89,7 +89,7 @@ function layout({ title, description, body, root = '', label, canonical, ogType 
   title = shortTitle(title);
   description = String(description || '').replace(/\s+/g, ' ').trim();
   if (description.length > 160) description = description.slice(0, 157).replace(/\s+\S*$/, '') + '\u2026';
-  const csp = "default-src 'none'; script-src 'self' " + (wasm ? "'wasm-unsafe-eval' " : '') + hash(THEME) + ' ' + gaCsp.script + "; style-src 'self'; font-src 'self'; manifest-src 'self'; " + (frames || frameSrc ? "frame-src " + (frames ? "'self'" : '') + (frames && frameSrc ? ' ' : '') + frameSrc + '; ' : '') + "img-src 'self' data: " + gaCsp.img + (remoteImages ? ' ' + MEDIUM_IMG_HOSTS.map(h => 'https://' + h).join(' ') : '') + '; connect-src ' + (wasm ? "'self' " : '') + gaCsp.connect + "; object-src 'none'; base-uri 'none'; form-action 'none';";
+  const csp = "default-src 'none'; script-src 'self' " + (wasm ? "'wasm-unsafe-eval' " : '') + hash(THEME) + ' ' + gaCsp.script + "; style-src 'self'; font-src 'self'; manifest-src 'self'; " + (frames || frameSrc ? "frame-src " + (frames ? "'self'" : '') + (frames && frameSrc ? ' ' : '') + frameSrc + '; ' : '') + "img-src 'self' data: " + gaCsp.img + (remoteImages ? ' ' + MEDIUM_IMG_HOSTS.map(h => 'https://' + h).join(' ') : '') + '; connect-src \'self\' ' + gaCsp.connect + "; object-src 'none'; base-uri 'none'; form-action 'none';";
   return `<!doctype html>
 <html lang="en">
 <head>
