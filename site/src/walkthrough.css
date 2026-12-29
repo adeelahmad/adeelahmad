@@ -1,4 +1,4 @@
-/* Scroll walkthrough on project pages (walkthrough.js). Site tokens from styles.css: DM Sans, grey + one blue.
+/* Scroll walkthrough on project pages (walkthrough.js). Site tokens from styles.css: Inter and Spectral, white + one ultramarine.
    Without JavaScript (or with ?static) the chapters are a plain stacked list; html.wk-on pins the stage. */
 .wk{position:relative;width:100vw;margin-left:calc(50% - 50vw);overflow-x:clip;--shade:rgba(32,33,36,.32);--win-shadow:0 1px 2px rgba(60,64,67,.2),0 24px 60px rgba(60,64,67,.22)}
 :root[data-theme="dark"] .wk{--shade:rgba(0,0,0,.5);--win-shadow:0 0 0 1px var(--border),0 30px 70px rgba(0,0,0,.5)}

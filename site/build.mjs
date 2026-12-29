@@ -97,6 +97,21 @@ validate();
 const articles=Object.fromEntries(writing.filter(p=>p.local).map(p=>[p.id,sanitize(fs.readFileSync(path.join(ROOT,'data/medium-content',p.id+'.html'),'utf8'),p.title)]));
 const CV=JSON.parse(read('data/cv.json'));
 const cvPdf=fs.existsSync(path.join(ROOT,'static/cv.pdf'))?'../cv.pdf':'';
+// Project pictures: the GitHub card of each repository, saved in static/projects/cards/<slug>.webp (see README),
+// or the first screen of a project's own walkthrough.
+const cardSlug=n=>n.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const projectImages={};
+for(const p of D.projects){
+  if(p.page==='projects/'+W.slug+'/')projectImages[p.name]='projects/'+W.slug+'/'+W.chapters[0].image;
+  else if(fs.existsSync(path.join(ROOT,'static/projects/cards',cardSlug(p.name)+'.webp')))projectImages[p.name]='projects/cards/'+cardSlug(p.name)+'.webp';
+}
+// Project logos: each project's own icon from its public repository, in static/projects/logos/<slug>.webp or .svg (see README).
+const projectLogos={};
+for(const p of D.projects)for(const ext of ['webp','svg'])if(!projectLogos[p.name]&&fs.existsSync(path.join(ROOT,'static/projects/logos',cardSlug(p.name)+'.'+ext)))projectLogos[p.name]='projects/logos/'+cardSlug(p.name)+'.'+ext;
+for(const f of fs.readdirSync(path.join(ROOT,'static/projects/logos')).filter(f=>f.endsWith('.svg')))if(/<script|\bon\w+=|(?:href|src)=["']?(?:https?:|\/\/|javascript:)/i.test(fs.readFileSync(path.join(ROOT,'static/projects/logos',f),'utf8')))throw Error('Project logo '+f+' has a script or an outside link.');
+// Writing cards: the first picture in each saved post, if it is on Medium's image hosts.
+const covers={};
+for(const p of writing.filter(p=>p.local)){const m=/<img[^>]+src="(https:\/\/[^"]+)"/.exec(articles[p.id]);if(m&&['miro.medium.com','cdn-images-1.medium.com'].includes(new URL(m[1]).hostname))covers[p.id]=m[1];}
 // Finer topics for the interests page: per day and topic counts, plus example repos (data/interest-topics.json).
 const IT=fs.existsSync(path.join(ROOT,'data/interest-topics.json'))?JSON.parse(read('data/interest-topics.json')):null;
 if(IT){
@@ -109,7 +124,7 @@ if(IT){
 }
 // The graph explorer joins the timeline, writing, publications, garden and stars; it changes when any of them does.
 const GR=buildGraph({journey:J,timeline:D,medium:{posts:writing},writingLinks:WL,publications:P,interests:I,garden:GD,gardenTree});
-const files=renderSite({graph:GR,timeline:D,journey:J,medium:{posts:writing},writingLinks:WL,articles,cv:CV,cvPdf,publications:P,walkthroughs:[W],github:G,interests:I,interestTopics:IT,garden:GD});
+const files=renderSite({graph:GR,projectImages,projectLogos,covers,timeline:D,journey:J,medium:{posts:writing},writingLinks:WL,articles,cv:CV,cvPdf,publications:P,walkthroughs:[W],github:G,interests:I,interestTopics:IT,garden:GD});
 // Everything that is published, not just the data, goes through the private-term check.
 const blocked=new Set(read('data/private-terms.sha256').split('\n').map(s=>s.trim()).filter(Boolean));
 for(const [rel,html] of Object.entries(files)){

@@ -1,6 +1,6 @@
 # adeelahmad.net
 
-Source for [adeelahmad.net](https://adeelahmad.net/): the journey, technology timeline, skills, projects and Medium writing as plain static pages (the "Ledger" design from Claude Design).
+Source for [adeelahmad.net](https://adeelahmad.net/): the journey, technology timeline, skills, projects and Medium writing as plain static pages (the "Atlas" look: white with one ultramarine accent, Spectral headings over Inter, wide pages that show the data densely).
 
 ## What goes in here
 
@@ -25,6 +25,8 @@ No install step. The build validates the data, renders the pages with `src/rende
 - `src/render.mjs`: page templates. `SITE`, `CHAPTER_FIGURES` and `PROJECT_AREAS` at the top hold the intro line, the chapter photo and the project groups.
 - `src/styles.css`: all styling, light and dark.
 - `src/site.js`: optional enhancements (theme toggle, timeline search and filters, skill filtering, old `#event=` links).
+- `static/projects/logos/<slug>.webp|svg`: each project's own icon, copied from its public repository (app icon, favicon or brand mark). Projects without one show a plain grey initial. SVGs are refused if they hold a script or an outside link.
+- `static/projects/cards/<slug>.webp`: the picture on each project card: the banner or social preview from the project's own repository where it has one, otherwise the repository's card from GitHub (`https://opengraph.githubassets.com/1/<owner>/<repo>`, resized to 800px wide). A project without one gets a title card.
 - `static/`: copied as is (images, fonts, favicons and web manifest, share image, CNAME). `static/cv.pdf`, when present, becomes `/cv/`: the header, a download button and the PDF, full width.
 
 To block a new term without writing it into the repo:
@@ -47,4 +49,4 @@ One-time setup in the repository settings: **Pages → Source: GitHub Actions**,
 
 ## Runtime
 
-Pages load Google Analytics (tag G-RKFB16BPXJ, in `scripts/analytics.mjs`) and nothing else from third parties; post pages may also show images from Medium's image hosts, and the talk page loads YouTube's player only after the reader presses play. Fonts are self-hosted (DM Sans and JetBrains Mono, OFL, see `static/fonts/LICENSE.txt`). A Content Security Policy with a hashed inline script allows only these, and every page is complete with JavaScript disabled.
+Pages load Google Analytics (tag G-RKFB16BPXJ, in `scripts/analytics.mjs`) and nothing else from third parties; post pages and the home page writing cards may also show images from Medium's image hosts, and the talk page loads YouTube's player only after the reader presses play. Fonts are self-hosted (Inter, Spectral and JetBrains Mono, OFL, see `static/fonts/LICENSE.txt`). A Content Security Policy with a hashed inline script allows only these, and every page is complete with JavaScript disabled.
