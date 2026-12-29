@@ -83,6 +83,7 @@ button{font:inherit;color:inherit}
 
 /* Type */
 .display{font:500 clamp(36px,5.4vw,60px)/1.06 var(--font-serif);letter-spacing:-.012em;max-width:22ch}
+.display--long{font-size:clamp(26px,2.7vw,35px);line-height:1.2;max-width:34ch;text-wrap:pretty}
 .h2{font:500 clamp(28px,3.2vw,38px)/1.1 var(--font-serif);letter-spacing:-.005em;margin:0 0 10px}
 .h3{font:500 22px/1.2 var(--font-serif);margin:48px 0 6px}
 .lede{margin:12px 0 26px;color:var(--text-secondary);line-height:1.6;max-width:66ch}
