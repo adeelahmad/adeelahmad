@@ -112,7 +112,7 @@ if(IT){
     &&Array.isArray(IT.eras)&&IT.eras.every(e=>['y','h','t'].every(k=>typeof e[k]==='string')&&Number.isInteger(e.n)&&e.r.every(repo));
   if(!ok)throw Error('Invalid data/interest-topics.json.');
 }
-const files=renderSite({timeline:D,journey:J,medium:{posts:writing},writingLinks:WL,articles,cv:CV,cvPdf,publications:P,walkthroughs:[W],github:G,interests:I,interestTopics:IT,garden:GD});
+const files=renderSite({timeline:D,journey:J,medium:{posts:writing},writingLinks:WL,articles,cv:CV,cvPdf,publications:P,walkthroughs:[W],github:G,interests:I,interestTopics:IT,interestNotes:fs.existsSync(path.join(ROOT,'data/interest-notes.json'))?JSON.parse(read('data/interest-notes.json')):{},garden:GD});
 // Everything that is published, not just the data, goes through the private-term check.
 const blocked=new Set(read('data/private-terms.sha256').split('\n').map(s=>s.trim()).filter(Boolean));
 for(const [rel,html] of Object.entries(files)){

@@ -417,9 +417,11 @@ ${siteFooter(D, root)}`;
 /* ---------- interests (from GitHub stars) ---------- */
 const num = n => n.toLocaleString('en-AU');
 const andList = xs => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
-export function renderInterests({ timeline: D, interests: I, interestTopics: T }) {
+export function renderInterests({ timeline: D, interests: I, interestTopics: T, interestNotes: NOTES = {} }) {
   const root = '../';
   if (!T) return '';
+  // A chapter can carry my own words (data/interest-notes.json), for years the stars can't explain.
+  T = Object.assign({}, T, { eras: T.eras.map(e => NOTES[e.y] ? Object.assign({}, e, NOTES[e.y]) : e) });
   const em = Math.max(1, ...T.eras.map(e => e.n));
   const eras = T.eras.map(e => `<li class="ix-era">
       <div class="ix-era__y">${esc(e.y)}</div>
