@@ -358,3 +358,35 @@
     });
   }
 })();
+
+/* Copy Markdown: the header link to this page's index.md copies the file instead of opening it.
+   Without JavaScript, or if copying is refused, it stays a plain link to the Markdown file. */
+(function () {
+  var a = document.querySelector('[data-copy-md]');
+  if (!a || !navigator.clipboard || !window.fetch) return;
+  var label = a.querySelector('[data-copy-md-label]');
+  var live = document.createElement('span');
+  live.className = 'sr-only'; live.setAttribute('aria-live', 'polite'); a.after(live);
+  label.textContent = 'Copy Markdown';
+  a.setAttribute('role', 'button');
+  a.title = 'Copy this page as Markdown, for AI tools';
+  a.setAttribute('aria-label', 'Copy this page as Markdown');
+  var t;
+  function done(text) {
+    label.textContent = text; a.classList.toggle('is-copied', text === 'Copied'); live.textContent = text === 'Copied' ? 'Markdown copied' : '';
+    clearTimeout(t); t = setTimeout(function () { label.textContent = 'Copy Markdown'; a.classList.remove('is-copied'); }, 2000);
+  }
+  function copy(e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // let people open the file in a new tab
+    e.preventDefault();
+    // Start the clipboard write inside the click, so Safari allows it while the file loads.
+    var text = fetch(a.href).then(function (r) { if (!r.ok) throw Error(r.status); return r.text(); });
+    var write = window.ClipboardItem && navigator.clipboard.write
+      ? navigator.clipboard.write([new ClipboardItem({ 'text/plain': text.then(function (s) { return new Blob([s], { type: 'text/plain' }); }) })])
+      : text.then(function (s) { return navigator.clipboard.writeText(s); });
+    write.then(function () { done('Copied'); if (window.trackEvent) window.trackEvent('copy_markdown', { link_url: a.pathname }); },
+      function () { location.href = a.href; });
+  }
+  a.addEventListener('click', copy);
+  a.addEventListener('keydown', function (e) { if (e.key === ' ') copy(e); });
+})();

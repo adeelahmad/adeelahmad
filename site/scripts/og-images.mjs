@@ -81,7 +81,7 @@ for (const rel of walk(DIST)) {
   const desc = meta(html, /<meta name="description" content="([^"]*)"/);
   const post = name.startsWith('post-');
   const c = CARDS[name] || { kicker: post ? 'Writing · ' + (meta(html, /<time[^>]*datetime="[^"]*"[^>]*>([^<]*)<\/time>/) || 'Medium') : 'Adeel Ahmad' };
-  const t = { home: 'I started with security in grade 8. Today I build AI, mostly around identity and access.', skills: 'Skills, and the dated work behind each one' }[name] || title;
+  const t = { home: 'I got curious about security in grade 8. These days I mostly build AI and platforms, a lot of it around identity and access.', skills: 'Skills, and the dated work behind each one' }[name] || title;
   const d = { home: '', skills: 'Each skill links to the dated entries where I used it.' }[name];
   jobs.push({ name, html: page(c, t, d === undefined ? desc : d) });
 }
