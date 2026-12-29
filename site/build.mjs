@@ -109,7 +109,10 @@ if(IT){
 }
 // The graph explorer joins the timeline, writing, publications, garden and stars; it changes when any of them does.
 const GR=buildGraph({journey:J,timeline:D,medium:{posts:writing},writingLinks:WL,publications:P,interests:I,garden:GD,gardenTree});
-const files=renderSite({graph:GR,timeline:D,journey:J,medium:{posts:writing},writingLinks:WL,articles,cv:CV,cvPdf,publications:P,walkthroughs:[W],github:G,interests:I,interestTopics:IT,garden:GD});
+// The viewer ported from my knowledge-graph app (graph-viewer/, built with npm in CI). Without its build, /graph/ uses graph.js.
+const VIEWER=path.join(ROOT,'graph-viewer/dist');
+const graphViewer=['graph-viewer.js','graph-viewer.css'].every(f=>fs.existsSync(path.join(VIEWER,f)));
+const files=renderSite({graph:GR,graphViewer,timeline:D,journey:J,medium:{posts:writing},writingLinks:WL,articles,cv:CV,cvPdf,publications:P,walkthroughs:[W],github:G,interests:I,interestTopics:IT,garden:GD});
 // Everything that is published, not just the data, goes through the private-term check.
 const blocked=new Set(read('data/private-terms.sha256').split('\n').map(s=>s.trim()).filter(Boolean));
 for(const [rel,html] of Object.entries(files)){
@@ -121,6 +124,7 @@ fs.rmSync(dist,{recursive:true,force:true});
 for(const [rel,html] of Object.entries(files)){const f=path.join(dist,rel);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html);}
 fs.cpSync(path.join(ROOT,'static'),dist,{recursive:true});
 if(G)fs.writeFileSync(path.join(dist,'github-stats.svg'),renderSvg(G));
+if(graphViewer&&files['graph/index.html'])for(const f of ['graph-viewer.js','graph-viewer.css'])fs.copyFileSync(path.join(VIEWER,f),path.join(dist,'graph',f));
 for(const f of ['styles.css','site.js','walkthrough.css','walkthrough.js','interests.js','graph.css','graph.js'])fs.copyFileSync(path.join(ROOT,'src',f),path.join(dist,f));
 const md=['# Adeel Ahmad','','Last updated December 2026','',D.intro,'','## How it fits together',''];
 for(const c of J.chapters)md.push('### '+c.when+' — '+c.title,'',c.story,'');

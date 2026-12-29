@@ -52,6 +52,10 @@ jobs:
       - name: Refresh garden link descriptions
         if: github.event_name != 'pull_request'
         run: node scripts/fetch-cards.mjs --limit 300 || echo "::warning::Some link descriptions could not be fetched"
+      - name: Build the graph viewer
+        # Ported from my knowledge-graph app; without it /graph/ falls back to the plain explorer.
+        working-directory: site/graph-viewer
+        run: (npm ci --include=dev --no-audit --no-fund && npm run lint && npm run build) || echo "::warning::Graph viewer build failed; /graph/ uses the plain explorer"
       - name: Build and check public content
         run: node build.mjs
       - name: Save new Medium posts

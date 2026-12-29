@@ -563,7 +563,7 @@ export function renderCV({ cvPdf }) {
 /* ---------- everything ---------- */
 /* ---------- graph: how skills, work, writing, readings and stars connect (data from scripts/graph.mjs) ---------- */
 const GRAPH_TYPES = [['theme', 'Themes'], ['skill', 'Skills'], ['entry', 'Timeline'], ['project', 'Projects'], ['post', 'Writing'], ['talk', 'Talks and reports'], ['reading', 'Reading topics']];
-export function renderGraph({ timeline: D, graph: g }) {
+export function renderGraph({ timeline: D, graph: g, graphViewer = false }) {
   const root = '../';
   const adj = g.nodes.map(() => []);
   g.edges.forEach(([a, b]) => { adj[a].push(b); adj[b].push(a); });
@@ -591,7 +591,8 @@ export function renderGraph({ timeline: D, graph: g }) {
   <h1 class="h2 page-title">Graph</h1>
   <p class="lede page-lede">How the parts of this site connect. Pick a theme, a skill or a project and the graph moves to it, showing what sits next to it: where I used it on the timeline, what I built and wrote, what I read about it and how much I starred on GitHub. Switch the view to see it as a tree or a whole map, or press Walk through to follow the journey one chapter at a time. The same connections are listed as plain text below the graph.</p>
 
-  <section class="gx js-only" aria-label="Graph explorer" data-graph>
+${graphViewer ? `  <section class="kg-host js-only" aria-label="Graph explorer"><div id="kg-root"></div></section>
+` : `  <section class="gx js-only" aria-label="Graph explorer" data-graph>
     <div class="gx__bar">
       <label class="field gx__find"><span class="sr-only">Find in the graph</span><input class="input" type="search" placeholder="Find a skill, project, post or topic" autocomplete="off" data-graph-find></label>
       <ul class="gx__hits" data-graph-hits hidden></ul>
@@ -621,7 +622,7 @@ export function renderGraph({ timeline: D, graph: g }) {
       <p><button type="button" class="gx__btn" data-graph-more hidden>Show more</button></p>
     </div>
   </section>
-  <script type="application/json" id="graph-data">${data}</script>
+`}  <script type="application/json" id="graph-data">${data}</script>
 
   <section class="section" id="list" aria-labelledby="list-title">
     <h2 class="h2" id="list-title">By theme, as a list</h2>
@@ -633,7 +634,7 @@ export function renderGraph({ timeline: D, graph: g }) {
   <div class="hair"></div>
 </main>
 ${siteFooter(D, root)}`;
-  return layout({ title: 'Graph · ' + SITE.name, description: 'How ' + SITE.name + '\u2019s skills, work, writing, readings and GitHub stars connect.', body, root, label: '<span>Graph</span>', canonical: SITE.url + 'graph/', wide: true, extra: `<link rel="stylesheet" href="${root}graph.css">\n<script src="${root}graph.js" defer></script>\n` });
+  return layout({ title: 'Graph · ' + SITE.name, description: 'How ' + SITE.name + '\u2019s skills, work, writing, readings and GitHub stars connect.', body, root, label: '<span>Graph</span>', canonical: SITE.url + 'graph/', wide: true, extra: graphViewer ? `<link rel="stylesheet" href="${root}graph.css">\n<link rel="stylesheet" href="graph-viewer.css">\n<script type="module" src="graph-viewer.js"></script>\n` : `<link rel="stylesheet" href="${root}graph.css">\n<script src="${root}graph.js" defer></script>\n` });
 }
 
 export function renderSite(data) {
