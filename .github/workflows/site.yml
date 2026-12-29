@@ -62,7 +62,12 @@ jobs:
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git commit -m 'Update saved Medium posts and GitHub numbers'
-            git push
+            # Another merge may land while this build runs; rebase onto it, and never let saving data block the deploy.
+            for i in 1 2 3; do
+              git pull --rebase --quiet origin master && git push && break
+              sleep 5
+            done || true
+            git push --dry-run >/dev/null 2>&1 || echo "::warning::Could not save refreshed data; the next build will try again"
           fi
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
