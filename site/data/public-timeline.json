@@ -3035,7 +3035,8 @@
      "label": "Public post",
      "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7505913245740744704"
     }
-   ]
+   ],
+   "usage": "daily"
   },
   {
    "name": "agentic-agile / aloop",
@@ -3068,7 +3069,8 @@
      "label": "Public post",
      "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7471139939909271552"
     }
-   ]
+   ],
+   "usage": "daily"
   },
   {
    "name": "MLX training tooling",
@@ -3095,7 +3097,8 @@
      "label": "Training repository",
      "url": "https://github.com/adeelahmad/mlx-grpo-trainer"
     }
-   ]
+   ],
+   "usage": "need"
   },
   {
    "name": "Model inspection",
@@ -3117,7 +3120,8 @@
      "label": "Code on GitHub",
      "url": "https://github.com/adeelahmad/mlx-lm-lens"
     }
-   ]
+   ],
+   "usage": "need"
   },
   {
    "name": "JuiceFS fork",
@@ -3195,7 +3199,8 @@
     "Token budgeting",
     "Agent tools"
    ],
-   "links": []
+   "links": [],
+   "usage": "daily"
   },
   {
    "name": "Snapback",
@@ -3218,7 +3223,8 @@
      "label": "Code on GitHub",
      "url": "https://github.com/adeelahmad/snapback"
     }
-   ]
+   ],
+   "usage": "need"
   },
   {
    "name": "Lens",
@@ -3242,7 +3248,8 @@
      "label": "Code on GitHub",
      "url": "https://github.com/adeelahmad/lense"
     }
-   ]
+   ],
+   "usage": "daily"
   },
   {
    "name": "anytopdf",
@@ -3266,7 +3273,13 @@
      "label": "Code on GitHub",
      "url": "https://github.com/adeelahmad/anytopdf-rs"
     }
-   ]
+   ],
+   "usage": {
+    "via": [
+     "Fusion",
+     "Lens"
+    ]
+   }
   },
   {
    "name": "MacPilot",
@@ -3288,7 +3301,8 @@
      "label": "Code on GitHub",
      "url": "https://github.com/adeelahmad/MacPilot"
     }
-   ]
+   ],
+   "usage": "daily"
   },
   {
    "name": "ReqWall",
@@ -3304,7 +3318,8 @@
     "Router integration",
     "Security architecture"
    ],
-   "links": []
+   "links": [],
+   "usage": "daily"
   },
   {
    "name": "Developer workspaces",
@@ -3333,7 +3348,8 @@
     "Virtualization",
     "Isolation design"
    ],
-   "links": []
+   "links": [],
+   "usage": "daily"
   },
   {
    "name": "Versioned agent state",
@@ -3365,7 +3381,8 @@
     "Recovery automation",
     "Agent tools"
    ],
-   "links": []
+   "links": [],
+   "usage": "need"
   },
   {
    "name": "Media ingestion",
@@ -3380,7 +3397,8 @@
     "Audio processing",
     "Computer vision"
    ],
-   "links": []
+   "links": [],
+   "usage": "daily"
   },
   {
    "name": "Python in documents",
@@ -3401,7 +3419,7 @@
   {
    "name": "Fusion",
    "description": "Taking in my own recordings, pictures, documents and email, and turning my corrections into datasets for models I own.",
-   "status": "Public alpha. I use it every day: 36,000 recordings, 1,387 hours transcribed.",
+   "status": "Public alpha",
    "eventIds": [
     "milestone-138"
    ],
@@ -3418,7 +3436,11 @@
      "label": "Code on GitHub",
      "url": "https://github.com/adeelahmad/fusion.app"
     }
-   ]
+   ],
+   "usage": {
+    "daily": true,
+    "note": "36,000 recordings and 1,387 hours transcribed so far"
+   }
   },
   {
    "name": "Tether",
@@ -3439,7 +3461,8 @@
      "label": "Code on GitHub",
      "url": "https://github.com/adeelahmad/Tether"
     }
-   ]
+   ],
+   "usage": "daily"
   },
   {
    "name": "Mock",
@@ -3460,7 +3483,8 @@
      "label": "Code on GitHub",
      "url": "https://github.com/adeelahmad/Mock"
     }
-   ]
+   ],
+   "usage": "need"
   },
   {
    "name": "gadgetcast",
@@ -3481,7 +3505,8 @@
      "label": "Code on GitHub",
      "url": "https://github.com/adeelahmad/gadgetcast"
     }
-   ]
+   ],
+   "usage": "need"
   },
   {
    "name": "Desktop app template",
@@ -3529,7 +3554,8 @@
      "label": "Code on GitHub",
      "url": "https://github.com/adeelahmad/zoraxy-mesh"
     }
-   ]
+   ],
+   "usage": "daily"
   }
  ],
  "domains": {
