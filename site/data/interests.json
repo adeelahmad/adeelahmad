@@ -1,0 +1,691 @@
+{
+ "asOf": "2026-12-29",
+ "themes": [
+  "Agents and coding assistants",
+  "Language models",
+  "Machine learning and data",
+  "Speech, audio and video",
+  "Search, notes and documents",
+  "Security and privacy",
+  "Networks and proxies",
+  "Cloud and infrastructure",
+  "Servers, storage and virtual machines",
+  "Apple and devices",
+  "Developer tools",
+  "Web and apps",
+  "Databases"
+ ],
+ "total": 6033,
+ "years": [
+  {
+   "year": 2010,
+   "total": 17,
+   "themes": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    3,
+    1
+   ],
+   "languages": [
+    {
+     "name": "PHP",
+     "n": 5
+    },
+    {
+     "name": "Objective-C",
+     "n": 3
+    },
+    {
+     "name": "JavaScript",
+     "n": 2
+    }
+   ],
+   "examples": [
+    {
+     "name": "nodejs/node-v0.x-archive",
+     "url": "https://github.com/nodejs/node-v0.x-archive",
+     "theme": "Web and apps"
+    },
+    {
+     "name": "bigbluebutton/bigbluebutton",
+     "url": "https://github.com/bigbluebutton/bigbluebutton",
+     "theme": "Speech, audio and video"
+    },
+    {
+     "name": "diaspora/diaspora",
+     "url": "https://github.com/diaspora/diaspora",
+     "theme": "Networks and proxies"
+    },
+    {
+     "name": "meta/facebook-ios-sdk",
+     "url": "https://github.com/meta/facebook-ios-sdk",
+     "theme": "Apple and devices"
+    }
+   ]
+  },
+  {
+   "year": 2011,
+   "total": 11,
+   "themes": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    3,
+    0
+   ],
+   "languages": [
+    {
+     "name": "PHP",
+     "n": 3
+    },
+    {
+     "name": "JavaScript",
+     "n": 2
+    },
+    {
+     "name": "Objective-C",
+     "n": 2
+    }
+   ],
+   "examples": [
+    {
+     "name": "twbs/bootstrap",
+     "url": "https://github.com/twbs/bootstrap",
+     "theme": "Web and apps"
+    },
+    {
+     "name": "ether/etherpad",
+     "url": "https://github.com/ether/etherpad",
+     "theme": "Developer tools"
+    },
+    {
+     "name": "jverkoey/nimbus",
+     "url": "https://github.com/jverkoey/nimbus",
+     "theme": "Search, notes and documents"
+    },
+    {
+     "name": "torvalds/linux",
+     "url": "https://github.com/torvalds/linux",
+     "theme": "Servers, storage and virtual machines"
+    }
+   ]
+  },
+  {
+   "year": 2012,
+   "total": 11,
+   "themes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    0
+   ],
+   "languages": [
+    {
+     "name": "Objective-C",
+     "n": 4
+    },
+    {
+     "name": "PHP",
+     "n": 3
+    },
+    {
+     "name": "JavaScript",
+     "n": 2
+    }
+   ],
+   "examples": []
+  },
+  {
+   "year": 2017,
+   "total": 10,
+   "themes": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    2,
+    5,
+    2
+   ],
+   "languages": [
+    {
+     "name": "Ruby",
+     "n": 6
+    },
+    {
+     "name": "C",
+     "n": 1
+    },
+    {
+     "name": "CoffeeScript",
+     "n": 1
+    }
+   ],
+   "examples": [
+    {
+     "name": "huacnlee/social-share-button",
+     "url": "https://github.com/huacnlee/social-share-button",
+     "theme": "Web and apps"
+    },
+    {
+     "name": "sachinchoolur/lightgallery.js",
+     "url": "https://github.com/sachinchoolur/lightgallery.js",
+     "theme": "Speech, audio and video"
+    },
+    {
+     "name": "vmg/redcarpet",
+     "url": "https://github.com/vmg/redcarpet",
+     "theme": "Search, notes and documents"
+    }
+   ]
+  },
+  {
+   "year": 2018,
+   "total": 13,
+   "themes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    4,
+    0
+   ],
+   "languages": [
+    {
+     "name": "Ruby",
+     "n": 12
+    },
+    {
+     "name": "JavaScript",
+     "n": 1
+    }
+   ],
+   "examples": [
+    {
+     "name": "airbrake/airbrake",
+     "url": "https://github.com/airbrake/airbrake",
+     "theme": "Web and apps"
+    },
+    {
+     "name": "rails/thor",
+     "url": "https://github.com/rails/thor",
+     "theme": "Developer tools"
+    }
+   ]
+  },
+  {
+   "year": 2019,
+   "total": 7,
+   "themes": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "languages": [
+    {
+     "name": "Java",
+     "n": 2
+    },
+    {
+     "name": "HCL",
+     "n": 1
+    },
+    {
+     "name": "HTML",
+     "n": 1
+    }
+   ],
+   "examples": [
+    {
+     "name": "zimmertr/TJs-Kubernetes-Service",
+     "url": "https://github.com/zimmertr/TJs-Kubernetes-Service",
+     "theme": "Cloud and infrastructure"
+    },
+    {
+     "name": "geek-cookbook/geek-cookbook",
+     "url": "https://github.com/geek-cookbook/geek-cookbook",
+     "theme": "Speech, audio and video"
+    },
+    {
+     "name": "vanshg/MacAssistant",
+     "url": "https://github.com/vanshg/MacAssistant",
+     "theme": "Apple and devices"
+    }
+   ]
+  },
+  {
+   "year": 2020,
+   "total": 155,
+   "themes": [
+    1,
+    0,
+    3,
+    11,
+    6,
+    3,
+    13,
+    47,
+    34,
+    10,
+    11,
+    34,
+    3
+   ],
+   "languages": [
+    {
+     "name": "Shell",
+     "n": 23
+    },
+    {
+     "name": "JavaScript",
+     "n": 22
+    },
+    {
+     "name": "Go",
+     "n": 19
+    }
+   ],
+   "examples": [
+    {
+     "name": "n8n-io/n8n",
+     "url": "https://github.com/n8n-io/n8n",
+     "theme": "Cloud and infrastructure"
+    },
+    {
+     "name": "cachethq/cachet",
+     "url": "https://github.com/cachethq/cachet",
+     "theme": "Servers, storage and virtual machines"
+    },
+    {
+     "name": "material-components/material-components-web",
+     "url": "https://github.com/material-components/material-components-web",
+     "theme": "Web and apps"
+    },
+    {
+     "name": "OptimalBits/redbird",
+     "url": "https://github.com/OptimalBits/redbird",
+     "theme": "Networks and proxies"
+    }
+   ]
+  },
+  {
+   "year": 2021,
+   "total": 179,
+   "themes": [
+    3,
+    2,
+    7,
+    13,
+    10,
+    11,
+    14,
+    33,
+    23,
+    14,
+    28,
+    41,
+    14
+   ],
+   "languages": [
+    {
+     "name": "TypeScript",
+     "n": 31
+    },
+    {
+     "name": "JavaScript",
+     "n": 28
+    },
+    {
+     "name": "Shell",
+     "n": 24
+    }
+   ],
+   "examples": [
+    {
+     "name": "glideapps/quicktype",
+     "url": "https://github.com/glideapps/quicktype",
+     "theme": "Web and apps"
+    },
+    {
+     "name": "gitpod-io/gitpod",
+     "url": "https://github.com/gitpod-io/gitpod",
+     "theme": "Cloud and infrastructure"
+    },
+    {
+     "name": "evanw/esbuild",
+     "url": "https://github.com/evanw/esbuild",
+     "theme": "Developer tools"
+    },
+    {
+     "name": "nativefier/nativefier",
+     "url": "https://github.com/nativefier/nativefier",
+     "theme": "Servers, storage and virtual machines"
+    }
+   ]
+  },
+  {
+   "year": 2022,
+   "total": 163,
+   "themes": [
+    14,
+    8,
+    9,
+    10,
+    19,
+    11,
+    7,
+    25,
+    13,
+    10,
+    27,
+    42,
+    12
+   ],
+   "languages": [
+    {
+     "name": "TypeScript",
+     "n": 50
+    },
+    {
+     "name": "JavaScript",
+     "n": 23
+    },
+    {
+     "name": "Python",
+     "n": 17
+    }
+   ],
+   "examples": [
+    {
+     "name": "tauri-apps/tauri",
+     "url": "https://github.com/tauri-apps/tauri",
+     "theme": "Web and apps"
+    },
+    {
+     "name": "tiimgreen/github-cheat-sheet",
+     "url": "https://github.com/tiimgreen/github-cheat-sheet",
+     "theme": "Developer tools"
+    },
+    {
+     "name": "gethomepage/homepage",
+     "url": "https://github.com/gethomepage/homepage",
+     "theme": "Cloud and infrastructure"
+    },
+    {
+     "name": "toeverything/AFFiNE",
+     "url": "https://github.com/toeverything/AFFiNE",
+     "theme": "Search, notes and documents"
+    }
+   ]
+  },
+  {
+   "year": 2023,
+   "total": 862,
+   "themes": [
+    93,
+    248,
+    150,
+    75,
+    119,
+    48,
+    25,
+    99,
+    44,
+    39,
+    85,
+    115,
+    39
+   ],
+   "languages": [
+    {
+     "name": "Python",
+     "n": 385
+    },
+    {
+     "name": "TypeScript",
+     "n": 99
+    },
+    {
+     "name": "JavaScript",
+     "n": 73
+    }
+   ],
+   "examples": [
+    {
+     "name": "ollama/ollama",
+     "url": "https://github.com/ollama/ollama",
+     "theme": "Language models"
+    },
+    {
+     "name": "AUTOMATIC1111/stable-diffusion-webui",
+     "url": "https://github.com/AUTOMATIC1111/stable-diffusion-webui",
+     "theme": "Machine learning and data"
+    },
+    {
+     "name": "BurntSushi/ripgrep",
+     "url": "https://github.com/BurntSushi/ripgrep",
+     "theme": "Search, notes and documents"
+    },
+    {
+     "name": "public-apis/public-apis",
+     "url": "https://github.com/public-apis/public-apis",
+     "theme": "Web and apps"
+    }
+   ]
+  },
+  {
+   "year": 2024,
+   "total": 2010,
+   "themes": [
+    195,
+    682,
+    344,
+    191,
+    182,
+    61,
+    39,
+    208,
+    64,
+    118,
+    149,
+    229,
+    67
+   ],
+   "languages": [
+    {
+     "name": "Python",
+     "n": 1279
+    },
+    {
+     "name": "TypeScript",
+     "n": 131
+    },
+    {
+     "name": "Jupyter Notebook",
+     "n": 121
+    }
+   ],
+   "examples": [
+    {
+     "name": "open-webui/open-webui",
+     "url": "https://github.com/open-webui/open-webui",
+     "theme": "Language models"
+    },
+    {
+     "name": "tensorflow/models",
+     "url": "https://github.com/tensorflow/models",
+     "theme": "Machine learning and data"
+    },
+    {
+     "name": "abi/screenshot-to-code",
+     "url": "https://github.com/abi/screenshot-to-code",
+     "theme": "Web and apps"
+    },
+    {
+     "name": "nektos/act",
+     "url": "https://github.com/nektos/act",
+     "theme": "Cloud and infrastructure"
+    }
+   ]
+  },
+  {
+   "year": 2025,
+   "total": 994,
+   "themes": [
+    204,
+    307,
+    117,
+    123,
+    63,
+    49,
+    58,
+    80,
+    51,
+    60,
+    93,
+    118,
+    42
+   ],
+   "languages": [
+    {
+     "name": "Python",
+     "n": 564
+    },
+    {
+     "name": "Go",
+     "n": 89
+    },
+    {
+     "name": "TypeScript",
+     "n": 59
+    }
+   ],
+   "examples": [
+    {
+     "name": "jingyaogong/minimind",
+     "url": "https://github.com/jingyaogong/minimind",
+     "theme": "Language models"
+    },
+    {
+     "name": "github/spec-kit",
+     "url": "https://github.com/github/spec-kit",
+     "theme": "Agents and coding assistants"
+    },
+    {
+     "name": "facebookresearch/audiocraft",
+     "url": "https://github.com/facebookresearch/audiocraft",
+     "theme": "Speech, audio and video"
+    },
+    {
+     "name": "deepseek-ai/awesome-deepseek-integration",
+     "url": "https://github.com/deepseek-ai/awesome-deepseek-integration",
+     "theme": "Web and apps"
+    }
+   ]
+  },
+  {
+   "year": 2026,
+   "total": 1601,
+   "themes": [
+    385,
+    297,
+    63,
+    128,
+    139,
+    168,
+    204,
+    180,
+    266,
+    207,
+    257,
+    199,
+    55
+   ],
+   "languages": [
+    {
+     "name": "Python",
+     "n": 414
+    },
+    {
+     "name": "Rust",
+     "n": 307
+    },
+    {
+     "name": "TypeScript",
+     "n": 188
+    }
+   ],
+   "examples": [
+    {
+     "name": "morluto/rea",
+     "url": "https://github.com/morluto/rea",
+     "theme": "Agents and coding assistants"
+    },
+    {
+     "name": "666ghj/MiroFish",
+     "url": "https://github.com/666ghj/MiroFish",
+     "theme": "Language models"
+    },
+    {
+     "name": "restic/restic",
+     "url": "https://github.com/restic/restic",
+     "theme": "Servers, storage and virtual machines"
+    },
+    {
+     "name": "charmbracelet/bubbletea",
+     "url": "https://github.com/charmbracelet/bubbletea",
+     "theme": "Developer tools"
+    }
+   ]
+  }
+ ]
+}
