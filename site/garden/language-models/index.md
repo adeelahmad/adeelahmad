@@ -1,0 +1,255 @@
+# Language models
+
+<!-- A few lines about this topic, in your own words. -->
+
+## Links
+
+- [GraphRAG: Unlocking LLM discovery on narrative private data - Microsoft Research](https://www.microsoft.com/en-us/research/blog/graphrag-unlocking-llm-discovery-on-narrative-private-data/) 2026-11
+- [Why Karpathy’s LLM Wiki shouldn’t be applied to your personal notes](https://medium.com/p/why-karpathys-llm-wiki-shouldn-t-be-applied-to-your-personal-notes-55cfd53c1675) 2026-07
+- [We Found Anthropic’s Secret Cloud Platform and It’s Bigger Than Just AI Models](https://medium.com/p/we-found-anthropics-secret-cloud-platform-and-it-s-bigger-than-just-ai-models-9354505839bf) 2026-06
+- [Day 2 LLM’s Fine Tuning](https://medium.com/p/day-2-llms-fine-tuning-82b6b7ec2c54) 2026-04
+- [Open-sourcing circuit-tracing tools \ Anthropic](https://www.anthropic.com/research/open-source-circuit-tracing) 2026-04
+- [www.ovidiudan.com](https://www.ovidiudan.com/2025/12/21/llm-knowledge-injection.html) 2025-12
+- [Capturing Context in Emotion AI: Innovations in Multimodal Video Sentiment Analysis](https://medium.com/p/capturing-context-in-emotion-ai-innovations-in-multimodal-video-sentiment-analysis-65e128ad8a1a) 2025-06
+- [Multimodal for Emotion Recognition](https://medium.com/p/multimodal-for-emotion-recognition-21df267fddc4) 2025-06
+- [Exactly How Much vRAM (and Which GPU) Can Serve Your LLM?](https://medium.com/p/how-much-vram-and-which-gpu-can-serve-your-llm-08d0f973dfd2) 2025-05
+- [Neurosymbolic Reasoning and Personal Knowledge Graphs for Enhancing LLM Capabilities](https://medium.com/p/neurosymbolic-reasoning-and-personal-knowledge-graphs-for-enhancing-llm-capabilities-9957cba50533) 2025-05
+- [Catastrophic Forgetting In LLMs](https://medium.com/p/catastrophic-forgetting-in-llms-bf345760e6e2) 2025-04
+- [ReSearch: LLM training framework to Reason with Search via Reinforcement Learning](https://medium.com/p/research-llm-training-framework-to-reason-with-search-via-reinforcement-learning-bf65478c0fa3) 2025-04
+- [Adding Custom Tokens to HuggingFace Models](https://medium.com/p/adding-custom-tokens-to-huggingface-models-1981f114efc1) 2025-03
+- [Clearance of the Confusion: LLM’s base and instruct version — Let’s compare them on reasoning…](https://medium.com/p/clearance-of-the-confusion-llms-base-and-instruct-version-48d4ef402591) 2025-03
+- [GRPO — Make your LLM better at reasoning](https://medium.com/p/grpo-make-your-llm-better-in-reasoning-49963bcb20f0) 2025-03
+- [GSM8K and the Limitations of LLMs](https://medium.com/p/gsm8k-and-the-limitations-of-llms-5d178d498ca2) 2025-03
+- [OpenAI Gym and Gymnasium: Reinforcement Learning Environments for Python](https://medium.com/p/openai-gym-and-gymnasium-reinforcement-learning-environments-for-python-c889aed0e784) 2025-03
+- [Reward Hacking in Large Language Models (LLMs)](https://medium.com/p/reward-hacking-in-large-language-models-llms-c57abbc0cde7) 2025-03
+- [s1: simple Test-time Scaling approach to exceed OpenAI’s o1-preview performance](https://medium.com/p/s1-simple-test-time-scaling-approach-to-exceed-openais-o1-preview-performance-ec5a624c5d2f) 2025-03
+- [The Complete Guide to LLM Parameters: How to Control AI Text Generation](https://medium.com/p/the-complete-guide-to-llm-parameters-how-to-control-ai-text-generation-fdbb33dbbdfe) 2025-03
+- [Create a Chatbot that Generates CLI Commands from Text Using Online Documentation](https://medium.com/p/create-a-chatbot-that-generates-cli-commands-from-text-using-online-documentation-fa86b7af2f4d) 2024-10
+- [Easiest Way to fine tune LLMs](https://medium.com/p/easiest-way-to-fine-tune-llms-1607dd53beb1) 2024-10
+- [Meta Spirit LM: A Complete Guide to Multimodal AI for Text and Speech Generation](https://medium.com/p/meta-spirit-lm-a-complete-guide-to-multimodal-ai-for-text-and-speech-generation-ed0af74bc950) 2024-10
+- [OpenAI Swarm vs Microsoft Autogen](https://medium.com/p/openai-swarm-vs-microsoft-autogen-255d7a0a8fd4) 2024-10
+- [Dual Approaches to Building Knowledge Graphs: Traditional Techniques or LLMs](https://medium.com/p/dual-approaches-to-building-knowledge-graphs-traditional-techniques-or-llms-400fee0f5ac9) 2024-09
+- [Grounding LLMs](https://medium.com/p/grounding-llms-6f1fed1fbbfe) 2024-09
+- [Hidden Chain-of-Thought decoding: faster and efficient CoT decoding to improve reasoning of LLMs](https://medium.com/p/hidden-chain-of-thought-decoding-faster-and-efficient-cot-decoding-to-improve-reasoning-of-llms-d95584bc9346) 2024-09
+- [OpenAI Whisper : Robust Speech Recognition](https://medium.com/p/openai-whisper-robust-speech-recognition-c103daf9add) 2024-09
+- [Reasoning tokens and techniques used in System 2 LLMs such as OpenAI o1](https://medium.com/p/reasoning-tokens-and-techniques-used-in-system-2-llm-models-such-as-openai-o1-bacbf8fd9bec) 2024-09
+- [Setting Top-K, Top-P and Temperature in LLMs](https://medium.com/p/setting-top-k-top-p-and-temperature-in-llms-3da3a8f74832) 2024-09
+- [Time-LLM: Reprogram an LLM for Time Series Forecasting](https://medium.com/p/time-llm-reprogram-an-llm-for-time-series-forecasting-e2558087b8ac) 2024-09
+- [Cleaning LLM-Generated Knowledge Graphs to Improve Data Quality](https://medium.com/p/cleaning-llm-generated-knowledge-graphs-to-improve-data-quality-2b5caa1ae4dc) 2024-08
+- [Build a Chatbot with Amazon Bedrock: Automate API Calls Using Powertools for AWS Lambda and CDK](https://medium.com/p/build-a-chatbot-with-amazon-bedrock-automate-api-calls-using-powertools-and-cdk-d1291355e8f2) 2024-07
+- [Fine tuning the LLaVA Vision LLM on AWS](https://medium.com/p/fine-tuning-the-llava-vision-llm-on-aws-2ba46b7dcec9) 2024-07
+- [TextGrad: Controlling LLM Behavior Via Text](https://medium.com/p/textgrad-controlling-llm-behavior-via-text-2a82e2073d10) 2024-07
+- [Uncensor any LLM with abliteration](https://medium.com/p/uncensor-any-llm-with-abliteration-d30148b7d43e) 2024-07
+- [Use LLMs to Turn CSVs into Knowledge Graphs: A Case in Healthcare](https://medium.com/p/use-llms-to-turn-csvs-into-knowledge-graphs-a-case-in-healthcare-158d3ee0afde) 2024-07
+- [Easy Way to Build Gen AI/LLM App — AWS Bedrock](https://medium.com/p/amazon-generative-ai-bedrock-review-1a403d167a8d) 2024-06
+- [Leveraging Bedrock Anthropic Haiku with Python: A Comprehensive Guide](https://medium.com/p/leveraging-bedrock-anthropic-haiku-with-python-a-comprehensive-guide-9f5e912982be) 2024-06
+- [LLM ABCs: “Building LLM-Powered Applications” — A Gateway to AI’s Future](https://medium.com/p/llm-abcs-building-llm-powered-applications-a-gateway-to-ais-future-4855e3264784) 2024-06
+- [Maybe Four Smaller Open “LLM”s are Better Than One?](https://medium.com/p/maybe-four-smaller-open-llm-s-are-better-than-one-93f78fb69eb9) 2024-06
+- [Related tools - LLM](https://llm.datasette.io/en/stable/related-tools.html) 2024-06
+- [Symbex: search Python code for functions and classes, then pipe them into a LLM](https://simonwillison.net/2023/Jun/18/symbex/) 2024-06
+- [🤗Power of AI: Guide to HuggingFace’s Transformative Tools](https://medium.com/p/power-of-ai-guide-to-huggingfaces-transformative-tools-f543da5d75d8) 2024-05
+- [Building a Million-Parameter LLM from Scratch Using Python](https://medium.com/p/building-a-million-parameter-llm-from-scratch-using-python-f612398f06c2) 2024-05
+- [Building an AI powered and Serverless meal planner with OpenAI, AWS Step functions, AWS Lambda and…](https://medium.com/p/building-an-ai-powered-and-serverless-meal-planner-with-openai-aws-step-functions-aws-lambda-ce45c45794cc) 2024-05
+- [Chatbot cheat code: build your AI assistant running a HUGE llm without spending a penny — Part…](https://medium.com/p/chatbot-cheat-code-build-your-ai-assistant-running-a-huge-llm-without-spending-a-penny-part-fb9328080ffb) 2024-05
+- [Distributed Fine Tuning of LLMs](https://medium.com/p/distributed-fine-tuning-of-llms-8d997a038023) 2024-05
+- [How does temperature impact next token prediction in LLMs?](https://medium.com/p/how-does-temperature-impact-next-token-prediction-in-llms-779bd908f2cf) 2024-05
+- [How LLMs Know When to Stop Generating?](https://medium.com/p/how-llms-know-when-to-stop-generating-b82a9a57e2c4) 2024-05
+- [How to Talk to your Computer with Python and OpenAI’s Whisper on your personal machine](https://medium.com/p/how-to-talk-to-your-computer-with-python-and-openais-whisper-on-your-personal-machine-fd3a81c2d3b4) 2024-05
+- [LLMs: How Safe Are They?](https://medium.com/p/llms-how-safe-are-they-47624f0e7ef0) 2024-05
+- [Scaling Monosemanticity: Anthropic’s One Step Towards Interpretable & Manipulable LLMs](https://medium.com/p/scaling-monosemanticity-anthropics-one-step-towards-interpretable-manipulable-llms-4b9403c4341e) 2024-05
+- [Tests for Topic Drift in MLOps and LLMOps](https://medium.com/p/tests-for-topic-drift-in-mlops-and-llmops-6dac0eefc3d4) 2024-05
+- [Textractor for Large Language Models (LLM) — amazon-textract-textractor 1.0.0 documentation](https://aws-samples.github.io/amazon-textract-textractor/notebooks/textractor_for_large_language_models.html) 2024-05
+- [Topic Summarization and Categorization with GPT](https://medium.com/p/topic-summarization-and-categorization-with-gpt-717a40130d25) 2024-05
+- [👋 Welcome to MLC LLM — mlc-llm 0.1.0 documentation](https://llm.mlc.ai/docs/) 2024-04
+- [Automatic Speech Recognition using OpenAI Whisper without a GPU](https://medium.com/p/automatic-speech-recognition-using-openai-whisper-without-a-gpu-9d316a93860a) 2024-04
+- [Breaking Safeguards: Unveil “Many-Shot Jailbreaking” a Method to Bypass All LLM Safety Measures](https://medium.com/p/breaking-safeguards-unveil-many-shot-jailbreaking-a-method-to-bypass-all-llm-safety-measures-2d188ebc12fb) 2024-04
+- [Enhancing Knowledge Graphs with LLMs: A novel approach to keyword extraction and synonym merging](https://medium.com/p/enhancing-knowledge-graphs-with-llms-a-novel-approach-to-keyword-extraction-and-synonym-merging-3b76b3813a54) 2024-04
+- [Practical Techniques to constraint LLM output in JSON format](https://medium.com/p/practical-techniques-to-constraint-llm-output-in-json-format-e3e72396c670) 2024-04
+- [REACT — Bridging the Gap Between Language and Action in LLM](https://medium.com/p/react-bridging-the-gap-between-language-and-action-in-llm-7c2d8c943cbd) 2024-04
+- [17 MByte AI chatbot… is here!](https://medium.com/p/17-mbyte-ai-chatbot-is-here-3595589b68e9) 2024-03
+- [AI-Driven Content Creation with AutoGen Studio 2.0 and ChatGPT](https://medium.com/p/ai-driven-content-creation-with-autogen-studio-2-0-and-chatgpt-ad11a4b84110) 2024-03
+- [Build and Deploy LLM Application in AWS](https://medium.com/p/build-and-deploy-llm-application-in-aws-cca46c662749) 2024-03
+- [ChatGPT and the tools developed to detect AI-generated text](https://medium.com/p/chatgpt-and-the-tools-develop-to-detect-ai-generated-text-8d983def4f92) 2024-03
+- [Constructing a knowledge base with spaCy and spacy-llm](https://medium.com/p/constructing-a-knowledge-base-with-spacy-and-spacy-llm-f65b50ea534d) 2024-03
+- [Create your LLM API: ChatBOT as a service — part 3](https://medium.com/p/create-your-llm-api-chatbot-as-a-service-part-3-ca336d56f0d3) 2024-03
+- [DIY for a Spy: Uncovering Threats in NYPD Conversations with OpenAI Whisper and NLTK](https://medium.com/p/diy-for-a-spy-uncovering-threats-in-nypd-conversations-with-openai-whisper-and-nltk-4f2607c64329) 2024-03
+- [End To End Multimodal Knowledge Graph Creation from Texts and Images & Querying in Natural Language](https://medium.com/p/end-to-end-multimodal-knowledge-graph-creation-from-texts-and-images-querying-in-natural-a28fa2053856) 2024-03
+- [How to Augment Siri as Your Personal LLM Assistant](https://medium.com/p/how-to-augment-siri-as-your-personal-llm-assistant-61e29ff4c947) 2024-03
+- [How to Build a Private LLM: A Comprehensive Guide](https://medium.com/p/how-to-build-a-private-llm-a-comprehensive-guide-296eae0e7db9) 2024-03
+- [How to Run 70B LLMs on a Single 4GB GPU](https://medium.com/p/how-to-run-70b-llms-on-a-single-4gb-gpu-d1c61ed5258c) 2024-03
+- [How To Use AutoGen With ANY Open-Source LLM for FREE](https://medium.com/p/how-to-use-autogen-with-any-open-source-llm-for-free-5607f2bad2f4) 2024-03
+- [LLM apps : Why you MUST know Semantic Router in 2024 : Part 1](https://medium.com/p/llm-apps-why-you-must-know-semantic-router-in-2024-part-1-bfbda81374c5) 2024-03
+- [LLM Self Critique - Instructor](https://python.useinstructor.com/examples/self_critique/) 2024-03
+- [LLMs Deployment: a practical Cost analysis](https://medium.com/p/llms-deployment-a-practical-cost-analysis-e0c1b8eb08ca) 2024-03
+- [Memory-efficient LLM Training with GaLore](https://medium.com/p/llm-training-on-consumer-gpus-with-galore-d25075143cfb) 2024-03
+- [Security-Driven Development with OWASP Top 10 for LLM Applications](https://medium.com/p/security-driven-development-with-owasp-top-10-for-llm-applications-588406f40d4c) 2024-03
+- [The Ultimate Battle: GPT vs Open Source LLM in JEOPARDY Simulation — An AutoGen Tutorial](https://medium.com/p/how-i-built-an-jeopardy-simulation-using-autogen-lama2-and-gpt-22a51e847e92) 2024-03
+- [A Step-by-Step Guide to Creating a Hello World LLM with AWS Bedrock and SAM (Lambda and API…](https://medium.com/p/a-step-by-step-guide-to-creating-a-hello-world-llm-with-aws-bedrock-and-sam-lambda-and-api-41ee9dc73996) 2024-02
+- [Amazon Bedrock — Enterprise LLM Application Development with AWS](https://medium.com/p/amazon-bedrock-enterprise-llm-application-development-with-aws-42480ab06856) 2024-02
+- [Build your personal speaker assistant with Amplify and ChatGPT](https://medium.com/p/build-your-personal-speaker-assistant-with-amplify-and-chatgpt-8b6433fea042) 2024-02
+- [Create an AI voice assistant using python, whisper AI and openai API.](https://medium.com/p/create-an-ai-voice-assistant-using-python-whisper-ai-and-openai-api-b9814bbfd8e6) 2024-02
+- [Deploy a language model (LLM) on AWS Lambda](https://horosin.com/deploy-a-language-model-llm-on-aws-lambda) 2024-02
+- [Elasticsearch meets BERT: Building Search Engine with Elasticsearch and BERT](https://medium.com/p/elasticsearch-meets-bert-building-search-engine-with-elasticsearch-and-bert-9e74bf5b4cf2) 2024-02
+- [From Unstructured to Structured Data using LLM & BDB Data Platform](https://medium.com/p/from-unstructured-to-structured-data-using-llm-bdb-data-platform-8077af346bc4) 2024-02
+- [Issue #155 — Deploying LLM Apps to AWS, Creating EKS Cluster with CDKTF, “Hello World” Lambda with…](https://medium.com/p/issue-155-deploying-llm-apps-to-aws-creating-eks-cluster-with-cdktf-hello-world-lambda-with-4ed3b08481cf) 2024-02
+- [Landscape of Polish LLMs](https://medium.com/p/landscape-of-polish-llms-166ee77f8b60) 2024-02
+- [Leveraging LLM In-Context Learning Abilities](https://medium.com/@cobusgreyling/leveraging-llm-in-context-learning-abilities-aad8d4b90853) 2024-02
+- [OpenAI Streaming from AWS Lambda](https://medium.com/p/openai-streaming-from-aws-lambda-bbd81082639c) 2024-02
+- [Query Planning using Open Source LLMs and Function Calling](https://medium.com/p/query-planning-using-open-source-llms-and-function-calling-417de0ba52f3) 2024-02
+- [Self-Hosting Private LLM Models and Streamlining Integration with Personal Workflows Part 2](https://medium.com/p/self-hosting-private-llm-models-and-streamlining-integration-with-personal-workflows-part-2-a30ade4bd3c0) 2024-02
+- [Taking Candle for a spin by 'Building GPT From Scratch'](https://www.perceptivebits.com/building-gpt-from-scratch-in-rust-and-candle/) 2024-02
+- [To Distil or Not To Distil: BERT, RoBERTa, and XLNet](https://medium.com/p/to-distil-or-not-to-distil-bert-roberta-and-xlnet-c777ad92f8) 2024-02
+- [Unleashing the Power of Semantic Kernel and Azure Cognitive Search: A Step-by-Step Guide to…](https://medium.com/p/how-to-build-custom-chatgpt-with-semantic-kernel-and-azure-cognitive-search-ef899afba0b9) 2024-02
+- [A brief primer on some hugging-face dataset utils for multi-context LLM/Bert training](https://medium.com/p/a-brief-primer-on-some-hugging-face-dataset-utils-for-multi-context-llm-bert-training-2e7eca4724e0) 2024-01
+- [Bring ChatGPT into your web app using Semantic Kernel, Python, and Flask](https://medium.com/p/bring-chatgpt-into-your-web-app-using-semantic-kernel-python-and-flask-d51cb32cdf60) 2024-01
+- [Build Your First LLM Chatbot](https://medium.com/p/build-your-first-llm-chatbot-77456438f57b) 2024-01
+- [Creating your own dataset for LLM training using Label Studio](https://medium.com/p/creating-your-own-dataset-for-llm-training-using-label-studio-bd6e4062449a) 2024-01
+- [Deploying LLM Apps to AWS, the Open-Source Self-Service Way](https://medium.com/p/deploying-llm-apps-to-aws-the-open-source-self-service-way-c54b8667d829) 2024-01
+- [Directing LLMs without training](https://medium.com/p/directing-llms-without-training-38cd7e46d1b3) 2024-01
+- [Discover DocLLM: The New LLM From JPMorgan For Working with Complex Documents](https://medium.com/p/discover-docllm-the-new-llm-from-jpmorgan-for-working-with-complex-documents-5f54ea287d52) 2024-01
+- [Do You Know — Function Calling Is Also Available for Open Source LLMs in AutoGen](https://medium.com/p/do-you-know-function-calling-is-also-available-for-open-source-llms-in-autogen-b1d920f48b9b) 2024-01
+- [End-to-End LLMOps Platform](https://medium.com/p/end-to-end-llmops-platform-514044dc791d) 2024-01
+- [Exposed Vulnerabilities: How Easily Can a GPT Be Hacked?](https://medium.com/p/exposed-vulnerabilities-how-easily-can-a-gpt-be-hacked-30c2f4dce151) 2024-01
+- [Fine Tuning LLMs with Instruction](https://medium.com/p/fine-tuning-llms-with-instruction-80752d31295d) 2024-01
+- [Go Tiny LLM, go!](https://medium.com/p/go-tiny-llm-go-e19f3964038b) 2024-01
+- [Google extracted ChatGPT’s Training Data using a silly trick.](https://medium.com/p/google-extracted-chatgpts-training-data-using-a-silly-trick-5544b1dada71) 2024-01
+- [How To Use LLMs In Finance?](https://medium.com/p/how-to-use-llms-in-finance-5b3278e070df) 2024-01
+- [How Your Ordinary 8GB MacBook’s Untapped AI Power Can Run 70B LLM Models That Will Blow Your Mind!](https://medium.com/p/how-your-ordinary-8gb-macbooks-untapped-ai-power-can-run-70b-llm-models-that-will-blow-your-mind-134aa62edb22) 2024-01
+- [How Your Ordinary 8GB MacBook’s Untapped AI Power Can Run 70B LLM Models That Will Blow Your Mind! | by Gavin Li | Dec, 2023 | AI Advances](https://ai.gopubby.com/how-your-ordinary-8gb-macbooks-untapped-ai-power-can-run-70b-llm-models-that-will-blow-your-mind-134aa62edb22) 2024-01
+- [Meet MPT-7B: A Suite of Open Source, Commercially Available LLMs that Supports 65k Tokens](https://medium.com/p/meet-mpt-7b-a-suite-of-open-source-commercially-available-llms-that-support-65k-tokens-8c14e8a3a19f) 2024-01
+- [Navigating the Waters of LLM Security: Insights from LLM AI Security & Governance Checklist](https://medium.com/p/navigating-the-waters-of-llm-security-insights-from-llm-ai-security-governance-checklist-101f6086ed7b) 2024-01
+- [Open Source LLMs: from Rookie to AI Architect — Part 2](https://medium.com/p/open-source-llms-from-rookie-to-ai-architect-part-2-8ea1497370ba) 2024-01
+- [OpenAI Function Calling Explained: Chat Completions & Assistants API](https://medium.com/p/openai-function-calling-explained-chat-completions-assistants-api-774adca54c56) 2024-01
+- [Teaching LLMs To Say, “I don’t know”](https://medium.com/p/teaching-llms-to-say-i-dont-know-1e2bea1c9bcd) 2024-01
+- [Tips From a ChatGPT Champion](https://medium.com/p/tips-from-a-chatgpt-champion-1747e4713f04) 2024-01
+- [ท้าทาย GPT Function calling ด้วย Gorilla OpenFunctions ว่าจะดีจริงไหม](https://medium.com/p/%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%97%E0%B8%B2%E0%B8%A2-gpt-function-calling-%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-gorilla-openfunctions-%E0%B8%A7%E0%B9%88%E0%B8%B2%E0%B8%88%E0%B8%B0%E0%B8%94%E0%B8%B5%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%87%E0%B9%84%E0%B8%AB%E0%B8%A1-baad9dd3e094) 2024-01
+- [A Hands-On Introduction to Deep Q-Learning using OpenAI Gym in Python](https://medium.com/p/a-hands-on-introduction-to-deep-q-learning-using-openai-gym-in-python-b15d7d8597d) 2023-12
+- [Applying LLMs to Threat Intelligence](https://medium.com/p/applying-llms-to-threat-intelligence-f3b8ba4463a4) 2023-12
+- [Autogen with Open Source LLM](https://medium.com/p/autogen-with-open-source-llm-443dbabe9ae6) 2023-12
+- [Deep Reinforcement Learning with Python and OpenAI Gym](https://medium.com/p/deep-reinforcement-learning-with-python-and-openai-gym-dcdac32b2c16) 2023-12
+- [Graphs Are Everywhere (in GenAI)](https://medium.com/p/graphs-are-everywhere-in-genai-f862db85d9fe) 2023-12
+- [Guide to Install OpenAI’s MuJoCo on Ubuntu (Linux)](https://medium.com/p/guide-to-install-openais-mujoco-on-ubuntu-linux-1ac22a9678b4) 2023-12
+- [How to Enable GPT-Vision to Understand Videos](https://medium.com/p/how-to-enable-gpt-vision-to-understand-videos-55a28d950a2f) 2023-12
+- [Illuminating Insights: GPT Extracts Meaning from Charts and Tables](https://medium.com/p/illuminating-insights-gpt-extracts-meaning-from-charts-and-tables-a0b71c991d34) 2023-12
+- [Meet AutoGen because using a single LLM is so 2020!](https://medium.com/p/meet-autogen-because-using-a-single-llm-is-so-2020-4b65556b3522) 2023-12
+- [Plugins - LLM](https://llm.datasette.io/en/stable/plugins/index.html) 2023-12
+- [Towards AGI: LLMs and Foundational Models’ Roles in the Lifelong Learning Revolution | by Elahe Aghapour & Salar Rahili | Dec, 2023 | Towards Data Science](https://towardsdatascience.com/towards-agi-llms-and-foundational-models-roles-in-the-lifelong-learning-revolution-f8e56c17fa66) 2023-12
+- [Using Generative AI to Query Large BI Tables: Our Findings | Haystack](https://haystack.deepset.ai/blog/business-intelligence-sql-queries-llm) 2023-12
+- [AutoGen, LiteLLM and Open Source LLMs](https://medium.com/p/autogen-litellm-and-open-source-llms-c4c6bc8fa9c5) 2023-11
+- [BERT NLP — How To Build a Question Answering Bot](https://medium.com/p/bert-nlp-how-to-build-a-question-answering-bot-98b1d1594d7b) 2023-11
+- [Building a Knowledgeable Chatbot with a Harvested Knowledge Graph](https://medium.com/p/building-a-knowledgeable-chatbot-with-a-harvested-knowledge-graph-5aaf8f9ceffa) 2023-11
+- [From Blog to Podcast: Unleashing the Power of OpenAI’s Text-To-Speech](https://medium.com/p/from-blog-to-podcast-unleashing-the-power-of-openais-text-to-speech-56a5bc4b118c) 2023-11
+- [Harnessing the Power of Synthetic Data in the Era of Large Language Models (LLMs) and Generative AI](https://medium.com/p/harnessing-the-power-of-synthetic-data-in-the-era-of-large-language-models-llms-and-generative-ai-f67763256d44) 2023-11
+- [Private GPT: Pioneering the Path to Confidential Generative AI](https://medium.com/p/private-gpt-pioneering-the-path-to-confidential-generative-ai-f4a3c662db52) 2023-11
+- [Rapid Prototyping with LLMs — The Journey from Notebook Musings to Real-World Enterprise Solutions](https://medium.com/p/rapid-prototyping-with-llms-the-journey-from-notebook-musings-to-real-world-enterprise-solutions-847c811ebcd7) 2023-11
+- [SELF-INSTRUCT, the Low-cost LLM Alignment Process](https://medium.com/p/self-instruct-the-low-cost-llm-alignment-process-7be1bf2a126a) 2023-11
+- [Setting Up Meta AI’s SeamlessM4T — Massively Multilingual & Multimodal Machine Translation model](https://medium.com/p/setting-up-meta-ais-seamlessm4t-massively-multilingual-multimodal-machine-translation-model-5d2904956761) 2023-11
+- [The Silent Information Transformation with LLMs: Building Knowledge Graphs with Maximum Automation](https://medium.com/p/the-silent-information-transformation-with-llms-building-knowledge-graphs-with-maximum-automation-2f8d453327d9) 2023-11
+- [Using LLMs to read and understand written content around you](https://medium.com/p/using-llms-to-read-and-understand-written-content-around-you-4d8d3b810fa8) 2023-11
+- [An LLM-based document and data Q&A App (with knowledge graph visualization)](https://medium.com/p/an-llm-based-document-and-data-q-a-app-with-knowledge-graph-visualization-214dfe56f9d5) 2023-10
+- [Automating Entity Extraction from Safety Data Sheets (SDS) using LLMs](https://medium.com/p/automating-entity-extraction-from-safety-data-sheets-sds-using-llms-e4dee4a74140) 2023-10
+- [Complete Guide to LLM Fine Tuning for Beginners](https://medium.com/p/complete-guide-to-llm-fine-tuning-for-beginners-c2c38a3252be) 2023-10
+- [ETL - GenAI Stack](https://genaistack.aiplanet.com/components/etl) 2023-10
+- [FinGPT: open-source LLM for finance](https://medium.com/p/fingpt-open-source-llm-for-finance-e8ec10d0bf40) 2023-10
+- [Graph + LLM｜How NebulaGraph database helps industry-level large language model Applications](https://medium.com/p/graph-llm-how-nebulagraph-database-helps-industry-level-large-language-model-applications-1a48f7aa0027) 2023-10
+- [How I Built A LLM That Can Reason](https://medium.com/p/how-i-built-a-llm-that-can-reason-eabdf8d1cca6) 2023-10
+- [LLM Monitoring and Observability](https://medium.com/p/llm-monitoring-and-observability-c28121e75c2f) 2023-10
+- [LLM wants… to break free!](https://medium.com/p/llm-wants-to-break-free-62fd3ad94e09) 2023-10
+- [Unlocking OpenAI CLIP. Part 2: image similarity](https://medium.com/p/unlocking-openai-clip-part-2-image-similarity-bf0224ab5bb0) 2023-10
+- [ChatGPT, Random Numbers, and the Lottery](https://medium.com/geekculture/chatgpt-random-numbers-and-the-lottery-4285c7296098) 2023-09
+- [Creating a Knowledge Graph From Video Transcripts With ChatGPT](https://medium.com/p/creating-a-knowledge-graph-from-video-transcripts-with-gpt-4-52d7c7b9f32c) 2023-09
+- [How to Use Chat-GPT and Python to Build a Knowledge Graph in Neo4j Based on Your Own Articles](https://medium.com/p/how-to-use-chat-gpt-and-python-to-build-a-knowledge-graph-in-neo4j-based-on-your-own-articles-c622bc4e2eaa) 2023-09
+- [Inside GPT — I : Understanding the text generation](https://medium.com/p/inside-gpt-i-1e8840ca8093) 2023-09
+- [Integrate LLM workflows with Knowledge Graph using Neo4j and APOC](https://medium.com/p/integrate-llm-workflows-with-knowledge-graph-using-neo4j-and-apoc-27ef7e9900a2) 2023-09
+- [Mastering BERT: A Comprehensive Guide from Beginner to Advanced in Natural Language Processing…](https://medium.com/p/a-comprehensive-guide-to-understanding-bert-from-beginners-to-advanced-2379699e2b51) 2023-09
+- [Meet WebAgent: DeepMind’s New LLM that Follows Instructions and Complete Tasks on Websites](https://medium.com/p/meet-webagent-deepminds-new-llm-that-follow-instructions-and-complete-tasks-on-websites-955d2b087a2d) 2023-09
+- [Rust and LLM AI Infrastructure: Embracing the Power of Performance](https://medium.com/p/rust-and-llm-ai-infrastructure-embracing-the-power-of-performance-c72bb705a96c) 2023-09
+- [The Ultimate Guide to Training BERT from Scratch: Introduction](https://medium.com/p/the-ultimate-guide-to-training-bert-from-scratch-introduction-b048682c795f) 2023-09
+- [BERT vs GPT: Comparing the NLP Giants](https://medium.com/p/bert-vs-gpt-comparing-the-nlp-giants-329d105e34ec) 2023-08
+- [Build an Open-Domain Question-Answering System With BERT in 3 Lines of Code](https://medium.com/p/build-an-open-domain-question-answering-system-with-bert-in-3-lines-of-code-da0131bc516b) 2023-08
+- [Build an Open-Domain Question-Answering System With BERT in 3 Lines of Code | by Arun Maiya | Towards Data Science](https://towardsdatascience.com/build-an-open-domain-question-answering-system-with-bert-in-3-lines-of-code-da0131bc516b) 2023-08
+- [Building a Multi-Turn Chatbot with GPT and SageMaker: A Step-by-Step Guide](https://medium.com/p/building-a-multi-turn-chatbot-with-gpt-and-sagemaker-a-step-by-step-guide-7d75f33ccea1) 2023-08
+- [Building effective FAQ with Knowledge Bases, BERT and Sentence Clustering | by Manu Cohen-Yashar | Towards Data Science](https://towardsdatascience.com/building-effective-faq-with-knowledge-bases-bert-and-sentence-clustering-b0c15727bbdb) 2023-08
+- [Fine tuning a Question Answering model using SQuAD and BERT](https://medium.com/p/fine-tuning-a-question-answering-model-using-squad-and-bert-26d50adb73eb) 2023-08
+- [Natural Language Processing — The long road to BERT and GPT](https://medium.com/@sanjna.sub9/natural-language-processing-the-long-road-to-bert-and-gpt-61eda493d2ad) 2023-08
+- [Neural Search with BERT and Solr](https://medium.com/p/neural-search-with-bert-and-solr-ea5ead060b28) 2023-08
+- [Unleashing the Power of Knowledge: Connecting ChatGPT to Databases for Advanced Question-Answering on Data](https://medium.com/@antonyseabra/unleashing-the-power-of-knowledge-connecting-chatgpt-to-databases-for-advanced-question-answering-8dfe5f140b1b) 2023-08
+- [Using A Knowledge Graph To Improve Question Answering With LLMs](https://medium.com/p/using-a-knowledge-graph-to-improve-question-answering-with-llms-caf88903f201) 2023-08
+- [Using A Knowledge Graph To Improve Question Answering With LLMs | by FS Ndzomga | MLearning.ai | Aug, 2023](https://medium.com/mlearning-ai/using-a-knowledge-graph-to-improve-question-answering-with-llms-caf88903f201) 2023-08
+- [Voice Activation of ChatGPT with Fast Audio Transcription using Whisper CPP](https://medium.com/p/voice-activation-of-chatgpt-with-fast-audio-transcription-using-whisper-cpp-36e3daa5f7d7) 2023-08
+- [“Unlock the Potential of Open Source LLM Models: Constructing a Custom Domain-Specific Model”](https://medium.com/p/unlock-the-potential-of-open-source-llm-models-constructing-a-custom-domain-specific-model-1ff6f10dea77) 2023-07
+- [AI app: Reinforcement Learning: CartPole, Lunar Lander and B](https://lablab.ai/event/reinforcement-learning-openai-gym/Ack-Ack%20Learn/Reinforcement%20Learning:%20CartPole,%20Lunar%20Lander%20and%20Bipedal%20Walker) 2023-07
+- [AI app: The Future of AI podcast](https://lablab.ai/event/openai-hackathon/the-future-of-ai/the-future-of-ai-podcast) 2023-07
+- [Announcing DLite V2: Lightweight, Open LLMs That Can Run Anywhere](https://medium.com/ai-squared/announcing-dlite-v2-lightweight-open-llms-that-can-run-anywhere-a852e5978c6e) 2023-07
+- [Announcing Prem — Private Open Source LLMs for ALL](https://medium.com/p/announcing-prem-private-open-source-llms-for-all-49c72445c38) 2023-07
+- [Announcing Prem — Private Open Source LLMs for ALL | by SimoneSays | Prem Blog | Jun, 2023](https://medium.com/prem-blog/announcing-prem-private-open-source-llms-for-all-49c72445c38) 2023-07
+- [Attacking Large Language Models: LLMOps and Security](https://medium.com/p/attacking-large-language-models-llmops-and-security-5915e7973b20) 2023-07
+- [BERT — Revolutionizing Language Understanding For Spam Detection | by Shahzeb Zeeshan | MLearning.ai | Jul, 2023](https://medium.com/mlearning-ai/bert-revolutionizing-language-understanding-for-spam-detection-f78189a63279) 2023-07
+- [BERT NLP Model Explained for Complete Beginners](https://www.projectpro.io/article/bert-nlp-model-explained/558) 2023-07
+- [Build A Capable Machine For LLM and AI](https://medium.com/p/build-a-capable-machine-for-llm-and-ai-4ae45ad9f959) 2023-07
+- [Build Personal ChatGPT Using Your Data](https://devden.raghavan.studio/p/chatgpt-using-your-own-data) 2023-07
+- [Build powerful apps using generative AI & LLMs • Streamlit](https://streamlit.io/generative-ai) 2023-07
+- [ChatGPT | OpenAI Help Center](https://help.openai.com/en/collections/3742473-chatgpt) 2023-07
+- [ChatGPT Shared Links FAQ | OpenAI Help Center](https://help.openai.com/en/articles/7925741-chatgpt-shared-links-faq) 2023-07
+- [Configuration Reference | ChatGPT UI](https://wongsaang.github.io/chatgpt-ui/guide/configuration.html) 2023-07
+- [Deploying Open-Source LLMs As APIs](https://medium.com/p/deploying-open-source-llms-as-apis-ec026e2187bc) 2023-07
+- [Desktop GPT is Here: Top Features I Like](https://medium.com/p/desktop-gpt-is-here-top-features-i-like-141bcac3a213) 2023-07
+- [Explaining Falcon-40B(LLM): A Deep Dive into Its Performance, Training Data, and Structure | by AI TutorMaster | Jun, 2023 | Artificial Corner](https://artificialcorner.com/explaining-falcon-40b-llm-a-deep-dive-into-its-performance-training-data-and-structure-33f74f7caef8) 2023-07
+- [Forget LAMP Stack: LLM Stack is Here! | by Dr. Mandar Karhade, MD. PhD. | Jun, 2023 | Towards AI](https://pub.towardsai.net/forget-lamp-stack-llm-stack-is-here-e628ae85aa3b) 2023-07
+- [Harnessing the Falcon 40B Model, the Most Powerful Open-Source LLM](https://medium.com/p/harnessing-the-falcon-40b-model-the-most-powerful-open-source-llm-f70010bc8a10) 2023-07
+- [How to add Domain-Specific Knowledge to an LLM Based on Your Data](https://medium.com/p/how-to-add-domain-specific-knowledge-to-an-llm-based-on-your-data-884a5f6a13ca) 2023-07
+- [How to Build Knowledge Graph Enhanced Chatbot with ChatGPT and ArangoDB | by Sachin Sharma | Jul, 2023 | DataDrivenInvestor](https://medium.datadriveninvestor.com/how-to-build-a-knowledge-graph-enhanced-chatbot-with-chatgpt-and-arangodb-f609be6073d5) 2023-07
+- [How To Create A Doc ChatBot That Learns Everything For You, In 15 Minutes](https://medium.com/p/how-to-create-a-doc-chatbot-that-learns-everything-for-you-in-15-minutes-364fef481307) 2023-07
+- [How To Search Content Which ChatGPT Can’t Find Today — OpenAI | Python | by Shweta Lodha](https://shweta-lodha.medium.com/search-current-events-over-web-using-openai-2aecb440d183) 2023-07
+- [Information Extraction and ChatGPT | by Sowmya V.B.](https://medium.com/@vbsowmya/information-extraction-and-chatgpt-7119ef38dc2) 2023-07
+- [Introduction to the Open LLM Falcon-40B: Performance, Training Data, and Architecture](https://medium.com/p/introduction-to-the-open-llm-falcon-40b-performance-training-data-and-architecture-98388fa40226) 2023-07
+- [Knowledge Graphs & LLMs: Real-Time Graph Analytics](https://medium.com/p/knowledge-graphs-llms-real-time-graph-analytics-89b392eaaa95) 2023-07
+- [LangFlow — Building a Conversational LLM ChatBot | by Wei-Meng Lee | Jun, 2023 | Level Up Coding](https://levelup.gitconnected.com/langflow-building-a-conversational-llm-chatbot-3c80bec9a079) 2023-07
+- [Named Entity Recognition with BERT in PyTorch | by Ruben Winastwan | Towards Data Science](https://towardsdatascience.com/named-entity-recognition-with-bert-in-pytorch-a454405e0b6a) 2023-07
+- [OpenAI intros new generative text features while reducing pricing | TechCrunch](https://techcrunch.com/2023/06/13/openai-intros-new-generative-text-features-while-reducing-pricing/) 2023-07
+- [Plug and Plai | GPT Plugins](https://www.plugnplai.com/) 2023-07
+- [Prototyping Large Language Model (LLM) Applications using Drag-and-Drop Components | by Wei-Meng Lee | Jun, 2023 | Level Up Coding](https://levelup.gitconnected.com/prototyping-large-language-model-llm-applications-using-drag-and-drop-components-4bc3ac2b4a46) 2023-07
+- [ReAct: Synergy Between Reasoning & Acting In LLMs](https://medium.com/p/react-synergy-between-reasoning-acting-in-llms-36fc050ae8c7) 2023-07
+- [Semantic Textual Similarity with BERT | by Ruben Winastwan | Towards Data Science](https://towardsdatascience.com/semantic-textual-similarity-with-bert-fc800656e7a3) 2023-07
+- [Text Classification using BERT and TensorFlow](https://www.analyticsvidhya.com/blog/2021/12/text-classification-using-bert-and-tensorflow/) 2023-07
+- [The most insightful stories about Free Llm](https://medium.com/tag/free-llm) 2023-07
+- [Training Large Language Model (LLM) on your data](https://mohitdsoni.medium.com/training-chat-gpt-on-your-data-efaa7b7f521b) 2023-07
+- [Your Personal Copy Editor: Build a LLM-backed App Using LangChain.js and Electron](https://medium.com/p/llm-backed-desktop-app-from-poc-to-mvp-843d71061e45) 2023-07
+- [A fascinating tree of GPTs & LLMs reveals what’s been going on under the covers](https://medium.com/@paul.k.pallaghy/a-fascinating-tree-of-gpts-and-llms-reveals-whats-been-going-on-4d4235f2a2b1) 2023-06
+- [AutoTrain - HuggingFace](https://ui.autotrain.huggingface.co/65180/data) 2023-06
+- [Build your own LLM model using OpenAI](https://medium.com/p/build-your-own-llm-model-using-openai-dd2be7fe9bb2) 2023-06
+- [Building LLM applications for production](https://huyenchip.com/2023/04/11/llm-engineering.html) 2023-06
+- [ChatGPT — Release Notes | OpenAI Help Center](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) 2023-06
+- [Databutton | GPT AI Apps](https://databutton.com/v/lgzxq112/Personalised_Memory_Bot) 2023-06
+- [EleutherAI/gpt-j-6b at main](https://huggingface.co/EleutherAI/gpt-j-6b/tree/main) 2023-06
+- [EleutherAI/gpt-neo-125m · Hugging Face](https://huggingface.co/EleutherAI/gpt-neo-125m?text=My+name+is+Teven+and+I+am+a+member+of+the+board+of+the+American+Association+of+Professional+Engineers) 2023-06
+- [Falcon LLM - Home](https://falconllm.tii.ae/) 2023-06
+- [Four LLM trends since ChatGPT and their implications for AI builders | by Janna Lipenkova | May, 2023 | Towards Data Science](https://towardsdatascience.com/four-llm-trends-since-chatgpt-and-their-implications-for-ai-builders-a140329fc0d2) 2023-06
+- [How to Build Your Own GPT-J Playground | by Heiko Hotz | Towards Data Science](https://towardsdatascience.com/how-to-build-your-own-gpt-j-playground-733f4f1246e5) 2023-06
+- [How to Use GPT-J for (Almost) Any NLP Task | by Heiko Hotz | Towards Data Science](https://towardsdatascience.com/how-to-use-gpt-j-for-almost-any-nlp-task-cb3ca8ff5826) 2023-06
+- [Integrating ChatGPT with internal knowledge base and question-answer platform](https://medium.com/p/integrating-chatgpt-with-internal-knowledge-base-and-question-answer-platform-36a3283d6334) 2023-06
+- [Intent Classification, Text Generation, Ads Generation, Entity detection using GPT-NEO](https://medium.com/geekculture/intent-classification-text-generation-ads-generation-entity-detection-using-gpt-neo-a784ba9e3c87) 2023-06
+- [JeremyArancio/llm-tolkien · Hugging Face](https://huggingface.co/JeremyArancio/llm-tolkien) 2023-06
+- [Jupyter Notebook Viewer](https://nbviewer.org/github/cmauck10/notebooks/blob/main/LLM_with_noisy_labels.ipynb) 2023-06
+- [List of Open Source Large Language Models (LLMs)](https://medium.com/p/list-of-open-source-large-language-models-llms-4eac551bda2e) 2023-06
+- [Playing with ChatGPT API](https://erichartford.com/playing-with-chatgpt-api) 2023-06
+- [Q&A chat bot basics with LLMs: Catch-up edition](https://chrispogeek.medium.com/q-a-chat-bot-basics-with-llms-catch-up-edition-52124af47b19) 2023-06
+- [So you want to build an AI application powered by LLM: Let’s talk about Data Pre-Processing | by Sung Kim | May, 2023 | Dev Genius](https://blog.devgenius.io/so-you-want-to-build-an-ai-application-that-utilizes-llm-lets-talk-about-data-pre-processing-7fc7cf871d08) 2023-06
+- [The most insightful stories about Gpt J](https://medium.com/tag/gpt-j) 2023-06
+- [The most insightful stories about Gpt Neo](https://medium.com/tag/gpt-neo) 2023-06
+- [The most insightful stories about Llm](https://medium.com/tag/llm) 2023-06
+- [Unifying LLM-powered QA Techniques with Routing Abstractions](https://medium.com/p/unifying-llm-powered-qa-techniques-with-routing-abstractions-438e2499a0d0) 2023-06
+- [Creating a ChatGPT Plugin in TypeScript](https://medium.com/p/creating-a-chatgpt-plugin-in-typescript-20e965408069) 2023-04
+- [Propaganda and ChatGPT: Why You Should Be Concerned](https://medium.com/p/propaganda-and-chatgpt-why-you-should-be-concerned-40d9244ab04c) 2023-04
+- [21 Secret Ways to Use ChatGPT that Will Make Your Jaw Drop](https://medium.com/p/21-secret-ways-to-use-chatgpt-that-will-make-your-jaw-drop-2f299f282c34) 2023-03
+- [ChatGPT Splitter - Split and Load Large Documents to ChatGPT](https://chatgptsplitter.com/) 2023-03
+- [How to Run OpenAI’s Whisper Speech Recognition Model](https://www.assemblyai.com/blog/how-to-run-openais-whisper-speech-recognition-model/) 2023-03
+- [Weekly 🔥 32: ChatGPT’s 10-year millionaire formula](https://medium.com/p/weekly-32-chatgpts-10-year-millionaire-formula-c30264b04bb6) 2023-03
+- [ChatGPT emails, links and other actions](https://help.openai.com/en/articles/6827250-chatgpt-emails-links-and-other-actions) 2023-02
+- [Bias-Variance for Deep Reinforcement Learning: How To Build a Bot for Atari with OpenAI Gym](https://www.digitalocean.com/community/tutorials/how-to-build-atari-bot-with-openai-gym) 2019-11
+- [ChatGPT, BERT, and BART: An Epic Comparison of the Best AI Models](https://medium.com/p/f50550c3f0ff)
+- [ChatGPT’s Fabrications Make Me Feel Like There Are Alternate Realities](https://medium.com/p/82430dfc1d01)
+- [FastAPI Template for LLM SaaS Part 1 — Auth and File Upload](https://medium.com/p/6bada9778139)
+- [Introducing Zeta, the All-New AI Framework to Effortlessly Build the Best LLMS.](https://medium.com/p/d874da65f275)
+- [Serverless LLM Amazon Bedrock](https://medium.com/p/36255a0a785e)
+- [We’ve finally found the reason for ChatGPT’s “declining IQ”!](https://medium.com/p/ccbbd3b383ec)

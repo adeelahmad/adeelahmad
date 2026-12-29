@@ -232,3 +232,20 @@ mark{background:var(--highlight);color:inherit}
 .hm--4{background:color-mix(in srgb,var(--blue) 70%,var(--background));color:var(--background)}
 .hm--5{background:var(--blue);color:var(--background)}
 @media (max-width:600px){.hm__row{flex-wrap:wrap}.hm__theme{flex:1 0 100%;padding:10px 0 4px}.hm__row--head .hm__theme{display:none}.hm__row--foot .hm__theme{padding-top:6px}.hm__cell{height:26px;font-size:11px}.hm__year{font-size:11px}}
+
+/* Garden: plain lists of saved links */
+.gd__themes{list-style:none;padding:0;margin:16px 0 0}
+.gd__themes li{padding:12px 0;border-top:1px solid var(--border);font-size:17px}
+.gd__themes .count,.gd__year .count{font:400 12px var(--font-mono);color:var(--text-secondary);margin-left:6px}
+.gd__list{list-style:none;padding:0;margin:12px 0 0}
+.gd__item{padding:10px 0;border-top:1px solid var(--border);font-size:16px;line-height:1.45}
+.gd__meta{display:block;margin-top:3px;font-size:13px;color:var(--text-secondary)}
+.gd__note{display:block;margin-top:4px;font-size:14px;color:var(--text-strong)}
+.gd__year{margin-top:40px}
+.gd__tree{list-style:none;padding:0;margin:16px 0 0}
+.gd__tree>li{padding:14px 0;border-top:1px solid var(--border)}
+.gd__tree .gd__cat{font-weight:700;font-size:17px}
+.gd__tree ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:2px 18px;font-size:15px}
+.gd__tree .count,.toc .count{font:400 12px var(--font-mono);color:var(--text-secondary)}
+.gd__desc{display:block;margin-top:4px;font-size:14px;line-height:1.5;color:var(--text-secondary)}
+.gd__h{margin-top:48px}

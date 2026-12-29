@@ -1,0 +1,157 @@
+# RAG and embeddings
+
+<!-- A few lines about this topic, in your own words. -->
+
+## Links
+
+- [Title: Implementing RAG with Firebase Genkit](https://medium.com/p/title-implementing-rag-with-firebase-genkit-82cfde11a384) 2026-07
+- [RAG Systems: The Complete Zero-to-Hero Guide (2026 Edition)](https://medium.com/p/rag-systems-the-complete-zero-to-hero-guide-2025-edition-a92d0a529925) 2026-06
+- [Search 40M documents in under 200ms on a CPU using binary embeddings and int8 rescoring.](https://medium.com/p/search-40m-documents-in-under-200ms-on-a-cpu-using-binary-embeddings-and-int8-rescoring-4f5d34ad11ab) 2026-01
+- [Stop the Hallucinations: Hybrid Retrieval with BM25, pgvector, embedding rerank, LLM Rubric Rerank & HyDE | by Rick Hightower](https://medium.com/@richardhightower/stop-the-hallucinations-hybrid-retrieval-with-bm25-pgvector-embedding-rerank-llm-rubric-rerank-895d8f7c7242) 2025-12
+- [Building Event-Driven Workflows with LlamaIndex: From Basics to Advanced RAG Applications](https://medium.com/p/building-event-driven-workflows-with-llamaindex-from-basics-to-advanced-rag-applications-74b423d1e074) 2025-03
+- [RDF vs. Property Graphs: which knowledge graph for LLM retrieval](https://medium.com/p/rdf-vs-property-graphs-which-knowledge-graph-for-llm-retrieval-25ea19d4e7c2) 2025-03
+- [Optimize RAG with AutoRAG and NVIDIA NIM](https://medium.com/p/optimize-rag-with-autorag-and-nvidia-nim-e676cddf7c4d) 2024-11
+- [RAG from Scratch using NVIDIA NIM](https://medium.com/p/rag-from-scratch-using-nvidia-nim-99142af3b7bb) 2024-11
+- [Efficient Document Chunking Using LLMs: Unlocking Knowledge One Block at a Time](https://medium.com/p/efficient-document-chunking-using-llms-unlocking-knowledge-one-block-at-a-time-355717a88c5c) 2024-10
+- [A Study of Llama 3’s Rotary Position Embeddings](https://medium.com/p/a-study-of-llama-3s-rotary-position-embeddings-e2ac43e57bc4) 2024-09
+- [Automatic Prompt Engineering and Evaluation for RAG Systems](https://medium.com/p/automatic-prompt-engineering-and-evaluation-for-rag-systems-04363b3538c4) 2024-09
+- [Brief Review — Med-BERT: pretrained contextualized embeddings on largescale structured electronic…](https://medium.com/p/brief-review-med-bert-pretrained-contextualized-embeddings-on-largescale-structured-electronic-de3674f2238b) 2024-09
+- [Unlocking Text Similarity: Training Embeddings with Contrastive Learning](https://medium.com/p/unlocking-text-similarity-training-embeddings-with-contrastive-learning-c7d44123c7ff) 2024-09
+- [Building a Multi-Modal RAG System for Visual Question Answering](https://medium.com/p/building-a-multi-modal-rag-system-for-visual-question-answering-52b5b0979acb) 2024-08
+- [Epsilla - RAG as a Service](https://epsilla.com/) 2024-08
+- [Mastering RAG Chabots: Semantic Router — User Intents](https://medium.com/p/mastering-rag-chabots-semantic-router-user-intents-ef3dea01afbc) 2024-08
+- [The Best Practices of RAG](https://medium.com/p/the-best-practices-of-rag-300e313322e6) 2024-08
+- [Web search with RAG // SearchGPT](https://medium.com/p/web-search-with-rag-searchgpt-b15c3f7d3671) 2024-08
+- [Llama.cpp one man band! Embeddings + LLM for a full RAG stack](https://medium.com/p/llama-cpp-one-man-band-embeddings-llm-for-a-full-rag-stack-435be8e05b2b) 2024-07
+- [Scale Up Your RAG: A Rust-Powered Indexing Pipeline with LanceDB and Candle](https://medium.com/p/scale-up-your-rag-a-rust-powered-indexing-pipeline-with-lancedb-and-candle-cc681c6162e8) 2024-07
+- [External Knowledge Base for LLMs: Leveraging Retrieval Augmented Generation Framework with AWS…](https://medium.com/p/external-knowledge-base-for-llms-leveraging-retrieval-augmented-generation-framework-with-aws-63a85a568dd0) 2024-06
+- [Feature Extraction in NLP: From Bag-of-Words to Word Embeddings (Part 4)](https://medium.com/p/feature-extraction-in-nlp-from-bag-of-words-to-word-embeddings-part-4-9c04b1c77758) 2024-06
+- [How to Build High-Accuracy Serverless RAG Using Amazon Bedrock and Kendra on AWS](https://medium.com/p/how-to-build-high-accuracy-serverless-rag-using-amazon-bedrock-and-kendra-on-aws-9ec9681e4e9b) 2024-06
+- [How to Easily Implement easily RAG (Retrieval Augmented Generation) with Bedrock!](https://medium.com/p/how-to-easily-implement-easily-rag-retrieval-augmented-generation-with-bedrock-6ea6d109ef5f) 2024-06
+- [How to Use Re-Rankers for Advanced RAG Pipelines Using Qdrant](https://medium.com/p/how-to-use-re-rankers-for-advanced-rag-pipelines-using-qdrant-e8ccbfcfaea1) 2024-06
+- [Intro to DSPy: Simple Ideas To Improve Your RAG](https://medium.com/p/intro-to-dspy-simple-ideas-to-improve-your-rag-eb76914c844d) 2024-06
+- [Llama3 and KNIME — Build your local Vector Store from PDFs and other Documents](https://medium.com/p/llama3-and-knime-build-your-local-vector-store-from-pdfs-and-other-documents-237eda761c1c) 2024-06
+- [Multimodal RAG Using LlamaIndex, Claude 3 and SingleStore!](https://medium.com/p/multimodal-rag-using-llamaindex-claude-3-and-singlestore-4a1931b8150a) 2024-06
+- [Quick Start on RAG (Retrieval-Augmented Generation) for Q&A using AWS Bedrock, ChromaDB, and…](https://medium.com/p/quick-start-on-rag-retrieval-augmented-generation-for-q-a-using-aws-bedrock-chromadb-and-64c35d966188) 2024-06
+- [Quickest RAG Setup - AWS Bedrock Knowledge Base in 5 minutes](https://medium.com/p/setup-aws-bedrock-knowledge-base-in-5-minutes-9a8808a6cdf6) 2024-06
+- [Retrieval-Augmented Generation (RAG) Application using AWS Bedrock, Titan Model, and the FastAPI](https://medium.com/p/retrieval-augmented-generation-rag-application-using-aws-bedrock-titan-model-and-the-fastapi-195bb65a4bfc) 2024-06
+- [Advanced RAG: Extracting Complex PDFs containing tables & Text Using LlamaParse](https://medium.com/p/advanced-rag-extracting-complex-pdfs-containing-tables-text-using-llamaparse-48b61693da58) 2024-05
+- [Building LLM Applications: Advanced RAG (Part 10)](https://medium.com/p/building-llm-applications-advanced-rag-part-10-ec0fe735aeb1) 2024-05
+- [Building RAG with Open-Source and Custom AI Models](https://medium.com/p/building-rag-with-open-source-and-custom-ai-models-9bae28546053) 2024-05
+- [Deep Dive into NLP Techniques: Maximizing Text Analytics Capabilities with Word Embeddings, Word…](https://medium.com/p/deep-dive-into-nlp-techniques-maximizing-text-analytics-capabilities-with-word-embeddings-word-0577ebb09515) 2024-05
+- [Exploring LLM Strategies: A Journey through Prompt Engineering, Functional Calling, RAG, and…](https://medium.com/p/demystifying-llm-strategies-a-journey-through-prompt-engineering-functional-calling-rag-and-842d92717647) 2024-05
+- [How to Optimize Chunk Sizes for RAG in Production?](https://medium.com/p/how-to-optimize-chunk-sizes-for-rag-in-production-fae9019796b6) 2024-05
+- [How to Use Re-Ranking for Better LLM RAG Retrieval](https://medium.com/p/how-to-use-re-ranking-for-better-llm-rag-retrieval-243f89414266) 2024-05
+- [Local RAG From Scratch](https://medium.com/p/local-rag-from-scratch-3afc6d3dea08) 2024-05
+- [Local Rerank API | Improve Retrieval Quality in 100% Local RAG](https://medium.com/p/local-rerank-api-improve-retrieval-quality-in-100-local-rag-d02c66f3955e) 2024-05
+- [Multimodal RAG locally with CLIP and Llama3](https://medium.com/p/multimodal-rag-locally-with-clip-and-llama3-07f198930446) 2024-05
+- [Parsing PDFs(text, image and tables) for RAG based applications using LlamaParse (LlamaIndex).](https://medium.com/p/parsing-pdfs-text-image-and-tables-for-rag-based-applications-using-llamaparse-llamaindex-0f4c5ed50fb7) 2024-05
+- [Text Clustering using Sentence Embeddings](https://medium.com/p/text-clustering-using-sentence-embeddings-abcb6048fc36) 2024-05
+- [The 4 Advanced RAG Algorithms You Must Know to Implement](https://medium.com/p/the-4-advanced-rag-algorithms-you-must-know-to-implement-5d0c7f1199d2) 2024-05
+- [A Complete Guide to Creating and Storing Vector Embeddings!](https://medium.com/p/a-complete-guide-to-creating-and-storing-vector-embeddings-aaede9822bcd) 2024-04
+- [Advanced RAG Implementation using Hybrid Search, Reranking with Zephyr Alpha LLM](https://medium.com/p/advanced-rag-implementation-using-hybrid-search-reranking-with-zephyr-alpha-llm-4340b55fef22) 2024-04
+- [Augmenting LLM Apps with Vector Databases](https://medium.com/p/augmenting-llm-apps-with-vector-databases-fe44b774334a) 2024-04
+- [Automate Your Email Reply with RAG](https://medium.com/p/automate-your-email-reply-with-rag-c951307985aa) 2024-04
+- [Building Local RAG Chatbots Without Coding Using LangFlow and Ollama](https://medium.com/p/building-local-rag-chatbots-without-coding-using-langflow-and-ollama-60760e8ed086) 2024-04
+- [Complete Summary of Absolute, Relative And Rotary Position Embeddings!](https://medium.com/p/complete-summary-of-absolute-relative-and-rotary-position-embeddings-e2775f663088) 2024-04
+- [Forget RAG, the Future is RAG-Fusion](https://medium.com/p/forget-rag-the-future-is-rag-fusion-1147298d8ad1) 2024-04
+- [RAGFlow: Customizable, Credible, Explainable RAG engine based on document structure recognition…](https://medium.com/p/ragflow-customizable-credible-explainable-rag-engine-based-on-document-structure-recognition-6a2a2369bd2a) 2024-04
+- [Semantic Chunking for RAG](https://medium.com/p/semantic-chunking-for-rag-f4733025d5f5) 2024-04
+- [Solving Production Issues In Modern RAG Systems](https://medium.com/p/solving-production-issues-in-modern-rag-systems-b7c31802167c) 2024-04
+- [Why I Chose FalkorDB Knowledge Graph Over Neo4j for Building a RAG Application](https://medium.com/p/why-i-chose-falkordb-knowledge-graph-over-neo4j-for-building-a-rag-application-69b949080e2c) 2024-04
+- [100% Serverless RAG on AWS](https://medium.com/p/serverless-rag-on-aws-bf8029f8bffd) 2024-03
+- [Advanced RAG 08: Self-RAG](https://medium.com/p/advanced-rag-08-self-rag-c0c5b5952e0e) 2024-03
+- [Build a local RAG server on MacBook Pro](https://medium.com/p/build-a-local-rag-server-on-macbook-pro-6b45f86f2ce9) 2024-03
+- [Build a production ready RAG system with Epsilla, Jina Embeddings v2, and Mistral LLM](https://medium.com/p/build-a-production-ready-rag-system-with-epsilla-jina-embeddings-v2-and-mistral-llm-fd4204840bee) 2024-03
+- [Build RAG Application Using a LLM Running on Local Computer with Ollama Llama2 and LlamaIndex](https://medium.com/p/build-rag-application-using-a-llm-running-on-local-computer-with-ollama-and-llamaindex-97703153db20) 2024-03
+- [Build your own RAG and run it locally on your laptop: ColBERT + DSPy + Streamlit](https://medium.com/p/rag-on-your-laptop-colbert-dspy-streamlit-c206ea92188f) 2024-03
+- [ChatOllama | Ollama Based 100% Local RAG Application](https://medium.com/p/chatollama-ollama-based-100-local-rag-application-4282faaa23b2) 2024-03
+- [Cosine Similarity and Embeddings Are Still in Love?](https://medium.com/p/cosine-similarity-and-embeddings-are-still-in-love-f9aec98396a4) 2024-03
+- [Exploring the Combination of Full-Text Index with Cohere’s Reranker for RAG over a Knowledge Graph.](https://medium.com/p/exploring-the-combination-of-full-text-index-with-coheres-reranker-for-rag-over-a-knowledge-graph-e0a54e89a177) 2024-03
+- [Financial Analysis of SEC 10K Reports using Large Language Models and Retrieval Augmented…](https://medium.com/p/use-case-2-2-financial-analysis-using-llm-rag-using-10k-reports-819162ede263) 2024-03
+- [From Search to Synthesis: Enhancing RAG with BM25 and Reciprocal Rank Fusion](https://medium.com/p/from-search-to-synthesis-enhancing-rag-with-bm25-and-reciprocal-rank-fusion-872d21dc4ca7) 2024-03
+- [How I Use AutoGen With Retrieval Augmented Generation (RAG)](https://medium.com/p/how-i-use-autogen-with-retrieval-augmented-generation-rag-7a8a37a3bf91) 2024-03
+- [Understanding And Querying Code: A RAG powered approach](https://medium.com/p/understanding-and-querying-code-a-rag-powered-approach-b85cf6f30d11) 2024-03
+- [Using ChatGPT Plugins with LLaMA](https://medium.com/p/using-openais-retrieval-plugin-with-llama-d2e0b6732f14) 2024-03
+- [🎫 Enhance RAG: Integrate Contextual Compression and Filtering for Precision](https://medium.com/p/enhance-rag-integrate-contextual-compression-and-filtering-for-precision-a29d4a810301) 2024-02
+- [100x Faster — Scaling Your RAG App for Billions of Embeddings](https://medium.com/p/100x-faster-scaling-your-rag-app-for-billions-of-embeddings-ded34fccd16a) 2024-02
+- [Advanced RAG(Part 01): Problems of Naive RAG](https://medium.com/p/advanced-rag-part-01-problems-of-naive-rag-7e5f8ebb68d5) 2024-02
+- [Building Multi-Tenancy RAG System with LlamaIndex](https://medium.com/p/building-multi-tenancy-rag-system-with-llamaindex-0d6ab4e0c44b) 2024-02
+- [Chunking Strategies Optimization for Retrieval Augmented Generation (RAG) in the Context of…](https://medium.com/p/chunking-strategies-optimization-for-retrieval-augmented-generation-rag-in-the-context-of-e47cc949931d) 2024-02
+- [Context-aware chatbot using Llama 2 & lanceDB serverless vector database | by Akash A Desai | LanceDB](https://blog.lancedb.com/context-aware-chatbot-using-llama-2-lancedb-as-vector-database-4d771d95c755) 2024-02
+- [Create a Business Assistant (RAG application) with Mistral 7B and Run Locally](https://medium.com/p/create-a-business-assistant-with-mistral-7b-and-run-locally-12e8a3a09938) 2024-02
+- [Efficient RAG with Compression and Filtering | by Kaushal Choudhary | Jan, 2024 | LanceDB](https://blog.lancedb.com/enhance-rag-integrate-contextual-compression-and-filtering-for-precision-a29d4a810301) 2024-02
+- [How to Find the Best Multilingual Embedding Model for Your RAG](https://medium.com/p/how-to-find-the-best-multilingual-embedding-model-for-your-rag-40325c308ebb) 2024-02
+- [Improve RAG performance on custom vocabulary](https://medium.com/p/improve-rag-performance-on-custom-vocabulary-e728b7a691e0) 2024-02
+- [LLMs, RAG, & the missing storage layer for AI](https://medium.com/p/llms-rag-the-missing-storage-layer-for-ai-28ded35fa984) 2024-02
+- [Mastering RAG: How To Architect An Enterprise RAG System - Galileo](https://www.rungalileo.io/blog/mastering-rag-how-to-architect-an-enterprise-rag-system) 2024-02
+- [MultiModal RAG for Advanced Video Processing with LlamaIndex & LanceDB](https://medium.com/p/multimodal-rag-for-advanced-video-processing-with-llamaindex-lancedb-33be4804822e) 2024-02
+- [Open Vector Data Lakes](https://medium.com/p/why-dataframe-libraries-need-to-understand-vector-embeddings-291343efd5c8) 2024-02
+- [RAGArch: Building a No-Code RAG Pipeline Configuration & One-Click RAG Code Generation Tool Powered…](https://medium.com/p/ragarch-building-a-no-code-rag-pipeline-configuration-one-click-rag-code-generation-tool-powered-b6e8eeb70089) 2024-02
+- [Refined RAG : Duo of Merge Retrieval & Long Context Reorder : Part 2](https://medium.com/p/refined-rag-duo-of-merge-retrieval-long-context-reorder-part-2-b96320c8f56a) 2024-02
+- [The Great RAG Race: Graph vs. Vector — Who Wins the LLM Championship?](https://medium.com/p/the-great-rag-race-graph-vs-vector-who-wins-the-llm-championship-bf22d80eac72) 2024-02
+- [The Journey of RAG Development: From Notebook to Microservices](https://medium.com/p/the-journey-of-rag-development-from-notebook-to-microservices-cc065d0210ef) 2024-02
+- [A Cheat Sheet and Some Recipes For Building Advanced RAG](https://medium.com/p/a-cheat-sheet-and-some-recipes-for-building-advanced-rag-803a9d94c41b) 2024-01
+- [Advance Retrieval Techniques In RAG | Part 03 | Sentence Window Retrieval](https://medium.com/p/advance-retrieval-techniques-in-rag-part-03-sentence-window-retrieval-9f246cffa07b) 2024-01
+- [Advanced RAG: Enhancing Retrieval Efficiency through Evaluating Reranker Models using LlamaIndex🦙](https://medium.com/p/advanced-rag-enhancing-retrieval-efficiency-through-evaluating-reranker-models-using-llamaindex-3f104f24607e) 2024-01
+- [Advanced RAG: Precise Zero-Shot Dense Retrieval with HyDE](https://medium.com/p/advanced-rag-precise-zero-shot-dense-retrieval-with-hyde-0946c54dfdcb) 2024-01
+- [Advanced RAG: Query Augmentation for Next-Level Search using LlamaIndex🦙](https://medium.com/p/advanced-rag-query-augmentation-for-next-level-search-using-llamaindex-d362fed7ecc3) 2024-01
+- [Chat with Your Audio Locally: A Guide to RAG with Whisper, Ollama, and FAISS](https://medium.com/p/chat-with-your-audio-locally-a-guide-to-rag-with-whisper-ollama-and-faiss-6656b0b40a68) 2024-01
+- [Comparing RAG Part 1: Chunk Size Splitting Experiment](https://medium.com/p/rag-chunk-size-experiment-e5e5ca437f44) 2024-01
+- [Comparing RAG Part 2: Vector Stores; FAISS vs Chroma](https://medium.com/p/comparing-faiss-with-chroma-vector-stores-0953e1e619eb) 2024-01
+- [Context-aware chatbot using Llama 2 & lanceDB as vector database](https://medium.com/p/context-aware-chatbot-using-llama-2-lancedb-as-vector-database-4d771d95c755) 2024-01
+- [Evaluation of RAG Pipelines for more reliable LLM applications](https://medium.com/p/evaluation-of-rag-pipelines-for-more-reliable-llm-applications-8037176ff30e) 2024-01
+- [From Queries to Quality Answers: Harnessing the Potentials of RAG and Rerankers](https://medium.com/p/from-queries-to-quality-answers-harnessing-the-potentials-of-rag-and-rerankers-7826faed4ae6) 2024-01
+- [Live Indexing for RAG: A Guide For Real-Time Indexing Using LlamaIndex and AWS](https://medium.com/p/live-indexing-for-rag-a-guide-for-real-time-indexing-using-llamaindex-and-aws-51353083ace4) 2024-01
+- [Optimizing RAG: A Guide to Choosing the Right Vector Database](https://medium.com/p/optimizing-rag-a-guide-to-choosing-the-right-vector-database-480f71a33139) 2024-01
+- [RAG-Instruct Capabilities: “They Grow up So Fast”](https://medium.com/p/rag-instruct-capabilities-they-grow-up-so-fast-2647550cdc0a) 2024-01
+- [Retrieval-Augmented Generation (RAG): Unlocking the Next Frontier in AI Language Understanding](https://medium.com/p/retrieval-augmented-generation-rag-unlocking-the-next-frontier-in-ai-language-understanding-f2f1c4234f0f) 2024-01
+- [Revolutionizing Chatbot Performance: Unleashing Three Potent Strategies for RAG Enhancement](https://medium.com/p/revolutionizing-chatbot-performance-unleashing-three-potent-strategies-for-rag-enhancement-c1188e395d9d) 2024-01
+- [Unleash the Power of RAG in Python: A Simple Guide](https://medium.com/p/unleash-the-power-of-rag-in-python-a-simple-guide-6f59590a82c3) 2024-01
+- [Upgrade Your Retrieval Augmented Generation with Self-RAG](https://medium.com/p/upgrade-your-retrieval-augmented-generation-with-self-rag-bb30b2a0ffa4) 2024-01
+- [YouTube Transcripts Into Knowledge Graphs for RAG Applications](https://medium.com/p/youtube-transcripts-knowledge-graphs-for-rag-applications-2cc790543d4b) 2024-01
+- [Advanced RAG: Optimizing Retrieval with Additional Context & MetaData using LlamaIndex🦙](https://medium.com/p/advanced-rag-optimizing-retrieval-with-additional-context-metadata-using-llamaindex-aeaa32d7aa2f) 2023-12
+- [Auto Explorative Research: LionAGI + RAG with LlamaIndex](https://medium.com/@haiyangli_38602/auto-explorative-research-lionagi-rag-with-llamaindex-06e909820156) 2023-12
+- [AutoGen + LangChian + RAG + Function Call = Super AI Chabot](https://medium.com/p/autogen-langchian-rag-function-call-super-ai-chabot-3951911607f2) 2023-12
+- [FastAPI Template for LLM SaaS Part 2 — Celery and Pg-vector](https://medium.com/p/fastapi-template-for-llm-saas-part-2-celery-and-pg-vector-0db158b6c1b0) 2023-12
+- [Implement RAG with Knowledge Graph and Llama-Index](https://medium.com/p/implement-rag-with-knowledge-graph-and-llama-index-6a3370e93cdd) 2023-12
+- [Improving Retrieval Performance in RAG Pipelines with Hybrid Search](https://medium.com/p/improving-retrieval-performance-in-rag-pipelines-with-hybrid-search-c75203c2f2f5) 2023-12
+- [Instructing AI to Reason: How Prompt Engineering Bridges the Gap in RAG Systems](https://medium.com/p/instructing-ai-to-reason-how-prompt-engineering-bridges-the-gap-in-rag-systems-37289ccd46b3) 2023-12
+- [OpenAI Cookbook: Evaluating RAG systems](https://medium.com/p/openai-cookbook-evaluating-rag-systems-fe393c61fb93) 2023-12
+- [RAG on knowledge graphs using Zephyr-7B](https://medium.com/p/rag-on-knowledge-graphs-using-zephyr-7b-2f34f99a9747) 2023-12
+- [RAG Pipelines From Scratch | Haystack](https://haystack.deepset.ai/blog/rag-pipelines-from-scratch) 2023-12
+- [Easy Web Scraping and Chunking by Document Elements for LLMs](https://medium.com/p/easy-web-scraping-and-chunking-by-document-elements-for-large-language-models-c45d13aca8dd) 2023-11
+- [Understanding Transformers Step by Step — Word Embeddings](https://medium.com/p/understanding-transformers-step-by-step-word-embeddings-4f4101e7c2f) 2023-11
+- [Knowledge Graphs and Embeddings: Two Sides of the Same Coin](https://medium.com/p/knowledge-graphs-and-embeddings-two-sides-of-the-same-coin-51ff621807bc) 2023-10
+- [RAG Optimization — Retrieval as a Multi-Step Process: Optimizing Knowledge Graph and Vector…](https://medium.com/p/rag-optimization-retrieval-as-a-multi-step-process-optimizing-knowledge-graph-and-vector-d249fc82b497) 2023-10
+- [Semantic search with embeddings: index anything](https://medium.com/p/semantic-search-with-embeddings-index-anything-8fb18556443c) 2023-10
+- [Unlocking OpenAI CLIP. Part 3: Optimizing Image Embedding Storage and Retrieval: Pickle vs. Faiss](https://medium.com/p/unlocking-openai-clip-part-3-optimizing-image-embedding-storage-and-retrieval-pickle-vs-faiss-25d0f02c049d) 2023-10
+- [Combining Ragas (RAG Assessment Tool) with LangSmith](https://medium.com/p/combining-ragas-rag-assessment-tool-with-langsmith-e46078001f95) 2023-09
+- [SuperKnowa- Simplest Framework Yet to Swiftly Build Enterprise RAG Solutions at Scale](https://medium.com/p/superknowa-simplest-framework-yet-to-swiftly-build-enterprise-rag-solutions-at-scale-ca90b49be28a) 2023-09
+- [Build More Capable LLMs with Retrieval Augmented Generation](https://medium.com/p/build-more-capable-llms-with-retrieval-augmented-generation-99d5f86e9779) 2023-08
+- [Data Indexing in the Retrieval Augmented Generation(RAG) Pipeline | by Abhilasha Mangal | Towards Generative AI | Aug, 2023](https://medium.com/towards-generative-ai/the-significance-of-data-indexing-in-the-retrieval-augmented-generation-pipeline-89b5fe39b9a0) 2023-08
+- [Introducing txtai, the all-in-one embeddings database](https://medium.com/p/introducing-txtai-the-all-in-one-embeddings-database-c721f4ff91ad) 2023-08
+- [Methods for Semantic Text Segmentation Prior to Generating Text Embeddings (Vectorization)](https://medium.com/p/methods-for-semantic-text-segmentation-prior-to-generating-text-embeddings-vectorization-6442afdb086) 2023-08
+- [Super Quick: Retrieval Augmented Generation (RAG) with Llama 2.0 on Company Information using CPU](https://medium.com/p/super-quick-building-your-own-custom-llama-on-company-information-5d7af78d1999) 2023-08
+- [🧬 Embeddings | Chroma](https://docs.trychroma.com/embeddings) 2023-07
+- [Boost your data with LLMs and OpenAI embeddings - Dgraph Blog](https://dgraph.io/blog/post/20230602-ai-classification/) 2023-07
+- [Build a Search Engine for Audiobooks Using OpenAI’s Embedding Model](https://medium.com/p/build-a-search-engine-for-audiobooks-using-openais-embedding-model-aaffd614e91f) 2023-07
+- [Choosing the Right Embedding Model: A Guide for LLM Applications](https://medium.com/p/choosing-the-right-embedding-model-a-guide-for-llm-applications-7a60180d28e3) 2023-07
+- [Comparison of different Word Embeddings on Text Similarity — A use case in NLP](https://medium.com/p/comparison-of-different-word-embeddings-on-text-similarity-a-use-case-in-nlp-e83e08469c1c) 2023-07
+- [Create your own chatbot with embeddings | by Nemanja Petrovic | May, 2023 | GoPenAI](https://blog.gopenai.com/create-your-own-chatbot-with-embeddings-5dfb527b3d18) 2023-07
+- [Easily get high-quality embeddings with SentenceTransformers! | by Thomas Wong | Towards Data Science](https://towardsdatascience.com/easily-get-high-quality-embeddings-with-sentencetransformers-c61c0169864b) 2023-07
+- [Embeddings, Transformers and Transfer Learning · spaCy Usage Documentation](https://spacy.io/usage/embeddings-transformers) 2023-07
+- [Embeddings: ChatGPT’s Secret Weapon | by Emma Boudreau | Towards Data Science](https://towardsdatascience.com/embeddings-chatgpts-secret-weapon-1870e590f32c) 2023-07
+- [Generating Word Embeddings from Text Data using Skip-Gram Algorithm and Deep Learning in Python | by Angel Das | Towards Data Science](https://towardsdatascience.com/generating-word-embeddings-from-text-data-using-skip-gram-algorithm-and-deep-learning-in-python-a8873b225ab6) 2023-07
+- [Getting Started With Embeddings](https://huggingface.co/blog/getting-started-with-embeddings) 2023-07
+- [GPT-3 vs Other Text Embeddings Techniques for Text Classification: A Performance Evaluation | by Derrick Ofori](https://derrickofori015.medium.com/gpt-3-vs-other-text-embeddings-techniques-for-text-classification-a-performance-evaluation-b3a3e6e84cb7) 2023-07
+- [Learning The Relationship Between Words in NLP: Power Of Word Embeddings](https://medium.com/@mohaddeseh.tabriziyan/learning-the-relationship-between-words-in-nlp-power-of-word-embeddings-d3a4cc85579d) 2023-07
+- [OpenAI GPT-3 Text Embeddings - Really a new state-of-the-art in dense text embeddings?](https://medium.com/p/openai-gpt-3-text-embeddings-really-a-new-state-of-the-art-in-dense-text-embeddings-6571fe3ec9d9) 2023-07
+- [Understanding vector embeddings with Feder by a reverse image search example (IVF_FLAT)! / min tian | Observable](https://observablehq.com/@min-tian/reverse-image-search-feder-faiss-ivf_flat-visualizations) 2023-07
+- [Understanding word embeddings (Word2Vec)](https://medium.com/p/understanding-word-embeddings-word2vec-2a349940d606) 2023-07
+- [Unleashing the Power of Word Embeddings: A Comprehensive Guide for understanding NLP](https://medium.com/@mr_nair_007/unleashing-the-power-of-word-embeddings-a-comprehensive-guide-for-understanding-nlp-81cd874bd70d) 2023-07
+- [pgvector: Embeddings and vector similarity | Supabase Docs](https://supabase.com/docs/guides/database/extensions/pgvector) 2023-06
+- [So you want to build an AI application powered by LLM: Let’s talk about Embedding and Semantic Search | by Sung Kim | May, 2023 | Dev Genius](https://blog.devgenius.io/so-you-want-to-build-an-ai-application-that-utilizes-llm-lets-talk-about-embedding-and-semantic-166acfc013a6) 2023-06
+- [Build a Personal Search Engine Web App using Open AI Text Embeddings](https://medium.com/p/build-a-personal-search-engine-web-app-using-open-ai-text-embeddings-d6541f32892d) 2023-04
+- [Create a Serverless Search Engine using the OpenAI Embeddings API](https://medium.com/p/create-a-serverless-search-engine-using-the-openai-embeddings-api-50e5ac8ca6e3) 2023-04
+- [Documents embeddings and text classification without coding](https://medium.com/p/documents-embeddings-and-text-classification-without-coding-e274b4e191e9) 2023-04

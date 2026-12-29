@@ -100,7 +100,7 @@ ${extra}</head>
     ? `<nav class="crumbs" aria-label="Breadcrumb"><a class="top__name" href="${root}">${esc(SITE.name)}</a><span aria-hidden="true">/</span>${label}</nav>`
     : `<a class="top__name" href="#top">${esc(SITE.name)}</a>`}
   <div class="top__end">
-    <nav class="top__nav" aria-label="Site"><a href="${root}blog/">Writing</a><a href="${root}publications/">Publications</a><a href="${root}cv/">CV</a></nav>
+    <nav class="top__nav" aria-label="Site"><a href="${root}blog/">Writing</a><a href="${root}publications/">Publications</a><a href="${root}garden/">Garden</a><a href="${root}cv/">CV</a></nav>
     <nav class="top__social" aria-label="Profiles">${SOCIAL}</nav>
     <button type="button" class="btn-theme js-only" data-theme-toggle>Dark mode</button>
   </div>
@@ -418,13 +418,14 @@ ${siteFooter(D, root)}`;
 /* ---------- interests (from GitHub stars) ---------- */
 const num = n => n.toLocaleString('en-AU');
 const andList = xs => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
-export function renderInterests({ timeline: D, interests: I }) {
+export function renderInterests({ timeline: D, interests: I, garden: G }) {
+  const gd = new Set(G ? G.topics.map(t => t.categorySlug) : []);
   const root = '../';
   const cols = interestColumns(I);
   const lv = interestLevels(cols, I.themes.length);
   const pct = (c, t) => c.total ? Math.round(c.themes[t] / c.total * 100) : 0;
   const head = `<div class="hm__row hm__row--head" aria-hidden="true"><span class="hm__theme"></span>${cols.map(c => `<span class="hm__year">${esc(c.label)}</span>`).join('')}</div>`;
-  const rows = I.themes.map((th, t) => `<div class="hm__row"><span class="hm__theme">${esc(th)}</span>${cols.map((c, j) => `<span class="hm__cell hm--${lv[j][t]}" title="${esc(th)}, ${esc(c.label)}: ${c.themes[t]} of ${num(c.total)} stars">${pct(c, t)}<span class="sr-only">% in ${esc(c.label)}</span></span>`).join('')}</div>`).join('\n');
+  const rows = I.themes.map((th, t) => `<div class="hm__row"><span class="hm__theme">${gd.has(slug(th)) ? `<a class="q" href="${root}garden/${slug(th)}/">${esc(th)}</a>` : esc(th)}</span>${cols.map((c, j) => `<span class="hm__cell hm--${lv[j][t]}" title="${esc(th)}, ${esc(c.label)}: ${c.themes[t]} of ${num(c.total)} stars">${pct(c, t)}<span class="sr-only">% in ${esc(c.label)}</span></span>`).join('')}</div>`).join('\n');
   const totals = `<div class="hm__row hm__row--foot"><span class="hm__theme">Stars that year</span>${cols.map(c => `<span class="hm__year">${num(c.total)}</span>`).join('')}</div>`;
   const items = cols.slice().reverse().map(c => {
     const years = I.years.filter(y => y.year >= c.from && y.year <= c.to);
@@ -444,7 +445,7 @@ export function renderInterests({ timeline: D, interests: I }) {
   const body = `
 <main id="main">
   <h1 class="h2 page-title">Interests</h1>
-  <p class="lede page-lede">I star repositories on GitHub as bookmarks: things I want to read, try or come back to. Sorting ${num(I.total)} of them by year and theme shows what I was curious about, and when. A star means I wanted a closer look, not that I use it.</p>
+  <p class="lede page-lede">I star repositories on GitHub as bookmarks: things I want to read, try or come back to. Sorting ${num(I.total)} of them by year and theme shows what I was curious about, and when. A star means I wanted a closer look, not that I use it.${G ? ` What I read on each theme is in the <a href="${root}garden/">garden</a>; each theme below links to its page there.` : ''}</p>
 
   <section class="section section--first" id="heatmap" aria-labelledby="heatmap-title">
     <h2 class="h2" id="heatmap-title">By theme and year</h2>
@@ -469,6 +470,91 @@ ${siteFooter(D, root)}`;
   return layout({ title: 'Interests · ' + SITE.name, description: 'What ' + SITE.name + ' has been curious about over the years, from the repositories he starred on GitHub.', body, root, label: '<span>Interests</span>', canonical: SITE.url + 'interests/' });
 }
 
+/* ---------- garden: one Markdown file per topic in site/garden/<category>/<topic>.md ---------- */
+const host = u => new URL(u).hostname.replace(/^www\./, '');
+const monthLabel = m => m ? new Date(m + '-01T00:00:00Z').toLocaleDateString('en-AU', { month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
+const EDIT = 'https://github.com/adeelahmad/adeelahmad/edit/master/site/garden/';
+// Categories in the order of the interest themes, each with its own page (index.md) and sub-topics.
+export function gardenTree(G, I) {
+  const order = (I && I.themes) || [];
+  const cats = new Map();
+  for (const t of G.topics) {
+    if (!cats.has(t.categorySlug)) cats.set(t.categorySlug, { slug: t.categorySlug, title: '', intro: '', file: t.categorySlug + '/index.md', links: [], topics: [] });
+    const c = cats.get(t.categorySlug);
+    if (!t.slug) Object.assign(c, { title: t.title, intro: t.intro, links: t.links });
+    else c.topics.push(t);
+  }
+  const list = [...cats.values()].map(c => Object.assign(c, { title: c.title || c.slug, count: c.links.length + c.topics.reduce((n, t) => n + t.links.length, 0) })).filter(c => c.count);
+  const rank = c => { const i = order.findIndex(n => slug(n) === c.slug); return i < 0 ? 99 : i; };
+  list.sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title));
+  list.forEach(c => c.topics.sort((a, b) => b.links.length - a.links.length || a.title.localeCompare(b.title)));
+  return list;
+}
+function gardenItem(x, cards) {
+  const c = cards[x.url];
+  return `<li class="gd__item"><a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a><span class="gd__meta">${esc(host(x.url))}${x.month ? ' · ' + esc(monthLabel(x.month)) : ''}</span>${c && c.d ? `<span class="gd__desc">${esc(c.d)}</span>` : ''}${x.note ? `<span class="gd__note">${esc(x.note)}</span>` : ''}</li>`;
+}
+function gardenLinks(links, cards) {
+  const groups = new Map();
+  links.forEach(x => { const y = x.month ? x.month.slice(0, 4) : 'Undated'; if (!groups.has(y)) groups.set(y, []); groups.get(y).push(x); });
+  const order = [...groups.keys()].sort((a, b) => a === 'Undated' ? 1 : b === 'Undated' ? -1 : b.localeCompare(a));
+  return order.map(y => `<section class="gd__year" aria-label="${esc(y)}"><h3 class="label">${esc(y)} <span class="count">${groups.get(y).length}</span></h3><ul class="gd__list">${groups.get(y).map(x => gardenItem(x, cards)).join('')}</ul></section>`).join('\n');
+}
+const gardenIntro = t => t.intro ? `<p class="lede page-lede">${esc(t.intro)}</p>` : '';
+const editLink = file => `<a class="q" href="${EDIT}${esc(file)}" rel="noopener">Edit this page</a>`;
+export function renderGardenIndex({ timeline: D, garden: G, interests: I }) {
+  const root = '../';
+  const tree = gardenTree(G, I);
+  const total = tree.reduce((n, c) => n + c.count, 0);
+  const recent = G.topics.flatMap(t => t.links).filter(x => x.month).sort((a, b) => b.month.localeCompare(a.month)).slice(0, 10);
+  const body = `
+<main id="main">
+  <h1 class="h2 page-title">Garden</h1>
+  <p class="lede page-lede">What I read and keep coming back to, sorted by topic. Each topic is one plain text file; when I save something new I add a line to the file and the site picks it up on its next build. Saving a link means I wanted to read it, not that I agree with it.</p>
+  <p class="more more--small">${num(total)} links in ${tree.reduce((n, c) => n + 1 + c.topics.length, 0)} topics. The repositories I starred are on <a href="${root}interests/">Interests</a>.</p>
+  <section class="section section--first" aria-labelledby="gd-topics">
+    <h2 class="h2" id="gd-topics">Topics</h2>
+    <ul class="gd__tree">${tree.map(c => `<li><a class="gd__cat" href="${c.slug}/">${esc(c.title)}</a> <span class="count">${num(c.count)}</span>${c.topics.length ? `<ul>${c.topics.map(t => `<li><a href="${c.slug}/${t.slug}/">${esc(t.title)}</a> <span class="count">${t.links.length}</span></li>`).join('')}</ul>` : ''}</li>`).join('')}</ul>
+  </section>
+  <section class="section" aria-labelledby="gd-recent">
+    <h2 class="h2" id="gd-recent">Recently saved</h2>
+    <ul class="gd__list">${recent.map(x => gardenItem(x, G.cards)).join('')}</ul>
+  </section>
+  <div class="hair"></div>
+</main>
+${siteFooter(D, root)}`;
+  return layout({ title: 'Garden · ' + SITE.name, description: 'What ' + SITE.name + ' reads, sorted by topic.', body, root, label: '<span>Garden</span>', canonical: SITE.url + 'garden/' });
+}
+export function renderGardenCategory(c, { timeline: D, garden: G }) {
+  const root = '../../';
+  const body = `
+<main id="main">
+  <h1 class="h2 page-title">${esc(c.title)}</h1>
+  ${gardenIntro(c)}
+  ${c.topics.length ? `<nav class="toc" aria-label="Topics"><span>Topics</span>${c.topics.map(t => `<a href="${t.slug}/">${esc(t.title)} <span class="count">${t.links.length}</span></a>`).join('')}</nav>` : ''}
+  ${c.links.length ? `<h2 class="h2 gd__h">Other links</h2>${gardenLinks(c.links, G.cards)}` : ''}
+  <p class="more more--small"><a href="${root}garden/">All topics</a> · <a href="${root}interests/#heatmap">This theme in my GitHub stars</a> · ${editLink(c.file)}</p>
+  <div class="hair"></div>
+</main>
+${siteFooter(D, root)}`;
+  return layout({ title: c.title + ' · Garden · ' + SITE.name, description: 'Links on ' + c.title.toLowerCase() + ' that ' + SITE.name + ' saved to read.', body, root, label: `<a class="q" href="${root}garden/">Garden</a>`, canonical: SITE.url + 'garden/' + c.slug + '/' });
+}
+export function renderGardenTopic(t, c, { timeline: D, garden: G }) {
+  const root = '../../../';
+  const siblings = c.topics.filter(x => x !== t);
+  const body = `
+<main id="main">
+  <h1 class="h2 page-title">${esc(t.title)}</h1>
+  ${gardenIntro(t)}
+  <p class="more more--small">${t.links.length} links, newest first.${siblings.length ? ` Also in ${`<a href="../">${esc(c.title.toLowerCase())}</a>`}: ${siblings.map(x => `<a href="../${x.slug}/">${esc(x.title.toLowerCase())}</a>`).join(', ')}.` : ''}</p>
+  ${gardenLinks(t.links, G.cards)}
+  <p class="more more--small"><a href="../">${esc(c.title)}</a> · <a href="${root}garden/">All topics</a> · ${editLink(t.file)}</p>
+  <div class="hair"></div>
+</main>
+${siteFooter(D, root)}`;
+  return layout({ title: t.title + ' · ' + c.title + ' · ' + SITE.name, description: 'Links on ' + t.title.toLowerCase() + ' that ' + SITE.name + ' saved to read.', body, root, label: `<a class="q" href="${root}garden/">Garden</a><span aria-hidden="true">/</span><a class="q" href="../">${esc(c.title)}</a>`, canonical: SITE.url + 'garden/' + c.slug + '/' + t.slug + '/' });
+}
+
 /* ---------- CV ---------- */
 export function renderCV({ cvPdf }) {
   const root = '../';
@@ -488,6 +574,13 @@ export function renderSite(data) {
   out['blog/index.html'] = renderWritingIndex(data);
   if (data.cvPdf) out['cv/index.html'] = renderCV(data);
   if (data.interests) out['interests/index.html'] = renderInterests(data);
+  if (data.garden && data.garden.topics.length) {
+    out['garden/index.html'] = renderGardenIndex(data);
+    gardenTree(data.garden, data.interests).forEach(c => {
+      out[`garden/${c.slug}/index.html`] = renderGardenCategory(c, data);
+      c.topics.forEach(t => { out[`garden/${c.slug}/${t.slug}/index.html`] = renderGardenTopic(t, c, data); });
+    });
+  }
   (data.walkthroughs || []).forEach(W => { out[`projects/${W.slug}/index.html`] = renderWalkthrough(W, data); });
   if (data.publications) {
     out['publications/index.html'] = renderPublications(data);

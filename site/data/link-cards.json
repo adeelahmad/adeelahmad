@@ -1,0 +1,1916 @@
+{
+ "https://0x00sec.org/x86_64-linux-remote-stack-overflow-exploitation-the-basic/": {
+  "d": "by : Antonius -bluedragonsec.com [u] This guide is about basic of remote stack overflow exploitation on x86_64 linux. This one is the first guide from a series. For this exercise, the target server uses guest os: x86_64 lubuntu 24.04 with…"
+ },
+ "https://3os.org/infrastructure/proxmox/gpu-passthrough/pgu-passthrough-to-vm/": null,
+ "https://aaif.io/": {
+  "d": "Agentic AI Foundation (AAIF) is the neutral and open foundation built on transparency, collaboration, and standardization to advance the public interest in agentic AI innovation."
+ },
+ "https://aaronlauterer.com/blog/2021/proxmox-ve-migrate-to-smaller-root-disks/": {
+  "d": "Due to some changes in the hardware of my small Proxmox VE server at home, I have to move the OS to smaller disks. Depending on how the OS is set up, this can be quite tricky or quite simple. If Proxmox VE is set up to boot from a ZFS root…"
+ },
+ "https://agentclientprotocol.com/protocol/v1/tool-calls": null,
+ "https://agenticresourcediscovery.org/": {
+  "d": "A protocol for discovering agentic resources — tools, Skills, MCP servers, APIs, workflows, and agents — for AI clients"
+ },
+ "https://agit-ccm.com/": {
+  "d": "Capture the reasoning context alongside your code changes. AGIT creates a Neural Graph parallel to Git's commit graph."
+ },
+ "https://ai.gopubby.com/how-your-ordinary-8gb-macbooks-untapped-ai-power-can-run-70b-llm-models-that-will-blow-your-mind-134aa62edb22": null,
+ "https://ai.gopubby.com/unbelievable-run-70b-llm-inference-on-a-single-4gb-gpu-with-this-new-technique-93e2057c7eeb": null,
+ "https://ai.plainenglish.io/20-tested-chatgpt-prompts-every-software-developer-should-use-4ab40ea0d4a": null,
+ "https://alestic.com/2015/06/aws-lambda-shell-2/": {
+  "d": "easier, simpler, faster, better Seven months ago I published the lambdash AWS Lambda Shell Hack that lets you run shell commands to explore the environment in which AWS Lambda functions are executed. I also posted samples of command output…"
+ },
+ "https://alex.thom.ae/2017/07/25/deploy-proxmox-hetzner-server/": {
+  "d": "This guide will show you how to deploy Proxmox VE 5 with KVM Routing and NAT on a Hetzner server with focus on networking and DHCP/DHCPv6."
+ },
+ "https://alittlestupid.com/2010/10/24/how-to-grow-a-zfs-volume/": {
+  "d": "1. Display file system mount status # df -h /mnt/vol1/ Filesystem size used avail capacity Mounted on /dev/zvol/dsk/fort/vol1 962M 1.0M 903M 1% /mnt/vol1 Notice its 1Gig in size (962M formatted)."
+ },
+ "https://android.stackexchange.com/questions/229801/break-sqlcipher-by-modifying-libsqlcipher-so": null,
+ "https://antmedia.io/": {
+  "d": "Ant Media Server is a highly Scalable Real-Time Video Streaming Platform - WebRTC Server. Ultra-Low Latency & Adaptive WebRTC Streaming Software."
+ },
+ "https://antsle.com/products/antsle-server/": {
+  "d": "Getting set up is a breeze with Antsle's silent, private cloud server. Find out how the all-in-one server solution works!"
+ },
+ "https://apereo.github.io/2017/08/24/tip-docker-container-to-host/": {
+  "d": "This is a blog managed and edited by the Apereo project participants. It is typically used to post project updates, announce news, etc."
+ },
+ "https://api-platform.com/docs/schema-generator/getting-started/": {
+  "d": "schema-generator Copy page span]:line-clamp-1 overflow-hidden group flex items-center py-0.5 gap-1 text-sm text-gray-950/50 dark:text-white/50 group-hover:text-gray-950/70 dark:group-hover:text-white/70 rounded-none rounded-r-xl border…"
+ },
+ "https://api.c99.nl/": {
+  "d": "A professional, affordable and fast sets of API"
+ },
+ "https://apisix.apache.org/": {
+  "d": "Apache APISIX is a dynamic, high-performance, open-source API gateway and AI gateway. Features include load balancing, authentication, rate limiting, AI proxying, LLM load balancing, and 100+ plugins."
+ },
+ "https://apisix.apache.org/blog/tags/plugins/": {
+  "d": "A guide to using the rate limit plugins in Apache APISIX with some practical examples."
+ },
+ "https://apple.lib.utah.edu/jamf-pro-in-a-virtual-box/": {
+  "d": "Jamf Pro in a Virtual Box Posted at 20:14h in Apple , AutoDMG , Automation , Bash , Configuration , Documentation , Enterprise , GitHub , Higher Education , Information Technology , Jamf , Jamf Pro Server , JAMF Software Server , Java ,…"
+ },
+ "https://apple.stackexchange.com/questions/363337/how-to-find-cause-of-high-kernel-task-cpu-usage/363933": null,
+ "https://appsody.dev/": {
+  "d": "Appsody enables developers and teams to easily create and deploy apps to Kubernetes."
+ },
+ "https://aprilnea.me/en/blog/reverse-engineering-claude-code-antspace": {
+  "d": "Full stack developer, open sourceror, serial entrepreneur."
+ },
+ "https://arize.com/blog/breaking-down-meta-llama-3/": {
+  "d": "Meta's newly released and open source Llama 3.1 405B, and how it stacks up in general knowledge, tool use, and multilingual translation."
+ },
+ "https://artificialcorner.com/a-7-steps-guide-to-install-and-run-lamini-lm-on-your-computer-7841ea94522b": null,
+ "https://artificialcorner.com/answering-question-about-your-documents-using-langchain-and-not-openai-2f75b8d639ae": null,
+ "https://artificialcorner.com/explaining-falcon-40b-llm-a-deep-dive-into-its-performance-training-data-and-structure-33f74f7caef8": null,
+ "https://artificialcorner.com/gpt4all-is-the-local-chatgpt-for-your-documents-and-it-is-free-df1016bc335": null,
+ "https://artificialcorner.com/hugging-face-api-token-the-secret-to-building-your-own-ai-app-for-free-9a134dd213db": null,
+ "https://artificialcorner.com/scraper-chatgpt-plugin-to-scrape-websites-with-1-prompt-56296e701edb": null,
+ "https://asciinema.org/a/KtseNx1zxPQfa8cAs1r4vDhdp": null,
+ "https://aspel.github.io/2018-11-19/ospf-over-gre-tunnel-with-ipsec-mikrotik-and-pfsense-and-two-isp": {
+  "d": "It’s a simple manual how to setup failover channel between Mikrotik and PFsense"
+ },
+ "https://astexplorer.net/": null,
+ "https://astralapp.com/": {
+  "d": "Astral is the best way to manage your starred repositories on GitHub using tags, notes and a powerful search feature."
+ },
+ "https://awesomeopensource.com/project/taielab/awesome-hacking-lists": {
+  "d": "A curated list of my GitHub stars! Generated by starred Contents ASL ASP ActionScript Arduino Assembly AutoHotkey Batchfile BitBake Boo C C# C++ CMake CSS Classic ASP CoffeeScript Dart Dockerfile Emacs Lisp Erlang F# Go HCL HTML Haskell…"
+ },
+ "https://aws-samples.github.io/amazon-textract-textractor/notebooks/textractor_for_large_language_models.html": {
+  "d": "This example explores how using the various Textract APIs with Textractor to enrich the text given to a large language model, allowing us to process documents where some of data is not in text."
+ },
+ "https://aws-step-functions-data-science-sdk.readthedocs.io/en/stable/": {
+  "d": "The AWS Step Functions Data Science SDK is an open source library that allows data scientists to easily create workflows that process and publish machine learning models using AWS SageMaker and AWS Step Functions. You can create multi-step…"
+ },
+ "https://aws.github.io/aws-pdk/developer_guides/cdk-graph-plugin-diagram/index.html": null,
+ "https://awslabs.github.io/aws-lambda-powertools-python/latest/": {
+  "d": "A suite of utilities for AWS Lambda functions to ease adopting best practices such as tracing, structured logging, custom metrics, and more. Looking for a quick read through how the core features are used? Check out this detailed blog post…"
+ },
+ "https://awssecworkshops.com/workshops/": null,
+ "https://balderscape.medium.com/setting-up-a-virtual-single-node-ceph-storage-cluster-d86d6a6c658e": {
+  "d": "Photo by Masaaki Komori on Unsplash Balderscape May 3, 2020·8 min read I am currently exploring the possibility of deploying a Ceph cluster to meet our storage needs for the business that I work in and so to get a better understanding of…"
+ },
+ "https://bbc.github.io/react-transcript-editor/?path=/story/demo--default": null,
+ "https://bbs.archlinux.org/viewtopic.php?id=162768": {
+  "d": "THIS GUIDE IS SLIGHTLY OUTDATED AND I'M NOT MAINTAINING IT ANYMORE PLEASE CHECK OUT ALEX'S BLOG FOR AN UP TO DATE GUIDE"
+ },
+ "https://betterprogramming.pub/building-your-own-devsecops-knowledge-base-with-openai-langchain-and-llamaindex-b28cda15abb7": null,
+ "https://betterprogramming.pub/fine-tuning-my-first-wizardlm-lora-ca75aa35363d": null,
+ "https://blog.aaronlenoir.com/2018/05/06/ssh-into-synology-nas-with-ssh-key/": null,
+ "https://blog.arkency.com/2014/08/ruby-rails-adapters/": {
+  "d": "Sometimes people get confused as to what is the roles of adapters, how to use them, how to test them and how to configure them. Misunderstanging often comes from lack of examples so let’s see some of them. Our example will be about sending…"
+ },
+ "https://blog.bigbinary.com/2018/12/11/rails-5-attributes-api.html": {
+  "d": "Read articles on Ruby on Rails, ReactJS, React Native, open source, engineering practices, and design insights from our team."
+ },
+ "https://blog.cloudkernels.net/posts/fc-rootfs/": {
+  "d": "Spawning applications in the cloud has been made super easy using container frameworks such as docker. For instance running a simple command like the following 1docker run --rm -v /path/to/nginx-files:/etc/nginx nginx spawns an NGINX web…"
+ },
+ "https://blog.deepgram.com/best-python-audio-libraries-for-speech-recognition-in-2023/": {
+  "d": "A comprehensive guide on using Python to work with audio files."
+ },
+ "https://blog.devgenius.io/duckdb-whats-the-quack-about-baca00e9f865": null,
+ "https://blog.devgenius.io/so-you-want-to-build-an-ai-application-that-utilizes-llm-lets-talk-about-data-pre-processing-7fc7cf871d08": null,
+ "https://blog.devgenius.io/so-you-want-to-build-an-ai-application-that-utilizes-llm-lets-talk-about-embedding-and-semantic-166acfc013a6": null,
+ "https://blog.driftingruby.com/self-hosting-a-cloud-ide/": null,
+ "https://blog.gitguardian.com/breaking-mcp-server-hosting/": {
+  "d": "We found a path traversal vulnerability in Smithery.ai that compromised over 3,000 MCP servers and exposed thousands of API keys. Here's how a single Docker build bug nearly triggered one of the largest AI supply chain attacks to date."
+ },
+ "https://blog.gopenai.com/create-your-own-chatbot-with-embeddings-5dfb527b3d18": null,
+ "https://blog.gurucomputing.com.au/from-docker-to-devops/backing-up-rancher/": {
+  "d": "Learn how to create an LXC container with Docker inside, including device passthrough!"
+ },
+ "https://blog.kanbach.org/post/how-to-permanently-change-a-mac-address-using-ethtool/": {
+  "d": "IT-Security and stuff - How to permanently change a MAC address using ethtool"
+ },
+ "https://blog.karssen.org/2014/10/30/using-rsync-to-backup-a-zfs-file-system-to-a-remote-synology-diskstation/": {
+  "d": "Some time ago I moved from using LVM to using ZFS on my home server. This meant I also had to change the backup script I used to make backups on a remote Synology Diskstation. Below is the updated …"
+ },
+ "https://blog.kuretru.com/posts/2752cb63/en/": {
+  "d": "This is a Synology NAS tutorial for those who need to rename the Storage Pool and Volume, for the following situations: Obsessive-Compulsive Disorder Restore Migrate Other reasons You can find other languages here: 简体中文 English Usage…"
+ },
+ "https://blog.lancedb.com/context-aware-chatbot-using-llama-2-lancedb-as-vector-database-4d771d95c755": null,
+ "https://blog.lancedb.com/enhance-rag-integrate-contextual-compression-and-filtering-for-precision-a29d4a810301": {
+  "d": "Discover about efficient rag with compression and filtering. Get practical steps, examples, and best practices you can use now."
+ },
+ "https://blog.lbdg.me/proxmox-best-performance-disable-swappiness/": null,
+ "https://blog.linuxserver.io/2021/05/05/meet-webtops-a-linux-desktop-environment-in-your-browser/": {
+  "d": "Before I joined the LinuxServer organization I had been working on a Docker management solution called Taisun . Over the years it became apparent everyone downloading this application was only really using the subfeature to be able to run…"
+ },
+ "https://blog.logrocket.com/how-to-set-up-a-headless-chrome-node-js-server-in-docker/": {
+  "d": "In this tutorial, we’ll demonstrate how to create a Dockerfile to set up a Headless Chrome browser in Node.js."
+ },
+ "https://blog.logrocket.com/programmatically-downloading-files-browser/": {
+  "d": "Master file downloads in HTML using JavaScript, and explore the role of blobs, object URLs, and anchor elements."
+ },
+ "https://blog.marcelwidmer.org/posts/2019-01-13-hetzner-okd/": null,
+ "https://blog.nediiii.com/dockerize-gui-app/": null,
+ "https://blog.patshead.com/2019/03/can-you-run-a-nas-in-a-virtual-machine.html": {
+  "d": "Random thoughts falling out of my spinning head."
+ },
+ "https://blog.rowanudell.com/block-expensive-aws-actions-with-scps/": {
+  "d": "Block expensive and long-running AWS API calls by denying AWS IAM actions."
+ },
+ "https://blog.simos.info/how-to-develop-the-lxd-hypervisor-part-2-using-multipass-kvm-vm/": {
+  "d": "Background: LXD is a hypervisor that manages machine containers on Linux distributions. You install LXD on your Linux distribution and then you can launch machine containers into your distribution …"
+ },
+ "https://blog.simos.info/how-to-make-your-lxd-containers-get-ip-addresses-from-your-lan-using-a-bridge/": {
+  "d": "Background: LXD is a hypervisor that manages machine containers on Linux distributions. You install LXD on your Linux distribution and then you can launch machine containers into your distribution …"
+ },
+ "https://blog.timbunce.org/2018/05/15/a-comparison-of-automatic-speech-recognition-asr-systems/": {
+  "d": "Back in March 2016 I wrote Semi-automated podcast transcription about my interest in finding ways to make archives of podcast content more accessible. Please read that post for details of my motiva…"
+ },
+ "https://blogs.oracle.com/cloud-infrastructure/": {
+  "d": "Get the latest infrastructure as a service announcements, IaaS customer & partner insights, and enterprise cloud news, on the Oracle Cloud Infrastructure blog."
+ },
+ "https://blogs.oracle.com/linux/how-to-emulate-block-devices-with-qemu": {
+  "d": "This article introduces the use of QEMU to emulate block devices, including SCSI, NVMe, Virtio and NVDIMM as a way to quickly study, debug and develop the Linux kernel."
+ },
+ "https://book.hacktricks.xyz/forensics/basic-forensics-esp/linux-forensics": {
+  "d": "wallabag can't retrieve contents for this article. Please troubleshoot this issue ."
+ },
+ "https://book.hacktricks.xyz/macos-hardening/macos-security-and-privilege-escalation/macos-files-folders-and-binaries/macos-sensitive-locations": {
+  "d": "Shadow password is stored with the user’s configuration in plists located in /var/db/dslocal/nodes/Default/users/ . The following oneliner can be use to..."
+ },
+ "https://book.hacktricks.xyz/network-services-pentesting/pentesting-ssh": {
+  "d": "SSH (Secure Shell or Secure Socket Shell) is a network protocol that enables a secure connection to a computer over an unsecured network. It is essential..."
+ },
+ "https://bootstrapshuffle.com/editor?project=f3601fa7942360f3356097b3930332cb84b30cbe": {
+  "d": "Build Websites Faster with an AI Visual Editor"
+ },
+ "https://bsdrp.net/": {
+  "d": "Home page of BSD Router Project: Free open source software router distribution based on embedded FreeBSD Don't buy a router: download it ! BSD Router Project (BSDRP) is an embedded free and open source software router distribution based on…"
+ },
+ "https://buananetpbun.github.io/": {
+  "d": "BuanaNETPBun.Github.io Follow Star Fork Sponsor // MIKROTIK [ SCRIPT ] ROUTEROS DATABASE Complete Mikrotik RouterOS Script Database - Enjoy the most complete script to make it easier for you to learn Mikrotik RouterOS scripts! MikroTik…"
+ },
+ "https://buildmedia.readthedocs.org/media/pdf/ignite/latest/ignite.pdf": null,
+ "https://buildwithfern.com/": null,
+ "https://buytesmart.com/products/tesmart-4-port-kvm-hdmi-2-0-video-switch-4k-60hz-uhd-audio-output-usb-sharing?variant=31286286712889": {
+  "d": "64 reviews 5 Stars 45% (29) 4 Stars 19% (12) 3 Stars 11% (7) 2 Stars 11% (7) 1 Star 14% (9) see all 64 reviews SKU HKS0401A1U-B Chipset 1st Generation Compare 4 Ports Color * Black Grey Red $129.99 Quantity: - + PLEASE SEE SUPPORT TAB FOR…"
+ },
+ "https://channel9.msdn.com/Shows/AI-Show/Introducing-Azure-Anomaly-Detector?WT.mc_id=ai-c9-niner": {
+  "d": "Stuff happens!!! In this episode of the AI Show we look at a simple way to detect anomalies that can occur in your data. Knowing when something goes off the rails is incredibly important and now easily done with a simple API call! I was…"
+ },
+ "https://chariotsolutions.com/blog/post/convert-citrix-xenserver-xva-image-to-kvm/": {
+  "d": "qemu-img is a tool apart of the qemu-utils package that lets you convert a wide variety of disk images from one hypervisor to another. However Citrix Xenserver image format XVA is not an option for qemu-img, so lets add it! Here's how to…"
+ },
+ "https://chatgptsplitter.com/": null,
+ "https://chris.beams.io/posts/git-commit/": {
+  "d": "Commit messages matter. Here's how to write them well."
+ },
+ "https://chrispogeek.medium.com/q-a-chat-bot-basics-with-llms-catch-up-edition-52124af47b19": null,
+ "https://cirosantilli.com/linux-kernel-module-cheat/": {
+  "d": "binutils_hack.c:8: Error: no such instruction: `myinc %rax' vim submodules/binutils-gdb/opcodes/i386-tbl.h diff --git a/opcodes/i386-tbl.h b/opcodes/i386-tbl.h index af583ce578..3cc341f303 100644 --- a/opcodes/i386-tbl.h +++…"
+ },
+ "https://citraweb.com/artikel_lihat.php?id=345": {
+  "d": "wallabag can't retrieve contents for this article. Please troubleshoot this issue ."
+ },
+ "https://clivethompson.medium.com/the-devious-genius-of-prompt-injection-attacks-on-todays-big-language-models-23ef4ffa6239": null,
+ "https://cloud.epsilla.com/": null,
+ "https://cloud.hacktricks.xyz/pentesting-cloud/pentesting-cloud-methodology": {
+  "d": "Each cloud has its own peculiarities but in general there are a few common things a pentester should check when testing a cloud environment:"
+ },
+ "https://cloud.withgoogle.com/next/25/session-library?filters=industry-financial-services": {
+  "d": "Join us at Next in Las Vegas to think, test, and transform the future of cloud and AI. Register now for our biggest event of the year."
+ },
+ "https://code.tutsplus.com/tutorials/ruby-on-rails-study-guide-blocks-procs-and-lambdas--net-29811": null,
+ "https://codeanywhere.com/": {
+  "d": "Share Copy link Share on Twitter Share on Facebook Share on LinkedIn Link copied successfully!"
+ },
+ "https://codeberg.org/ric_harvey/marp-ui": {
+  "d": "A web application for creating, managing, and presenting MARP markdown slide presentations with speaker notes, mermaid diagrams, and dual-screen presenter view."
+ },
+ "https://community.hetzner.com/tutorials/ai-fine-tuning-embedding-models": {
+  "d": "This tutorial explains how to fine-tune embedding models on GEX44 (Version 2)."
+ },
+ "https://community.hetzner.com/tutorials/howto-k8s-authentication-with-load-balancer": {
+  "d": "Describes how to to configure basic authentication with IP whitelisting for services in Kubernetes on Hetzner Cloud when using a Cloud Load Balancer"
+ },
+ "https://community.hetzner.com/tutorials/install-qemu-on-managed-server": {
+  "d": "wallabag can't retrieve contents for this article. Please troubleshoot this issue ."
+ },
+ "https://community.hetzner.com/tutorials/mikrotik-chr-basic-setup": {
+  "d": "This tutorial shows how to install MikroTik Cloud Hosted Router (CHR) on Hetzner Cloud in just a few steps."
+ },
+ "https://community.hetzner.com/tutorials/setup-squid-with-cache-antivirus-and-ssl-mitm-mode-on-managed-server": {
+  "d": "wallabag can't retrieve contents for this article. Please troubleshoot this issue ."
+ },
+ "https://community.mycroft.ai/t/vosk-offline-speech-recognition/8898": {
+  "d": "This is not about the initiative of mycroft but i wished to suggest to add a new STT service - vok (see which offers small models with high accuracy. What do you think about it and how could i integrate it?"
+ },
+ "https://content.nanobox.io/installing-nanobox-on-macos-high-sierra/": null,
+ "https://crossui.com/": {
+  "d": "You no longer need to hire an app developer to create an application for you. Create a fully interactive and responsive application without writing a single line of code with CrossUI App Builder. It’s much faster, easier and more fun to do…"
+ },
+ "https://crumbly.medium.com/vicu%C3%B1a-an-instruct-gpt-j-model-trained-on-free-hardware-an-evaluation-80d97a766275": null,
+ "https://d1.awsstatic.com/whitepapers/serverless-architectures-with-aws-lambda.pdf": null,
+ "https://dagster.io/blog/training-llms": {
+  "d": "Combine Airbyte, Langchain, and Dagster to build robust, cost-efficient pipelines that support large language model training and iteration at scale."
+ },
+ "https://databutton.com/v/lgzxq112/Personalised_Memory_Bot": null,
+ "https://deepgram.com/": {
+  "d": "Power enterprise voice solutions with Deepgram’s Speech-to-Text, Text-to-Speech, and Voice Agent APIs. Real-time, accurate, and built for scale."
+ },
+ "https://demo.avalonmediasystem.org/collections/3197xm04j": null,
+ "https://demo.avalonmediasystem.org/media_objects/rf55z777r": null,
+ "https://demo.avalonmediasystem.org/media_objects/rx913q023": null,
+ "https://derrickofori015.medium.com/gpt-3-vs-other-text-embeddings-techniques-for-text-classification-a-performance-evaluation-b3a3e6e84cb7": null,
+ "https://designandmotion.net/hardware/lenovo-thinkstation-d30-review/": {
+  "d": "Needing a nifty new workstation for engineering? You have got to try this thing out. Take a few minutes to see how this beast behaved under a lot of different engineering loads."
+ },
+ "https://dev.premai.io/blog/serving-falcon-7b-fastapi-docker": null,
+ "https://dev.to/alessandro_prencipe/aws-amplify-how-to-set-user-session-manually-6oi": {
+  "d": "Here's how I solved this problem using amazon-cognito-identity-js const userPool = new..."
+ },
+ "https://dev.to/arshadyaseen/easily-update-your-web-apps-manifest-file-with-react-manifest-npm-library-3hae": {
+  "d": "Github : NPM : Learn how to use the React-Manifest library to easily update your web app's manifest.json file with new icons, names, and other details. Step-by-step instructions and code examples are provided to help you get started and…"
+ },
+ "https://dev.to/aws-builders/build-a-todo-app-with-nextjs-and-aws-amplify-59ld": {
+  "d": "Introduction In this tutorial, you'll learn how to build a serverless todo application using Next.js, a popular React framework for building server-rendered applications, and AWS Amplify, a JavaScript library for cloud-based app…"
+ },
+ "https://dev.to/aws-builders/how-to-add-geo-location-search-with-aws-amplify-and-elasticsearch-22e7": {
+  "d": "ElasticSearch is a powerful tool that allows flexible searches based on all kinds of parameters,..."
+ },
+ "https://dev.to/aws-builders/prevent-costly-amazon-dynamodb-operations-in-aws-amplify-cli-projects-45k": {
+  "d": "On how to not shoot yourself in the foot while using AWS Amplify CLI"
+ },
+ "https://dev.to/aws/aws-open-source-newsletter-157-956": {
+  "d": "May 22nd, 2023 - Instalment #157 Welcome Hello and welcome to the AWS open source..."
+ },
+ "https://dev.to/calvin087/how-to-trigger-usequery-with-a-button-click-react-query-4en": {
+  "d": "A recent site visitor asked me how to trigger useQuery when they click on a button and I pulled up an example that I use. By default, useQuery fetches immediately when the component calling it mounts, but not everyone wants this behaviour.…"
+ },
+ "https://dev.to/codeofrelevancy/debounce-in-nextjs-4b4m": {
+  "d": "Debounce is a technique used to limit the frequency of function calls in Next.js. It is used to prevent the function from being called too frequently, which can cause performance issues or unwanted behavior. To implement debounce in…"
+ },
+ "https://dev.to/czetsuya/securing-your-nextjs-web-application-with-aws-amplify-and-cognito-1hne": {
+  "d": "1. Introduction NextJS is an open-source framework for developing React applications,..."
+ },
+ "https://dev.to/danquack/dynamic-nginx-configuration-for-internal-proxy-bih": {
+  "d": "Creating a dynamic nginx configuration that allows for internal dns resolution"
+ },
+ "https://dev.to/eteimz/understanding-langchains-recursivecharactertextsplitter-2846": null,
+ "https://dev.to/frenkix/the-right-way-to-add-apple-touch-icons-in-nextjs-4k0b": {
+  "d": "So, some tutorials suggest adding it like this in but, for some \"unknown\" reason, if you have root file in /pages/ thats using slug such as…"
+ },
+ "https://dev.to/heroku/huginn-an-open-source-self-hosted-ifttt-5hd6": {
+  "d": "As developers, we don’t have the time or patience for routine tasks. We like to get things done, and..."
+ },
+ "https://dev.to/kumo/deploying-nextjs-13-with-amplify-cdk-1dgd": {
+  "d": "📜 How to deploy a Next.js app step by step with an Amplify CDK construct, avoiding you all the pains. 🐝 TLDR: an example app has just been added in swarmion , so you can now bootstrap a ready-to-use Next.js project! Next.js is a popular…"
+ },
+ "https://dev.to/logrocket/advanced-page-transitions-with-nextjs-and-framer-motion-4jd1": {
+  "d": "Written by Francois Brill ✏️ The web has become increasingly more interactive. Users have come to expect a higher level of interactivity to grab their attention and induce them to engage with the information on the page. A key way to…"
+ },
+ "https://dev.to/mehediasif/checking-nextjs-hydration-on-chrome-22cn": {
+  "d": "If you're a web developer and you write your frontend in NextJS then you will probably be interested to see how the Hydration Process works for your app. Honestly I do not want to get into the nitty gritty of this in this specific blog…"
+ },
+ "https://dev.to/myteax/pagination-using-aws-appsync-304m": {
+  "d": "Step 1: Create three states: Contain an array of tokens. Contain the current Page number A state..."
+ },
+ "https://dev.to/open-graphql/graphql-recipes-building-apis-with-graphql-transform-3jp0": {
+  "d": "This is V2 of this post, updated with new schemas and the most up to date directives from Amplify. Cover photo by Tarn Nguyen on Unsplash To view the repo only containing the code and instructions for deploying these applications, click…"
+ },
+ "https://dev.to/sophiedebenedetto/smarter-rails-services-with-active-model-modules-17o": {
+  "d": "When MVC is not enough, super charge your service object with Active Model."
+ },
+ "https://dev.to/sweenr/multiple-developer-setup-in-aws-amplify-f0b": {
+  "d": "My company recently started working with AWS Amplify as the backend for a web application. A lot of t..."
+ },
+ "https://dev.to/t04glovern/amplify-appsync-aws-x-ray-integration-499a": {
+  "d": "AWS AppSync is a highly flexible API service backed with GraphQL. Recently X-Ray support was launched for AppSync, so we go through the setup process and some general usage patterns for this excellent service."
+ },
+ "https://dev.to/tingtingjh/aws-amplify-elasticsearch-query-for-interface-union-type-with-and-or-operations-1ogp": {
+  "d": "AWS Amplify GraphQL Transform can automatically create the backend API according to your data model s..."
+ },
+ "https://dev.to/trinitypath/como-gerenciar-seo-em-nextjs-com-next-seo-1pb3": {
+  "d": "O SEO é um aspecto crítico que ajuda os sites a se classificarem de maneira mais eficaz nas páginas..."
+ },
+ "https://dev.to/yinlinchen/aws-amplify-appsync-graphql-custom-resolver-examples-1ek4": {
+  "d": "AWS Amplify is great! It handles AppSync backend with AWS resources, like DynamoDB, ElasticSearch, et..."
+ },
+ "https://dev.to/zsevic/state-management-with-nextjs-and-react-56pc": {
+  "d": "The global state can be helpful when components share some common parts. Also, some parts can stay..."
+ },
+ "https://devden.raghavan.studio/p/chatgpt-using-your-own-data": {
+  "d": "Harnessing AI to Build Your Personal Secure Knowledge Navigator"
+ },
+ "https://developer.atlassian.com/market/add-on-licensing-for-developers/timebomb-licenses-for-testing": {
+  "d": "Timebomb licenses for testing server apps on the Atlassian Marketplace."
+ },
+ "https://developer.chrome.com/docs/devtools/recorder/extensions/": {
+  "d": "ปรับแต่งและผสานรวมโปรแกรมอัดเสียงด้วยการติดตั้งส่วนขยาย"
+ },
+ "https://developer.lsst.io/work/flow.html": {
+  "d": "This page describes our procedures for collaborating on LSST DM software and documentation with Git , GitHub and JIRA :"
+ },
+ "https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/install-and-setup/deploy-cloudflared-replicas/": {
+  "d": "How Cloudflare Tunnel works in Zero Trust networking."
+ },
+ "https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/": {
+  "d": "Create, edit, and delete DNS records for your zone."
+ },
+ "https://developers.googleblog.com/announcing-the-agentic-resource-discovery-specification/": {
+  "d": "JUNE 17, 2026 Junjie Bu Senior Staff Software Engineer Srinivas Krishnan Distinguished Software Engineer An open specification for finding and verifying tools, skills, and agents across the web. Agents are becoming participants in a much…"
+ },
+ "https://developers.googleblog.com/building-scalable-ai-agents-with-modular-prompt-transpilation/": {
+  "d": "JULY 16, 2026 Simerus Mahesh Site Reliability Engineer When you’re first building an AI agent, a single, monolithic system prompt is usually fine. You have a few instructions, maybe a tool definition or two, and everything lives in one…"
+ },
+ "https://devhints.io/react": null,
+ "https://devops.com/using-calms-to-assess-organizations-devops/": null,
+ "https://devops.ionos.com/tutorials/get-started-with-glusterfs-on-ubuntu/": {
+  "d": "Find the documentation for the IONOS CLOUD product you use: choose a product group, or start in the Data Center Designer (DCD)."
+ },
+ "https://devopstales.github.io/home/openshift_4/": {
+  "d": "The Red Hat CodeReady Containers enables you to run a minimal OpenShift 4.2 or newer cluster on your local laptop or desktop computer. wget tar xvf crc-linux-amd64.tar.xz sudo cp crc-linux-*-amd64/crc /usr/local/sbin/ crc version Setup CRS…"
+ },
+ "https://devopstales.github.io/linux/speed_up_zfs/": {
+  "d": "In this article I will show you how speed up zfs. First we need to understand there is two type of zfs the FreeBSD/Solaris based and Linux based cald Zfs On Linux or ZOL. When a device is replaced, a resilvering operation is initiated to…"
+ },
+ "https://dgraph.io/": {
+  "d": "The only open, complete graph database used at terabyte-scale to power real-time use cases"
+ },
+ "https://dgraph.io/blog/post/20230602-ai-classification/": {
+  "d": "The only open, complete graph database used at terabyte-scale to power real-time use cases"
+ },
+ "https://diagrams.mingrammer.com/docs/nodes/gcp": null,
+ "https://digital-work.space/display/AIRWATCH/macOS+integration+with+AD+using+NOMAD": null,
+ "https://dillonnys.com/building-a-social-network-with-amplify-flutter-part-3/": null,
+ "https://directus.io/": {
+  "d": "The collaborative backend and self-hostable headless CMS over any database. No-code interface, REST + GraphQL APIs, and MCP for Claude, ChatGPT, and Cursor."
+ },
+ "https://discourse.jujucharms.com/t/setting-up-lxd-cluster-as-a-juju-cloud/73": {
+  "d": "Setting up LXD Cluster as a Juju Cloud These instructions represent a “shortest path” to setting up a LXD cluster on MAAS nodes, adding the cluster to Juju as a new cloud, and setting up Juju credentials to access it. The following uses…"
+ },
+ "https://discourse.practicalzfs.com/": {
+  "d": "A home for OpenZFS news, education, and discussion"
+ },
+ "https://discuss.zetetic.net/t/cannot-open-encrypted-database-with-sqlcipher-4/3654/4": null,
+ "https://dndkit.com/": {
+  "d": "An extensible drag and drop toolkit written in TypeScript. Framework-agnostic core with first-class integrations for React, Vue, Svelte, and Solid."
+ },
+ "https://dnsdumpster.com/": {
+  "d": "Free domain research tool to discover hosts related to a domain. Find visible hosts from the attackers perspective for Red and Blue Teams."
+ },
+ "https://docktail.org/": {
+  "d": "Label-based Tailscale Services for Docker containers."
+ },
+ "https://docs.ag-ui.com/introduction": {
+  "d": "Agentic Protocols Confused about “A2UI” and “AG-UI”? That’s understandable! Despite the naming similarities, they are quite different and work well together. A2UI is a generative UI specification - allowing agents to deliver UI widgets,…"
+ },
+ "https://docs.agpt.co/server/new_blocks/": {
+  "d": "Guides and reference for building and running AI agents with AutoGPT, connecting the tools they use, calling the API or MCP server, and self-hosting with Docker."
+ },
+ "https://docs.amplify.aws/cli/graphql/data-modeling/": {
+  "d": "Customize your data model with primary keys, secondary indexes, and model relationships. AWS Amplify Documentation"
+ },
+ "https://docs.confluent.io/current/quickstart/ce-docker-quickstart.html": {
+  "d": "Install Confluent Platform locally and build a real-time Apache Kafka app that streams data using connectors and Control Center."
+ },
+ "https://docs.diladele.com/faq/squid/sslbump_exlusions/whatsapp.html": null,
+ "https://docs.docker.com/network/drivers/host/": {
+  "d": "All about exposing containers on the Docker host"
+ },
+ "https://docs.edgelinux.org/docker/": null,
+ "https://docs.hedgedoc.dev/references/config/notes/": null,
+ "https://docs.invidious.io/api/": {
+  "d": "All endpoints that return a JSON body support &hl=LANGUAGE for translating fields into the desired language. A list of languages are provided in List of URL parameters ."
+ },
+ "https://docs.knapsackpro.com/2018/clean-rspec-configuration-directory-structure-for-ruby-on-rails-gems-needed-in-testing": {
+  "d": "When your Ruby on Rails project is getting bigger your test suite as well. You need to test more of your business logic and sometimes you will use other gems..."
+ },
+ "https://docs.libretro.com/guides/install-android/": {
+  "d": "How to download, install and update RetroArch on Android by side-loading the APK, and why the Google Play release is not recommended."
+ },
+ "https://docs.nsini.com/use/cfg-storage/storageclass.html": null,
+ "https://docs.openfaas.com/openfaas-cloud/intro/": {
+  "d": "OpenFaaS Cloud is: the same OpenFaaS you know and love, but packaged as a multi-user platform with git integration, CI/CD, secrets and HTTPS included. Read an introduction to OpenFaaS Cloud on Alex Ellis' blog OpenFaaS Cloud makes it even…"
+ },
+ "https://docs.opennebula.org/5.10/intro_release_notes/concepts_terminology/intro.html": {
+  "d": "OpenNebula is an open-source management platform to build IaaS private, public and hybrid clouds. Installing a cloud from scratch could be a complex process, in the sense that many components and concepts are involved. The degree of…"
+ },
+ "https://docs.oracle.com/cd/E23824_01/html/821-1448/gaypw.html": {
+  "d": "This book is intended for anyone responsible for setting up and administering Oracle ZFS file systems. Topics are described for both SPARC and x86 based systems, where appropriate."
+ },
+ "https://docs.oracle.com/cd/E36784_01/html/E36835/gazuf.html": {
+  "d": "After a pool has been identified for import, you can import it by specifying the name of the pool or its numeric identifier as an argument to the zpool import command."
+ },
+ "https://docs.orbstack.dev/docker/": {
+  "d": "Run Docker containers with seamless networking, volumes, and Intel emulation on macOS. Manage containers via a native GUI or CLI with low resource use and full tool compatibility."
+ },
+ "https://docs.powertools.aws.dev/lambda/python/latest/core/event_handler/bedrock_agents/": {
+  "d": "Create Amazon Bedrock Agents using event handlers with two different action groups approaches:"
+ },
+ "https://docs.python.org/3/library/ast.html": null,
+ "https://docs.reactivesearch.io/docs/hosting/byoc": {
+  "d": "Run ReactiveSearch in Open Source mode with Docker with an Elasticsearch or OpenSearch cluster"
+ },
+ "https://docs.roboflow.com/datasets/adding-data": {
+  "d": "Upload images, videos, and annotations to Roboflow."
+ },
+ "https://docs.trychroma.com/embeddings": null,
+ "https://docs.ultralytics.com/yolov5/tutorials/roboflow_datasets_integration/": {
+  "d": "Explore Ultralytics YOLO integrations for training, experiment tracking, dataset management, and deployment to ONNX, TensorRT, OpenVINO, Core ML, and edge NPUs."
+ },
+ "https://docs.w3cub.com/": null,
+ "https://docs.xgenecloud.com/en/v0.5/cli/module-generation/": {
+  "d": "wallabag can't retrieve contents for this article. Please troubleshoot this issue ."
+ },
+ "https://docs.zincsearch.com/api/search/aggregation/": {
+  "d": "OpenObserve delivers unified observability solutions for logs, metrics, traces, RUM and AI/LLM workloads. 140x lower storage cost."
+ },
+ "https://docspell.org/blog/audio-file-addon/": {
+  "d": "Since version 0.36.0 Docspell can be extended by addons - external programs that are executed at some defined point in Docspell. This is a walk through the first addon that was created, mainly as an example: providing support for audio…"
+ },
+ "https://docspell.org/docs/install/docker/": {
+  "d": "The docker images are at the docspell organization at GitHub . The latest tag always points to the latest release . The releases are also tagged with their respective version number. Additionally, there are images tagged with nightly which…"
+ },
+ "https://docspell.org/docs/tools/cli/": {
+  "d": "The d oc s pell c lient, short dsc , is a tool to use docspell through the command line. It is also aims to be useful for your own scripts and programs."
+ },
+ "https://drone.io/": {
+  "d": "Drone is a self-service Continuous Delivery platform for busy development teams"
+ },
+ "https://dzone.com/articles/fine-tuning-llms-locally-using-mlx-lm-guide": {
+  "d": "Train large language models locally on Apple Silicon without cloud GPUs. Complete MLX LoRA tutorial with working code and memory optimization tricks."
+ },
+ "https://elastalert.readthedocs.io/en/latest/": null,
+ "https://electron.guide/cross-platform/browser-window/": null,
+ "https://elijahliedtke.medium.com/home-lab-guides-proxmox-6-network-and-system-monitoring-with-grafana-influxdb-and-telegraf-bd6e193fe1f0": {
+  "d": "Elijah Liedtke Jan 12·6 min read This guide will take you through the process of creating an InfluxDB database, installing Telegraf to deliver system telemetry, installing Grafana and a system dashboard. Home Lab Guides: Proxmox 6 Part 1:…"
+ },
+ "https://en.zstack.io/blog/microservices.html": null,
+ "https://engiware.com/benchmark/llama2-ports-extensive-benchmarks-mac-m1-max.html": {
+  "d": "Mojo 🔥 almost matches llama.cpp speed (!!!) with much simpler code and beats llama2.c across the board in multi-threading benchmarks"
+ },
+ "https://epsilla.com/": {
+  "d": "Build AI agents without engineering overhead. Agent-as-a-Service platform for enterprises."
+ },
+ "https://erichartford.com/playing-with-chatgpt-api": {
+  "d": "I thought I would try out ChatGPT's new API, so I decided to write a command line interface. My code is located here: I wanted it to be conversational, so…"
+ },
+ "https://events19.linuxfoundation.org/wp-content/uploads/2018/07/Secondary-Network-Interfaces-for-Containers-its-Types-and-Use-cases_v1.pdf": null,
+ "https://falco.org/": {
+  "d": "Why Falco? Strengthen container security The flexible rules engine allows you to describe any type of host or container behavior or activity. Reduce risk via immediate alerts You can immediately respond to policy violation alerts and…"
+ },
+ "https://falconllm.tii.ae/": {
+  "d": "Falcon LLM is a generative large language model (LLM) that helps advance applications and use cases to future-proof our world."
+ },
+ "https://feathersui.com/": {
+  "d": "Feathers UI · Cross-platform user interface components for creative frontend projects Customizable skins and styles Creative multimedia experiences typically require a unique visual style to match the story that you're presenting to the…"
+ },
+ "https://finbarr.ca/how-is-llama-cpp-possible/": {
+  "d": "If you want to read more of my writing, I have a Substack . Articles will be posted simultaneously to both places."
+ },
+ "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=x86%2F64&id=generic": {
+  "d": "Type the name or model of your device, then select a stable build or the nightly \"snapshot\" build."
+ },
+ "https://flexify.io/": {
+  "d": "Achieve multi-cloud data mobility with Flexify.IO. Migrate and synchronize data across clouds, ensure cloud portability and unify access with a virtual multi-cloud S3-compatible endpoint."
+ },
+ "https://flowgpt.com/prompt/06988d75-fd72-4b15-83b3-15eef0748db8": null,
+ "https://flowgpt.com/prompt/_iIBfGu9XqN0NDj9XEduu": null,
+ "https://forum.level1techs.com/t/how-to-create-a-nas-using-zfs-and-proxmox-with-pictures/117375": {
+  "d": "This is basically a Debian-Linux alternative to FreeBSD (FreeNAS). With Linux, documentation for every little thing is in 20x places and very little of it is actually helpful. So I wrote a how-to guide so I could refer back to it myself…"
+ },
+ "https://forum.level1techs.com/t/linux-server-backup-solution/129016/2?_escaped_fragment_=": {
+  "d": "A little while ago I repurposed an old dell server we had as dedicated storage with owncloud/nextcloud. Originally there was no backup solution planned for this machine as anything on it was stuff that was too big to email. Now we’re…"
+ },
+ "https://forum.mikrotik.com/viewtopic.php?t=132874": {
+  "d": "Hi all, I’m after a little bit of help in running router os inside of proxmox. So proxmox is running on Debian on a server that is hosted by hertzner. i have followed this guide to get download a copy of the CHR image and create the…"
+ },
+ "https://forum.mikrotik.com/viewtopic.php?t=137338": {
+  "d": "This thread is deprecated use new thread: Version 3.3 13.08.2021 Using Splunk to monitor and graph various data from our MikroTik Routers is a nice and free way to help you showing what is going on in your network. Splunk is free to use…"
+ },
+ "https://forum.mikrotik.com/viewtopic.php?t=143990": {
+  "d": "We have a in issue with our office connection to AWS via an IPSEC tunnel in that anything session oriented (http, ssh) will not work properly, We discovered however that reducing the MTU on the ethernet interface on one of the computers in…"
+ },
+ "https://forum.mikrotik.com/viewtopic.php?t=144184": {
+  "d": "Hi, In the official mikrotik wiki, talk about this rule: /ip firewall mangle add out-interface=pppoe-out protocol=tcp tcp-flags=syn action=change-mss new-mss=1300 chain=forward tcp-mss=1301-65535 1-) Where do these values come from…"
+ },
+ "https://forum.proxmox.com/threads/adding-sencond-node-to-cluster-faled.40964/": null,
+ "https://forum.proxmox.com/threads/cant-add-node-to-the-cluster-create-shared-ssh-key-database.13831/": null,
+ "https://forum.proxmox.com/threads/ceph-conf.29449/": {
+  "d": "Hello m creating a Ceph cluster and wish to know the configuration set up at proxmox (size, min_size, pg_num, crush) I want to have a single replication (I want to consume the least amount of space, while having redundancy, like RAID 5 ?)…"
+ },
+ "https://forum.proxmox.com/threads/certain-vms-from-a-cluster-cannot-be-backed-up-and-managed.57016/": {
+  "d": "We have a 4 node cluster of proxmox 6 proxmox-ve: 6.0-2 (running kernel: 5.0.18-1-pve) pve-manager: 6.0-5 (running version: 6.0-5/f8a710d7) pve-kernel-5.0: 6.0-6 pve-kernel-helper: 6.0-6 pve-kernel-4.15: 5.4-7 pve-kernel-5.0.18-1-pve:…"
+ },
+ "https://forum.proxmox.com/threads/change-cluster-nodes-ip-addresses.33406/": {
+  "d": "I'd like to change the IP addresses of our two notes (2 node cluster). I wanna make sure I'm not missing anything critical. Is it as simple as changing each node's Network Settings via the GUI and rebooting?"
+ },
+ "https://forum.proxmox.com/threads/dell-h200-it-mode-no-disks.55007/": {
+  "d": "Hello Forum! I bought a Dell Perc H200 flashed into IT mode (LSI 9211-8I IT-MODE) from ebay. I thought it would be a plug and play in my Dell T610. But unfortunately no drives show up in lsblk nor fdisk -l. He said he used it before in a…"
+ },
+ "https://forum.proxmox.com/threads/disk-partition-and-size-problem.49540/": {
+  "d": "Hello, I have a vm with a boot disk on lvm-local. I have attached a second disk to the host (by uuid) On the disk i created a lv in which i created a second disk for my guest. The physical disk is a 937Gb The guest disk was 282Gb I resized…"
+ },
+ "https://forum.proxmox.com/threads/extend-linux-hard-disk.38398/": {
+  "d": "Hi all, I'm working on PVE 5.1 and i get some issues when i want to extend a linux virtual machine hard disk. I'm working with LVM on the proxmox node. For example I extend by 10G a scsi drive on a VM. I see the change on the sda disk when…"
+ },
+ "https://forum.proxmox.com/threads/fdisk-l-do-not-show-second-hrd.23979/": {
+  "d": "I install Proxmox VE 4 and I install it on first HDD and my system has two HDD. when I run this command fdisk -l I see second HDD was partitioned by FreeBSD FS, I want use second HDD , for VM , because I can not find enough space on.first…"
+ },
+ "https://forum.proxmox.com/threads/gpu-passthrough-tutorial-reference.34303/": {
+  "d": "Aim: To host a headless VM with full access to a modern GPU, in order to stream games from. Assumptions: Recent CPU and motherboard that supports VT-d, interrupt mapping. Recent GPU that has a UEFI bios. Instructions: 1) Enable in BIOS:…"
+ },
+ "https://forum.proxmox.com/threads/install-on-lsi-megaraid-9260-8i-no-drives-detected.51281/": {
+  "d": "I'm trying to get proxmox installed on a Dell c6100 with SAS and SSD drives. The drives are all detected in BIOS but it seems that there is no driver support for this particular card and so no drives show up to the installer. Debian…"
+ },
+ "https://forum.proxmox.com/threads/installing-on-lsi-megraid-sas-serveraid-m1015-no-boot.9772/": {
+  "d": "Hi , I am trying to install Proxmox VE 2.1 on an IBM server with ServeRAID M1015 in RAID-5 configuration The proxmox installer recognizes the two virtual disks precreated with the BIOS utilities, but, well, one install failed with a…"
+ },
+ "https://forum.proxmox.com/threads/invalid-pve-ticket.42195/": {
+  "d": "Here's the sequence of events leading up to this problem: Install one PVE host. Play with it for a week or so. Get happy. Buy support, and update from the stable repository. Install Proxmox on a second machine. Buy support, install updates…"
+ },
+ "https://forum.proxmox.com/threads/looking-for-advice-three-node-ha-cluster-without-shared-storage-ceph.37937/": {
+  "d": "Hi all. Some backround on the environment first: Four single CPU equipped DELL PowerEdge R620's. Currently running two single ESXi nodes each with local storage and no HA or replication, one physical file server / Domain Controller and a…"
+ },
+ "https://forum.proxmox.com/threads/partition-size.5228/": {
+  "d": "Hello this weekend my son and I will be installing Proxmox 1.7 onto a system containing 3-ware raid-6 . the storage size will be approx 6-TB. from past experience the install process would use the entire disk. that would be ok, but my…"
+ },
+ "https://forum.proxmox.com/threads/permission-denied-invalid-csrf-token-401.34961/": {
+  "d": "Hi, I've followed the below article to add a COMODO certificate to Proxmox: So basically, I updated the 2 files related to my only node: /etc/pve/nodes//pveproxy-ssl.pem..."
+ },
+ "https://forum.proxmox.com/threads/proxmox-ve-3-1-permission-denied-invalid-ticket-401.17251/": {
+  "d": "Hello, i am new to proxmox. I am trying to make my 2 machine server into cluster. For easy to understand :Server 1 : nakula Server 2 : sadewa i tried to clustering between nakula and sadewa. then after i defined name the cluster and add…"
+ },
+ "https://forum.proxmox.com/threads/pve-6-1-11-impossible-to-restore-vms-from-backup-files.69505/": {
+  "d": "Hi all. I did HDD upgrade of two servers with fresh install of PROXMOX and end up with running hypervisors but without VMs. I am unable to restore VM backups from either WebUI or CLI. WebUI showed me \"TASK ERROR: ERROR: couldn't determine…"
+ },
+ "https://forum.proxmox.com/threads/read-capacity-16-failed-result-hostbyte-did_ok-driverbyte-driver_sense.26696/": {
+  "d": "The dmesg is flooded by the following error messages: [129347.410797] sd 4:0:0:2: [sde] Read Capacity(10) failed: Result: hostbyte=DID_OK driverbyte=DRIVER_SENSE [129347.410802] sd 4:0:0:2: [sde] Sense Key : Illegal Request [current]…"
+ },
+ "https://forum.proxmox.com/threads/recommended-hba-what-plays-nice-with-zfs.32517/": {
+  "d": "Hello Forum, Have been running Proxmox for a few years now in a SOHO setup, mainly for educational purposes but I do run a bunch of test systems for work as well on the same system. I use FreeNAS as an NFS storage area for my VM's, the…"
+ },
+ "https://forum.proxmox.com/threads/restoring-a-vma-lzo-backup.56551/": {
+  "d": "Hello guys, I'm getting confuse about the backup restoring. I did a backup of a lot of my virtual machines from my old proxmox server. I used this command to restore one of my backup : qmrestore vzdump-qemu-200-2019_02_19-22_57_27.vma.lzo…"
+ },
+ "https://forum.proxmox.com/threads/unable-to-copy-ssh-id.7748/": null,
+ "https://forum.proxmox.com/threads/urgent-proxmox-gui-not-accessible-ceph-system-died.37375/": null,
+ "https://forum.proxmox.com/threads/usb-passthrough-device-shows-up-but-hard-disk-is-not-listed.56374/": null,
+ "https://forum.proxmox.com/threads/vm-not-loading-drive.55632/": {
+  "d": "I've created a new VM with SCSI controller drive as know SCSI is faster and better then IDE and SATA and selected the 2nd drive attached the server /dev/sdb instead of /dev/sda then loaded the server to install Windows server 2016 however…"
+ },
+ "https://forum.proxmox.com/threads/vscode-server-extension-installs-itself-on-host-instead-on-the-ct.56418/": {
+  "d": "I'm trying to set up a remote development using VSCode and its remote extension but I've got a problem. The extension install itself on the Proxmox host instead on the Container indicated in config file. Did you face a similar issue? How…"
+ },
+ "https://forum.proxmox.com/threads/zfs-or-hardware-raid-new-hardware-setup.26586/": {
+  "d": "Hello! I have a question regarding a new hardware setup. The new hardware I got is: Supermicro Server, with a X10DRC-LN4+ Mainboard, onboard it has 10xSATA 6G and a LSI 3108 SAS Chip with 8x SAS3 (12Gbps) Ports, (like the LSI MegaRAID SAS3…"
+ },
+ "https://forum.qnap.com/viewtopic.php?t=123141": null,
+ "https://forum.qnap.com/viewtopic.php?t=161357": null,
+ "https://forum.qnap.com/viewtopic.php?t=166860": null,
+ "https://forum.qnap.com/viewtopic.php?t=71490": null,
+ "https://forum.qnapclub.de/thread/41721-faq-welche-prozesse-laufen-auf-meinem-nas/": null,
+ "https://forums.docker.com/t/solved-edit-container-details-ports-and-restarts-etc/64699": {
+  "d": "Hi Sorry if this has been asked a thousand times before, but I was wondering to edit the ports once the container has been created. A lot of places have said no, so it would have to be ran again, but I’ve found two places which said it…"
+ },
+ "https://forums.linuxmint.com/viewtopic.php?t=265074": null,
+ "https://forums.servethehome.com/index.php?threads/proxmox-ve-with-glusterfs-step-by-step-note.18879/": {
+  "d": "I was between cephfs and glusterfs... however the more I research glusterfs for bulk storage, the more I like it. I am considering setting up glusterfs on my Proxmox cluster and using an arbiter. Do you have any experience with arbiters in…"
+ },
+ "https://forums.tomshardware.com/threads/connecting-sas-drive-to-sata-port.1794326/": null,
+ "https://forums.tomshardware.com/threads/how-connect-a-sas-drive-to-a-pc-with-a-sata-motherboard.3206845/": null,
+ "https://forums.tomshardware.com/threads/how-to-connect-sas-hard-drive-to-sata-interface.1586484/": null,
+ "https://forums.tomshardware.com/threads/make-sas-hard-drive-work-in-pc-without-raiding.3378564/": null,
+ "https://forums.unraid.net/forum/47-docker-containers/page/2/": {
+  "d": "For specific Docker container support in Unraid."
+ },
+ "https://forums.unraid.net/forum/58-docker-engine/": {
+  "d": "Issues with enabling the Docker service on Unraid."
+ },
+ "https://forums.unraid.net/topic/104738-support-lnxd-github-backup/": {
+  "d": "Overview: Support thread for lnxd/github-backup in CA. Application: Docker Hub: GitHub: This container contains a script, backup.py, for backing up GitHub repositories..."
+ },
+ "https://forums.unraid.net/topic/137891-anyone-got-oobaboogatext-generator-webui-running-in-a-container/": {
+  "d": "Hi guys! I've actually spent two full nights now and am still very much unsuccessful in launching a container based on this github-repo. I can get it built using docker-compose in ssh on my server - the image is huge but I suspect that has…"
+ },
+ "https://forums.unraid.net/topic/45385-intel-igd-integrated-graphics-pass-through-support-march-2016-update/page/3/": {
+  "d": "Unraid Unleash Your Hardware Sign In Search Menu Start new topic Reply to this topic October 26, 2016 10 yr Hello. Is there an update on IGD passthrough? Will it have to wait for 6.3 and will not be included on 6.2.x given it would be a…"
+ },
+ "https://frida.re/docs/frida-cli/": {
+  "d": "Observe and reprogram running programs, from user-mode apps down to the OS kernel, on Windows, macOS, GNU/Linux, iOS, watchOS, tvOS, Android, FreeBSD, QNX, and PlayStation 5"
+ },
+ "https://garph.dev/": {
+  "d": "Garph provides fullstack TypeScript experience for building GraphQL-APIs without codegen"
+ },
+ "https://gbatemp.net/threads/how-to-update-firmware-of-jmicron-jms578-usb3-0-sata-enclosure-black-screen-lock-music-stop.569158/page-2": {
+  "d": "I Don't know if anyone already found this solution, but I'v decided to share it with all of you anyways. My Previously Wii drive is dead, I'v decided to buy USB Sata Enclosures/Cases, USB 3.0 for the \"Fast\" transfer of the WBFS files from…"
+ },
+ "https://genaistack.aiplanet.com/components/etl": {
+  "d": "ETL is the process of sourcing data from diverse origins, transforming it for usability, and loading it into a target system."
+ },
+ "https://giddi.net/posts/adding-a-serial-port-to-a-qnap-nas/": {
+  "d": "Finding the hidden serial header on my QNAP TS-473A and giving it a proper port with a 3D printed PCI bracket, for a local shell and BIOS access."
+ },
+ "https://git.proxmox.com/?p=pve-docs.git;a=blob;f=vxlan-and-evpn.adoc;h=9cd55fc2d9690d26e7d4426dda486bb9a67b4d25;hb=HEAD": null,
+ "https://gitea.com/gitea/migrator": {
+  "d": "Migrator is a library and a command line tool, which allow to migrate all repositories data from github/gitlab/gitea/bitbucket to gitea"
+ },
+ "https://github.blog/2021-01-25-improving-how-we-deploy-github/": {
+  "d": "Over the last year GitHub has doubled the number of developers contributing to the main GitHub.com application. While this seems like a solely positive thing on the surface, the 2x increase in folks contributing to the core software…"
+ },
+ "https://github.blog/2021-02-03-deployment-reliability-at-github/": {
+  "d": "Welcome to another deep dive of the Building GitHub blog series, providing a look at how teams across the GitHub engineering organization identify and address opportunities to improve our internal development tooling and infrastructure. In…"
+ },
+ "https://github.blog/?s=release+radar": null,
+ "https://goaudio.co/category/macos/": null,
+ "https://goauthentik.io/docs/installation/docker-compose": null,
+ "https://gong-io.github.io/gecko/": null,
+ "https://google.github.io/security-research/kernelctf/rules.html": {
+  "d": "This project hosts security advisories and their accompanying proof-of-concepts related to research conducted at Google which impact non-Google owned code."
+ },
+ "https://google.github.io/security-research/kernelctf/style_guide": {
+  "d": "This project hosts security advisories and their accompanying proof-of-concepts related to research conducted at Google which impact non-Google owned code."
+ },
+ "https://gpt-index.readthedocs.io/en/latest/reference/prompts.html": null,
+ "https://graphbrain.net/manual/cli.html": {
+  "d": "Graphbrain provides a command-line interface that can be used to execute a variety of tasks. You can access it either by using python to run the graphbrain root module as a script:"
+ },
+ "https://graphql-inspector.com/": {
+  "d": "Validate schemas and detect changes. Receive schema change notifications. Keep Operations and Fragments consistent. Documentation In-Code Annotations GitHub offers in-code annotations and GraphQL Inspector, both App and Action enables you…"
+ },
+ "https://graphql.org/learn/introspection/": {
+  "d": "GraphQL is a query language for APIs and a runtime for fulfilling those queries with your existing data."
+ },
+ "https://gravitonchallengecontest.com/": null,
+ "https://guides.nanobox.io/components/": null,
+ "https://hackernoon.com/intro-to-audio-analysis-recognizing-sounds-using-machine-learning-qy2r3ufl": {
+  "d": "Like my articles? Feel free to vote for me as ML Writer of the year here . Sound analysis is a challenging task, associated to various modern applications, such as speech analytics, music information retrieval, speaker recognition,…"
+ },
+ "https://hackertarget.com/find-dns-host-records/": {
+  "d": "Online tool to enumerate subdomains of a domain. Find host records for a domain during the discovery phase of a security assessment or penetration test."
+ },
+ "https://haydenjames.io/linux-performance-almost-always-add-swap-space/": {
+  "d": "Swap vs no swap. With enough RAM available, is it better to remove swap space? Find out the performance benefits of swap space."
+ },
+ "https://haystack.deepset.ai/blog/business-intelligence-sql-queries-llm": {
+  "d": "We evaluated different LLM-based approaches to text-to-SQL"
+ },
+ "https://haystack.deepset.ai/blog/rag-pipelines-from-scratch": {
+  "d": "Let's build a simple RAG Pipeline with Haystack by just connecting three components: a Retriever, a PromptBuilder and a Generator."
+ },
+ "https://heidloff.net/article/qlora/": {
+  "d": "LoRA-based fine-tuning of Large Language Models freezes the original weights and only trains a small number of parameters making the training much more efficient. QLoRA goes one step further and reduces the necessary memory for trainings…"
+ },
+ "https://help.mikrotik.com/docs/": {
+  "d": "This document describes RouterOS, the operating system of MikroTik devices. It has been created with RouterOS 7 in mind, but most of the principles are similar in other versions as well. While the documentation is still being migrated,…"
+ },
+ "https://help.openai.com/en/articles/6825453-chatgpt-release-notes": {
+  "d": "Review the latest updates and release notes for ChatGPT."
+ },
+ "https://help.openai.com/en/articles/6827250-chatgpt-emails-links-and-other-actions": {
+  "d": "One of the main challenges of ChatGPT is that it predicts feasible responses, which look like reasonable text but may not always be true. This means that ChatGPT may not always give you accurate or reliable information, and may even…"
+ },
+ "https://help.openai.com/en/articles/7925741-chatgpt-shared-links-faq": {
+  "d": "Learn how to create, manage, and delete shared links to ChatGPT conversations and scheduled tasks."
+ },
+ "https://help.openai.com/en/collections/3742473-chatgpt": {
+  "d": "Learn how to use ChatGPT, explore its features, and troubleshoot common issues."
+ },
+ "https://hister.org/": {
+  "d": "Nogon is a private, self hosted search engine for the pages you visit and the files you keep. Search from the web, terminal, command line, or MCP."
+ },
+ "https://horosin.com/deploy-a-language-model-llm-on-aws-lambda": {
+  "d": "Run the Phi-2 language model on AWS Lambda with llama.cpp in a Docker container, for private serverless inference. Full code on GitHub."
+ },
+ "https://huggingface.co/EleutherAI/gpt-j-6b/tree/main": null,
+ "https://huggingface.co/EleutherAI/gpt-neo-125m?text=My+name+is+Teven+and+I+am+a+member+of+the+board+of+the+American+Association+of+Professional+Engineers": null,
+ "https://huggingface.co/JeremyArancio/llm-tolkien": null,
+ "https://huggingface.co/blog/abhishek/finetune-custom-embeddings-autotrain": null,
+ "https://huggingface.co/blog/getting-started-with-embeddings": null,
+ "https://huggingface.co/blog/peft": null,
+ "https://huggingface.co/blog/sagemaker-huggingface-llm": null,
+ "https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k?row=0": null,
+ "https://huggingface.co/datasets/JeremyArancio/lotr-book": null,
+ "https://huggingface.co/docs/transformers/model_doc/sequence_classification.mdx": null,
+ "https://huggingface.co/docs/transformers/tasks/question_answering": null,
+ "https://huggingface.co/docs/transformers/tasks/sequence_classification": null,
+ "https://huggingface.co/spaces/AIGC-Audio/AudioGPT": null,
+ "https://huggingface.co/spaces/Dpngtm/Audio-Emotion-Recognition": null,
+ "https://huyenchip.com/2023/04/11/llm-engineering.html": {
+  "d": "[Hacker News discussion, LinkedIn discussion, Twitter thread]"
+ },
+ "https://huyenchip.com/2023/05/02/rlhf.html": {
+  "d": "In literature discussing why ChatGPT is able to capture so much of our imagination, I often come across two narratives:"
+ },
+ "https://icicimov.github.io/blog/server/Joining-Linux-and-Mac-workstation-to-Windows-AD-Domain/": {
+  "d": "The Likewise package can be used to join Mac and Linux boxes to Windows AD domain. The company has been acquired by Beyond Trust couple of years ago and is now known as PBIS (PowerBroker Identity Services). Apart from the commercial…"
+ },
+ "https://image-builder.sigs.k8s.io/capi/providers/proxmox": {
+  "d": "The image build process expects a few things to be in place before the build process will complete successfully."
+ },
+ "https://imageai.readthedocs.io/en/latest/video/index.html": {
+  "d": "ImageAI provided very powerful yet easy to use classes and functions to perform Video Object Detection and Tracking and Video analysis . ImageAI allows you to perform all of these with state-of-the-art deep learning algorithms like…"
+ },
+ "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks": {
+  "d": "We have discovered a critical vulnerability in the Model Context Protocol (MCP) that allows for"
+ },
+ "https://inveniordm.docs.cern.ch/reference/metadata/": {
+  "d": "The following document is a reference guide for the internal metadata schema of bibliographic records in InvenioRDM."
+ },
+ "https://it.bmc.uu.se/andlov/linux/raid/mpt2sas": null,
+ "https://it.bmc.uu.se/andlov/linux/raid/mptsas": null,
+ "https://itnext.io/install-openshift-4-2-on-kvm-1117162333d0": null,
+ "https://iximiuz.com/en/posts/from-docker-container-to-bootable-linux-disk-image/": {
+  "d": "This blog post was prepared for you by the iximiuz Labs team. Blog post · Archive Last updated: Jul 16, 2022 ✕ close From Docker Container to Bootable Linux Disk Image on Containers Linux # open-source # docker # container-image # vm # os…"
+ },
+ "https://jalammar.github.io/illustrated-gpt2/": {
+  "d": "Discussions: Hacker News (64 points, 3 comments), Reddit r/MachineLearning (219 points, 18 comments) Translations: Simplified Chinese, French, Korean, Russian, Turkish This year, we saw a dazzling application of machine learning. The…"
+ },
+ "https://janus.conf.meetecho.com/": {
+  "d": "Janus: the general purpose WebRTC server Note Well: these are the demos and documentation for the multistream version of Janus, which is a new version. If you want to check the current version of Janus instead (i.e., 0.x , a.k.a. \"legacy\")…"
+ },
+ "https://janus.conf.meetecho.com/docs/": {
+  "d": "The reason for this is simple: we wanted something that would have a small footprint (hence a C implementation) and that we could only equip with what was really needed (hence pluggable modules). That is, something that would allow us to…"
+ },
+ "https://jcbl.ws/chrome-extension-react-devtools/": {
+  "d": "Tooling is important I have been building out Chrome extensions for years now, and one thing that has been lacking is tooling. Last month, I talked about this a little bit in my finch graphql post. It can be an issue. I recently had some…"
+ },
+ "https://jedleee.medium.com/simplifying-transformers-in-ml-3b5dc1587155": null,
+ "https://jimmyb.ninja/post/1624204526": null,
+ "https://joinmastodon.org/": {
+  "d": "All you need to do to sign up is choose a server. Just like when signing up for an e-mail address, one server is going to be hosting your account and be part of your identity. Remember, you can follow and talk to anyone from any server,…"
+ },
+ "https://joshrendek.com/2018/04/kubernetes-on-bare-metal/": {
+  "d": "Table of Contents Goals Options Servers Init Scripts NFS Server Master Node Worker Node(s) Pod Networking (Flannel) Kubernetes Dashboard NFS Storage Class Installing Helm Installing Heapster Installing Traefik Private Docker Registry…"
+ },
+ "https://jrodthoughts.medium.com/inside-reaugkd-amazons-method-that-combines-rag-and-knowledge-distillation-for-generative-ai-0e77e6efe6b5": null,
+ "https://jrs-s.net/2015/02/06/zfs-you-should-use-mirror-vdevs-not-raidz/": {
+  "d": "Continuing this week’s “making an article so I don’t have to keep typing it” ZFS series… here’s why you should stop using RAIDZ, and start using mirror vdevs instead."
+ },
+ "https://js.langchain.com/docs/ecosystem": {
+  "d": "LangChain provides create_agent: a minimal, highly configurable agent harness. Compose exactly the agent your use case needs from model, tools, prompt, and middleware."
+ },
+ "https://jsonvisio.com/editor": {
+  "d": "ToDiagram turns JSON, YAML, XML, CSV and Mermaid into interactive diagrams you can edit and share. Ask your coding agent for a diagram, or paste your data into the editor."
+ },
+ "https://jun711.github.io/aws/how-to-increment-an-atomic-counter-on-amazon-dynamodb/": {
+  "d": "If you use Amazon DynamoDB to keep track of usage count, you may encounter a situation where you need to increase a user’s usage count when the user is actively using your service, how do you make sure you calculate the total usage…"
+ },
+ "https://kai-waehner.medium.com/apache-kafka-apache-flink-match-made-in-heaven-45dde9481a3c": null,
+ "https://kb.blockbridge.com/technote/proxmox-tuning-low-latency-storage/index.html": {
+  "d": "This technote describes how to optimize storage I/O latency in performance-critical virtual environments consisting of KVM, QEMU, and Proxmox."
+ },
+ "https://kb.synology.com/en-ph/DSM/help/HyperBackupExplorer/hyperbackupexplorer?version=7": {
+  "d": "Synology Knowledge Center offers comprehensive support, providing answers to frequently asked questions, troubleshooting steps, software tutorials, and all the technical documentation you may need."
+ },
+ "https://kbpedia.org/use-cases/benefits-from-extending-kbpedia-with-private-datasets/": {
+  "d": "This use case describes how to extend KBpedia for new domains with private datasets."
+ },
+ "https://kbpedia.org/use-cases/text-classification-using-esa-and-svm/": {
+  "d": "KBpedia makes it easy to set up a supervised machine learner (SVM) to classifly arbitrary text into desired domain classes using a semantic vector representation (ESA) of the subject domain."
+ },
+ "https://krishnapullak.medium.com/decoding-textual-emotions-sentiment-analysis-and-emotion-detection-in-nlp-f48a54d22f7b": null,
+ "https://kubernetes.feisky.xyz/v/en/": {
+  "d": "Kubernetes is an open-source container cluster management system developed by Google. It is the open-source version of Google's large-scale container management technology Borg and one of the most important projects of CNCF. Its main…"
+ },
+ "https://kvaps.medium.com/run-kubernetes-in-lxc-container-f04aa94b6c9c": {
+  "d": "Andrei Kvapil Aug 22, 2018·3 min read I can tell you how you can run kubernetes master in LXC container, I use Proxmox and it is working really fine, this manual can serve as an alternative way for the classical several masters deployment.…"
+ },
+ "https://kyma-project.io/docs/components/service-catalog/": null,
+ "https://lablab.ai/event/openai-hackathon/the-future-of-ai/the-future-of-ai-podcast": {
+  "d": "Join online and in-person AI hackathons: build AI agents and LLM apps, team up or go solo, and compete for cash prizes. Open to all levels, free to join."
+ },
+ "https://lablab.ai/event/reinforcement-learning-openai-gym/Ack-Ack%20Learn/Reinforcement%20Learning:%20CartPole,%20Lunar%20Lander%20and%20Bipedal%20Walker": {
+  "d": "Join online and in-person AI hackathons: build AI agents and LLM apps, team up or go solo, and compete for cash prizes. Open to all levels, free to join."
+ },
+ "https://launchpad.net/mysql-tuning-primer": {
+  "d": "This script takes information from \"SHOW STATUS LIKE...\" and \"SHOW VARIABLES LIKE...\" then attempts to produce sane recommendations for tuning server variables. It is compatible with all versions of MySQL 3.23 and above."
+ },
+ "https://lavaux.lv/2018/02/24/email-backup-gmvault-synology-nas.html": null,
+ "https://learn.microsoft.com/en-us/devops/plan/what-is-kanban": {
+  "d": "Learn about Kanban workflow efficiency principles, and how software teams can use Kanban tracking and boards to increase flow and throughput."
+ },
+ "https://levelup.gitconnected.com/adding-one-function-your-autogen-app-can-use-open-source-llms-locally-b1074639685f": null,
+ "https://levelup.gitconnected.com/aws-fargate-running-a-serverless-node-js-app-on-aws-ecs-c5d8dea0a85a?gi=ed47c5d9b5d5": {
+  "d": "We’re going to containerize a Node.js project that renders a simple static site and deploy it to an Amazon ECS Fargate cluster. I will supply all the code at . The tutorial assumes you have a basic understanding of Docker. If you are brand…"
+ },
+ "https://levelup.gitconnected.com/from-word-embedding-to-transformer-based-architecture-fine-tuning-bert-for-text-classification-of-577e0b004b95": null,
+ "https://levelup.gitconnected.com/langflow-building-a-conversational-llm-chatbot-3c80bec9a079": null,
+ "https://levelup.gitconnected.com/maximize-code-security-in-your-nestjs-applications-part-2-be707466b7ea": null,
+ "https://levelup.gitconnected.com/prototyping-large-language-model-llm-applications-using-drag-and-drop-components-4bc3ac2b4a46": null,
+ "https://levelup.gitconnected.com/search-made-easy-implement-a-powerful-application-search-fbc2ac10b784": null,
+ "https://levelup.gitconnected.com/training-your-own-llm-using-privategpt-f36f0c4f01ec": null,
+ "https://libvirt.org/index.html": {
+  "d": "libvirt, virtualization, virtualization API"
+ },
+ "https://linuxize.com/post/create-a-linux-swap-file/": {
+  "d": "Please Wait... | Cloudflare Please enable cookies. Why do I have to complete a CAPTCHA? Completing the CAPTCHA proves you are a human and gives you temporary access to the web property. What can I do to prevent this in the future? If you…"
+ },
+ "https://linuxunplugged.com/426": {
+  "d": "It's the worst time ever to upgrade or buy a new PC, so we cover our favorite tips for getting the most out of your current hardware. Then we pit a 2014 desktop against a 2021 laptop and find out if our old clunker can beat the Thinkpad."
+ },
+ "https://listmonk.app/": {
+  "d": "Send e-mail campaigns and transactional e-mails. High performance and features packed into one app."
+ },
+ "https://llamacoder.together.ai/": {
+  "d": "Generate your next app with Llama 3.1 405B"
+ },
+ "https://llamahub.ai/": {
+  "d": "LlamaHub has moved. Browse LlamaIndex integrations at developers.llamaindex.ai ."
+ },
+ "https://llm.datasette.io/en/stable/plugins/index.html": {
+  "d": "Menu Expand Light mode Dark mode Auto light/dark mode Hide navigation sidebar Hide table of contents sidebar Back to top Toggle Light / Dark / Auto color theme Toggle table of contents sidebar Plugins # LLM plugins can enhance LLM by…"
+ },
+ "https://llm.datasette.io/en/stable/related-tools.html": {
+  "d": "Menu Expand Light mode Dark mode Auto light/dark mode Hide navigation sidebar Hide table of contents sidebar Back to top Toggle Light / Dark / Auto color theme Toggle table of contents sidebar Related tools # The following tools are…"
+ },
+ "https://llm.mlc.ai/docs/": {
+  "d": "MLC LLM is a machine learning compiler and high-performance deployment engine for large language models. The mission of this project is to enable everyone to develop, optimize, and deploy AI models natively on everyone’s platforms."
+ },
+ "https://localai.io/api-endpoints/index.html": null,
+ "https://localai.io/docs/advanced/fine-tuning/": null,
+ "https://lunar.computer/posts/customize-proxmox-60/": {
+  "d": "This post is a collection post of articles and tutorials on customizing the look and feel of Proxmox VE 6.0, and will be added to in the weeks and months coming up, as I find other areas of possible customization. You should start with the…"
+ },
+ "https://lunar.computer/posts/gpu-passthrough-proxmox-60/": {
+  "d": "This article will show how simple enabling GPU passthrough on your [Proxmox VE]( 6.0 host is. My best experience has been"
+ },
+ "https://lwn.net/Articles/775736/": {
+  "d": "Cloud computing services that run customer code in short-lived processes are often called \" serverless \". But under the hood, virtual machines (VMs) are usually launched to run that isolated code on demand. The boot times for these VMs can…"
+ },
+ "https://machinelearningmastery.com/pretraining-a-llama-model-on-your-local-gpu/": {
+  "d": "Decoder-only language models like Llama are usually trained using self-supervised learning objectives on large amounts of text. This is called pretraining to distinguish it from later fine-tuning steps on specific tasks. In this article,…"
+ },
+ "https://macos.nikiv.dev/": null,
+ "https://madewithml.com/courses/foundations/transformers/": {
+  "d": "Implementing the Transformer architecture to extract contextual embeddings for our text classification task."
+ },
+ "https://manifest.build/": {
+  "d": "The open source LLM gateway that connects your AI agents and agentic workflows to any provider in seconds. Subscriptions, pay-per-token, local models, and custom providers."
+ },
+ "https://mariushosting.com/": {
+  "d": "When using an SSL certificate to access your Docker containers in HTTPS, there are a few complementary good practices to take into consideration. The best good practices come from mariushosting of course, and applying them to your…"
+ },
+ "https://marp.app/": {
+  "d": "Marp (also known as the Markdown Presentation Ecosystem) provides an intuitive experience for creating beautiful slide decks. You only have to focus on writing your story in a Markdown document."
+ },
+ "https://martin.heiland.io/2018/02/23/zfs-tuning/": null,
+ "https://maxwittig.xyz/gitea/mirror/gitea-mirror": null,
+ "https://medium.com/@P3t3rP4rk4r/osint-all-in-one-revealing-secret-places-of-openly-available-data-c236c471149a": {
+  "d": "Santhosh.Baswa May 20, 2020 · 9 min read OSINT All-In-One Hi All, In this era of OSINT, We need to identify places where we can extract openly available data. But, once we were able to crawl/grab the data from multiple resources, how much…"
+ },
+ "https://medium.com/@Pawlrus/aws-firecracker-how-to-configure-production-worthy-networking-using-libvirt-545dab16a393": {
+  "d": "To begin some theory. We don’t need to use libvirt to make Firecracker work. We can, like in a prior tutorial , simply make a tap interface and perform a NAT configuration via iptables. However I find libvirt to be helpful and common in…"
+ },
+ "https://medium.com/@Pawlrus/deploying-aws-firecracker-for-development-2b571e8b5ca8": {
+  "d": "Step 2. Create a Micro-VM and test it out! Download the hello-world kernel and filesystem to the same folder as the firecracker binary curl -fsSL -o hello-vmlinux.bin curl -fsSL -o hello-rootfs.ext4 Now lets configure and boot the VM by…"
+ },
+ "https://medium.com/@Pawlrus/making-a-custom-microvm-for-aws-firecracker-f22c761a6ceb": {
+  "d": "Photo by Jiri Packa on Unsplash Building off the prior lessons learned building things for Firecracker, its time to kick out the hello world VM and bring in whatever we feel like! This means we will be making a custom kernel and custom…"
+ },
+ "https://medium.com/@dataq/membuat-persistent-ssh-tunnel-menggunakan-autossh-dan-systemctl-98fd44d733a9": {
+  "d": "Mahendra Data Mar 30, 2020·5 min read Kadang kita memerlukan network tunnel , misalnya untuk mengamankan koneksi internet atau membuat proxy untuk mengakses konten tertentu. Secure Shell (SSH) dapat digunakan sebagai cara alternatif untuk…"
+ },
+ "https://medium.com/@diogo.fg.pinheiro/how-to-create-a-restful-api-with-authentication-in-5-minutes-loopback-mongodb-9154c6c2b7bc": {
+  "d": "Diogo Pinheiro May 24, 2019·4 min read Introduction In this tutorial we will create a RESTful API that allows a restaurant insert new dishes and see them. Basics : MongoDB: MongoDB stores data in flexible, JSON-like documents, meaning…"
+ },
+ "https://medium.com/@kyorohiro/dart-x-flutter-web-x-vscode-on-docker-at-code-server-1a82e204fe91": {
+  "d": "kyorohiro (kiyohiro kawamura) May 11 · 2 min read I could create build environement for flutter for web on Docker, and it is using code-server. so We can develop flutter application like cloud9’s develop environment. and in addition to use…"
+ },
+ "https://medium.com/@s8sg/quick-start-with-firecracker-and-firectl-in-ubuntu-f58aeedae04b": null,
+ "https://medium.com/@soham.dutta.analyst/firecracker-lightweight-virtualization-for-serverless-applications-303eea757baa": {
+  "d": "Finally the NSDI’20 papers have opened up to the public (as of last month), and what a great looking crop of papers it is. I looked at a couple of papers that had pre-prints available last week, today we’ll be looking at one of the most…"
+ },
+ "https://medium.com/@uschtwill/docker-container-and-host-monitoring-logging-in-a-box-e60c45aebcf8": {
+  "d": "Wilhelm Uschtrin Jul 31, 2016 · 5 min read Update (11.09.2016): This suite now also includes tooling for sending out alerts - scroll all the way down to read more about that. A while ago I figured that if we want to be serious about…"
+ },
+ "https://medium.com/analytics-vidhya/creating-pull-requests-with-jupyter-notebooks-912520ee328f": {
+  "d": "Bárbara Barbosa Dec 3 · 3 min read Have you ever wondered how you would give feedback to a person who forgot to label the x-axis of a chart? Not familiar with Jupyter Notebook? Check out DataCamp’s tutorial When I started to work as a…"
+ },
+ "https://medium.com/disney-streaming/setup-a-single-sign-on-saml-test-environment-with-docker-and-nodejs-c53fc1a984c9": {
+  "d": "Jeffry Houser Jul 11 · 17 min read I’m Jeffry Houser, a developer from the Polaris team in the content engineering group at Disney Streaming Services. Polaris was named after Magneto’s daughter from the X-men, and we builds internal tools…"
+ },
+ "https://medium.com/faun/running-firecracker-vmm-on-gcp-with-nested-kvm-b270269245d0": null,
+ "https://medium.com/google-cloud/building-knowledge-graphs-with-gemini-2ce7bfb3c256": {
+  "d": "wallabag can't retrieve contents for this article. Please troubleshoot this issue ."
+ },
+ "https://medium.com/google-cloud/setting-up-google-directory-sync-with-openldap-9977d0bef26f": {
+  "d": "salmaan rashid Dec 29, 2016 · 7 min read Tutorial on how to provision users and groups from a local LDAP server (OpenLDAP) into your G-suites domain. Any users and groups present in your local LDAP server will get created in G-suites. Once…"
+ },
+ "https://medium.datadriveninvestor.com/how-to-build-a-knowledge-graph-enhanced-chatbot-with-chatgpt-and-arangodb-f609be6073d5": null,
+ "https://mellon.org/media/filer_public/da/62/da6285d5-8910-41e3-a63c-cf5d8d0d8528/guidelines_consultants_and_contractors_031519.pdf": null,
+ "https://mercury.postlight.com/web-parser/": null,
+ "https://mermade.github.io/openapi-gui/": null,
+ "https://metallama3.devpost.com/": null,
+ "https://microsoft.github.io/autogen/blog/2023/07/14/Local-LLMs": null,
+ "https://microsoft.github.io/autogen/docs/Examples/AutoGen-AgentChat/": null,
+ "https://midwire.github.io/bash.env/": {
+  "d": "Bash.env is a cascading Bash environment system. It provides Bash shell-prompt themes, handy functions, aliases, and tools for the Bash power user."
+ },
+ "https://mikeder.net/archives/proxmox-storage-gateway/": null,
+ "https://mikrotik-blocker.vercel.app/": {
+  "d": "Understand RouterOS configuration before you change it. Build explainable diffs and reversible Change Sets with deterministic validation."
+ },
+ "https://mikrotik.com/download": {
+  "d": "MikroTik makes networking hardware and software, which is used in nearly all countries of the world. Our mission is to make existing Internet technologies faster, more powerful and affordable to wider range of users."
+ },
+ "https://milankragujevic.com/restore-a-bricked-tp-link-router-with-tftp": {
+  "d": "If you accidentally brick (install wrong firmware or misconfigure) your TP-Link router (in this case a TP-Link TL-WR740N v5), you can easily restore it without UART access by utilizing the built in bo..."
+ },
+ "https://min.io/docs/minio/container/operations/installation.html": {
+  "d": "MinIO AIStor supports deploying resources as a container for local development and evaluation."
+ },
+ "https://ml-explore.github.io/mlx/build/html/usage/indexing.html": {
+  "d": "For the most part, indexing an MLX array works the same as indexing a NumPy numpy.ndarray . See the NumPy documentation for more details on how that works."
+ },
+ "https://mmaction2.readthedocs.io/en/latest/user_guides/prepare_dataset.html": {
+  "d": "MMAction2 supports many existing datasets. In this chapter, we will lead you to prepare datasets for MMAction2."
+ },
+ "https://mockend.com/": {
+  "d": "Back-end not ready or just want to prototype something? Describe your data, automatically get a fake REST & GraphQL API with random values. Install on GitHub 1. Describe Your Data Install Mockend app in your GitHub repo, then in…"
+ },
+ "https://mockoon.com/cli/": {
+  "d": "Run your mock APIs in your CI/CD pipeline, on your servers or in your cloud environments with Mockoon CLI"
+ },
+ "https://mohitdsoni.medium.com/training-chat-gpt-on-your-data-efaa7b7f521b": null,
+ "https://mohitgoyal.co/2021/04/06/going-down-the-rabbit-hole-of-docker-engine-shim/": {
+  "d": "So far we have discussed about runc, containerd in detail and their relative counterparts. We now need to take a look at the component called shim . The shim is integral to the implementation of daemonless containers and separating the…"
+ },
+ "https://morph027.gitlab.io/post/zfs-docker/": null,
+ "https://mycollab.com/": {
+  "d": "สล็อตเว็บตรง คือ อาณาจักรแห่งความสนุก ที่รวบรวมเกมสล็อตที่น่าตื่นตาตื่นใจจากทั่วทุกมุมโลก อัตราการจ่ายยุติธรรม ไม่มีการปรับแต่งผล"
+ },
+ "https://nano.cat/security/find-last-500-modified-files-and-directories.html": null,
+ "https://nanonets.com/blog/ocr-with-tesseract/": {
+  "d": "Dive deep into OCR with Tesseract, including Pytesseract integration, training with custom data, limitations, and comparisons with enterprise solutions."
+ },
+ "https://napalm-automation.net/": null,
+ "https://nbviewer.org/github/cmauck10/notebooks/blob/main/LLM_with_noisy_labels.ipynb": null,
+ "https://netflixtechblog.com/the-ai-evolution-of-graph-search-at-netflix-d416ec5b1151": null,
+ "https://news.ycombinator.com/item?id=23927380": null,
+ "https://news.ycombinator.com/item?id=39168105": null,
+ "https://nickgregory.me/post/2024/06/23/warpspeed/": {
+  "d": "Security research, programming, and more."
+ },
+ "https://nuclide.io/docs/editor/setup/": {
+  "d": "There are two supported platforms for Nuclide, Linux and macOS."
+ },
+ "https://null-byte.wonderhowto.com/how-to/hacking-macos-remotely-eavesdrop-real-time-using-anyones-macbook-microphone-0184961/": {
+  "d": "Google, Amazon, and Facebook are always listening. But what"
+ },
+ "https://numaflow.numaproj.io/": {
+  "d": "Welcome to Numaflow! A Kubernetes-native, serverless platform for running scalable and reliable event-driven applications. Numaflow decouples event sources and sinks from the processing logic, allowing each component to independently…"
+ },
+ "https://nxfilter.org/p3/": null,
+ "https://oauth2-proxy.github.io/oauth2-proxy/configuration": null,
+ "https://observablehq.com/@min-tian/reverse-image-search-feder-faiss-ivf_flat-visualizations": null,
+ "https://obsidian.md/": {
+  "d": "The free and flexible app for your private thoughts."
+ },
+ "https://ohadravid.github.io/posts/2025-04-08-btrees-and-mental-models/": null,
+ "https://onceupon.github.io/Bash-Oneliner/": {
+  "d": "A collection of handy Bash One-Liners and terminal tricks for data processing and Linux system maintenance."
+ },
+ "https://openai.com/blog/gpt-4-api-general-availability": {
+  "d": "GPT-3.5 Turbo, DALL·E and Whisper APIs are also generally available, and we are releasing a deprecation plan for older models of the Completions API, which will retire at the beginning of 2024."
+ },
+ "https://openai.com/security": {
+  "d": "OpenAI is committed to building trust in our organization and platform by protecting our customer data, models, and products."
+ },
+ "https://opencollective.com/open-streaming-platform": {
+  "d": "Open Source, Self-Hosted RTMP Streaming and Video-on-Demand Server"
+ },
+ "https://opencredo.com/blogs/introducing-kubefuse-file-system-kubernetes/": {
+  "d": "Do you ever wake up and think to yourself: oh geez, Kubernetes is awesome, but I wish I could browse and edit my services and replication controllers using the file system? No? Well, in any case, this is now possible."
+ },
+ "https://opendev.org/openstack/networking-l2gw": {
+  "d": "Anubis could not load its JavaScript. The server may be overloaded. Please reload the page to try again."
+ },
+ "https://opensemanticsearch.org/doc/desktop_search/": {
+  "d": "Open Semantic Desktop Search is free open source software for your own desktop search engine with integrated text analytics and research tools for full text search, exploratory search & text mining in large document sets, many PDF files,…"
+ },
+ "https://opensemanticsearch.org/doc/search/operators/": {
+  "d": "You can use and combine different search operators and wildcards in your search queries :"
+ },
+ "https://opensource.guide/security-best-practices-for-your-project/": {
+  "d": "Strengthen your project’s future by building trust through essential security practices — from MFA and code scanning to safe dependency management and private vulnerability reporting."
+ },
+ "https://opentelemetry.io/": {
+  "d": "All OpenTelemetry meetings are canceled from December 21, 2026 through January 1, 2027 . Enjoy the break!"
+ },
+ "https://openwebui.com/m/stewart/multi-agent:latest": {
+  "d": "Run AI on your own terms. Connect any model, extend with code, and protect what matters without compromise."
+ },
+ "https://openwrt.org/docs/guide-user/base-system/dhcp": {
+  "d": "See also: DNS and DHCP configuration examples , dnsmasq , odhcpd OpenWrt uses dnsmasq and odhcpd to serve DNS / DHCP and DHCPv6 by default. Roles Ports Packages Configuration DNS 53/ UDP , 53/ TCP dnsmasq /etc/config/dhcp DHCP 67/ UDP…"
+ },
+ "https://openwrt.org/docs/guide-user/base-system/dhcp_configuration": {
+  "d": "Anubis could not load its JavaScript. The server may be overloaded. Please reload the page to try again."
+ },
+ "https://packages.debian.org/search?keywords=mpt-status": {
+  "d": "This site checks that its visitors are people, so that automated traffic does not overwhelm it."
+ },
+ "https://paljs.com/cli/cnt/": null,
+ "https://panamax.io/": null,
+ "https://pbxbook.com/other/mac-ser.html": {
+  "d": "List of GUI terminal emulation software for console TTY"
+ },
+ "https://pbxbook.com/other/mac-tty.html": {
+  "d": "Serial adapter drivers, programs, pinout, and tips for console TTY"
+ },
+ "https://pd3f.com/docs/demo/": null,
+ "https://pixelprivacy.com/resources/browser-fingerprinting/": {
+  "d": "Have you ever heard of browser fingerprinting? It’s okay if you haven’t, since almost nobody else has ever heard of it, either. Browser fingerprinting is an incredibly accurate method of identifying unique browsers and tracking online…"
+ },
+ "https://plyr.io/": {
+  "d": "Plyr - A simple, customizable HTML5 Video, Audio, YouTube and Vimeo player A simple, accessible and customisable media player for , , and Premium video monetization from ai.vi GitHub Download on GitHub Download HTML5 View From A Blue Moon…"
+ },
+ "https://postgresml.org/docs/guides/developer-docs/quick-start-with-docker": null,
+ "https://prasaddomala.com/2020/05/02/how-to-setup-aws-transit-gateway/": null,
+ "https://predibase.com/blog/lora-land-fine-tuned-open-source-llms-that-outperform-gpt-4": null,
+ "https://preservica.com/": {
+  "d": "Preservica is changing the way organizations around the world future-proof and access critical long-term digital information. Our unique active digital preservation software is helping organizations drive innovation, confidently meet…"
+ },
+ "https://project-awesome.org/enaqx/awesome-react": {
+  "d": "JavaScript library for building user interfaces. Browse 129 projects and collections."
+ },
+ "https://prometheus.io/": {
+  "d": "Power your metrics and alerting with a leading open-source monitoring solution. Get Started Download Dimensional data Prometheus implements a highly dimensional data model. Time series are identified by a metric name and a set of key-value…"
+ },
+ "https://psref.lenovo.com/syspool/Sys/PDF/withdrawnbook/D30_WE.pdf": null,
+ "https://pub.towardsai.net/chat-model-showdown-gpt4-vs-gpt-3-5-vs-llama-2-in-a-simulated-debate-part-1-41e4f8dcc8bd": null,
+ "https://pub.towardsai.net/forget-lamp-stack-llm-stack-is-here-e628ae85aa3b": null,
+ "https://pve.proxmox.com/wiki/Cluster_Manager": {
+  "d": "The Proxmox VE cluster manager pvecm is a tool to create a group of physical servers. Such a group is called a cluster . We use the Corosync Cluster Engine for reliable group communication. There’s no explicit limit for the number of nodes…"
+ },
+ "https://pve.proxmox.com/wiki/Deploy_Hyper-Converged_Ceph_Cluster": {
+  "d": "Proxmox VE unifies your compute and storage systems, that is, you can use the same physical nodes within a cluster for both computing (processing VMs and containers) and replicated storage. The traditional silos of compute and storage…"
+ },
+ "https://pve.proxmox.com/wiki/Developer_Documentation": {
+  "d": "This wiki describes the higher level developer documentation for all Proxmox projects, including Proxmox VE, Proxmox Backup Server and Proxmox Mail Gateway and Proxmox Offline Mirror."
+ },
+ "https://pve.proxmox.com/wiki/High_Availability": {
+  "d": "Our modern society depends heavily on information provided by computers over the network. Mobile devices amplified that dependency, because people can access the network any time from anywhere. If you provide such services, it is very…"
+ },
+ "https://pve.proxmox.com/wiki/Network_Configuration": {
+  "d": "Proxmox VE is using the Linux network stack. This provides a lot of flexibility on how to set up the network on the Proxmox VE nodes. The configuration can be done either via the GUI, or by manually editing the file /etc/network/interfaces…"
+ },
+ "https://pve.proxmox.com/wiki/Open_vSwitch": {
+  "d": "Open vSwitch (openvswitch, OVS) is an alternative to Linux native bridges, bonds, and vlan interfaces. Open vSwitch supports most of the features you would find on a physical switch, providing some advanced features like RSTP support,…"
+ },
+ "https://pve.proxmox.com/wiki/Pci_passthrough": {
+  "d": "PCI passthrough allows you to use a physical PCI device (graphics card, network card) inside a VM (KVM virtualization only)."
+ },
+ "https://pve.proxmox.com/wiki/Performance_Tweaks": {
+  "d": "This page is intended to be a collection of various performance tips/tweaks to help you get the most from your KVM virtual machines."
+ },
+ "https://pve.proxmox.com/wiki/Raid_controller": {
+  "d": "A fast and reliable storage controller is one of the most important parts of a Proxmox VE server. This article lists some hardware raid controllers that are known to work well and some information configuring them. You can use the lspci…"
+ },
+ "https://pve.proxmox.com/wiki/VMA": {
+  "d": "Since the 2.3 release PVE has a new format for its very powerful vm backup feature: .vma, replacing the old one, the common .tar format. As with the old .tar, also .vma files can be compressed in .lzo or .gz format."
+ },
+ "https://pvecli.xuan2host.com/": {
+  "d": "Proxmox 目錄: PVE Host: VM/LXC/Docker: 儲存/ZFS: 叢集: 網路: 其他 Linux: Microsoft: 執行檔: 程式/程式語言: Dell PowerEdge: 網頁: Raspberry: 其他硬體: Ceph on Proxmox: Proxmox Mail Gateway(PMG): 台灣PVE社群: PVE.tw 徐瑛勵老師: Proxmox VE 4.x 中文初階學習手冊 , gienginali 節神就是神:…"
+ },
+ "https://pyimagesearch.com/2022/03/07/ocring-video-streams/": {
+  "d": "Learn how to OCR video streams. We detect blurry frames and lighting conditions and utilize usable frames for our character recognition pipeline."
+ },
+ "https://pypi.org/project/llama-index/": null,
+ "https://pypi.org/project/slack-backup/": null,
+ "https://pypi.org/search/?q=speech&o=": null,
+ "https://python.langchain.com/docs/ecosystem/dependents": {
+  "d": "LangChain provides create_agent: a minimal, highly configurable agent harness. Compose exactly the agent your use case needs from model, tools, prompt, and middleware."
+ },
+ "https://python.langchain.com/docs/guides/langsmith/walkthrough": {
+  "d": "LangChain provides create_agent: a minimal, highly configurable agent harness. Compose exactly the agent your use case needs from model, tools, prompt, and middleware."
+ },
+ "https://python.langchain.com/docs/modules/agents/agent_types/chat_conversation_agent.html": {
+  "d": "Python API reference for agents in langchain. Part of the LangChain ecosystem."
+ },
+ "https://python.langchain.com/docs/modules/data_connection/document_loaders/integrations/aws_s3_directory": {
+  "d": "LangChain provides create_agent: a minimal, highly configurable agent harness. Compose exactly the agent your use case needs from model, tools, prompt, and middleware."
+ },
+ "https://python.langchain.com/docs/modules/data_connection/document_loaders/integrations/brave_search": {
+  "d": "LangChain provides create_agent: a minimal, highly configurable agent harness. Compose exactly the agent your use case needs from model, tools, prompt, and middleware."
+ },
+ "https://python.langchain.com/docs/modules/data_connection/document_loaders/integrations/chatgpt_loader": {
+  "d": "LangChain provides create_agent: a minimal, highly configurable agent harness. Compose exactly the agent your use case needs from model, tools, prompt, and middleware."
+ },
+ "https://python.langchain.com/docs/modules/data_connection/document_loaders/integrations/docugami": {
+  "d": "LangChain provides create_agent: a minimal, highly configurable agent harness. Compose exactly the agent your use case needs from model, tools, prompt, and middleware."
+ },
+ "https://python.langchain.com/docs/modules/data_connection/document_loaders/integrations/duckdb": {
+  "d": "LangChain provides create_agent: a minimal, highly configurable agent harness. Compose exactly the agent your use case needs from model, tools, prompt, and middleware."
+ },
+ "https://python.langchain.com/docs/modules/data_connection/document_loaders/integrations/iugu": {
+  "d": "LangChain provides create_agent: a minimal, highly configurable agent harness. Compose exactly the agent your use case needs from model, tools, prompt, and middleware."
+ },
+ "https://python.langchain.com/docs/modules/memory/": {
+  "d": "LangChain provides create_agent: a minimal, highly configurable agent harness. Compose exactly the agent your use case needs from model, tools, prompt, and middleware."
+ },
+ "https://python.langchain.com/docs/use_cases/agent_simulations/": {
+  "d": "RAG patterns for Deep Agents, including skills-guided retrieval, rubric grading, and a tutorial that indexes LangChain docs, offloads chunks to the filesystem, and delegates analysis to subagents"
+ },
+ "https://python.langchain.com/docs/use_cases/agent_simulations/two_agent_debate_tools": {
+  "d": "RAG patterns for Deep Agents, including skills-guided retrieval, rubric grading, and a tutorial that indexes LangChain docs, offloads chunks to the filesystem, and delegates analysis to subagents"
+ },
+ "https://python.langchain.com/docs/use_cases/agents/baby_agi": {
+  "d": "RAG patterns for Deep Agents, including skills-guided retrieval, rubric grading, and a tutorial that indexes LangChain docs, offloads chunks to the filesystem, and delegates analysis to subagents"
+ },
+ "https://python.langchain.com/docs/use_cases/autonomous_agents/baby_agi_with_agent": {
+  "d": "RAG patterns for Deep Agents, including skills-guided retrieval, rubric grading, and a tutorial that indexes LangChain docs, offloads chunks to the filesystem, and delegates analysis to subagents"
+ },
+ "https://python.langchain.com/docs/use_cases/chatbots/voice_assistant.html": {
+  "d": "RAG patterns for Deep Agents, including skills-guided retrieval, rubric grading, and a tutorial that indexes LangChain docs, offloads chunks to the filesystem, and delegates analysis to subagents"
+ },
+ "https://python.langchain.com/docs/use_cases/graph/": {
+  "d": "RAG patterns for Deep Agents, including skills-guided retrieval, rubric grading, and a tutorial that indexes LangChain docs, offloads chunks to the filesystem, and delegates analysis to subagents"
+ },
+ "https://python.plainenglish.io/how-to-count-objects-from-a-video-with-opencv-in-python-b7f6d68cb4e6": null,
+ "https://python.plainenglish.io/the-future-of-llms-is-here-discover-langchain-%EF%B8%8F-and-gorilla-cli-and-start-using-them-today-807f65a37ac3": null,
+ "https://python.useinstructor.com/examples/self_critique/": null,
+ "https://pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html": null,
+ "https://pywebview.flowrl.com/api/": {
+  "d": "Build GUI for your Python program with JavaScript, HTML, and CSS"
+ },
+ "https://quickwit.io/": {
+  "d": "Sub-second search & analytics engine on cloud storage"
+ },
+ "https://rabota.dev/forums/docker.29/": null,
+ "https://rajpurkar.github.io/SQuAD-explorer/": {
+  "d": "Stanford Question Answering Dataset (SQuAD) is a new reading comprehension dataset, consisting of questions posed by crowdworkers on a set of Wikipedia articles, where the answer to every question is a segment of text, or span, from the…"
+ },
+ "https://ran-isenberg.github.io/aws-lambda-handler-cookbook/": {
+  "d": "AWS Lambda Handler Cookbook - a Serverless Service Blueprint"
+ },
+ "https://raymii.org/s/tutorials/Finally_run_Docker_containers_natively_in_Proxmox_9.1.html": null,
+ "https://rclone.org/commands/rclone_serve_sftp/": {
+  "d": "Run an SFTP server to serve a remote over SFTP. This can be used with an SFTP client or you can make a remote of type sftp to use with it."
+ },
+ "https://react-styleguidist.js.org/": {
+  "d": "Isolated React component development environment with a living style guide"
+ },
+ "https://reactflow.dev/docs/examples/styling/turbo-flow/": {
+  "d": "Nodes with glowing animated gradient borders, inspired by the turbo.build website"
+ },
+ "https://realpython.com/command-line-interfaces-python-argparse/": {
+  "d": "Use Python's argparse module to build command-line interfaces for your scripts, with arguments, options, subcommands, and automatic help messages."
+ },
+ "https://rengine.wiki/install/detailed/": null,
+ "https://replicate.com/tomasmcm/zephyr-7b-beta?output=json": null,
+ "https://repo.saltstack.com/osx/": null,
+ "https://repost.aws/?nc1=f_dr": {
+  "d": "Access expert-reviewed answers and authoritative AWS technical content. Find verified solutions, AWS Official knowledge, and trusted technical guidance for all AWS cloud services on AWS re:Post"
+ },
+ "https://repost.aws/knowledge-center?nc1=f_dr": {
+  "d": "Access official AWS Knowledge Center articles and videos that answer the most common questions from AWS customers. Get verified solutions and troubleshooting guidance on AWS re:Post"
+ },
+ "https://resthapi.com/": {
+  "d": "rest-hapi · A RESTful API generator 2.3.x Querying Search, sort, filter, paginate, and embed associated data . http get :8080/user \\$limit==2 \\$sort==email \\$embed==role (Using httpie ) Validation Query parameter, header, payload, and…"
+ },
+ "https://reverseengineering.stackexchange.com/questions/13625/reverse-engineering-an-app-with-frida": null,
+ "https://reverseengineering.stackexchange.com/questions/4624/how-do-i-reverse-engineer-so-files-found-in-android-apks": null,
+ "https://reverseengineering.stackexchange.com/questions/8949/reverse-engineering-a-python-mac-application-compiled-with-freeze": null,
+ "https://rickfreyconsulting.com/wireguard/": null,
+ "https://rockylinux.pkgs.org/8/rockylinux-devel-x86_64/kmod-redhat-atlantic-4.18.0_255.el8_dup8.3-1.el8.x86_64.rpm.html": null,
+ "https://rodrigopivi.github.io/Chatito/": {
+  "d": "Chatito helps you helps you generate datasets for natural language understanding models using a simple DSL"
+ },
+ "https://rolande.wordpress.com/2010/12/30/performance-tuning-the-network-stack-on-mac-osx-10-6/": {
+  "d": "There is a decent amount of documentation out there that details all of the tunable parameters on the Mac OSX IP stack. However, most of these documents either provide basic suggestions without muc…"
+ },
+ "https://rolande.wordpress.com/2014/05/17/performance-tuning-the-network-stack-on-mac-os-x-part-2/": {
+  "d": "This is my second post on performance tuning the OSX network stack. My previous post on this topic has gotten over 55,000 views and generated quite a bit of feedback and questions. This updated pos…"
+ },
+ "https://rollout.io/blog/unobtrusive-javascript-via-ajax-rails/": {
+  "d": "For now, the main way to add dynamic content to a webpage is with JavaScript. Ideally, we want to update a site’s contents from the server without reloading the page. Let’s take a look at how we can accomplish this with AJAX in Rails.…"
+ },
+ "https://rom1504.medium.com/semantic-search-at-billions-scale-95f21695689a": null,
+ "https://rpi4cluster.com/": {
+  "d": "What I’m trying to achieve ? My personal goal is to have a FaaS environment at home. Building it from scratch would help me to understand Kubernetes cluster solutions for future reference. Another advantage of building it from the bottom…"
+ },
+ "https://rubyonrails.org/conduct/": null,
+ "https://rust-embedded.github.io/book/collections/index.html": {
+  "d": "Auto Light Rust Coal Navy Ayu The Embedded Rust Book Collections Eventually you’ll want to use dynamic data structures (AKA collections) in your program. std provides a set of common collections: Vec , String , HashMap , etc. All the…"
+ },
+ "https://samy.link/blog/3-ways-to-become-root-by-exploiting-the-bashrc-file": {
+  "d": "3 ways to become root by exploiting the .bashrc file You just did it! You found a vulnerability and you well exploit it. Congratulations, you just put a foot in the server. But as your user rights don't allow you to do much on the machine…"
+ },
+ "https://scm-backup.org/": {
+  "d": "SCM Backup is a tool which makes offline backups of your cloud hosted source code repositories, by cloning them. It supports backing up from multiple source code hosters and backing up multiple users/teams per source code hoster."
+ },
+ "https://scottlinux.com/2016/08/28/gpu-passthrough-with-kvm-and-debian-linux/": {
+  "d": "The scottlinux.com blog has become legacy and quite out of date. Look for the next thing cool thing here in the future. As always, rock on!"
+ },
+ "https://securityboulevard.com/2019/01/how-i-hacked-play-with-docker-and-remotely-ran-code-on-the-host/": {
+  "d": "Introduction Play-with-Docker (PWD), Docker’s playground website, allows beginners to run Docker commands in a matter of seconds. Built on a number of hosts with each running multiple student’s containers, it’s a great place to learn…"
+ },
+ "https://securityonion.net/": null,
+ "https://serverfault.com/questions/1020740/how-to-configure-freenas-for-a-wireguard-vpn": null,
+ "https://serverfault.com/questions/34552/is-there-a-name-based-virtual-host-ssh-reverse-proxy/610971": null,
+ "https://serverless-idm.awssecworkshops.com/": null,
+ "https://sharkord.com/": {
+  "d": "Open source voice, video, screen sharing and text chat for small groups, running on your own server. One binary, one data directory, no accounts anywhere but yours."
+ },
+ "https://shuffle.dev/new": {
+  "d": "You can choose from various UI libraries in technologies such as Tailwind CSS, Bootstrap, Material-UI, and Bulma."
+ },
+ "https://shweta-lodha.medium.com/search-current-events-over-web-using-openai-2aecb440d183": null,
+ "https://sikulix.github.io/docs/api/match": null,
+ "https://simonwillison.net/2023/Jun/18/symbex/": {
+  "d": "I just released a new Python CLI tool called Symbex. It’s a search tool, loosely inspired by ripgrep, which lets you search Python code for functions and classes by name …"
+ },
+ "https://snusbase.com/search": null,
+ "https://solr.apache.org/guide/solr/9_3/query-guide/learning-to-rank.html": {
+  "d": "With the Learning To Rank (or LTR for short) module you can configure and run machine learned ranking models in Solr."
+ },
+ "https://solr.apache.org/resources.html": {
+  "d": "Tutorials¶ Solr Quick Start Solr on Docker Solr on Kubernetes Users who have completed the tutorial are encouraged to review the..."
+ },
+ "https://sookocheff.com/post/kubernetes/understanding-kubernetes-networking-model/": {
+  "d": "Kubernetes was built to run distributed systems over a cluster of machines. The very nature of distributed systems makes networking a central and necessary component of Kubernetes deployment, and understanding the Kubernetes networking…"
+ },
+ "https://sourcey.com/articles/building-the-perfect-rails-api": {
+  "d": "Open-source tools for documentation, agent execution, data provenance, and real-time media. Essays by Kam Low on technology, governance, perception, and practice."
+ },
+ "https://sovandara.com/understanding-mtu-size-issue-tunnel-interface/": null,
+ "https://spacy.io/api/matcher/": {
+  "d": "Source class Match sequences of tokens, based on pattern rules Changed in v2.0 As of spaCy 2.0, Matcher.add_pattern and Matcher.add_entity are deprecated and have been replaced with a simpler Matcher.add that lets you add a list of…"
+ },
+ "https://spacy.io/universe/project/classyclassification": {
+  "d": "Have you ever struggled with needing a spaCy TextCategorizer but didn't have the time to train one from scratch? Classy Classification is the way to go!"
+ },
+ "https://spacy.io/usage/embeddings-transformers": {
+  "d": "Using transformer embeddings like BERT in spaCy"
+ },
+ "https://speechify.com/?landing_url=https%3A%2F%2Fspeechify.com%2Facademy%2F": {
+  "d": "Speechify reads PDFs, books, docs and web pages aloud in 400+ natural AI voices and 60+ languages. Loved by 60M+ people. Try it free on any device."
+ },
+ "https://spin.atomicobject.com/2017/03/09/code-generation-rails-scripts/": {
+  "d": "Using code generation for your Rails utility scripts (like importing demo data into production) that can then be executed remotely (no need to deploy)."
+ },
+ "https://stackoverflow.com/questions/2961635/using-awk-to-print-all-columns-from-the-nth-to-the-last/2961994": null,
+ "https://stackoverflow.com/questions/32334870/how-to-do-a-true-rescan-of-pcie-bus": null,
+ "https://stackoverflow.com/questions/3364492/actioncontrollerinvalidauthenticitytoken": null,
+ "https://stackoverflow.com/questions/39501435/html5-sessionstorage-or-chrome-storage-for-chrome-extension": {
+  "d": "edited Sep 15 '16 at 0:45 Daniel Herr 14.7k44 gold badges3939 silver badges5656 bronze badges asked Sep 15 '16 at 0:13 sbru sbru 82744 gold badges1919 silver badges3636 bronze badges 1 Answer 1 answered Sep 15 '16 at 0:37 Daniel Herr…"
+ },
+ "https://stackoverflow.com/questions/42901942/how-do-we-download-a-blob-url-video": null,
+ "https://stackoverflow.com/questions/53038183/what-script-could-a-chrome-extension-inject-into-a-page-to-access-react-elements": {
+  "d": "edited Oct 29, 2018 at 3:26 11teenth asked Oct 29, 2018 at 3:00 11teenth 11teenth 1,64311 gold badge1313 silver badges2828 bronze badges 1 Answer 1 answered Oct 29, 2018 at 12:05 11teenth 11teenth 1,64311 gold badge1313 silver badges2828…"
+ },
+ "https://starship.rs/": {
+  "d": "Starship is the minimal, blazing fast, and extremely customizable prompt for any shell! Shows the information you need, while staying sleek and minimal. Quick installation available for Bash, Fish, ZSH, Ion, Tcsh, Elvish, Nu, Xonsh, Cmd,…"
+ },
+ "https://stefanmajiros.medium.com/implementing-custom-graphql-resolver-for-batchgetitem-in-aws-amplify-appsync-3e867da06bbd": null,
+ "https://streamlit.io/generative-ai": {
+  "d": "Build AI assistants and agents into your data apps, with chat, streaming, and step-by-step progress. Use any model or agent framework, or Cortex on Snowflake."
+ },
+ "https://stt.readthedocs.io/en/latest/DECODER.html": {
+  "d": "Menu Expand Beam search decoder ¶ Introduction ¶ 🐸STT uses the Connectionist Temporal Classification loss function. For an excellent explanation of CTC and its usage, see this Distill article: Sequence Modeling with CTC . This document…"
+ },
+ "https://stt.readthedocs.io/en/latest/DEPLOYMENT.html": {
+  "d": "Menu Expand Deployment / Inference ¶ You might call the act of transcribing audio with a trained model either “deployment” or “inference”. In this document we use “deployment”, but we consider the terms interchangable."
+ },
+ "https://subtrackr.xyz/": {
+  "d": "Self-hosted subscription tracking. Privacy-first. Zero tracking. Your data, your server."
+ },
+ "https://sudonull.com/post/12202-Run-the-kubernetes-inside-the-LXC": {
+  "d": "In this article I will tell how you can run the kubernetes master inside the LXC container. This method works quite well with Proxmox and can be considered a..."
+ },
+ "https://supabase.com/docs/guides/database/extensions/pgvector": {
+  "d": "pgvector: a Postgres extension for storing embeddings and performing vector similarity search."
+ },
+ "https://supergraph.dev/docs/advanced": null,
+ "https://supertools.therundown.ai/content/promptbase": null,
+ "https://superuser.com/questions/1582195/zpool-cannot-properly-import-missing-pool-after-system-crash": null,
+ "https://superuser.com/questions/468130/mac-os-x-quickly-change-voices-for-text-to-speech": null,
+ "https://superuser.com/questions/622240/zfs-beginner-setup-with-different-size-drives": null,
+ "https://superuser.com/questions/810937/how-can-i-set-the-parity-bits-when-using-screen-to-access-a-serial-port": null,
+ "https://support.mem.ai/article/48-build-with-the-mem-api": {
+  "d": "Build custom integrations with Mem. The fastest way to send content is the Mem It endpoint."
+ },
+ "https://support.native-instruments.com/hc/en-us/articles/210296445": null,
+ "https://surrealdb.com/docs/cli": {
+  "d": "Overview of every command in the surreal launcher, surreal db, surreal cloud and surreal ext, with links to each reference page, plus the separate surqlfmt formatter."
+ },
+ "https://sveinbjorn.org/platypus": {
+  "d": "Platypus is a developer tool that creates native Mac applications from command line scripts such as shell scripts or Python, Perl, Ruby, Tcl, JavaScript and PHP programs. This is done by wrapping the script in a macOS application bundle…"
+ },
+ "https://swharden.com/blog/2023-07-29-ai-chat-locally-with-python/": null,
+ "https://swharden.com/blog/2023-07-30-ai-document-qa/": null,
+ "https://tableconvert.com/markdown-to-csv": {
+  "d": "Convert Markdown Table to CSV online. Paste or upload data, preview rows in the table editor, then copy or download clean CSV output."
+ },
+ "https://tauri.app/": {
+  "d": "Announcing the release of Build an optimized, secure, and frontend-independent application for multi-platform deployment. npm yarn pnpm npm create tauri-app yarn create tauri-app pnpm create tauri-app Quick Start Brownfield Compatibility…"
+ },
+ "https://techcommunity.microsoft.com/t5/Configuration-Manager-Archive/How-to-Create-and-Deploy-a-Client-Certificate-for-Mac-Computers/ba-p/273224": {
+  "d": "%3CLINGO-SUB%20id%3D%22lingo-sub-273224%22%20slang%3D%22en-US%22%3EHow%20to%20Create%20and%20Deploy%20a%20Client%20Certificate%20for%20Mac%20Computers%20Independently%20from%20Configuration%20Manager%3C%2FLINGO-SUB%3E%3CLINGO-BODY%20id%3D%2…"
+ },
+ "https://techcrunch.com/2023/06/13/openai-intros-new-generative-text-features-while-reducing-pricing/": {
+  "d": "OpenAI is introducing new versions of its text-generating models with expanded capabilities -- while reducing pricing."
+ },
+ "https://techglimpse.com/convert-linux-bridge-hub-vm-interospection/": {
+  "d": "A bridge is a device that separates two or more network segments within one logical network. A bridge is one step above the Hub (by default, a Linux bridge acts as a Switch) – it reviews the destination of the packet before sending. If the…"
+ },
+ "https://technoxyz.com/limetorrents-proxy-unblock/": null,
+ "https://tfhub.dev/google/LaBSE/2": {
+  "d": "Language-agnostic BERT sentence embedding model supporting 109 languages."
+ },
+ "https://theagentrouter.ai/": {
+  "d": "The open source control plane for agentic traffic, powered by Envoy. Formerly Envoy AI Gateway."
+ },
+ "https://themeforest.net/item/olympus-responsive-community-social-network-wordpress-theme/22788499?s_rank=7": null,
+ "https://thenewstack.io/how-firecracker-is-going-to-set-modern-infrastructure-on-fire/": {
+  "d": "One of the most exciting announcements from last week’s AWS re:Invent was Firecracker — an open source project that delivers the speed of containers with the security of VMs. It’s the same technology that Amazon uses for AWS Lambda and AWS…"
+ },
+ "https://towardsdatascience.com/build-an-open-domain-question-answering-system-with-bert-in-3-lines-of-code-da0131bc516b": null,
+ "https://towardsdatascience.com/building-effective-faq-with-knowledge-bases-bert-and-sentence-clustering-b0c15727bbdb": null,
+ "https://towardsdatascience.com/easily-get-high-quality-embeddings-with-sentencetransformers-c61c0169864b": null,
+ "https://towardsdatascience.com/embeddings-chatgpts-secret-weapon-1870e590f32c": null,
+ "https://towardsdatascience.com/fine-tune-transformer-models-for-question-answering-on-custom-data-513eaac37a80": null,
+ "https://towardsdatascience.com/fine-tuning-bert-for-text-classification-54e7df642894": null,
+ "https://towardsdatascience.com/four-llm-trends-since-chatgpt-and-their-implications-for-ai-builders-a140329fc0d2": null,
+ "https://towardsdatascience.com/generating-word-embeddings-from-text-data-using-skip-gram-algorithm-and-deep-learning-in-python-a8873b225ab6": null,
+ "https://towardsdatascience.com/how-to-build-your-own-gpt-j-playground-733f4f1246e5": null,
+ "https://towardsdatascience.com/how-to-fine-tune-llama2-for-python-coding-on-consumer-hardware-46942fa3cf92": null,
+ "https://towardsdatascience.com/how-to-use-gpt-j-for-almost-any-nlp-task-cb3ca8ff5826": null,
+ "https://towardsdatascience.com/image-classification-with-vision-transformer-8bfde8e541d4": null,
+ "https://towardsdatascience.com/llama-llms-for-everyone-724e737835be": null,
+ "https://towardsdatascience.com/named-entity-recognition-with-bert-in-pytorch-a454405e0b6a": null,
+ "https://towardsdatascience.com/semantic-textual-similarity-with-bert-fc800656e7a3": null,
+ "https://towardsdatascience.com/towards-agi-llms-and-foundational-models-roles-in-the-lifelong-learning-revolution-f8e56c17fa66": null,
+ "https://towardsdatascience.com/using-duckdb-with-polars-e15a865e48a3": null,
+ "https://transcribe-websockets.go-aws.com/": null,
+ "https://trello.com/b/rvQ2AQuh/serverless-web": {
+  "d": "Organize anything, together. Trello is a collaboration tool that organizes your projects into boards. In one glance, know what"
+ },
+ "https://ts-morph.com/setup/ast-viewers": {
+  "d": "An AST viewer is a useful way to help understand the TypeScript AST for some source code. TypeScript AST Viewer I've created this very basic web-based TypeScript AST viewer. TypeScript AST Viewer Features: View code on left, tree in…"
+ },
+ "https://tteck.github.io/Proxmox/": {
+  "d": "wallabag can't retrieve contents for this article. Please troubleshoot this issue ."
+ },
+ "https://tts.readthedocs.io/en/latest/inference.html": null,
+ "https://typesense.org/": {
+  "d": "Typesense is an open-source search engine for fast, typo-tolerant site and app search, with simple APIs, vector search, and self-hosting."
+ },
+ "https://ubuntu.com/blog/running-kubernetes-inside-lxd": {
+  "d": "Introduction For those who haven’t heard of Kubernetes before, it’s defined by the upstream project as: Kubernetes is an open-source system for automating deployment, scaling, and management of containerized applications. It groups…"
+ },
+ "https://ui.autotrain.huggingface.co/65180/data": null,
+ "https://uirecorder.com/": {
+  "d": "UI Recorder is a zero cost UI test case recorder like Selenium IDE . UI Recorder is more powerful than Selenium IDE! UI Recorder is easy to use. Official Site: Language Switch: English , 中文 Change log: CHANGE Video Tutorial： PC中文教程…"
+ },
+ "https://unix.stackexchange.com/questions/29775/reset-a-pci-device-in-linux": null,
+ "https://unix.stackexchange.com/questions/56777/enabling-iommu-in-the-kernel-for-graphics-card-pass-through": null,
+ "https://unixism.net/2019/10/sparkler-kvm-based-virtual-machine-manager/": {
+  "d": "[Join the discussion on Hacker News here.] Serverless computing is quite the rage these days and AWS Lambda is on the forefront of this. A while ago, they released Firecracker, the engine behind La…"
+ },
+ "https://unparalleled.eu/blog/2021/20210626-android-internal-storage-as-mass-storage/": {
+  "d": "Extract all internal storage data from a locked Motorola G2 via USB without any screen or user interaction, vulnerable configuration (debugging enabled), known keys or passwords. The method uses a known Android boot exploit for Motorola…"
+ },
+ "https://unraid.net/community/apps/c/backup": null,
+ "https://unraid.net/community/apps/c/cloud": null,
+ "https://unraid.net/community/apps/c/mediaapp-video": null,
+ "https://unraid.net/community/apps/c/network-voip": null,
+ "https://us.images.linuxcontainers.org/images/openwrt/19.07/amd64/default/20200325_11:57/": null,
+ "https://usepluton.com/": {
+  "d": "Pluton is a free, open-source backup solution with end-to-end encryption. Self-hosted, supports 70+ cloud storage providers, and puts you in complete control of your data."
+ },
+ "https://useyourloaf.com/blog/2012/02/07/remote-packet-capture-for-ios-devices.html": {
+  "d": "I previously posted about using the Network Link Conditioner to create realistic and “challenging” network conditions when testing iOS apps. In this post I want to highlight another useful network debugging tool which allows you capture…"
+ },
+ "https://uxlens.com/": null,
+ "https://uxstore.com/": null,
+ "https://valinet.ro/2021/01/20/Automatically-backup-the-iPhone-to-the-Raspberry-Pi.html": {
+  "d": "As I said before, Raspberry Pi is a wonderful tiny device capable of a lot of stuff. The problem today is simple: I have an iPhone and want the peace of mind that it is always backed up should anything bad happen. Unfortunately, backing up…"
+ },
+ "https://vectops.com/2020/02/production-ready-kubernetes-paas-in-10-steps-iaas-included/": null,
+ "https://vgel.me/posts/faster-inference/": {
+  "d": "In my last post , we made a transformer by hand. There, we used the classic autoregressive sampler, along the lines of:"
+ },
+ "https://vickieli.medium.com/hacking-llms-with-prompt-injections-6a5ebffb182b": null,
+ "https://vilsonrodrigues.medium.com/run-llama-2-models-in-a-colab-instance-using-ggml-and-ctransformers-41c1d6f0e6ad": null,
+ "https://vincentteyssier.medium.com/bert-inference-cost-performance-analysis-cpu-vs-gpu-b58a2420b2c8": null,
+ "https://visualstudiomagazine.com/articles/2019/05/02/vscode-remote.aspx": {
+  "d": "News Remote Development Tools Unveiled for VS Code Visual Studio Code, the increasingly popular programming tool that already tops some major surveys, is getting expanded remote development capabilities via a brand-new extension pack.…"
+ },
+ "https://wandb.ai/byyoung3/mlnews3/reports/How-to-fine-tune-Phi-3-vision-on-a-custom-dataset--Vmlldzo4MTEzMTg3": null,
+ "https://web.dev/articles/long-tasks-devtools": {
+  "d": "महंगे और काम में रुकावट डालने वाले उपयोगकर्ता इंटरैक्शन का पता लगाने का तरीका जानें."
+ },
+ "https://webd.is/": {
+  "d": "Because the URI format is quite limited, Webdis can read its last argument from a file when it is sent using HTTP PUT. To do this with cURL, use curl --upload-file my-data.bin . Note how the SET command has only one parameter instead of…"
+ },
+ "https://wellarchitectedlabs.com/": {
+  "d": "The AWS Well-Architected framework has been developed to help cloud architects build the most secure, high-performing, resilient, and efficient infrastructure possible for their applications. This framework provides a consistent approach…"
+ },
+ "https://westonganger.com/bookmarks/rails-links": {
+  "d": "Gems Concurrent / Parallel Computing Parallel Extensions and Monkey Patches Rearmed-rb Powercore Powerpack Users & Authorization OmniAuth Devise Access Granted Action Access Rolify Devise Async CASino - Single Sign On HTTP Client REST…"
+ },
+ "https://wiki.dlib.indiana.edu/display/AMP/AMP+Presentations": null,
+ "https://wiki.dlib.indiana.edu/display/VarVideo/Workflow+documentation": null,
+ "https://wiki.gentoo.org/wiki/ZFS": {
+  "d": "ZFS is a next generation filesystem created by Matthew Ahrens and Jeff Bonwick. It was designed around a few key ideas:"
+ },
+ "https://wiki.mikrotik.com/wiki/Hairpin_NAT": {
+  "d": "In the below network topology a web server behind a router is on private IP address space, and the router performs NAT to forward traffic to its public IP address to the web server behind it. The NAT configuration would look like below:…"
+ },
+ "https://wiki.mikrotik.com/wiki/Manual:Interface/Ethernet": null,
+ "https://wiki.mikrotik.com/wiki/Manual:MLPPP_over_single_and_multiple_links": null,
+ "https://wiki.mikrotik.com/wiki/Manual:Netinstall": null,
+ "https://wiki.mikrotik.com/wiki/Manual:RouterBOOT": null,
+ "https://wiki.nikitavoloboev.xyz/databases/prisma": {
+  "d": "N. Voloboev is a developer and coder that has worked on several projects, and right now is creating a full wiki dedicated to the things he has learned during his time on them."
+ },
+ "https://wiki.samba.org/index.php/Configure_Samba_to_Work_Better_with_Mac_OS_X": {
+  "d": "wallabag can't retrieve contents for this article. Please troubleshoot this issue ."
+ },
+ "https://wiki.samba.org/index.php/OpenLDAP_as_proxy_to_AD": {
+  "d": "1 openLDAP as proxy to Active Directory 2 Nslcd: Retrieve user/groups from AD through openLDAP proxy 3 Authentication against AD through openLDAP proxy Example of where you might need this: If you don't want to have a DC with all its…"
+ },
+ "https://williamdurand.fr/2022/07/11/containers-and-micro-virtual-machines/": {
+  "d": "I wrote an article about my deep dive into containers last month. As part of this learning journey, I built a prototype named Yaman, an extremely limited yet functional container manager."
+ },
+ "https://wirespeedvpn.com/": null,
+ "https://wistia.com/pricing": {
+  "d": "Flexible plans for every stage of growth. Wistia brings together video hosting, AI video editing, webinars, and analytics in one easy-to-use platform."
+ },
+ "https://wongsaang.github.io/chatgpt-ui/guide/configuration.html": {
+  "d": "By default, the backend uses the built-in Sqlite to store data. If an external database is not connected, the data will be lost after the container is destroyed."
+ },
+ "https://workingconcept.com/blog/synology-gmail-backup": {
+  "d": "Web design and development consultancy that plans, designs and builds custom Craft CMS projects and plugins."
+ },
+ "https://www.45drives.com/": {
+  "d": "45Drives - Storage Solutions by Storage Experts Did you know 45Drives offers free public and private webinars? Click here to learn more & register! What Makes Us Different? OPEN & FLEXIBILE UNIQUE ARCHITECTURE COMPLETE SOLUTION AT A VALUE…"
+ },
+ "https://www.agenty.com/docs/scraping-agent": {
+  "d": "Create a web scraping agent in Agenty. Describe the data you want, let AI pick the fields and CSS selectors, check the preview, then run the agent in the cloud and download the results as CSV or JSON."
+ },
+ "https://www.airoav.com/mitm-proxy-a-new-search-hijack-method-on-mojave/": null,
+ "https://www.aliexpress.com/item/4000860374001.html?spm=a2g0o.productlist.0.0.1a946793wLF05N&algo_pvid=625ae54d-6791-4877-9ded-6351ee0b31b8&algo_expid=625ae54d-6791-4877-9ded-6351ee0b31b8-24&btsid=0ab6f82115966662231882778e294c&ws_ab_test=searchweb0_0,searchweb201602_,searchweb201603_": null,
+ "https://www.altlinux.org/PVE/LXC": {
+  "d": "You are seeing this because the administrator of this website has set up Anubis to protect the server against the scourge of AI companies aggressively scraping websites. This can and does cause downtime for the websites, which makes their…"
+ },
+ "https://www.altoros.com/blog/kubernetes-networking-writing-your-own-simple-cni-plug-in-with-bash/": {
+  "d": "Exploring the internals of Kubernetes networkingWhen I was preparing Kubernetes training courses, I found an area that induced a lot of interest, but at the same time, was very difficult to explai"
+ },
+ "https://www.analyticsvidhya.com/blog/2020/05/build-your-own-ocr-google-tesseract-opencv/": {
+  "d": "Learn about optical character recognition and tesseract ocr text recognition. In this article learn how to build ocr system using tesseract and OpenCV."
+ },
+ "https://www.analyticsvidhya.com/blog/2021/05/document-layout-detection-and-ocr-with-detectron2/": {
+  "d": "In this article we are going to perform document layout detection and optical character recognition using detectron2 from FacebookResearch."
+ },
+ "https://www.analyticsvidhya.com/blog/2021/12/text-classification-using-bert-and-tensorflow/": {
+  "d": "Discover How to Use the BERT Model To Improve Your Text Classification for NLP Applications. Learn How to Improve Your Machine Learning."
+ },
+ "https://www.anthropic.com/research/open-source-circuit-tracing": {
+  "d": "Our open-source tools generate attribution graphs showing how language models reach decisions."
+ },
+ "https://www.assemblyai.com/blog/how-to-run-openais-whisper-speech-recognition-model/": {
+  "d": "Yesterday, OpenAI released its Whisper speech recognition model. Whisper joins other open-source speech-to-text models available today - like Kaldi , Vosk, wav2vec 2.0, and others - and matches state-of-the-art results for speech…"
+ },
+ "https://www.atlassian.com/agile/devops": {
+  "d": "Both DevOps and Agile are cultural movements that inspire organizations to reach higher. Read here to learn exactly how agile and DevOps interrelate."
+ },
+ "https://www.atlassian.com/software/jira/automation-template-library/devops-pr-merged": {
+  "d": "With this Jira automation template, you can perform actions in Jira based on something that happens in your Git provider such as a PR release."
+ },
+ "https://www.betterspecs.org/": {
+  "d": "Better Specs is a collection of best practices developers learned while testing apps that you can use to improve your coding skills, or simply for inspiration. Better Specs came to life at Lelylan (open source IoT cloud platform) and…"
+ },
+ "https://www.bluecataudio.com/Products/Product_PlugNScript/": {
+  "d": "Blue Cat's Plug'n Script is an audio and MIDI scripting plug-in and application that can be programmed to build custom effects or virtual instruments, without quitting your favorite DAW software."
+ },
+ "https://www.boynux.com/lxc-containers-as-devbox/": {
+  "d": "LXC Containers are light and fast, doesn’t consume lots of reasources and are very suitlable as a DevBox. But using them is tricky. Here is some practices to make them easier to use."
+ },
+ "https://www.cdslab.org/python/notes/scientific-computing/vectorization/vectorization.html": null,
+ "https://www.cloudflare.com/en-au/": {
+  "d": "Welcome to Cloudflare - Powering the next generation of applications"
+ },
+ "https://www.cnx-software.com/": {
+  "d": "Reviews, tutorials and the latest news about embedded systems, IoT, open-source hardware, SBC's, microcontrollers, processors, and more"
+ },
+ "https://www.contextis.com/en/resources/tools/snitchdns": {
+  "d": "Across industries and around the world, we’re creating better experiences for people using emerging technologies and human ingenuity. Together, we can reinvent anything."
+ },
+ "https://www.contributetoamplify.com/": null,
+ "https://www.copilotkit.ai/": {
+  "d": "The Enterprise-Ready Frontend Stack for Agents. CopilotKit lets you integrate LLMs or agents with real-time context, UI control, and full flexibility."
+ },
+ "https://www.cossacklabs.com/acra/": {
+  "d": "Acra provides application level encryption, masking, tokenisation, access control, database leakage prevention, and intrusion detection for modern data-processing apps."
+ },
+ "https://www.craftware.info/projects-lists/faster-linux-on-low-memory-using-zram-ubuntu-22-04/": {
+  "d": "I have a beefy workstation at home for “serious work” – 24 logical CPU cores, 64 GB of system memory, plenty to do everything development-wise that I want to do."
+ },
+ "https://www.cyberciti.biz/faq/linux-checking-sas-sata-disks-behind-adaptec-raid-controllers/": null,
+ "https://www.cyberciti.biz/faq/unix-linux-apple-osx-bsd-screen-set-baud-rate/": null,
+ "https://www.dbkoda.com/": {
+  "d": "dbKoda.com and dbKoda Application This privacy policy relates the websites dbKoda.com, dbKoda.io and Southbanksoftware.com, and to the product “dbKoda” which is made licensed by Southbank Software under the Affero General Public License…"
+ },
+ "https://www.decisivetactics.com/products/serial/": {
+  "d": "Connect to routers, servers, firewalls, industrial control and IoT devices with ease."
+ },
+ "https://www.digitalocean.com/community/tutorials/how-to-build-a-concurrent-web-scraper-with-puppeteer-node-js-docker-and-kubernetes": {
+  "d": "In this tutorial, you will use Node.JS, Puppeteer, Docker, and Kubernetes to build a highly scalable scraper that can simultaneously extract data from multip…"
+ },
+ "https://www.digitalocean.com/community/tutorials/how-to-build-atari-bot-with-openai-gym": {
+  "d": "The author selected Girls Who Code to receive a donation as part of the Write for DOnations program. Reinforcement learning is a subfield within control theory, which concerns controlling systems that change over time and broadly includes…"
+ },
+ "https://www.digitalocean.com/community/tutorials/how-to-build-docker-images-and-host-a-docker-image-repository-with-gitlab": {
+  "d": "Containerization is quickly becoming the most accepted method of packaging and deploying applications in cloud environments. The standardization it provides, along with its resource efficiency (when compared to full virtual machines) and…"
+ },
+ "https://www.digitalocean.com/community/tutorials/how-to-install-elasticsearch-logstash-and-kibana-elastic-stack-on-ubuntu-18-04": {
+  "d": "In this tutorial, we will go over the installation of the Elastic Stack on an Ubuntu 18.04 server. You will learn how to install all the components of the El…"
+ },
+ "https://www.digitalocean.com/community/tutorials/how-to-install-tinc-and-set-up-a-basic-vpn-on-ubuntu-18-04": {
+  "d": "In this tutorial, we will go over how to use tinc to create a secure VPN on which your servers can communicate as if they were on a local network. We will al…"
+ },
+ "https://www.digitalocean.com/community/tutorials/how-to-set-up-the-code-server-cloud-ide-platform-on-digitalocean-kubernetes": {
+  "d": "With developer tools moving to the cloud, creation and adoption of cloud IDE (Integrated Development Environment) platforms is growing. code-server is Micros…"
+ },
+ "https://www.drewsk.tech/2018/04/01/a-bad-day-qnap-nas-device-raid-volume-suddenly-gone/": null,
+ "https://www.e2b.dev/": {
+  "d": "The AI Agent Cloud. An isolated machine for every AI agent: run code, browse, use tools, pause, fork. In our cloud or your AWS, GCP, or Azure account. 100K+ teams, 3B+ sandboxes started."
+ },
+ "https://www.eclipse.org/che/getting-started/cloud/": {
+  "d": "Create a workspace using a wizard Custom Create workspaces for any language/framework. Create a free account Requires a che.openshift.io account. You will be asked to accept their TOS. Create a workspace from your GitHub or GitLab repo…"
+ },
+ "https://www.elassandra.io/": null,
+ "https://www.elastic.co/guide/en/elasticsearch/client/javascript-api/current/api-reference.html": {
+  "d": "Bulk index or delete documents. Perform multiple index, create, delete, and update actions in a single request. This reduces overhead and can greatly..."
+ },
+ "https://www.elastic.co/what-is/elasticsearch-alerting": {
+  "d": "Get notified so you don’t miss a thing CPU usage is unexpectedly increasing. Application response time is spiking. 503 errors are skyrocketing. Elasticsearch indexing rate has plummeted. But you're on top of it before anyone notices…"
+ },
+ "https://www.electronicsweekly.com/news/business/nas-solution-raspberrypi-2020-03/": {
+  "d": "Radxa has announced the ROCK Pi SATA HAT, a series of SATA expansion targeting at the NAS solution for Raspberry Pi 4 and ROCK Pi 4. The ROCK Pi SATA HATs"
+ },
+ "https://www.electronjs.org/apps/developer-tools": {
+  "d": "Key Action / Focus the search bar Esc Focus the search bar and cleans it ↓ Select the next search result ↑ Select the previous search result Enter Open the selected search result cmd Enter Ctrl + Enter Open the selected search result in a…"
+ },
+ "https://www.fusio-project.org/": {
+  "d": "Open source, self-hosted API management platform. Turn databases and services into secured, documented REST APIs, by hand or with AI agents over MCP."
+ },
+ "https://www.geeksforgeeks.org/gunzip-command-in-linux-with-examples/": null,
+ "https://www.graphcore.ai/posts/fine-tuned-gpt-j-a-cost-effective-alternative-to-gpt-4-for-nlp-tasks": {
+  "d": "Fine-tuning GPT-J walkthrough tutorial for state-of-the-art performance: Entailment, Named Entity Recognition, Sentiment Analysis, Classification and more."
+ },
+ "https://www.gruntwork.io/infrastructure-as-code-library/v0.5.2/terraform-aws-nomad": {
+  "d": "Skip to main content OpenTofu Support Gruntwork Library actively supports OpenTofu. If you encounter any issues using the library with OpenTofu please reach out to . This section contains a complete list of the modules, services, and tools…"
+ },
+ "https://www.hongkiat.com/blog/cloud-ide-developers/": {
+  "d": "As more desktop-based tools and mobile productivity apps shift to the cloud, Cloud-based Integrated Development Environments (IDEs) have become essential"
+ },
+ "https://www.howtoforge.com/tutorial/high-availability-storage-with-glusterfs-on-ubuntu-1804/": {
+  "d": "Glusterfs is a scalable network filesystem with capabilities of scaling to several petabytes and handling thousands of clients. In this tutorial, I wi..."
+ },
+ "https://www.infoworld.com/article/3342624/cloud-ide-shoot-out-aws-cloud9-vs-eclipse-che-vs-eclipse-theia.html": {
+  "d": "Bringing on a new developer to a programming project with many dependencies can sometimes be a nightmare. I’ve seen an extreme case where the company finally gave up and bought the developer a new computer after a month of issues trying to…"
+ },
+ "https://www.insanelymac.com/forum/topic/329828-making-a-bootable-high-sierra-usb-installer-entirely-from-scratch-in-windows-or-linux-mint-without-access-to-mac-or-app-store-installerapp/": {
+  "d": "Making a High Sierra USB Installer Entirely From Scratch in Windows This is a proof of concept tutorial, to show it's possible to create a vanilla High Sierra installer, entirely from scratch, in Windows (even without App Store downloaded…"
+ },
+ "https://www.itransition.com/blog/video-object-recognition-detection": null,
+ "https://www.ixsystems.com/community/threads/howto-freenas-with-open-directory-in-mac-os-x-environments.46493/": {
+  "d": "Hi, here's a write-up about how to integrate a FreeNAS box into an Open Directory environment, including single-sign on support. I struggled a bit to make this work, this howto is intended for my own documentation and as reference for…"
+ },
+ "https://www.jhipster.tech/": {
+  "d": "JHipster is a development platform to quickly generate, develop, and deploy modern web applications + microservice architectures"
+ },
+ "https://www.kern.ai/": {
+  "d": "KI als Service für Unternehmen: Vom AI Compass Health Check über ConfGPT und AI Academy bis hin zu AI Flow – sicher, skalierbar und sofort einsetzbar."
+ },
+ "https://www.labnol.org/internet/gmail-search-tips/29206/": {
+  "d": "By Amit Agarwal Published on 2020-10-23 H Learn how to perform a date range search in Gmail and find email messages that were sent or received during a specific date and time Published in: Gmail - Google Apps Script - Search Tricks Gmail…"
+ },
+ "https://www.llamaindex.ai/": {
+  "d": "Turn PDFs, spreadsheets, and complex documents into AI-ready context with LlamaParse. Explore document parsing, structured extraction, and open research."
+ },
+ "https://www.magalix.com/blog/kubernetes-cluster-networking-101": null,
+ "https://www.microsoft.com/en-us/research/blog/graphrag-unlocking-llm-discovery-on-narrative-private-data/": {
+  "d": "Microsoft is transforming retrieval-augmented generation with GraphRAG, using LLM-generated knowledge graphs to significantly improve Q&A when analyzing complex information and consistently outperforming baseline RAG. Get the details."
+ },
+ "https://www.nicksherlock.com/2018/06/installing-macos-mojave-on-proxmox/": {
+  "d": "With the release of macOS Catalina 10.15, this tutorial is now obsolete! Please check out the new Catalina tutorial here."
+ },
+ "https://www.nicksherlock.com/2018/11/my-macos-vm-proxmox-setup/": {
+  "d": "I thought it might be helpful for people following my guide for installing macOS 12 Monterey on Proxmox if I described my setup and how I’m using macOS."
+ },
+ "https://www.nicksherlock.com/2019/10/installing-macos-catalina-10-15-on-proxmox-6/": {
+  "d": "I’ve now created a new tutorial that uses OpenCore instead of Clover, and it fixes a lot of problems. I recommend using the new tutorial for all new builds"
+ },
+ "https://www.nicksherlock.com/2020/04/installing-macos-catalina-on-proxmox-with-opencore/": {
+  "d": "macOS 11 Big Sur has now been released! If you’d like that version instead then please use my new Big Sur installation guide!"
+ },
+ "https://www.nicksherlock.com/2022/10/installing-macos-13-ventura-on-proxmox/": {
+  "d": "This tutorial for installing macOS 13 Ventura has been adapted for Proxmox from Kholia’s OSX-KVM project and Leoyzen’s OpenCore configuration for KVM . You can get the full sourcecode of my OpenCore release on my GitHub here ."
+ },
+ "https://www.nomadproject.io/docs/drivers/external/firecracker-task-driver/": null,
+ "https://www.npmjs.com/package/cdk-fargate-run-task": null,
+ "https://www.npmjs.com/package/nest-crawler": null,
+ "https://www.npmjs.com/package/serverless-ruby-layer": null,
+ "https://www.npmjs.com/package/swagger-typescript-api-nextgen": null,
+ "https://www.obytes.com/blog/how-we-used-cloudflare-argo-tunnels-access-to-replace-a-vpn": {
+  "d": "Replace a VPN with Cloudflare Argo Tunnels and Access. See how we set it up on AWS with Terraform, including multi-service routing and TCP port access."
+ },
+ "https://www.omnidb.org/en/": null,
+ "https://www.oralhistoryonline.org/documentation/omeka/": {
+  "d": "Louie B. Nunn Center for Oral History, University of Kentucky Libraries"
+ },
+ "https://www.oralhistoryonline.org/partners/": {
+  "d": "Louie B. Nunn Center for Oral History, University of Kentucky Libraries"
+ },
+ "https://www.oralhistoryonline.org/start-using-ohms/": {
+  "d": "Louie B. Nunn Center for Oral History, University of Kentucky Libraries"
+ },
+ "https://www.ovidiudan.com/2025/12/21/llm-knowledge-injection.html": {
+  "d": "A practical guide to injecting new knowledge into LLM models through fine-tuning, using Q&A pairs generated from documentation."
+ },
+ "https://www.p1ngouin.com/active-and-passive-ftp-with-docker/": null,
+ "https://www.packet.com/resources/guides/crosscloud-vpn-with-wireguard/": null,
+ "https://www.paigeniedringhaus.com/blog/using-node-to-read-really-really-large-datasets-pt-1/": {
+  "d": "This blog post has an interesting inspiration point. Last week, someone in one of my Slack channels, posted a coding challenge he’d received for a developer position with an insurance technology company. It piqued my interest as the…"
+ },
+ "https://www.perceptivebits.com/building-gpt-from-scratch-in-rust-and-candle/": {
+  "d": "This blog post will detail the experience of porting Andrej Karpathy's Let's Build GPT tutorial to Rust using the Candle tensor library."
+ },
+ "https://www.philschmid.de/getting-started-trainium": {
+  "d": "Learn how to fine-tune Hugging Face Transformers using AWS Trainium."
+ },
+ "https://www.phoronix.com/scan.php?page=home": {
+  "d": "Phoronix is the leading technology website for Linux hardware reviews, open-source news, Linux benchmarks, open-source benchmarks, and computer hardware performance tests."
+ },
+ "https://www.photopea.com/": {
+  "d": "Photopea | Online Photo Editor ✕ Free online photo editor supporting PSD , XCF , Sketch , XD and CDR formats. ( Adobe Photoshop , GIMP , Sketch App , Adobe XD and CorelDRAW ). Create a new image or open existing files from your computer.…"
+ },
+ "https://www.plugnplai.com/": null,
+ "https://www.prisma.io/dataguide": {
+  "d": "Learn how databases work, how to choose the right one, and how to use databases with your applications to their full potential."
+ },
+ "https://www.projectcalico.org/": null,
+ "https://www.projectpro.io/article/bert-nlp-model-explained/558": {
+  "d": "BERT NLP Tutorial - A-Z Guide on using state-of-the-art BERT NLP Model for Complete Beginners."
+ },
+ "https://www.promptfoo.dev/": {
+  "d": "The AI Security Platform that catches vulnerabilities in development. Trusted by 156 of the Fortune 500 and 300,000+ developers worldwide."
+ },
+ "https://www.proxcenter.io/": {
+  "d": "The vCenter alternative for Proxmox. DRS, micro-segmentation, Ceph monitoring, Site Recovery, CVE scanning. 100% self-hosted."
+ },
+ "https://www.proxmox.com/en/proxmox-mail-gateway/features": {
+  "d": "Proxmox Mail Gateway scans incoming and outgoing emails, detects Trojans, viruses, malware and other malicious threats."
+ },
+ "https://www.qnap.com/en/how-to/faq/article/why-wont-my-nas-boot-after-a-firmware-update": {
+  "d": "Applicable Products All NAS series Symptom Your QNAP NAS won't successfully boot up after you perform a firmware update. Solutio ..."
+ },
+ "https://www.resourcespace.com/svn": {
+  "d": "Subversion and Git access details. View the subversion repository commit log for the ResourceSpace Digital Asset Management Project."
+ },
+ "https://www.rickmakes.com/create-timelapse-from-ip-camera-using-curl-wget-and-ffmpeg/": {
+  "d": "Learn how to use the command line utilities of cURL, Wget and FFmpeg to download images from an Amcrest IP camera and turn them into a timelapse video."
+ },
+ "https://www.rickmakes.com/creating-a-2x2-security-camera-matrix-using-ffmpeg/": {
+  "d": "FFmpeg Playlist: Amcrest Playlist: Set Video Sources as Shell Variables Create 2×2 Video Matrix Create Side by Side Video Matrix"
+ },
+ "https://www.rickmakes.com/ffmpeg-add-background-image-to-an-audio-file/": {
+  "d": "In this video I combine a background image with an audio file to create a video file."
+ },
+ "https://www.rickmakes.com/ffmpeg-add-silent-audio-track-to-a-video-file/": {
+  "d": "In this video I add a silent audio track to a video using FFmpeg. This could be used if some system, like a video uploader, requires a file to have video and audio tracks."
+ },
+ "https://www.rickmakes.com/ffmpeg-extract-audio-from-video-edit-and-reinsert/": {
+  "d": "In this video, I extract an audio track from a video file using FFmpeg. Then I edit the audio in Audacity. Finally, I use \"map\" to combined the new audio with the original video."
+ },
+ "https://www.rickmakes.com/ffmpeg-extract-audio-remove-video-from-a-video-file/": {
+  "d": "In this video I extract the audio track from a video file using FFmpeg. This could be used to, for instance, turn a music video into a music only file."
+ },
+ "https://www.rickmakes.com/ffmpeg-hardware-encoding-on-a-mac/": {
+  "d": "Installing FFmpeg: Identifying your Processor: FFmpeg doc on Hardware Acceleration: Intel QuickSync Support Chart: Mac Models by Processor Type: Hardware Encoding with Default Bitrate (low quality) Create a 5 Second Test Clip with Software…"
+ },
+ "https://www.rickmakes.com/ffmpeg-remove-duplicate-frames-with-mpdecimate-while-retaining-audio/": {
+  "d": "Run mpdecimate Filter on Video (mp4 output) Run mpdecimate Filter on Video (mov output)* * This seems to work better with Final Cut Pro FFmpeg Installation Links: Stack Overflow thread on mpdecimate:"
+ },
+ "https://www.rickmakes.com/ffmpeg-timelapse-from-video-speed-up-vs-every-n-th-frame/": {
+  "d": "I go over two techniques in FFmpeg to turn a long video into a \"timelapse\". One is to speed up the video. The second is to take every n-th frame of video. The second method simulates a traditional timelapse where you record a series of…"
+ },
+ "https://www.rickmakes.com/live-stream-ip-camera-no-audio-to-youtube-using-ffmpeg/": {
+  "d": "Learn how to set up live streaming from an IP camera to YouTube."
+ },
+ "https://www.rickmakes.com/reflexive-photo-mosaic-video-concept/": {
+  "d": "To make this video, I took the public domain film “Duck and Cover” (available at and converted it into 16513 jpeg images. I then created a photo mosaic for each frame using the 16513 images as the source pool. I ended up with 16513…"
+ },
+ "https://www.rickmakes.com/sample-video-editing-workflow-using-ffmpeg/": {
+  "d": "Link to FFmpeg notes (including FFmpeg install View specs and play first clip Deinterlace Crop video to 16:9 Ratio Center crop and align to top Scale SD video to 720p* *added “-aspect 16:9” to fix problem with non-square pixels Pad and…"
+ },
+ "https://www.rickmakes.com/stream-a-mac-screen-to-a-raspberry-pi-using-ffmpeg/": {
+  "d": "In this video I stream a Mac screen to a Raspberry Pi using FFmpeg. This could be used for remotely displaying a presentation. This does not transmit audio from the Mac. List Devices FFmpeg Command on Mac Command on Raspberry Pi"
+ },
+ "https://www.rickmakes.com/using-ffmpeg-to-convert-jpeg-images-to-and-from-mjpeg-losslessly/": {
+  "d": "FFmpeg Playlist: Convert JPEG Timelapse to mp4: Convert JPEG Image Sequence to MKV (with MJPEG encoding) Convert MKV (with MJPEG encoding) to JPEG Image Sequence Extract Single JPEG Image from MKV (with MJPEG encoding)"
+ },
+ "https://www.rubydoc.info/github/mrkamel/search_flip/SearchFlip/Criteria": {
+  "d": "Documenting RubyGems, Stdlib, and GitHub Projects"
+ },
+ "https://www.run.ai/platform": null,
+ "https://www.rungalileo.io/blog/mastering-rag-how-to-architect-an-enterprise-rag-system": null,
+ "https://www.samltool.com/": {
+  "d": "What is SAML? Security Assertion Markup Language An XML-based, open-standard data format for exchanging authentication and authorization data between parties, in particular, between an identity provider and a service provider. Read More on…"
+ },
+ "https://www.schmidtsciences.org/ai-agents/": {
+  "d": "The AI Agents Evolving Communication and Coordination pilot program supports researchers in academia and nonprofits who are exploring how multiple intelligent agents communicate and coordinate with one another."
+ },
+ "https://www.scribd.com/document/513104249/headgain-110-steps-of-communication-outline": null,
+ "https://www.shellcheck.net/": {
+  "d": "ShellCheck – shell script analysis tool #!/bin/sh ## Example: a typical script with several problems for f in $(ls *.m3u) do grep -qi hq.*mp3 $f \\ && echo -e 'Playlist $f contains a HQ file in mp3 format' done #!/bin/sh ## Example: The…"
+ },
+ "https://www.singer.io/": {
+  "d": "Singer powers data extraction and consolidation for all of your organization’s tools."
+ },
+ "https://www.sitepoint.com/activity-feeds-rails/": {
+  "d": "Ilya Bodrov shows you how to create an Facebook-like activity feed in Rails. This is a very cool way to add something new to your site."
+ },
+ "https://www.slideshare.net/AmazonWebServices/advanced-design-patterns-for-amazon-dynamodb-workshop-dat404r1-aws-reinvent-2018/": null,
+ "https://www.softaculous.com/softaculous/apps/video/ClipBucket": {
+  "d": "ClipBucket is an opensource and free script that will let you start your own Video Sharing(Youtube Clone) website in matter of minutes, ClipBucket is fastest growing script with most video sharing websites and social networking freatures."
+ },
+ "https://www.softether.org/": {
+  "d": "SoftEther VPN Project develops and distributes SoftEther VPN , An Open-Source Free ​Cross-platform Multi-protocol VPN Program , as an academic project from University of Tsukuba , under the Apache License 2.0."
+ },
+ "https://www.spiderfoot.net/documentation/": {
+  "d": "We use cookies This website use cookies to give you the best, most relevant experience. By continuing to use this website you’re accepting this. If you wish to find out more, click this link (or by clicking the Privacy link at the bottom…"
+ },
+ "https://www.stephenwagner.com/2020/05/07/hacking-synology-diskstation/": {
+  "d": "As a result of my Synology DS1813+ crashing yet again due to the Synology Memory issues and Crashing that I’ve been regularly experiencing, I finally decided to try hacking the Synology NAS to run another operating system. Let it also be…"
+ },
+ "https://www.superagent.sh/": {
+  "d": "Defend your software from attacks. Scan pull requests, red team apps and AI agents, validate updates, monitor scripts, and protect live web apps with Site Guard."
+ },
+ "https://www.swiftforensics.com/search/label/macOS?updated-max=2017-04-27T23:35:00-04:00&max-results=20&start=33&by-date=false": {
+  "d": "All things forensic and security related"
+ },
+ "https://www.synology.com/en-global/dsm/feature/hyper_backup": {
+  "d": "Centralize data storage and backup, streamline file collaboration, optimize video management, and secure network deployment to facilitate data management."
+ },
+ "https://www.synology.com/en-global/knowledgebase/DSM/tutorial/Compatibility_Peripherals/What_kind_of_CPU_does_my_NAS_have": {
+  "d": "Synology Knowledge Center offers comprehensive support, providing answers to frequently asked questions, troubleshooting steps, software tutorials, and all the technical documentation you may need."
+ },
+ "https://www.sysorchestra.com/proxmox-5-on-hetzner-root-server-with-ipv4/": {
+  "d": "Introduction In an earlier blog post i wrote about a standard Debian installation with KVM, IPv4 and IPv6 for both the host and it's guests. This time we will setup Proxmox 5.x on a Hetzner Root-Server also using Debian and IPv4 and IPv6…"
+ },
+ "https://www.taisun.io/": null,
+ "https://www.taskade.com/blog/autonomous-task-management/": {
+  "d": "Autonomous task management, also called agentic task management, lets AI agents plan, run and check tasks. See the 5 levels, real workflows and the controls."
+ },
+ "https://www.theregister.com/2024/04/03/llamafile_performance_gains/": {
+  "d": "A handy open source tool for packaging up LLMs into single universal chatbot executables that are easy to distribute and run has apparently had a 30 to 500 percent CPU performance boost on x86 and Arm systems."
+ },
+ "https://www.thriftmac.com/utilities/": {
+  "d": "Utilities | thriftmac | A curated selection of hundreds of free Mac apps"
+ },
+ "https://www.tikalk.com/posts/2018/05/08/ofelia-cron-tasks-on-steroids-in-docker/": {
+  "d": "The page you were looking for could not be found."
+ },
+ "https://www.toptal.com/puppeteer/headless-browser-puppeteer-tutorial": {
+  "d": "In this article, we'll see how easy it is to perform web scraping using a headless browser. Specifically, we'll see a Puppeteer tutorial that goes through a few examples of how to control Google Chrome to take screenshots and gather…"
+ },
+ "https://www.toptal.com/ruby/how-to-set-up-a-microservices-architecture": {
+  "d": "Goodbye monolith, hello flexibility and maintainability!"
+ },
+ "https://www.trustedsec.com/blog/mobile-hacking-using-frida-to-monitor-encryption/": {
+  "d": "This post will walk you through the creation of a Frida script that will be used to demonstrate the usage of the Frida Python bindings. We will learn how…"
+ },
+ "https://www.tryexponent.com/courses/machine-learning/scoping-the-problem": {
+  "d": "Interview prep for product management, software engineering, and other tech roles."
+ },
+ "https://www.tutorialspoint.com/computer-vision-python-ocr-amp-object-detection-quick-starter/index.asp": {
+  "d": "Hi There!Welcome to my new course 'Optical Character Recognition and Object Recognition Quick Start with Python'."
+ },
+ "https://www.twilio.com/try-twilio": null,
+ "https://www.vad.ricky0123.com/": {
+  "d": "Prompt your user for microphone permissions and run callbacks on segments of audio with user speech in a few lines of code."
+ },
+ "https://www.veritas.com/support/en_US/article.100021449": null,
+ "https://www.w3schools.com/jsref/tryit.asp?filename=tryjsref_slice2": {
+  "d": "The W3Schools online code editor allows you to edit code and view the result in your browser"
+ },
+ "https://www.w3schools.io/nosql/elasticsearch-install-macos/": {
+  "d": "w3schools.io is freeonline courses and best programming language content"
+ },
+ "https://www.waveshare.com/wiki/E-Paper_ESP32_Driver_Board": {
+  "d": "This Wiki mainly introduces the specific operation of this product, if you want to get the e-Paper display models supported by this product, please go to the bottom of the product details on the official website. Official website link:"
+ },
+ "https://www.weave.works/": {
+  "d": "เว็บสล็อต ทดลองเล่นสล็อตเว็บตรง ที่ดีที่สุด ไม่ผ่านเอเย่นต์ มั่นใจได้ในความปลอดภัยและความน่าเชื่อถือ ระบบฝากถอนออโต้ รวดเร็วทันใจ รองรับ ทรูวอเลท และธนาคารชั้นนำ AMBKING1234"
+ },
+ "https://www.weave.works/blog/": {
+  "d": "เว็บสล็อต ทดลองเล่นสล็อตเว็บตรง ที่ดีที่สุด ไม่ผ่านเอเย่นต์ มั่นใจได้ในความปลอดภัยและความน่าเชื่อถือ ระบบฝากถอนออโต้ รวดเร็วทันใจ รองรับ ทรูวอเลท และธนาคารชั้นนำ AMBKING1234"
+ },
+ "https://www.webiny.com/": {
+  "d": "Webiny is an open-source, self-hosted headless CMS platform built for enterprise scale. Multi-tenant, customizable, and fully under your control."
+ },
+ "https://www.webrtc-experiment.com/RecordRTC/": null,
+ "https://www.wireguardconfig.com/qrcode": null,
+ "https://www.zenko.io/cloudserver/": {
+  "d": "wallabag can't retrieve contents for this article. Please troubleshoot this issue ."
+ },
+ "https://www.zetetic.net/sqlcipher/ios-tutorial/": {
+  "d": "How to use SQLCipher Community Edition in Apple projects"
+ },
+ "https://xabierlameiro.com/blog/react/how-document-my-react-components-with-jsdoc": {
+  "d": "Generate documentation for your React components automatically with JSDoc and publish it as a static site — the setup, the annotations that matter, and how to deploy it."
+ },
+ "https://xebialabs.com/periodic-table-of-devops-tools": {
+  "d": "The Periodic Table of DevSecOps Tools is the industry's go-to resource for identifying best-of-breed tools across the software delivery lifecycle."
+ },
+ "https://xebialabs.com/the-ultimate-devops-tool-chest/containerization/": {
+  "d": "Digital.ai governs the agents that deliver software and defends against those that attack them to protect brands, revenue, and reputations.​"
+ },
+ "https://xpenology.club/compile-drivers-xpenology-with-windows-10-and-build-in-bash/": null,
+ "https://yabwe.github.io/medium-editor/": {
+  "d": "Medium.com WYSIWYG editor clone. Uses contenteditable API to implement a rich text solution."
+ },
+ "https://yahya12.medium.com/unlocking-embedding-based-search-capabilities-with-elasticsearch-and-knn-f2878907b6e3": null,
+ "https://yasoob.me/posts/how-to-use-vision-framework-via-pyobjc/": {
+  "d": "Recognize text in images with Apple's Vision framework from Python. A practical PyObjC guide to VNRecognizeTextRequest and VNImageRequestHandler."
+ },
+ "https://zapier.com/blog/gpt-prompt/": {
+  "d": "Learn how to prompt ChatGPT with context, examples, and clear instructions. These tips also work in Claude, Gemini, and other AI chatbots."
+ },
+ "https://zentyal.com/news/how-to-centralizing-usergroup-management-for-mac-osx-with-zentyal/": {
+  "d": "Shabangs explains in this tutorial how to use Zentyal’s directory services for storing and managing users/groups in a centralized database so users can log"
+ },
+ "https://zerobyte.app/": {
+  "d": "Zerobyte is a web control plane for Restic backups with scheduling, encrypted repositories, monitoring, and restore workflows."
+ },
+ "https://zhile.io/2017/07/07/charles-proxy-usage-and-license.html": {
+  "d": "本文假定你知道Charles Proxy（以下简称Charles）。不知道可以问问搜索引擎。 开这篇博文想要记录一下Charles的日常使用。 先开好坑再慢慢填，但好礼要先送出来，请大家低调使用（不得作为商业用途）： 1 2 3 4 5 6 // Charles Proxy License // 适用于Charles任意版本的注册码，谁还会想要使用破解版呢。 // Charles 4.5.1目前是最新版，可用。 Registered Name: License Key:…"
+ },
+ "https://zhile.io/2018/08/24/navicat-premium-reset-free-trial.html": {
+  "d": "本站惯例：本文假定你知道Navicat产品。不知道可以问问搜索引擎。 NavicatPremium12可以试用软件14天，除了会弹框之外没其他毛病。 话不多说，今天分享一个NavicatPremium12在MacOS下无限重置试用期限的脚本。 1 2 3 4 5 6 7 8 #!/bin/bash VER=120 # 你使用的Navicat Premium版本号，12.0.x为120，12.1.x为121，以此类推。 DSTR=$(date +%Y%m%d)…"
+ },
+ "https://zilliz.com/": {
+  "d": "Zilliz offers a fully managed Vector Lakebase powered by Milvus, unifying real-time vector search, lake-scale discovery, and AI data operations. Available across AWS, Google Cloud, and Azure regions worldwide."
+ },
+ "https://zilliz.com/attu": {
+  "d": "Attu is the leading GUI for Milvus vector database. Simplify your vector database management with an intuitive interface for collection management, vector search, and system monitoring."
+ },
+ "https://zilliz.com/blog/Visualize-Your-Approximate-Nearest-Neighbor-Search-with-Feder": {
+  "d": "With the help of machine learning (ML) models, we can easily encode unstructured data like photos and videos into embeddings for vector similarity search.…"
+ },
+ "https://zilliz.com/pricing": {
+  "d": "Explore Zilliz Cloud pricing and discover the benefits of a fully managed vector database for AI, machine learning, and large language models. Optimize your RAG workflows with Milvus-powered solutions."
+ },
+ "https://zilliz.com/product/open-source-vector-database": {
+  "d": "Access our Open Source Vector Database & other AI infrastructure solutions from the original Milvus creators & other popular OS technologies."
+ },
+ "https://zincsearch-docs.zinc.dev/api/search/types/": {
+  "d": "\"search_type\" : \"match\" A match query is like a term query, but the input text is analyzed first. An attempt is made to use the same analyzer that was used when the field was indexed."
+ },
+ "https://zrepl.github.io/": null
+}
