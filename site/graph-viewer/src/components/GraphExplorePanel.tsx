@@ -42,7 +42,7 @@ export function ModeSwitch({ mode, onMode }: { mode: WalkMode; onMode: (m: WalkM
     <div className="flex rounded border border-gray-200 overflow-hidden text-xs" role="group" aria-label="Walk mode">
       {(["explore", "tour"] as const).map(m => (
         <button key={m} onClick={() => onMode(m)} title={m === "explore" ? "Choose each next step yourself" : "Play an automatic tour from here"}
-          className={`px-2 py-0.5 ${mode === m ? "bg-indigo-600 text-white" : "hover:bg-gray-100"}`}>
+          className={`px-2 py-0.5 whitespace-nowrap ${mode === m ? "bg-indigo-600 text-white" : "hover:bg-gray-100"}`}>
           {m === "explore" ? "Explore" : "Auto tour"}
         </button>
       ))}
@@ -134,9 +134,9 @@ export default function GraphExplorePanel<L extends LinkLike & { relationship_ty
 
   const docs = docsOf(current);
   return (
-    <div className="absolute z-20 right-3 top-24 bottom-12 w-[min(400px,calc(100%-24px))] flex flex-col bg-white/97 border border-gray-200 rounded-xl shadow-lg text-xs text-gray-700"
+    <div className="flex flex-col min-h-0 h-full bg-white text-xs text-gray-700"
       onClick={e => e.stopPropagation()}>
-      <div className="flex items-center gap-2 px-2 pt-2">
+      <div className="flex flex-wrap items-center gap-2 px-2 pt-2 whitespace-nowrap">
         <ModeSwitch mode={mode} onMode={onMode} />
         <button className="p-1 rounded hover:bg-gray-100 disabled:opacity-30 flex items-center gap-0.5" onClick={back} disabled={trail.length < 2} title="Back (left arrow)">
           <ArrowLeft size={14} /> Back

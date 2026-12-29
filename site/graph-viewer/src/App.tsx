@@ -54,7 +54,7 @@ export default function App({ site, version }: { site: SiteGraph; version: numbe
       if (stop) return;
       setNodes(g.data.nodes); setEdges(g.data.edges); setDocuments(g.data.documents); setNamespaces(ns.data);
       setGraphVersion(v => v + 1); setEdited(hasEdits()); setLoading(false);
-      setSelectedNode(cur => (cur ? g.data.nodes.find((n: GraphNode) => n.id === cur.id) ?? null : g.data.nodes.find((n: GraphNode) => n.id === idFromHash()) ?? null));
+      setSelectedNode(cur => (cur ? g.data.nodes.find((n: GraphNode) => n.id === cur.id) ?? null : g.data.nodes.find((n: GraphNode) => n.id === (idFromHash() || "me")) ?? null));
     });
     return () => { stop = true; };
   }, [refresh, version]);
