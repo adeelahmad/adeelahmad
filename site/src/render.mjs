@@ -11,6 +11,7 @@ export const SITE = {
   domain: 'adeelahmad.net',
   eyebrow: 'Software engineer in Melbourne',
   headline: 'I started with security in grade 8. Today I build AI, mostly around identity and access.',
+  intro3: 'I like taking things all the way to production, and I think about security early because that\u2019s where I started. Mostly I learn by building small tools for myself. People tell me I should share more of what I learn, so this site is me trying.',
   intro2: 'Most of it comes from one habit: when something I depend on doesn\u2019t make sense to me, I go and learn the layer underneath it.',
   portrait: { src: 'assets/adeel-portrait.webp', alt: 'Adeel Ahmad' },
   url: 'https://adeelahmad.net/',
@@ -332,6 +333,7 @@ export function renderHome(data) {
     <h1 class="display">${esc(SITE.headline)}</h1>
     <p>${esc(D.intro)}</p>
     <p>${esc(SITE.intro2)}</p>
+    <p>${esc(SITE.intro3)}</p>
   </div>
   <img class="hero__portrait" src="${SITE.portrait.src}" alt="${esc(SITE.portrait.alt)}" width="240" height="240">
 </section>
