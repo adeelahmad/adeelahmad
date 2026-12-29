@@ -1,4 +1,3 @@
-import { evidenceFetch } from "../staticData";
 import React, { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play, SkipBack, SkipForward, X } from "lucide-react";
 import { LinkLike, Walk, bfsQueue, endId, pathTo } from "../graphLayout";
@@ -69,12 +68,12 @@ export default function GraphWalkPanel({
     setEvidence(null);
     const ctrl = new AbortController();
     const t = setTimeout(() => {
-      evidenceFetch(link.id)
+      fetch(`/api/namespaces/${namespaceId}/edges/${encodeURIComponent(link.id)}/evidence`, { signal: ctrl.signal })
         .then(r => {
           if (!r.ok) throw new Error(`HTTP ${r.status}`);
           return r.json();
         })
-        .then((data: any) => {
+        .then(data => {
           if (ctrl.signal.aborted) return;
           if (!data.success) throw new Error(data.error || "evidence failed");
           const row = Array.isArray(data.data) ? data.data.find((x: { quote?: string }) => x.quote) : null;
@@ -134,10 +133,11 @@ export default function GraphWalkPanel({
             {link.description && <span className="text-gray-400"> · {link.description.slice(0, 160)}</span>}
           </div>
         )}
-        {link && evidence !== "none" && (
+        {link && (
           <div className="border-l-2 border-indigo-200 pl-2 text-gray-600 italic">
-            {evidence === null ? <span className="text-gray-400 not-italic">Loading…</span>
-              : evidence === "error" ? <span className="text-red-500 not-italic">Could not load the note for this link.</span>
+            {evidence === null ? <span className="text-gray-400 not-italic">Loading evidence…</span>
+              : evidence === "none" ? <span className="text-gray-400 not-italic">No stored evidence sentence for this link.</span>
+              : evidence === "error" ? <span className="text-red-500 not-italic">Could not load the evidence for this link.</span>
               : <>“{evidence.quote.length > 260 ? `${evidence.quote.slice(0, 260)}…` : evidence.quote}” <span className="not-italic text-gray-400">· {evidence.document_title}</span></>}
           </div>
         )}

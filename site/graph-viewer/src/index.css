@@ -1,11 +1,32 @@
-/* Tailwind for the graph viewer only. No web fonts here: the page already loads the site's own. */
+/* Tailwind for the graph viewer only, scoped to it: the rest of the page keeps the site's own styles.
+   Utilities are unlayered so the site's element rules (button, h1, a) cannot override them, and the reset is
+   wrapped in :where() so every utility still wins over it. No web fonts: the site already serves Inter and
+   JetBrains Mono. */
 @import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);
+@import "./preflight-scoped.css";
+@import "tailwindcss/utilities.css";
 @source "./";
 
-.kg { --font-sans: inherit; }
-.kg-canvas { height: min(72vh, 720px); }
-.kg-canvas--full { position: fixed; inset: 0; z-index: 50; height: 100vh; border-radius: 0; }
+.kg-app {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: #1f2937;
+}
+.kg-shell { height: max(680px, min(calc(100vh - 96px), 1100px)); }
+.kg-canvas { height: min(68vh, 680px); min-height: 380px; }
+.kg-tab { height: 100%; min-height: 560px; }
 body.kg-full { overflow: hidden; }
-@media (min-width: 900px) { .kg-lower { grid-template-columns: minmax(0, 1fr) 380px; } .kg-detail { border-top: 0; border-left: 1px solid #e5e7eb; } }
-.kg button { cursor: pointer; }
+.kg-app a { text-decoration: none; }
+.kg-app ::-webkit-scrollbar { width: 5px; height: 5px; }
+.kg-app ::-webkit-scrollbar-thumb { background: rgba(203, 213, 225, 0.7); border-radius: 4px; }
+.kg-app .prose p { margin: 0.5em 0; }
+.kg-app .prose ul { list-style: disc; padding-left: 1.2em; }
+.kg-app .prose blockquote { border-left: 3px solid #c7d2fe; padding-left: 0.75em; color: #4b5563; margin: 0.5em 0; }
+@media (max-width: 767px) { .kg-shell { height: auto; min-height: 100vh; } .kg-canvas { height: 62vh; } }
+.kg-app .prose { font-size: 14px; line-height: 1.6; color: #374151; }
+.kg-app .prose :where(p, li, blockquote, strong, em) { font-family: inherit; font-size: inherit; line-height: inherit; font-style: normal; letter-spacing: normal; }
+.kg-app .prose strong { font-weight: 700; color: #111827; }
+.kg-app .prose blockquote { font-style: italic; }

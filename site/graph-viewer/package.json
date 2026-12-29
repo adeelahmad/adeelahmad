@@ -13,13 +13,16 @@
     "lucide-react": "^0.546.0",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
-    "react-force-graph-2d": "1.29.2"
+    "react-force-graph-2d": "1.29.2",
+    "react-markdown": "^10.1.0",
+    "sql.js": "^1.17.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.14",
     "@types/d3": "^7.4.3",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@types/sql.js": "^1.16.1",
     "@vitejs/plugin-react": "^5.0.4",
     "tailwindcss": "^4.1.14",
     "typescript": "~5.8.2",

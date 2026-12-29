@@ -656,7 +656,7 @@ html.motion .sc__stats{opacity:clamp(0, (var(--p) - .25) * 4, 1)}
   .sc__pin{grid-template-columns:minmax(0,1fr);padding:40px 0;gap:24px}
   .sc__vis{min-height:0}
   .yr{font-size:clamp(64px,22vw,110px)}
-  .sc__chain--row{grid-auto-flow:row;grid-template-columns:repeat(2,max-content)}
+  .sc__chain--row{display:flex;flex-wrap:wrap}
   .sc__stats{gap:28px}
 }
 @media print{html.motion .sc{height:auto}html.motion .sc__pin{position:static;height:auto}}

@@ -5,6 +5,7 @@ HTTP server; Google Analytics requests are blocked so the test stays offline.
 Screenshots and results are written to --output, outside the publishing bundle.
 """
 from pathlib import Path
+import re
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import argparse
@@ -119,11 +120,22 @@ with sync_playwright() as p:
         if (DIST / 'graph' / 'graph-viewer.js').exists():
             page.wait_for_selector('#kg-root canvas')
             check('Graph viewer draws the graph', page.locator('#kg-root canvas').count() >= 1)
-            page.locator('#kg-root input[type=search]').fill('fusion')
-            page.locator('#kg-root ul button', has_text='Fusion').first.click()
-            check('Picking an item shows its details', 'Fusion' in page.locator('.kg-detail h2').inner_text() and '#project:fusion' in page.url)
+            check('Graph viewer has the toolbar', page.get_by_role('button', name='Walk through').count() >= 1 and page.get_by_role('button', name='Possible duplicates').count() == 1)
+            page.goto(BASE + '/graph/#project:fusion', wait_until='load')
+            page.wait_for_selector('#kg-root canvas')
+            page.wait_for_timeout(1500)
+            check('A link to an item selects it and keeps it in view', page.get_by_text('Seen in 1+ documents').count() == 1)
             page.get_by_role('button', name='Walk through').first.click()
-            check('Walk through opens from the item', page.get_by_role('button', name='Explore').count() >= 1)
+            check('Walk through opens', page.get_by_role('button', name='Explore').count() >= 1)
+            page.get_by_role('button', name='Ask the graph').first.click()
+            page.locator('input[placeholder^="Ask"]').fill('Where did I use Kubernetes?')
+            page.locator('form button').last.click()
+            page.wait_for_selector('text=[S1]', timeout=10000)
+            check('Ask answers in the browser with citations', page.get_by_text('Citations').count() >= 1)
+            page.get_by_role('button', name='SQL Console').first.click()
+            page.get_by_role('button', name=re.compile('Run|Execute')).first.click()
+            page.wait_for_selector('#kg-root table', timeout=15000)
+            check('SQL console runs in the browser', page.locator('#kg-root table tr').count() > 1)
         else:
             check('Graph starts with the themes around me', page.locator('.gx__node.gx--theme').count() == 13)
             page.locator('.gx__node.gx--theme circle').first.click()

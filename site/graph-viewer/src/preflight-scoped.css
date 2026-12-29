@@ -1,0 +1,217 @@
+/* Tailwind preflight, scoped to the viewer so the rest of the page keeps the site styles. Generated from tailwindcss/preflight.css. */
+:where(.kg-app) *,
+:where(.kg-app) ::after,
+:where(.kg-app) ::before,
+:where(.kg-app) ::backdrop,
+:where(.kg-app) ::file-selector-button {
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+  border: 0 solid; 
+}
+:where(.kg-app),
+:where(.kg-app){
+  line-height: 1.5; 
+  -webkit-text-size-adjust: 100%; 
+  tab-size: 4; 
+  font-family: --theme(
+    --default-font-family,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    'Noto Sans',
+    Arial,
+    sans-serif,
+    'Apple Color Emoji',
+    'Segoe UI Emoji',
+    'Segoe UI Symbol',
+    'Noto Color Emoji'
+  ); 
+  font-feature-settings: --theme(--default-font-feature-settings, normal); 
+  font-variation-settings: --theme(--default-font-variation-settings, normal); 
+  -webkit-tap-highlight-color: transparent; 
+}
+:where(.kg-app) hr {
+  height: 0; 
+  color: inherit; 
+  border-top-width: 1px; 
+}
+:where(.kg-app) abbr:where([title]) {
+  -webkit-text-decoration: underline dotted;
+  text-decoration: underline dotted;
+}
+:where(.kg-app) h1,
+:where(.kg-app) h2,
+:where(.kg-app) h3,
+:where(.kg-app) h4,
+:where(.kg-app) h5,
+:where(.kg-app) h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+:where(.kg-app) a {
+  color: inherit;
+  -webkit-text-decoration: inherit;
+  text-decoration: inherit;
+}
+:where(.kg-app) b,
+:where(.kg-app) strong {
+  font-weight: bolder;
+}
+:where(.kg-app) code,
+:where(.kg-app) kbd,
+:where(.kg-app) samp,
+:where(.kg-app) pre {
+  font-family: --theme(
+    --default-mono-font-family,
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    'Liberation Mono',
+    'Courier New',
+    monospace
+  ); 
+  font-feature-settings: --theme(--default-mono-font-feature-settings, normal); 
+  font-variation-settings: --theme(--default-mono-font-variation-settings, normal); 
+  font-size: 1em; 
+}
+:where(.kg-app) small {
+  font-size: 80%;
+}
+:where(.kg-app) sub,
+:where(.kg-app) sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+:where(.kg-app) sub {
+  bottom: -0.25em;
+}
+:where(.kg-app) sup {
+  top: -0.5em;
+}
+:where(.kg-app) table {
+  text-indent: 0; 
+  border-color: inherit; 
+  border-collapse: collapse; 
+}
+:where(.kg-app) :-moz-focusring:where(:not(iframe)) {
+  outline: auto;
+}
+:where(.kg-app) progress {
+  vertical-align: baseline;
+}
+:where(.kg-app) summary {
+  display: list-item;
+}
+:where(.kg-app) ol,
+:where(.kg-app) ul,
+:where(.kg-app) menu {
+  list-style: none;
+}
+:where(.kg-app) img,
+:where(.kg-app) svg,
+:where(.kg-app) video,
+:where(.kg-app) canvas,
+:where(.kg-app) audio,
+:where(.kg-app) iframe,
+:where(.kg-app) embed,
+:where(.kg-app) object {
+  display: block; 
+  vertical-align: middle; 
+}
+:where(.kg-app) img,
+:where(.kg-app) video {
+  max-width: 100%;
+  height: auto;
+}
+:where(.kg-app) button,
+:where(.kg-app) input,
+:where(.kg-app) select,
+:where(.kg-app) optgroup,
+:where(.kg-app) textarea,
+:where(.kg-app) ::file-selector-button {
+  font: inherit; 
+  font-feature-settings: inherit; 
+  font-variation-settings: inherit; 
+  letter-spacing: inherit; 
+  color: inherit; 
+  border-radius: 0; 
+  background-color: transparent; 
+  opacity: 1; 
+}
+:where(.kg-app) :where(select:is([multiple],
+:where(.kg-app) [size])) optgroup {
+  font-weight: bolder;
+}
+:where(.kg-app) :where(select:is([multiple],
+:where(.kg-app) [size])) optgroup option {
+  padding-inline-start: 20px;
+}
+:where(.kg-app) ::file-selector-button {
+  margin-inline-end: 4px;
+}
+:where(.kg-app) ::placeholder {
+  opacity: 1;
+}
+
+
+
+@supports (not (-webkit-appearance: -apple-pay-button))  or
+  (contain-intrinsic-size: 1px)  {
+:where(.kg-app) ::placeholder {
+    color: color-mix(in oklab, currentcolor 50%, transparent);
+  }
+}
+:where(.kg-app) textarea {
+  resize: vertical;
+}
+:where(.kg-app) ::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+:where(.kg-app) ::-webkit-date-and-time-value {
+  min-height: 1lh; 
+  text-align: inherit; 
+}
+:where(.kg-app) ::-webkit-datetime-edit {
+  display: inline-flex;
+}
+:where(.kg-app) ::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+:where(.kg-app) ::-webkit-datetime-edit,
+:where(.kg-app) ::-webkit-datetime-edit-year-field,
+:where(.kg-app) ::-webkit-datetime-edit-month-field,
+:where(.kg-app) ::-webkit-datetime-edit-day-field,
+:where(.kg-app) ::-webkit-datetime-edit-hour-field,
+:where(.kg-app) ::-webkit-datetime-edit-minute-field,
+:where(.kg-app) ::-webkit-datetime-edit-second-field,
+:where(.kg-app) ::-webkit-datetime-edit-millisecond-field,
+:where(.kg-app) ::-webkit-datetime-edit-meridiem-field {
+  padding-block: 0;
+}
+:where(.kg-app) ::-webkit-calendar-picker-indicator {
+  line-height: 1;
+}
+:where(.kg-app) :-moz-ui-invalid {
+  box-shadow: none;
+}
+:where(.kg-app) button,
+:where(.kg-app) input:where([type='button'],
+:where(.kg-app) [type='reset'],
+:where(.kg-app) [type='submit']),
+:where(.kg-app) ::file-selector-button {
+  appearance: button;
+}
+:where(.kg-app) ::-webkit-inner-spin-button,
+:where(.kg-app) ::-webkit-outer-spin-button {
+  height: auto;
+}
+:where(.kg-app) [hidden]:where(:not([hidden='until-found'])) {
+  display: none !important;
+}
