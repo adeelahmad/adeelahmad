@@ -111,7 +111,17 @@ for(const f of fs.readdirSync(path.join(ROOT,'static/projects/logos')).filter(f=
 // Writing cards: the first picture in each saved post, if it is on Medium's image hosts.
 const covers={};
 for(const p of writing.filter(p=>p.local)){const m=/<img[^>]+src="(https:\/\/[^"]+)"/.exec(articles[p.id]);if(m&&['miro.medium.com','cdn-images-1.medium.com'].includes(new URL(m[1]).hostname))covers[p.id]=m[1];}
-const files=renderSite({projectImages,projectLogos,covers,timeline:D,journey:J,medium:{posts:writing},writingLinks:WL,articles,cv:CV,cvPdf,publications:P,walkthroughs:[W],github:G,interests:I,garden:GD});
+// Finer topics for the interests page: per day and topic counts, plus example repos (data/interest-topics.json).
+const IT=fs.existsSync(path.join(ROOT,'data/interest-topics.json'))?JSON.parse(read('data/interest-topics.json')):null;
+if(IT){
+  const repo=r=>typeof r==='string'&&/^[\w.-]+\/[\w.-]+$/.test(r);
+  const ok=/^\d{4}-\d{2}-\d{2}$/.test(IT.last)&&typeof IT.headline==='string'&&Number.isInteger(IT.total)&&Array.isArray(IT.fams)&&IT.fams.every(f=>typeof f==='string')
+    &&Array.isArray(IT.cats)&&IT.cats.every(c=>typeof c.n==='string'&&Number.isInteger(c.f)&&c.f>=0&&c.f<IT.fams.length&&c.r.every(repo))
+    &&Array.isArray(IT.days)&&IT.days.length%3===0&&IT.days.every(Number.isInteger)&&IT.days.every((v,i)=>i%3!==1||v<IT.cats.length)
+    &&Array.isArray(IT.eras)&&IT.eras.every(e=>['y','h','t'].every(k=>typeof e[k]==='string')&&Number.isInteger(e.n)&&e.r.every(repo));
+  if(!ok)throw Error('Invalid data/interest-topics.json.');
+}
+const files=renderSite({projectImages,projectLogos,covers,timeline:D,journey:J,medium:{posts:writing},writingLinks:WL,articles,cv:CV,cvPdf,publications:P,walkthroughs:[W],github:G,interests:I,interestTopics:IT,garden:GD});
 // Everything that is published, not just the data, goes through the private-term check.
 const blocked=new Set(read('data/private-terms.sha256').split('\n').map(s=>s.trim()).filter(Boolean));
 for(const [rel,html] of Object.entries(files)){
@@ -123,7 +133,7 @@ fs.rmSync(dist,{recursive:true,force:true});
 for(const [rel,html] of Object.entries(files)){const f=path.join(dist,rel);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html);}
 fs.cpSync(path.join(ROOT,'static'),dist,{recursive:true});
 if(G)fs.writeFileSync(path.join(dist,'github-stats.svg'),renderSvg(G));
-for(const f of ['styles.css','site.js','walkthrough.css','walkthrough.js'])fs.copyFileSync(path.join(ROOT,'src',f),path.join(dist,f));
+for(const f of ['styles.css','site.js','walkthrough.css','walkthrough.js','interests.js'])fs.copyFileSync(path.join(ROOT,'src',f),path.join(dist,f));
 const md=['# Adeel Ahmad','','Last updated December 2026','',D.intro,'','## How it fits together',''];
 for(const c of J.chapters)md.push('### '+c.when+' — '+c.title,'',c.story,'');
 md.push('# Timeline','');
@@ -131,5 +141,5 @@ for(const period of D.periods){md.push('## '+period,'');for(const e of D.events.
 md.push('## Projects','');for(const p of D.projects)md.push('### '+p.name,'',p.description,'','Status: '+p.status+'.','',...(p.page?['['+(p.page===('projects/'+W.slug+'/')?'Walk through the screens':'More')+']('+SITE_URL+p.page+')','']:[]));
 md.push('## Everything I’ve used','',D.method.skills,'');for(const [k,skills] of Object.entries(D.domains))md.push('### '+k,'',skills.join(', ')+'.','');
 md.push('## About this page','');Object.values(D.method).forEach(p=>md.push(p,''));
-buildPages({dist,site:SITE_URL,posts:writing,intro:D.intro,journey:J,timelineMd:md.join('\n')+'\n',publications:P.items,walkthroughs:[W],interests:!!I,garden:GD.topics.length>0,links:{blog:BLOG_URL,linkedin:LINKEDIN_URL},files});
+buildPages({dist,site:SITE_URL,posts:writing,intro:D.intro,journey:J,timelineMd:md.join('\n')+'\n',publications:P.items,walkthroughs:[W],interests:!!IT,garden:GD.topics.length>0,links:{blog:BLOG_URL,linkedin:LINKEDIN_URL},files});
 console.log(JSON.stringify({chapters:J.chapters.length,milestones:D.events.length,projects:D.projects.length,posts:writing.length,postPages:Object.keys(articles).length,publications:P.items.length,pages:Object.keys(files).length,csp:'hashed inline script; self-hosted assets; Google Analytics only',build:'complete'}));

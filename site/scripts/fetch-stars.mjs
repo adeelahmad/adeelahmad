@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {summarize,fromEdge} from './interests.mjs';
+import {summarizeTopics} from './topics.mjs';
 const ROOT=path.join(path.dirname(fileURLToPath(import.meta.url)),'..');
 const LOGIN='adeelahmad';
 let edges=[];
@@ -24,7 +25,9 @@ if(process.argv[2]){
     after=c.pageInfo.hasNextPage?c.pageInfo.endCursor:null;
   }while(after);
 }
-const model=summarize(edges.map(fromEdge),new Date().toISOString().slice(0,10));
+const stars=edges.map(fromEdge),asOf=new Date().toISOString().slice(0,10);
+const model=summarize(stars,asOf);
 if(model.total<100)throw Error('Only '+model.total+' stars found; keeping the saved file.');
 fs.writeFileSync(path.join(ROOT,'data/interests.json'),JSON.stringify(model,null,1)+'\n');
+fs.writeFileSync(path.join(ROOT,'data/interest-topics.json'),JSON.stringify(summarizeTopics(stars,asOf))+'\n');
 console.log(JSON.stringify({total:model.total,years:model.years.map(y=>y.year+':'+y.total).join(' ')}));

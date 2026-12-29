@@ -4,7 +4,6 @@
 import crypto from 'node:crypto';
 import { gaHead, gaCsp } from '../scripts/analytics.mjs';
 import { rows as githubRows } from '../scripts/github-stats.mjs';
-import { columns as interestColumns, levels as interestLevels } from '../scripts/interests.mjs';
 
 export const SITE = {
   name: 'Adeel Ahmad',
@@ -545,56 +544,50 @@ ${siteFooter(D, root)}`;
 /* ---------- interests (from GitHub stars) ---------- */
 const num = n => n.toLocaleString('en-AU');
 const andList = xs => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
-export function renderInterests({ timeline: D, interests: I, garden: G }) {
-  const gd = new Set(G ? G.topics.map(t => t.categorySlug) : []);
+export function renderInterests({ timeline: D, interests: I, interestTopics: T }) {
   const root = '../';
-  const cols = interestColumns(I);
-  const lv = interestLevels(cols, I.themes.length);
-  const pct = (c, t) => c.total ? Math.round(c.themes[t] / c.total * 100) : 0;
-  const head = `<div class="hm__row hm__row--head" aria-hidden="true"><span class="hm__theme"></span>${cols.map(c => `<span class="hm__year">${esc(c.label)}</span>`).join('')}</div>`;
-  const rows = I.themes.map((th, t) => `<div class="hm__row"><span class="hm__theme">${gd.has(slug(th)) ? `<a class="q" href="${root}garden/${slug(th)}/">${esc(th)}</a>` : esc(th)}</span>${cols.map((c, j) => `<span class="hm__cell hm--${lv[j][t]}" title="${esc(th)}, ${esc(c.label)}: ${c.themes[t]} of ${num(c.total)} stars">${pct(c, t)}<span class="sr-only">% in ${esc(c.label)}</span></span>`).join('')}</div>`).join('\n');
-  const totals = `<div class="hm__row hm__row--foot"><span class="hm__theme">Stars that year</span>${cols.map(c => `<span class="hm__year">${num(c.total)}</span>`).join('')}</div>`;
-  const items = cols.slice().reverse().map(c => {
-    const years = I.years.filter(y => y.year >= c.from && y.year <= c.to);
-    const top = c.themes.map((n, t) => [n, t]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => I.themes[x[1]].toLowerCase());
-    const langs = {}; years.forEach(y => y.languages.forEach(l => { langs[l.name] = (langs[l.name] || 0) + l.n; }));
-    const lang = Object.entries(langs).sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => x[0]);
-    const ex = years.flatMap(y => y.examples).slice(-4);
-    return `<article class="chapter">
-  <div class="chapter__when">${esc(c.label)}<br>${num(c.total)} stars</div>
-  <div class="chapter__body">
-    <span class="chapter__dot" aria-hidden="true"></span>
-    <p>Most went to ${esc(top.length > 1 ? top.slice(0, -1).join('; ') + '; and ' + top[top.length - 1] : top.join(''))}.${lang.length ? ` Written mostly in ${esc(andList(lang))}.` : ''}</p>
-    ${ex.length ? `<p class="chapter__meta">A few I starred: ${ex.map(e => `<a href="${esc(e.url)}" rel="noopener">${esc(e.name)}</a>`).join(' · ')}</p>` : ''}
-  </div>
-</article>`;
-  }).join('\n');
+  if (!T) return '';
+  const em = Math.max(1, ...T.eras.map(e => e.n));
+  const eras = T.eras.map(e => `<li class="ix-era">
+      <div class="ix-era__y">${esc(e.y)}</div>
+      <div class="ix-era__n">${num(e.n)}<i data-w="${Math.round(e.n / em * 1000) / 10}"></i></div>
+      <div><h3 class="ix-era__h">${esc(e.h)}</h3><p>${esc(e.t)}</p></div>
+      <div class="ix-era__r">${e.r.map(r => `<a href="https://github.com/${esc(r)}" rel="noopener">${esc(r)}</a>`).join('')}</div>
+    </li>`).join('\n    ');
+  const asOf = new Date(T.last + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const data = JSON.stringify({ last: T.last, fams: T.fams, cats: T.cats, days: T.days }).replace(/</g, '\\u003c');
   const body = `
-<main id="main">
-  <h1 class="h2 page-title">Interests</h1>
-  <p class="lede page-lede">I star repositories on GitHub as bookmarks: things I want to read, try or come back to. Sorting ${num(I.total)} of them by year and theme shows what I was curious about, and when. A star means I wanted a closer look, not that I use it.${G ? ` What I read on each theme is in the <a href="${root}garden/">garden</a>; each theme below links to its page there.` : ''}</p>
+<main id="main" class="ix">\n<div id="ix">
+  <header class="ix-head">
+    <h1 class="ix-title">${esc(T.headline)}</h1>
+    <p>What I’ve been curious about, from the ${num(T.total)} GitHub repositories I’ve starred since 2010. I star things I want to read, try or come back to, so a star means I wanted a closer look, not that I use it. Each row is a topic and each column is half a year. Rows are sorted by average date, so older interests sit at the top and newer ones at the bottom.</p>
+  </header>
+  <noscript><p>The heatmap and calendar need JavaScript. The chapters below don’t.</p></noscript>
+  <div class="ix-chips ix-js" id="ix-chips" role="group" aria-label="Filter by subject"></div>
+  <div class="ix-bar ix-js"><p id="ix-sum" aria-live="polite"></p><div class="ix-key" id="ix-key"></div></div>
+  <div class="ix-map ix-js" id="ix-map" role="group" aria-label="Repositories starred per topic and half-year"></div>
 
-  <section class="section section--first" id="heatmap" aria-labelledby="heatmap-title">
-    <h2 class="h2" id="heatmap-title">By theme and year</h2>
-    <p class="lede">Each number is the share of that year\u2019s stars in the theme. Darker cells are the years a theme was at its strongest for me. One repository can count for more than one theme.</p>
-    <div class="hm" role="group" aria-label="Share of starred repositories by theme and year">
-${head}
-${rows}
-${totals}
-    </div>
+  <section class="ix-section" aria-labelledby="ix-eras-title">
+    <h2 class="ix-h2" id="ix-eras-title">${T.eras.length} chapters</h2>
+    <ol class="ix-eras">
+    ${eras}
+    </ol>
   </section>
 
-  <section class="section" id="by-year" aria-labelledby="by-year-title">
-    <h2 class="h2" id="by-year-title">Year by year</h2>
-    <p class="lede">Newest first. Early years are grouped because I starred little before 2020.</p>
-    <div class="chapters">${items}</div>
+  <section class="ix-section ix-js" aria-labelledby="ix-cal-title">
+    <h2 class="ix-h2" id="ix-cal-title">Day by day</h2>
+    <p class="ix-dim" id="ix-cals"></p>
+    <div class="ix-chips" id="ix-years" role="group" aria-label="Year"></div>
+    <div class="ix-scroll" id="ix-calbox" tabindex="0" role="region" aria-label="Calendar of stars"><div class="ix-cal" id="ix-cal"></div></div>
   </section>
 
-  <p class="more more--small">Counted from my public GitHub stars, last on ${esc(I.asOf)}. Themes come from each repository\u2019s topics and description, so a few land in the wrong row. <a href="${SITE.links.github}?tab=stars" rel="noopener">All my stars on GitHub \u2197</a></p>
-  <div class="hair"></div>
+  <p class="ix-foot">Counts cover my public repositories still starred on ${esc(asOf)}, so anything unstarred since is missing. Topics come from each repository’s tags, name and description, so some sit in the wrong row, and ${num(T.total - T.sorted)} fit no topic and are left out of the rows. Examples are repositories with 500 or more stars. <a href="${SITE.links.github}?tab=stars" rel="noopener">All my stars on GitHub ↗</a></p>
+  <div id="ix-tip" class="ix-tip" hidden></div>
 </main>
+<script id="data" type="application/json">${data}</script>
+<script src="${root}interests.js" defer></script>
 ${siteFooter(D, root)}`;
-  return layout({ title: 'Interests · ' + SITE.name, description: 'What ' + SITE.name + ' has been curious about over the years, from the repositories he starred on GitHub.', body, root, label: '<span>Interests</span>', canonical: SITE.url + 'interests/' });
+  return layout({ title: 'Interests · ' + SITE.name, description: 'What ' + SITE.name + ' has been curious about since 2010, from the repositories he starred on GitHub: topics by half-year, chapters and a day-by-day calendar.', body, root, label: '<span>Interests</span>', canonical: SITE.url + 'interests/', wide: true });
 }
 
 /* ---------- garden: one Markdown file per topic in site/garden/<category>/<topic>.md ---------- */
@@ -701,7 +694,7 @@ export function renderSite(data) {
   out['index.html'] = renderHome(data);
   out['blog/index.html'] = renderWritingIndex(data);
   if (data.cvPdf) out['cv/index.html'] = renderCV(data);
-  if (data.interests) out['interests/index.html'] = renderInterests(data);
+  if (data.interestTopics) out['interests/index.html'] = renderInterests(data);
   if (data.garden && data.garden.topics.length) {
     out['garden/index.html'] = renderGardenIndex(data);
     gardenTree(data.garden, data.interests).forEach(c => {
