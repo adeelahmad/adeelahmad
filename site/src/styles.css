@@ -14,7 +14,7 @@
   --font-display:var(--font-serif);
   --font-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
   --background:#FFFFFF;--surface:#F7F7FA;--surface-neutral:#F2F2F5;
-  --text-primary:#14110F;--text-strong:#2B2A33;--text-secondary:#5B5D6B;--text-muted:#80828F;
+  --text-primary:#14110F;--text-strong:#2B2A33;--text-secondary:#5B5D6B;--text-muted:#6B6D7A;
   --border:#DCDDE4;--blue:#1D2BD8;--blue-dark:#121C96;--underline:#A6AFF4;--green-dark:#1E7E43;--highlight:#EEF0FF;
   --c0:#F2F2F5;--c1:#D3D8FA;--c2:#A6AFF4;--c3:#7280EC;--c4:#3A49E0;--c5:#121C96;
   --shadow:0 1px 2px rgba(20,17,15,.04),0 8px 24px rgba(20,17,15,.06);
@@ -159,6 +159,7 @@ button{font:inherit;color:inherit}
 .card p{margin:0;font-size:15px;line-height:1.5;color:var(--text-secondary)}
 .card__foot{margin-top:auto!important;padding-top:8px;font-size:13px!important;color:var(--text-secondary)}
 .card__foot a{position:relative;z-index:1}
+.card .card__use{margin:0 0 6px;font-size:14px;color:var(--text-secondary)}
 .card .status{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--surface-neutral);color:var(--text-strong);font-size:12.5px}
 .card .status--merged{background:color-mix(in srgb,var(--green-dark) 16%,var(--background));color:var(--green-dark)}
 

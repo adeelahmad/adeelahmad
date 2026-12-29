@@ -293,14 +293,34 @@ function renderEra(c, i, D, max) {
 </li>`;
 }
 
+// How often Adeel uses a project (his own words, 2026-12-29). "daily", "need", or { via: [project names] } for
+// projects he uses every day inside another one. Projects with no usage field (demos, templates, designs) say nothing.
+export function usageText(p) {
+  const u = p.usage;
+  if (!u) return '';
+  if (u === 'need') return 'I use it when I need it.';
+  if (u === 'daily') return 'I use it every day.';
+  if (u.via) return 'I use it every day through ' + u.via.join(' and ') + '.';
+  if (u.daily) return 'I use it every day' + (u.note ? ': ' + u.note : '') + '.';
+  return '';
+}
+function usageLine(p) {
+  const t = usageText(p);
+  if (!t) return '';
+  let h = esc(t);
+  ((p.usage && p.usage.via) || []).forEach(n => { h = h.replace(esc(n), `<a href="#project-${slug(n)}">${esc(n)}</a>`); });
+  return `<p class="card__use">${h}</p>`;
+}
+
 function projectCard(p, area, D, img, logo) {
   const href = p.page || (p.links[0] && p.links[0].url) || '';
   const first = D.events.find(e => e.id === p.eventIds[0]);
-  return `<article class="card" data-area="${esc(area)}">
+  return `<article class="card" id="project-${slug(p.name)}" data-area="${esc(area)}">
   ${img ? `<img class="card__img${/^projects\/cards\//.test(img) ? '' : ' card__img--cover'}" src="${esc(img)}" alt="" loading="lazy" width="800" height="400">` : `<div class="card__img card__img--blank card__img--area" aria-hidden="true">${areaIcon(area, 56)}</div>`}
   <div class="card__body"><span class="card__kicker">${areaIcon(area, 15)}${esc(area)}</span>
     <h3 class="card__title">${logo ? `<img class="card__logo" src="${esc(logo)}" alt="" width="32" height="32" loading="lazy">` : `<span class="card__logo card__logo--area" title="No logo of its own; this is the icon for its area">${areaIcon(area)}</span>`}${href ? `<a href="${esc(href)}"${p.page ? '' : ' rel="noopener"'}>${esc(p.name)}</a>` : `<span>${esc(p.name)}</span>`}</h3>
     <p>${esc(p.description)}</p>
+    ${usageLine(p)}
     <p class="card__foot"><span class="status${/merged/i.test(p.status) ? ' status--merged' : ''}">${esc(p.status)}</span> &nbsp;<a class="qd" href="#${first ? first.id : 'timeline'}" data-ids="${p.eventIds.join(' ')}">Dated entries</a></p>
   </div>
 </article>`;
@@ -387,7 +407,7 @@ ${renderDoors(data)}
 <section class="section" id="timeline" aria-labelledby="timeline-title">
   <h2 class="h2" id="timeline-title">Timeline</h2>
   <p class="lede">What I worked on and when, with the skills each piece involved. Everything is readable below; with JavaScript on, you can search and filter.</p>
-  <form class="toolbar js-only" data-toolbar role="search" hidden>
+  <form class="toolbar js-only" data-toolbar role="search" aria-label="Search the timeline" hidden>
     <label class="field"><span class="sr-only">Search the timeline</span><input class="input" type="search" name="q" placeholder="Search a project, technology or idea" autocomplete="off"></label>
     <div class="toolbar__row">
       <label class="field"><span>Period</span><select class="select" name="period"><option value="">All periods</option>${D.periods.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('')}</select></label>
@@ -783,7 +803,7 @@ export function renderGraph({ timeline: D, graph: g }) {
     <div class="gx__tour" data-graph-tourbox hidden aria-live="polite"></div>
     <nav class="gx__trail" aria-label="Where you have been" data-graph-trail></nav>
     <div class="gx__stage">
-      <svg class="gx__svg" data-graph-svg role="img" aria-label="Graph around the selected item"></svg>
+      <svg class="gx__svg" data-graph-svg role="group" aria-label="Graph around the selected item"></svg>
       <aside class="gx__panel" data-graph-panel aria-live="polite"></aside>
     </div>
     <div class="gx__all">
