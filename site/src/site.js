@@ -113,6 +113,14 @@
     img.replaceWith(d);
   }, true);
 
+  /* ---------- reveal sections and cards as they scroll in (skipped for reduced motion; see styles.css) ---------- */
+  if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    Array.prototype.forEach.call(document.querySelectorAll('.era, .card, .door, .nums > div'), function (el) {
+      if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('reveal'); io.observe(el); }
+    });
+  }
+
   /* ---------- tooltip for cells with data-tip="Title|detail" ---------- */
   var tip = document.createElement('div');
   tip.className = 'tip'; tip.hidden = true; tip.setAttribute('aria-hidden', 'true');
@@ -139,7 +147,12 @@
       var b = e.target.closest('button[data-value]');
       if (!b || !listEl) return;
       Array.prototype.forEach.call(group.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      Array.prototype.forEach.call(listEl.children, function (c) { c.hidden = !!b.dataset.value && c.dataset.area !== b.dataset.value; });
+      Array.prototype.forEach.call(listEl.children, function (c, i) {
+        var was = c.hidden;
+        c.hidden = !!b.dataset.value && c.dataset.area !== b.dataset.value;
+        c.classList.remove('settle', 'reveal'); c.classList.add('in');
+        if (!c.hidden) { void c.offsetWidth; c.style.animationDelay = Math.min(i, 8) * 18 + 'ms'; c.classList.add('settle'); }
+      });
     });
   });
 

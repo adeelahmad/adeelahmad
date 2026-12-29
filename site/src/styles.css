@@ -497,3 +497,22 @@ html:not(.js) .ix-js{display:none}
   .ix-more{padding-left:0}
   .ix-era{grid-template-columns:minmax(0,1fr) 84px;gap:6px 16px}.ix-era>div:nth-child(n+3){grid-column:1/-1}
   .ix-era__r{display:block}.ix-era__r a{margin-right:14px;display:inline-block;padding:3px 0}}
+
+/* Area icons */
+.aicon{flex:0 0 auto;vertical-align:-3px}
+.card__kicker{display:inline-flex;align-items:center;gap:6px}
+.card__logo--area{display:inline-flex;align-items:center;justify-content:center;background:var(--surface-neutral);border:1px solid var(--border);color:var(--text-secondary)}
+
+/* Motion, after Open UI's notes: the trigger stays put, the content that changes settles in, and nothing moves
+   when the reader asks for reduced motion. */
+@keyframes settle{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  html.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+  html.js .reveal.in{opacity:1;transform:none}
+  .settle{animation:settle .28s cubic-bezier(.2,.7,.2,1) both}
+  .chip,.pbar,.wm__cell,.cloud__w{transition:background-color .15s,border-color .15s,color .15s,opacity .2s}
+  .wm__more:not([hidden]){animation:settle .22s ease both}
+  .cloud:not([hidden]){animation:settle .25s ease both}
+}
+.card__img--area{align-items:center;justify-content:center;color:var(--blue)}.card__img--area .aicon{stroke-width:1.2}
+.card__img--cover{object-position:top center}

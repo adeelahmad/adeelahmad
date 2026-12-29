@@ -46,6 +46,17 @@ export const PROJECT_AREAS = [
   ['Apps and devices', ['Mock', 'gadgetcast', 'Desktop app template']]
 ];
 
+// Area icons, drawn for this site (24px grid, 1.5px stroke, currentColor). They mark a project's area,
+// and stand in on cards for projects that have no logo of their own; they are not those projects' logos.
+const AREA_ICONS = {
+  'Knowledge and media tools': '<path d="M5 4.5h9.5L19 9v10.5H5z"/><path d="M14.5 4.5V9H19"/><path d="M8 13h8M8 16h5"/>',
+  'Agents': '<rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 8V5M9.5 12.5v1M14.5 12.5v1M3 12v2M21 12v2"/>',
+  'Training models': '<path d="M4 19.5h16"/><path d="M5 16c3-1 4.5-7 7.5-7s4 4 6.5 4"/><circle cx="12.5" cy="9" r="1.2"/>',
+  'Storage and networks': '<ellipse cx="12" cy="6.5" rx="7" ry="2.5"/><path d="M5 6.5v5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-5M5 11.5v5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-5"/>',
+  'Apps and devices': '<rect x="7" y="3.5" width="10" height="17" rx="2.5"/><path d="M10.5 17.5h3"/>'
+};
+const areaIcon = (a, size = 20) => AREA_ICONS[a] ? `<svg class="aicon" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${AREA_ICONS[a]}</svg>` : '';
+
 const METHOD_LABELS = { scope: 'What is here', evidence: 'Sources', dates: 'Dates', skills: 'Skill tags', research: 'Experiments', personal: 'Views' };
 
 // Posts with a saved copy get a page at blog/<slug>/; the rest link straight to Medium.
@@ -263,9 +274,9 @@ function projectCard(p, area, D, img, logo) {
   const href = p.page || (p.links[0] && p.links[0].url) || '';
   const first = D.events.find(e => e.id === p.eventIds[0]);
   return `<article class="card" data-area="${esc(area)}">
-  ${img ? `<img class="card__img${/^projects\/cards\//.test(img) ? '' : ' card__img--cover'}" src="${esc(img)}" alt="" loading="lazy" width="800" height="400">` : `<div class="card__img card__img--blank" aria-hidden="true"><span>${esc(p.name)}</span></div>`}
-  <div class="card__body"><span class="card__kicker">${esc(area)}</span>
-    <h3 class="card__title">${logo ? `<img class="card__logo" src="${esc(logo)}" alt="" width="32" height="32" loading="lazy">` : `<span class="card__logo card__logo--none" aria-hidden="true">${esc(p.name.slice(0, 1))}</span>`}${href ? `<a href="${esc(href)}"${p.page ? '' : ' rel="noopener"'}>${esc(p.name)}</a>` : `<span>${esc(p.name)}</span>`}</h3>
+  ${img ? `<img class="card__img${/^projects\/cards\//.test(img) ? '' : ' card__img--cover'}" src="${esc(img)}" alt="" loading="lazy" width="800" height="400">` : `<div class="card__img card__img--blank card__img--area" aria-hidden="true">${areaIcon(area, 56)}</div>`}
+  <div class="card__body"><span class="card__kicker">${areaIcon(area, 15)}${esc(area)}</span>
+    <h3 class="card__title">${logo ? `<img class="card__logo" src="${esc(logo)}" alt="" width="32" height="32" loading="lazy">` : `<span class="card__logo card__logo--area" title="No logo of its own; this is the icon for its area">${areaIcon(area)}</span>`}${href ? `<a href="${esc(href)}"${p.page ? '' : ' rel="noopener"'}>${esc(p.name)}</a>` : `<span>${esc(p.name)}</span>`}</h3>
     <p>${esc(p.description)}</p>
     <p class="card__foot"><span class="status${/merged/i.test(p.status) ? ' status--merged' : ''}">${esc(p.status)}</span> &nbsp;<a class="qd" href="#${first ? first.id : 'timeline'}" data-ids="${p.eventIds.join(' ')}">Dated entries</a></p>
   </div>
@@ -337,7 +348,7 @@ ${renderWorkMap(D)}
 <section class="section" id="projects" aria-labelledby="projects-title">
   <h2 class="h2" id="projects-title">Projects</h2>
   <p class="lede">Personal projects, separate from my employer, plus one hackathon prototype. Many are experiments or still in progress. Logos and pictures come from each project\u2019s own repository: its banner where it has one, otherwise its card on GitHub.</p>
-  <div class="chips js-only" role="group" aria-label="Filter projects" data-filter="projects"><button type="button" class="chip" aria-pressed="true" data-value="">Everything <span class="count">${projects.length}</span></button>${PROJECT_AREAS.map(([a, ns]) => `<button type="button" class="chip" aria-pressed="false" data-value="${esc(a)}">${esc(a)} <span class="count">${ns.filter(n => byName.has(n)).length}</span></button>`).join('')}</div>
+  <div class="chips js-only" role="group" aria-label="Filter projects" data-filter="projects"><button type="button" class="chip" aria-pressed="true" data-value="">Everything <span class="count">${projects.length}</span></button>${PROJECT_AREAS.map(([a, ns]) => `<button type="button" class="chip" aria-pressed="false" data-value="${esc(a)}">${areaIcon(a, 18)}${esc(a)} <span class="count">${ns.filter(n => byName.has(n)).length}</span></button>`).join('')}</div>
   <div class="cards" data-filter-list="projects">${projects.map(([p, a]) => projectCard(p, a, D, PI[p.name], PL[p.name])).join('\n')}</div>
 </section>
 
