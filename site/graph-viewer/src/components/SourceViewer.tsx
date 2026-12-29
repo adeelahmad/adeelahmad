@@ -90,7 +90,9 @@ export default function SourceViewer({ namespaceId, documentId, nodeId, focusSta
   }, [data, focusStart]);
 
   const scrollToHit = (i: number) => {
-    containerRef.current?.querySelector(`[data-hit-first="${i}"]`)?.scrollIntoView({ block: "center" });
+    // Scroll only the source pane, never the site page around the viewer.
+    const box = containerRef.current, hit = box?.querySelector<HTMLElement>(`[data-hit-first="${i}"]`);
+    if (box && hit) box.scrollTop += hit.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight / 2;
   };
   const go = (delta: number) => {
     if (!data?.hits.length) return;

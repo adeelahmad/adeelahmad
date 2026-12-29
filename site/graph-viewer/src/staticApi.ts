@@ -365,7 +365,7 @@ function ask(st: Store, question: string, mode: string, followups: number) {
     }
   }
   if (used === "passages" || used === "local" || used === "drift" || (used === "global" && !lines.length)) {
-    const fresh = hits.filter(h => !cites.some(c => c.document_id === h.u.doc && c.start === h.u.start)).slice(0, used === "passages" ? 5 : 3);
+    const fresh = hits.filter(h => h.u.s.length >= 40 && !cites.some(c => c.document_id === h.u.doc && c.start === h.u.start)).slice(0, used === "passages" ? 5 : 3);
     if (fresh.length) {
       lines.push(used === "passages" ? "The closest passages on the site:" : "Other passages that match:");
       for (const h of fresh) lines.push(`- ${h.u.s} [${cite(h.u.doc, h.u.start, h.u.end, h.u.s)}]`);
@@ -388,7 +388,7 @@ function chatAnswer(st: Store, message: string, selected?: string) {
   const r = ask(st, sel && !entitiesIn(st, message).length ? `${message} ${sel.name}` : message, "auto", 0);
   const body = r.answer.replace(/ \[S\d+\]/g, "");
   const srcs = [...new Set(r.citations.map(c => c.title))].slice(0, 4);
-  return body + (srcs.length ? `\n\nFrom: ${srcs.join("; ")}.` : "") + "\n\n_There is no model behind this page: answers are sentences found by keyword search in the site's own text._";
+  return body + (srcs.length ? `\n\nFrom: ${srcs.join("; ")}.` : "") + "\n\nThere is no model behind this page: answers are sentences found by keyword search in the site's own text.";
 }
 
 // ---- SQL over the graph, in the browser (sql.js, loaded only when the console is used) ----------------------

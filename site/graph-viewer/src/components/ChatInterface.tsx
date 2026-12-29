@@ -221,7 +221,9 @@ export default function ChatInterface({
 
   // Scroll to bottom on new messages
   useEffect(() => {
-    threadEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    // Scroll only the thread, never the site page around the viewer.
+    const box = threadEndRef.current?.parentElement?.closest<HTMLElement>(".overflow-y-auto");
+    box?.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
   }, [messages, loading]);
 
   const handleSendMessage = async (customText?: string) => {
