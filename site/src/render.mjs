@@ -12,7 +12,7 @@ export const SITE = {
   location: 'Melbourne',
   domain: 'adeelahmad.net',
   eyebrow: 'Staff platform engineer in Melbourne',
-  headline: 'I started with security in grade 8. Today I build AI, mostly around identity and access.',
+  headline: 'I got curious about security in grade 8. I didn’t become a security person, but it’s why I still ask early how something could break. These days I mostly build AI and platforms, a lot of it around identity and access.',
   intro3: 'I like taking things all the way to production, and I think about security early because that\u2019s where I started. Mostly I learn by building small tools for myself. People tell me I should share more of what I learn, so this site is me trying.',
   intro2: 'Most of it comes from one habit: when something I depend on doesn\u2019t make sense to me, I go and learn the layer underneath it.',
   portrait: { src: 'assets/adeel-portrait.webp', alt: 'Adeel Ahmad' },
@@ -419,7 +419,8 @@ export function renderHome(data) {
 <section class="hero" aria-labelledby="name" id="top">
   <div class="hero__text">
     <p class="hero__eyebrow"><span id="name">${esc(SITE.name)}</span> \u00b7 ${esc(SITE.eyebrow)}</p>
-    <h1 class="display">${esc(SITE.headline)}</h1>
+    <h1 class="display">${esc(SITE.headline.split('. ')[0] + '.')}</h1>
+    <p class="hero__lead">${esc(SITE.headline.split('. ').slice(1).join('. '))}</p>
     <p>${esc(D.intro)}</p>
     <p>${esc(SITE.intro2)}</p>
     <p>${esc(SITE.intro3)}</p>
@@ -492,7 +493,7 @@ ${renderDoors(data)}
 ${renderGithub(G)}
 </main>
 ${siteFooter(D)}`;
-  return layout({ title: SITE.name + ' · ' + SITE.eyebrow, description: 'I started with security in grade 8 and today build AI, mostly around identity and access. A dated record of what I worked on and learned, and why.', body, canonical: SITE.url, remoteImages: Object.keys(covers).length > 0 });
+  return layout({ title: SITE.name + ' · ' + SITE.eyebrow, description: 'I got curious about security in grade 8. I didn’t become a security person, but it’s why I still ask early how something could break. These days I mostly build AI and platforms, a lot of it around identity and access. A dated record of what I worked on and learned, and why.', body, canonical: SITE.url, remoteImages: Object.keys(covers).length > 0 });
 }
 
 
