@@ -27,6 +27,8 @@ jobs:
         working-directory: site
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # sitemap lastmod comes from each page's last commit
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -42,7 +44,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/fetch-github.mjs || echo "::warning::GitHub API unavailable; building with saved numbers"
       - name: Test interests from stars
-        run: node --test tests/interests.test.mjs tests/readings.test.mjs
+        run: node --test tests/interests.test.mjs tests/readings.test.mjs tests/sitemap.test.mjs
       - name: Refresh interests from stars
         env:
           GITHUB_TOKEN: ${{ github.token }}
