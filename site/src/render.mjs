@@ -38,9 +38,9 @@ export const CHAPTER_FIGURES = {
 
 // Project groups (names must match public-timeline.json → projects[].name)
 export const PROJECT_AREAS = [
+  ['Knowledge and media tools', ['Fusion', 'Lens', 'anytopdf', 'Media ingestion', 'Python in documents']],
   ['Agents', ['Agent Gateway for Banking', 'AgentRC', 'agent-handoff', 'agentic-agile / aloop', 'CTXConfig', 'Versioned agent state', 'PiKVM agent interface', 'MacPilot', 'Tether']],
   ['Training models', ['MLX training tooling', 'Model inspection']],
-  ['Knowledge and media tools', ['Fusion', 'Lens', 'anytopdf', 'Media ingestion', 'Python in documents']],
   ['Storage and networks', ['JuiceFS fork', 'OpenWrt trafficctl', 'rclone / Emby integration', 'Snapback', 'ReqWall', 'Developer workspaces', 'Zoraxy Mesh']],
   ['Apps and devices', ['Mock', 'gadgetcast', 'Desktop app template']]
 ];
