@@ -419,7 +419,8 @@ export function renderHome(data) {
 <section class="hero" aria-labelledby="name" id="top">
   <div class="hero__text">
     <p class="hero__eyebrow"><span id="name">${esc(SITE.name)}</span> \u00b7 ${esc(SITE.eyebrow)}</p>
-    <h1 class="display display--long">${esc(SITE.headline)}</h1>
+    <h1 class="display">${esc(SITE.headline.split('. ')[0] + '.')}</h1>
+    <p class="hero__lead">${esc(SITE.headline.split('. ').slice(1).join('. '))}</p>
     <p>${esc(D.intro)}</p>
     <p>${esc(SITE.intro2)}</p>
     <p>${esc(SITE.intro3)}</p>

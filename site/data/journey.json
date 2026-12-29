@@ -4,7 +4,7 @@
     {
       "id": "chapter-1",
       "when": "Grade 8 to 2006, Lahore",
-      "title": "Starting with security",
+      "title": "Where the curiosity started",
       "story": "I started poking at networks in grade 8. In 2006, still at school, I did my first formal vulnerability assessment, on a company's website, and had to explain what I found to the people who ran it.",
       "skills": [
         "Network security",
