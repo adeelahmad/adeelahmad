@@ -29,6 +29,11 @@
     if (!a || a.dataset.skill !== undefined || a.dataset.ids !== undefined) return;
     var href = a.getAttribute('href'), url;
     try { url = new URL(href, location.href); } catch (_) { return; }
+    // Links that leave the site open in a new tab, also ones that scripts added after load.
+    if (url.host && url.host !== location.host && /^https?:$/.test(url.protocol) && !a.target) {
+      a.target = '_blank';
+      if (!/\bnoopener\b/.test(a.rel)) a.rel = (a.rel + ' noopener').trim();
+    }
     var base = { link_text: label(a), link_section: where(a) };
     if (a.dataset.track) return track(a.dataset.track, Object.assign(base, { link_url: url.href }));
     if (url.protocol === 'mailto:') return track('contact_click', Object.assign(base, { method: 'email' }));

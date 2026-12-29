@@ -32,7 +32,7 @@ function heatmap() {
 }
 
 const CARDS = {
-  home: { kicker: 'Software engineer in Melbourne', visual: 'heat' },
+  home: { kicker: 'Staff platform engineer in Melbourne', visual: 'heat' },
   blog: { kicker: 'Writing' },
   publications: { kicker: 'Talks and reports' },
   'second-brain-talk': { kicker: 'Talk · Serverless Melbourne meetup · 7 March 2024' },
