@@ -46,6 +46,7 @@ export function sources(rel){
   if(dir==='blog/')return null;
   if(dir==='cv/')return ['static/cv.pdf','data/cv.json'];
   if(dir==='interests/')return ['data/interests.json'];
+  if(dir==='graph/')return ['data','garden'];
   if(dir.startsWith('garden/')){const parts=dir.split('/').filter(Boolean);return parts.length===3?['garden/'+parts[1]+'/'+parts[2]+'.md']:['garden/'+(parts[1]||'')];}
   if(dir.startsWith('publications/'))return ['data/publications.json'];
   if(dir.startsWith('projects/'))return ['data/walkthrough.json'];
@@ -82,7 +83,7 @@ export function gardenPages(files,site){
     .map(([rel,html])=>'- ['+((html.match(/<title>([^<·]+)/)||[])[1]||rel).trim()+']('+site+rel.replace(/index\.html$/,'')+')');
 }
 
-export function buildPages({dist,site,posts,intro,journey,timelineMd,publications=[],walkthroughs=[],interests=false,garden=false,links,files={}}){
+export function buildPages({dist,site,posts,intro,journey,timelineMd,publications=[],walkthroughs=[],interests=false,garden=false,graph=false,links,files={}}){
   const withPages=posts.filter(p=>p.local).map(p=>Object.assign({},p,{local:site+'blog/'+p.slug+'/'}));
   fs.writeFileSync(path.join(dist,'timeline.md'),timelineMd);
   const today=new Date().toISOString().slice(0,10);
@@ -91,7 +92,7 @@ export function buildPages({dist,site,posts,intro,journey,timelineMd,publication
   const llms=['# Adeel Ahmad','','> Software engineer in Melbourne, Australia. This site explains how his work across software, networks, storage, security, cloud and AI connects, mostly through one habit: learning the layer underneath whatever he depends on.','',
     intro,'',
     '## How it fits together','',...journey.chapters.map(c=>'- '+c.when+': '+c.title+'. '+c.story),'',
-    '## Pages','','- ['+'Full timeline]('+site+'timeline.md): every dated entry with the skills involved, as Markdown','- [Home]('+site+'): the same content as an interactive page','- [Writing]('+site+'blog/): blog posts, also published on Medium','- [Publications]('+site+'publications/): talks and reports',...(files['cv/index.html']?['- [CV]('+site+'cv/): his CV as a PDF']:[]),...(interests?['- [Interests]('+site+'interests/): what he has starred on GitHub, by theme and year']:[]),...(garden?['- [Garden]('+site+'garden/): articles and pages he saved to read, by theme']:[]),...walkthroughs.map(w=>'- ['+w.title+']('+site+'projects/'+w.slug+'/): '+w.summary),'',
+    '## Pages','','- ['+'Full timeline]('+site+'timeline.md): every dated entry with the skills involved, as Markdown','- [Home]('+site+'): the same content as an interactive page','- [Writing]('+site+'blog/): blog posts, also published on Medium','- [Publications]('+site+'publications/): talks and reports',...(files['cv/index.html']?['- [CV]('+site+'cv/): his CV as a PDF']:[]),...(interests?['- [Interests]('+site+'interests/): what he has starred on GitHub, by theme and year']:[]),...(garden?['- [Garden]('+site+'garden/): articles and pages he saved to read, by theme']:[]),...(graph?['- [Graph]('+site+'graph/): how his skills, timeline, projects, writing, readings and stars connect, by theme']:[]),...walkthroughs.map(w=>'- ['+w.title+']('+site+'projects/'+w.slug+'/): '+w.summary),'',
     ...(garden?['## Garden','',...gardenPages(files,site),'']:[]),
     '## Publications','',...publications.map(p=>'- ['+p.title+']('+(p.page?site+'publications/'+p.id+'/':p.links[0].url)+'): '+p.venue+', '+p.date),'',
     '## Writing','',...posts.map(p=>{const w=withPages.find(x=>x.id===p.id);return '- ['+p.title+']('+(w?w.local:p.url)+'): '+p.date;}),'',
