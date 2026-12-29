@@ -16,7 +16,7 @@
   color: #1f2937;
 }
 .kg-shell { height: max(680px, min(calc(100vh - 96px), 1100px)); }
-.kg-canvas { height: min(68vh, 680px); min-height: 380px; }
+.kg-canvas { height: min(82vh, 860px); min-height: 520px; }
 .kg-tab { height: 100%; min-height: 560px; }
 body.kg-full { overflow: hidden; }
 .kg-app a { text-decoration: none; }
@@ -30,3 +30,16 @@ body.kg-full { overflow: hidden; }
 .kg-app .prose :where(p, li, blockquote, strong, em) { font-family: inherit; font-size: inherit; line-height: inherit; font-style: normal; letter-spacing: normal; }
 .kg-app .prose strong { font-weight: 700; color: #111827; }
 .kg-app .prose blockquote { font-style: italic; }
+
+/* Graph card: toolbar, then the canvas with one side panel, then the legend. Nothing floats over the canvas. */
+.kg-app .kg-body { flex-direction: row; }
+.kg-app .kg-side { width: 360px; flex: none; border-left-width: 1px; }
+@media (max-width: 1499px) {
+  .kg-app .kg-body { flex-direction: column; }
+  .kg-app .kg-side { width: 100%; height: 40%; border-left-width: 0; border-top-width: 1px; }
+}
+@media (max-width: 767px) {
+  .kg-app .kg-canvas { height: auto; min-height: 0; }
+  .kg-app .kg-plot { flex: none; height: 58vh; min-height: 320px; }
+  .kg-app .kg-side { height: auto; max-height: 420px; }
+}

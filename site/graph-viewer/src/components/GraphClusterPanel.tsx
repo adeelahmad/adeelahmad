@@ -14,7 +14,7 @@ export default function GraphClusterPanel({ clustering, active, onPick, colorOf 
   const picked = clustering.clusters.find(c => c.id === active);
   const topics = clustering.clusters.filter(c => c.id !== LOOSE_ENDS).length;
   return (
-    <div className="absolute z-10 right-3 bottom-12 w-72 max-h-[55%] flex flex-col bg-white/95 border border-gray-200 rounded-lg shadow-sm text-xs"
+    <div className="flex flex-col min-h-0 h-full bg-white text-xs"
       onClick={e => e.stopPropagation()}>
       <button className="flex items-center justify-between px-2 py-1.5 font-bold text-gray-700" onClick={() => setOpen(o => !o)}>
         <span>Clusters ({topics})</span>

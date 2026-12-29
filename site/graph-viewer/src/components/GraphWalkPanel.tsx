@@ -94,9 +94,9 @@ export default function GraphWalkPanel({
   const iconBtn = "p-1 rounded hover:bg-gray-100 disabled:opacity-30";
 
   return (
-    <div className="absolute z-20 bottom-3 left-1/2 -translate-x-1/2 w-[min(560px,calc(100%-24px))] bg-white/97 border border-gray-200 rounded-xl shadow-lg text-xs text-gray-700"
+    <div className="flex flex-col min-h-0 h-full overflow-y-auto bg-white text-xs text-gray-700"
       onClick={e => e.stopPropagation()}>
-      <div className="flex items-center gap-1 px-2 pt-2">
+      <div className="flex flex-wrap items-center gap-1 px-2 pt-2 whitespace-nowrap">
         <ModeSwitch mode={mode} onMode={onMode} />
         <span className="font-bold text-gray-800 mx-1">{walk.kind.toUpperCase()}</span>
         <button className={iconBtn} onClick={() => go(0)} disabled={k === 0} title="First step"><SkipBack size={14} /></button>

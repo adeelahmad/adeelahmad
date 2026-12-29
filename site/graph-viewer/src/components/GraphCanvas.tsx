@@ -160,8 +160,8 @@ export default function GraphCanvas({
   const [oldView, setOldView] = useState(false);
   const [minDocs, setMinDocs] = useState(2);
   const deferredMinDocs = useDeferredValue(minDocs);
-  const [includeDocuments, setIncludeDocuments] = useState(false);
-  const [hideOwner, setHideOwner] = useState(true);
+  const [includeDocuments, setIncludeDocuments] = useState(true);
+  const [hideOwner, setHideOwner] = useState(false);
   const [hideTypeWords, setHideTypeWords] = useState(true);
   const [hideShort, setHideShort] = useState(true);
   const [hideListed, setHideListed] = useState(true);
@@ -202,6 +202,8 @@ export default function GraphCanvas({
   const followActiveRef = useRef(false);
   const defaultLinkStrengthRef = useRef<unknown>(null);
   const fittedRef = useRef(false);
+  // Fits leave out the one-link leaves at the edge, so the middle of the graph fills the view.
+  const coreNode = (n: { degree?: number }) => (n.degree ?? 0) >= 3;
   const labelsRef = useRef<{ text: string; x: number; y: number; strong: boolean; rank: number }[]>([]);
   const halosRef = useRef<{ id: number; x: number; y: number; r: number }[]>([]);
   const prevLayoutRef = useRef<Layout>("force");
@@ -447,6 +449,11 @@ export default function GraphCanvas({
       fg.d3Force("gravityX", null);
       fg.d3Force("gravityY", null);
     }
+    // Adeel sits at the middle of the force layout; everything else grows out from him.
+    const me = cacheRef.current.get("me");
+    if (me && !isTree(layout)) {
+      if (layout === "force") { me.fx = 0; me.fy = 0; } else { delete me.fx; delete me.fy; }
+    }
     const switched = prevLayoutRef.current !== layout;
     prevLayoutRef.current = layout;
     if (!isTree(layout) || !walk) {
@@ -487,7 +494,7 @@ export default function GraphCanvas({
   // Free layouts settle, then fit.
   useEffect(() => {
     if (isTree(layout)) return;
-    const t = setTimeout(() => fgRef.current?.zoomToFit(600, 40), 1500);
+    const t = setTimeout(() => fgRef.current?.zoomToFit(600, 40, coreNode), 1500);
     return () => clearTimeout(t);
   }, [layout]);
 
@@ -664,207 +671,8 @@ export default function GraphCanvas({
   const btn = "bg-white/95 border border-gray-200 rounded-lg px-2 py-1 shadow-sm text-xs font-bold text-gray-700 hover:bg-gray-50 flex items-center gap-1";
 
   return (
-    <div ref={containerRef} data-graph-canvas className="relative w-full h-full min-h-[420px] bg-white overflow-hidden" onClick={() => setMenu(null)}>
-      {allNodes.length === 0 || nodes.length === 0 ? (
-        <div className="absolute inset-0 flex items-center justify-center text-sm text-gray-400">
-          {allNodes.length === 0 ? "No graph data yet." : viewError ? `Graph view failed: ${viewError}` : view ? "No entities match these rules." : "Loading…"}
-        </div>
-      ) : (
-        <ForceGraph2D<GNode, GLink>
-          ref={fgRef}
-          width={size.width}
-          height={size.height}
-          graphData={graphData}
-          backgroundColor="#ffffff"
-          cooldownTicks={running || isTree(layout) ? 200 : 0}
-          onEngineStop={() => {
-            // Refit once the layout has settled, so the first fit (taken while it still moves) is not the last word.
-            if (fittedRef.current || isTree(layout) || followActiveRef.current || walkOpen) return;
-            fittedRef.current = true;
-            fgRef.current?.zoomToFit(500, 40);
-          }}
-          nodeId="id"
-          nodeLabel={n => `${esc(n.name)} (${esc(n.type)}) · ${n.degree} links${n.doc_count !== undefined ? ` · ${n.doc_count} docs` : ""}${docSpan(n.doc_ids)}`}
-          nodeRelSize={1}
-          nodeVal={n => nodeRadius(n.degree) ** 2}
-          nodeColor={nodeFill}
-          nodeCanvasObjectMode={() => "after"}
-          nodeCanvasObject={(n, ctx, scale) => {
-            const r = nodeRadius(n.degree);
-            const selected = n.id === selectedNodeId;
-            const w = guide?.mark(n.id);
-            const ring = (color: string, width: number, gap: number) => {
-              ctx.beginPath();
-              ctx.arc(n.x!, n.y!, r + gap / scale, 0, 2 * Math.PI);
-              ctx.strokeStyle = color;
-              ctx.lineWidth = width / scale;
-              ctx.stroke();
-            };
-            if (w === "current") ring("#4f46e5", 3, 4);
-            else if (w === "path" || w === "trail") ring("#6366f1", 1.5, 2);
-            else if (w === "queued") ring("#d97706", 1.5, 1);
-            else if (w === "choice") ring("#d97706", 2, 2);
-            if (selected) ring("#4f46e5", 2, w === "current" ? 8 : 3);
-            if (selectedSet.has(n.id)) ring("#f59e0b", 2.5, selected ? 6 : 3);
-            // In All namespaces, a small square in the namespace's colour marks where each node lives.
-            if (isAll) {
-              const s = Math.max(2.5, 4 / scale);
-              ctx.fillStyle = nsColor(n.namespace_id);
-              ctx.fillRect(n.x! + r * 0.6, n.y! - r * 0.6 - s, s, s);
-            }
-            // Labels only where readable: hubs first, everything once zoomed in. The walk labels its current hop.
-            const hop = !!guide?.labelled.has(n.id) || (selectedSet.size <= 30 && selectedSet.has(n.id));
-            const lit = w ? w !== "unvisited" : isLit(n);
-            const readable = n.degree * scale * scale >= 2 || (isTree(layout) && (scale >= 0.85 || n.id === walk?.steps[0].id));
-            if (!hop && !selected && (!showLabels || !lit || !readable)) return;
-            const strong = selected || hop;
-            // Labels are queued here and drawn after every circle, best-linked first, skipping any that would
-            // overlap one already drawn (the inventory's problem 1: labels under circles and on top of each other).
-            labelsRef.current.push({ text: n.name, x: n.x! + r + 3 / scale, y: n.y! + 3 / scale, strong, rank: (selected ? 2e6 : strong ? 1e6 : 0) + n.degree });
-            if (isAll) {
-              const x = n.x! + r + 3 / scale + ctx.measureText(n.name).width + 4 / scale;
-              ctx.font = `600 ${8 / scale}px sans-serif`;
-              ctx.fillStyle = nsColor(n.namespace_id);
-              ctx.fillText(n.namespace_id, x, n.y! + 3 / scale);
-            }
-          }}
-          onRenderFramePost={(ctx, scale) => {
-            const placed: { x0: number; y0: number; x1: number; y1: number }[] = [];
-            const labels = labelsRef.current.sort((a, b) => b.rank - a.rank);
-            for (const l of labels) {
-              ctx.font = `${l.strong ? 600 : 500} ${(l.strong ? 12 : 11) / scale}px Inter, sans-serif`;
-              const w = ctx.measureText(l.text).width, h = (l.strong ? 13 : 12) / scale;
-              const box = { x0: l.x - 1 / scale, y0: l.y - h * 0.8, x1: l.x + w + 1 / scale, y1: l.y + h * 0.25 };
-              if (placed.length && placed.some(p => box.x0 < p.x1 && box.x1 > p.x0 && box.y0 < p.y1 && box.y1 > p.y0)) continue;
-              placed.push(box);
-              ctx.lineWidth = 3 / scale; ctx.strokeStyle = "rgba(255,255,255,0.92)"; ctx.lineJoin = "round";
-              ctx.strokeText(l.text, l.x, l.y);
-              ctx.fillStyle = l.strong ? "#4338ca" : "#1f2937";
-              ctx.fillText(l.text, l.x, l.y);
-            }
-            labelsRef.current = [];
-          }}
-          onRenderFramePre={(ctx, scale) => {
-            labelsRef.current = [];
-            if (!clustering) { halosRef.current = []; return; }
-            // A soft circle around each cluster, labelled when it is big enough on screen.
-            const halos: { id: number; x: number; y: number; r: number }[] = [];
-            for (const c of clustering.clusters) {
-              const ms = c.members.map(id => nodeById.get(id)).filter((m): m is GNode => m?.x !== undefined && m.y !== undefined);
-              if (!ms.length) continue;
-              const x = ms.reduce((t, m) => t + m.x!, 0) / ms.length, y = ms.reduce((t, m) => t + m.y!, 0) / ms.length;
-              const rms = Math.sqrt(ms.reduce((t, m) => t + (m.x! - x) ** 2 + (m.y! - y) ** 2, 0) / ms.length);
-              const r = rms * 1.5 + 18;
-              halos.push({ id: c.id, x, y, r });
-              const color = clusterColor(c.id), active = activeCluster === c.id;
-              ctx.beginPath();
-              ctx.arc(x, y, r, 0, 2 * Math.PI);
-              ctx.fillStyle = color + (active ? "26" : "12");
-              ctx.fill();
-              ctx.strokeStyle = color + (active ? "aa" : "44");
-              ctx.lineWidth = (active ? 2 : 1) / scale;
-              ctx.stroke();
-              if (r * scale < 28 && !active) continue;
-              ctx.font = `700 ${(active ? 14 : 12) / scale}px sans-serif`;
-              ctx.textAlign = "center";
-              ctx.fillStyle = color;
-              ctx.fillText(c.name.length > 48 ? `${c.name.slice(0, 47)}…` : c.name, x, y - r - 5 / scale);
-              ctx.textAlign = "start";
-            }
-            halosRef.current = halos;
-          }}
-          linkLineDash={l => (l.relationship_type === "SAME_ENTITY" ? [4, 2] : null)}
-          linkColor={l => {
-            if (l.relationship_type === "SAME_ENTITY") return "rgba(217,119,6,0.8)";
-            if (guide) {
-              const m = guide.link(l);
-              return m === "hop" ? "#4f46e5" : m === "tree" || m === "trail" ? "rgba(99,102,241,0.5)"
-                : m === "choice" ? "rgba(217,119,6,0.75)" : m === "option" ? "rgba(100,116,139,0.45)" : "rgba(226,232,240,0.3)";
-            }
-            return isLit(l.source as GNode) && isLit(l.target as GNode) ? "rgba(148,163,184,0.55)" : "rgba(226,232,240,0.25)";
-          }}
-          linkWidth={l => {
-            if (guide) {
-              const m = guide.link(l);
-              return m === "hop" ? 3 : m === "choice" ? 1.6 : m === "tree" || m === "trail" ? 1.3 : m === "option" ? 0.8 : 0.5;
-            }
-            return selectedNodeId && (endId(l.source) === selectedNodeId || endId(l.target) === selectedNodeId) ? 1.8 : 0.6;
-          }}
-          linkDirectionalArrowLength={focusId || layout !== "force" || guide ? 3 : 0}
-          linkDirectionalArrowRelPos={1}
-          linkDirectionalParticles={l => (guide?.link(l) === "hop" ? 3 : 0)}
-          linkDirectionalParticleWidth={3}
-          linkDirectionalParticleColor={() => "#4f46e5"}
-          linkLabel={l => `${esc((l.source as GNode).name)} → ${esc(l.relationship_type)} → ${esc((l.target as GNode).name)}`}
-          onNodeClick={(n, e) => {
-            const additive = e.shiftKey || e.metaKey || e.ctrlKey;
-            toggleUnits([{ kind: "node", id: n.id }], additive);
-            if (additive) return;
-            onSelectNode(allNodes.find(x => x.id === n.id) ?? n);
-            // In Explore a click on a next step takes it; in the tour it jumps to that node's step.
-            const m = guide?.mark(n.id);
-            if (exploring && (m === "choice" || m === "option")) setTrail([...liveTrail, n.id]);
-            const i = walk?.order.get(n.id);
-            if (touring && i !== undefined) { setWalkPlaying(false); setWalkStep(i); }
-          }}
-          onNodeRightClick={(n, e) => {
-            e.preventDefault();
-            const r = containerRef.current!.getBoundingClientRect();
-            setMenu({ x: e.clientX - r.left, y: e.clientY - r.top, node: n });
-          }}
-          onBackgroundRightClick={e => {
-            e.preventDefault();
-            const r = containerRef.current!.getBoundingClientRect();
-            setMenu({ x: e.clientX - r.left, y: e.clientY - r.top, node: null });
-          }}
-          onBackgroundClick={e => {
-            const additive = e.shiftKey || e.metaKey || e.ctrlKey;
-            if (!additive) { onSelectNode(null); setSelection([]); }
-            if (!clustering || !fgRef.current) return;
-            const p = fgRef.current.screen2GraphCoords(e.offsetX, e.offsetY);
-            const hit = halosRef.current.filter(h => Math.hypot(h.x - p.x, h.y - p.y) <= h.r).sort((a, b) => a.r - b.r)[0];
-            const unit = hit ? clusterUnit(hit.id) : null;
-            if (unit) toggleUnits([unit], additive);
-            if (!additive) pickCluster(hit ? hit.id : null);
-          }}
-          onNodeDragEnd={n => {
-            n.fx = n.x; n.fy = n.y;
-            if (!isTree(layout) && n.x !== undefined && n.y !== undefined) pinnedRef.current.set(n.id, { x: n.x, y: n.y });
-          }}
-        />
-      )}
-
-      {menu && !menu.node && (
-        <div className="absolute z-20 bg-white border border-gray-200 rounded-lg shadow-lg text-xs py-1" style={{ left: menu.x, top: menu.y }}>
-          <button className="block w-full text-left px-3 py-1.5 hover:bg-indigo-50" onClick={() => { onToggleNerdStats(); setMenu(null); }}>
-            {nerdStats ? "Hide stats for nerds" : "Stats for nerds"}
-          </button>
-        </div>
-      )}
-
-      {menu && menu.node && (() => { const node = menu.node; return (
-        <div className="absolute z-20 bg-white border border-gray-200 rounded-lg shadow-lg text-xs py-1" style={{ left: menu.x, top: menu.y }}>
-          <div className="px-3 py-1 font-bold text-gray-500 max-w-[220px] truncate">{node.name}</div>
-          <button className="block w-full text-left px-3 py-1.5 hover:bg-indigo-50" onClick={() => { openWalk(node.id); setMenu(null); }}>
-            Walk from here
-          </button>
-          <button className="block w-full text-left px-3 py-1.5 hover:bg-indigo-50" onClick={() => { setRootId(node.id); setMenu(null); }}>
-            Use as tree root
-          </button>
-          <button className="block w-full text-left px-3 py-1.5 hover:bg-indigo-50" onClick={() => { setFocusId(node.id); setMenu(null); }}>
-            Start from here
-          </button>
-          {!isTree(layout) && (
-            <button className="block w-full text-left px-3 py-1.5 hover:bg-indigo-50" onClick={() => {
-              delete node.fx; delete node.fy; pinnedRef.current.delete(node.id); fgRef.current?.d3ReheatSimulation(); setMenu(null);
-            }}>
-              Unpin
-            </button>
-          )}
-        </div>
-      ); })()}
-
-      <div className="absolute top-3 left-3 right-3 z-10 flex flex-wrap gap-2 items-center pointer-events-none [&>*]:pointer-events-auto">
+    <div className="kg-graph flex flex-col w-full h-full bg-white">
+      <div className="relative z-20 flex flex-wrap gap-1.5 items-center px-2 py-2 border-b border-gray-100 bg-white" onClick={e => e.stopPropagation()}>
         <select value={layout} title="Layout" className={btn} onChange={e => {
           const next = e.target.value as Layout;
           if (isTree(next) && !isTree(layout) && selectedNodeId && nodeById.has(selectedNodeId)) setRootId(selectedNodeId);
@@ -906,81 +714,12 @@ export default function GraphCanvas({
           title="Walk from entity to entity, choosing each next step">
           <Footprints size={12} /> Walk through
         </button>
-        <button className={`${btn} ${selectMode ? "!bg-indigo-600 !text-white !border-indigo-600" : ""}`} onClick={() => setSelectMode(m => !m)}
-          title="Select mode: drag a box, Alt+drag a lasso, click to pick; hold Shift or Cmd to add. Outside it, Shift/Cmd-click adds nodes; click a cluster halo to select it as a unit.">
-          <MousePointer2 size={12} /> Select
-        </button>
-        <button className={`${btn} ${duplicatesOpen ? "!bg-indigo-600 !text-white !border-indigo-600" : ""}`}
-          onClick={() => { if (!duplicatesOpen) closeWalk(); setDuplicatesOpen(o => !o); }}
-          title="Pairs of entities that may be one thing under two names">
-          <GitMerge size={12} /> Possible duplicates
-        </button>
-        {oldView ? (
-          <div className={btn} title="Hide nodes with fewer connections than this">
-            <label htmlFor="min-degree" className="whitespace-nowrap">Min links {minDegree}</label>
-            <input id="min-degree" type="range" min={0} max={30} value={minDegree} disabled={!!focusId}
-              onChange={e => setMinDegree(Number(e.target.value))} className="w-20 accent-indigo-600" />
-            <span className="text-gray-400 tabular-nums">{graphData.nodes.length}/{nodes.length}</span>
-          </div>
-        ) : (
-          <>
-            <div className={btn} title="Show entities mentioned in at least this many documents">
-              <label htmlFor="min-docs" className="whitespace-nowrap">Seen in {minDocs}+ documents</label>
-              <input id="min-docs" type="range" min={0} max={20} value={minDocs} disabled={!!focusId}
-                onChange={e => setMinDocs(Number(e.target.value))} className="w-20 accent-indigo-600" />
-              {view && <span className="text-gray-400 tabular-nums">{graphData.nodes.length}/{view.totals.entities + view.totals.documents}</span>}
-              {view?.capped && view.capped.total > view.capped.shown && (
-                <span className="text-amber-600 font-normal" title="All namespaces shows the best-linked entities only">
-                  capped to {view.capped.shown.toLocaleString()} of {view.capped.total.toLocaleString()}
-                </span>
-              )}
-            </div>
-            <details className="relative">
-              <summary className={`${btn} cursor-pointer list-none`}>Rules</summary>
-              <div className="absolute mt-1 bg-white border border-gray-200 rounded-lg shadow-lg p-2 text-xs space-y-1 w-64">
-                <label className="flex items-center gap-1.5"><input type="checkbox" checked={includeDocuments} onChange={e => setIncludeDocuments(e.target.checked)} /> Show document nodes</label>
-                <label className="flex items-center gap-1.5"><input type="checkbox" checked={hideOwner} onChange={e => setHideOwner(e.target.checked)} /> Hide owner names</label>
-                <label className="flex items-center gap-1.5"><input type="checkbox" checked={hideTypeWords} onChange={e => setHideTypeWords(e.target.checked)} /> Hide type words as names</label>
-                <label className="flex items-center gap-1.5"><input type="checkbox" checked={hideShort} onChange={e => setHideShort(e.target.checked)} /> Hide 1-2 character names</label>
-                <label className="flex items-center gap-1.5"><input type="checkbox" checked={hideCalendar} onChange={e => setHideCalendar(e.target.checked)} /> Hide day and month names</label>
-                <label className="flex items-center gap-1.5"><input type="checkbox" checked={hideListed} onChange={e => setHideListed(e.target.checked)} /> Hide ticked frequent entities</label>
-                <button type="button" onClick={() => setFrequentOpen(o => !o)} className="text-indigo-600 hover:underline">
-                  {frequentOpen ? "Close frequent entities" : "Review frequent entities…"}
-                </button>
-                {frequentOpen && (
-                  <div className="border-t border-gray-100 pt-1 space-y-1">
-                    {!frequent ? <p className="text-gray-400">Loading…</p> : <>
-                      <p className="text-[10px] text-gray-500">In more than 25% of {frequent.documents} documents. Tick what to hide.</p>
-                      <div className="max-h-56 overflow-y-auto space-y-0.5">
-                        {frequent.entities.map(e => (
-                          <label key={e.id} className="flex items-center gap-1.5">
-                            <input type="checkbox" checked={[...frequentTicks].some(t => t.toLowerCase() === e.name.toLowerCase())} onChange={ev => setFrequentTicks(prev => {
-                              const next = new Set(prev);
-                              for (const t of prev) if (t.toLowerCase() === e.name.toLowerCase()) next.delete(t);
-                              if (ev.target.checked) next.add(e.name);
-                              return next;
-                            })} />
-                            <span className="truncate flex-1" title={`${e.name} (${e.type})`}>{e.name}</span>
-                            <span className="text-gray-400 tabular-nums">{e.doc_count}</span>
-                          </label>
-                        ))}
-                        {frequent.entities.length === 0 && <p className="text-gray-400">None.</p>}
-                      </div>
-                      <button type="button" disabled={frequentSaving} onClick={saveFrequentTicks}
-                        className="w-full mt-1 px-2 py-1 rounded bg-indigo-600 text-white disabled:opacity-50">
-                        {frequentSaving ? "Saving…" : `Hide ${frequentTicks.size} ticked`}
-                      </button>
-                    </>}
-                  </div>
-                )}
-                <p className="text-[10px] text-gray-400 pt-1">Owner names are set in the namespace configuration.</p>
-              </div>
-            </details>
+        <>
             <div className="relative">
-              <input aria-label="Filter by document" value={docQuery} placeholder="Document…"
+              <input aria-label="Filter by document" value={docQuery} placeholder="Filter by a post or entry…"
                 onFocus={() => setDocListOpen(true)} onBlur={() => setDocListOpen(false)}
                 onChange={e => { setDocQuery(e.target.value); setDocListOpen(true); if (!e.target.value) setDocFilter(null); }}
-                className={`${btn} w-44 font-normal`} />
+                className={`${btn} w-52 font-normal`} />
               {docListOpen && docMatches.length > 0 && (
                 <ul className="absolute mt-1 w-80 max-h-64 overflow-y-auto bg-white border border-gray-200 rounded-lg shadow-lg text-xs py-1 z-30">
                   {docMatches.map(d => (
@@ -1000,27 +739,17 @@ export default function GraphCanvas({
                 <X size={12} /> {docHighlighted} in document
               </button>
             )}
-          </>
-        )}
-        <label className={btn} title="Show the whole graph with the old min-links filter">
-          <input type="checkbox" checked={oldView} onChange={e => setOldView(e.target.checked)} /> Full graph (old view)
-        </label>
+        </>
         <label className={btn}>
           <input type="checkbox" checked={showLabels} onChange={e => setShowLabels(e.target.checked)} /> Labels
         </label>
-        <label className={btn} title="Colour nodes by the stored GraphRAG communities (build them in Ask the graph)">
-          <input type="checkbox" checked={Boolean(storedCommunities)} onChange={e => toggleStoredCommunities(e.target.checked)} /> Stored communities
+        <label className={btn} title="Colour each node by the theme it belongs to">
+          <input type="checkbox" checked={Boolean(storedCommunities)} onChange={e => toggleStoredCommunities(e.target.checked)} /> Colour by theme
         </label>
-        {!isTree(layout) && (
-          <button className={btn} onClick={() => setRunning(r => !r)} title={running ? "Freeze layout" : "Resume layout"}>
-            {running ? <Pause size={12} /> : <Play size={12} />}
-          </button>
-        )}
         <button className={btn} onClick={() => zoomBy(1.4)} title="Zoom in"><ZoomIn size={12} /></button>
         <button className={btn} onClick={() => zoomBy(1 / 1.4)} title="Zoom out"><ZoomOut size={12} /></button>
-        <button className={btn} onClick={() => fgRef.current?.zoomToFit(500, 40)} title="Fit to view"><Compass size={12} /></button>
-        <button className={btn} onClick={exportPng} title="Export PNG"><Download size={12} />PNG</button>
-        <button className={btn} onClick={exportSvg} title="Export SVG"><Download size={12} />SVG</button>
+        <button className={btn} onClick={() => fgRef.current?.zoomToFit(500, 40, coreNode)} title="Fit to view"><Compass size={12} /></button>
+        <button className={btn} onClick={exportPng} title="Save the graph as a picture"><Download size={12} />Save image</button>
         <button className={btn} onClick={onToggleFullView} aria-label={fullView ? "Exit full view" : "Expand canvas to full view"}>
           {fullView ? <Minimize2 size={12} /> : <Maximize2 size={12} />}
         </button>
@@ -1031,65 +760,252 @@ export default function GraphCanvas({
         )}
       </div>
 
-      {selectMode && nodes.length > 0 && (
-        <SelectionBox points={nodePoints} onSelect={(ids, additive) => {
-          toggleUnits(ids.map(id => ({ kind: "node" as const, id })), additive);
-          if (ids.length === 1 && !additive) { const n = allNodes.find(x => x.id === ids[0]); if (n) onSelectNode(n); }
-        }} />
-      )}
-      <SelectionActions units={selection} nodeOf={id => nodeById.get(id) ?? allNodes.find(n => n.id === id)} screenPos={screenPos}
-        onChanged={onGraphChanged} onClear={() => setSelection([])} />
-      {isAll && (
-        <div className="absolute z-10 top-[5.5rem] right-3 bg-white/95 border border-gray-200 rounded-lg shadow-sm px-2 py-1 text-[10px] space-y-0.5">
-          {[...new Set(nodes.map(n => n.namespace_id))].sort().map(ns => (
-            <div key={ns} className="flex items-center gap-1.5"><span className="w-2 h-2" style={{ background: nsColor(ns) }} />{ns}</div>
-          ))}
-          <div className="flex items-center gap-1.5 text-amber-700"><span className="w-3 border-t border-dashed border-amber-600" />same entity</div>
+      <div className="kg-body flex-1 min-h-0 flex">
+      <div ref={containerRef} className="kg-plot relative flex-1 min-w-0 min-h-[300px] overflow-hidden" onClick={() => setMenu(null)}>
+        {allNodes.length === 0 || nodes.length === 0 ? (
+          <div className="absolute inset-0 flex items-center justify-center text-sm text-gray-400">
+            {allNodes.length === 0 ? "No graph data yet." : viewError ? `Graph view failed: ${viewError}` : view ? "No entities match these rules." : "Loading…"}
+          </div>
+        ) : (
+          <ForceGraph2D<GNode, GLink>
+            ref={fgRef}
+            width={size.width}
+            height={size.height}
+            graphData={graphData}
+            backgroundColor="#ffffff"
+            cooldownTicks={running || isTree(layout) ? 200 : 0}
+            onEngineStop={() => {
+              // Refit once the layout has settled, so the first fit (taken while it still moves) is not the last word.
+              if (fittedRef.current || isTree(layout) || followActiveRef.current || walkOpen) return;
+              fittedRef.current = true;
+              fgRef.current?.zoomToFit(500, 40, coreNode);
+            }}
+            nodeId="id"
+            nodeLabel={n => `${esc(n.name)} (${esc(n.type)}) · ${n.degree} links${n.doc_count !== undefined ? ` · ${n.doc_count} docs` : ""}${docSpan(n.doc_ids)}`}
+            nodeRelSize={1}
+            nodeVal={n => nodeRadius(n.degree) ** 2}
+            nodeColor={nodeFill}
+            nodeCanvasObjectMode={() => "after"}
+            nodeCanvasObject={(n, ctx, scale) => {
+              const r = nodeRadius(n.degree);
+              const selected = n.id === selectedNodeId;
+              const w = guide?.mark(n.id);
+              const ring = (color: string, width: number, gap: number) => {
+                ctx.beginPath();
+                ctx.arc(n.x!, n.y!, r + gap / scale, 0, 2 * Math.PI);
+                ctx.strokeStyle = color;
+                ctx.lineWidth = width / scale;
+                ctx.stroke();
+              };
+              if (w === "current") ring("#4f46e5", 3, 4);
+              else if (w === "path" || w === "trail") ring("#6366f1", 1.5, 2);
+              else if (w === "queued") ring("#d97706", 1.5, 1);
+              else if (w === "choice") ring("#d97706", 2, 2);
+              if (selected) ring("#4f46e5", 2, w === "current" ? 8 : 3);
+              if (selectedSet.has(n.id)) ring("#f59e0b", 2.5, selected ? 6 : 3);
+              // In All namespaces, a small square in the namespace's colour marks where each node lives.
+              if (isAll) {
+                const s = Math.max(2.5, 4 / scale);
+                ctx.fillStyle = nsColor(n.namespace_id);
+                ctx.fillRect(n.x! + r * 0.6, n.y! - r * 0.6 - s, s, s);
+              }
+              // Labels only where readable: hubs first, everything once zoomed in. The walk labels its current hop.
+              const hop = !!guide?.labelled.has(n.id) || (selectedSet.size <= 30 && selectedSet.has(n.id));
+              const lit = w ? w !== "unvisited" : isLit(n);
+              const readable = n.degree * scale * scale >= 2 || (isTree(layout) && (scale >= 0.85 || n.id === walk?.steps[0].id));
+              if (!hop && !selected && (!showLabels || !lit || !readable)) return;
+              const strong = selected || hop;
+              // Labels are queued here and drawn after every circle, best-linked first, skipping any that would
+              // overlap one already drawn (the inventory's problem 1: labels under circles and on top of each other).
+              labelsRef.current.push({ text: n.name, x: n.x! + r + 3 / scale, y: n.y! + 3 / scale, strong, rank: (selected ? 2e6 : strong ? 1e6 : 0) + n.degree });
+              if (isAll) {
+                const x = n.x! + r + 3 / scale + ctx.measureText(n.name).width + 4 / scale;
+                ctx.font = `600 ${8 / scale}px sans-serif`;
+                ctx.fillStyle = nsColor(n.namespace_id);
+                ctx.fillText(n.namespace_id, x, n.y! + 3 / scale);
+              }
+            }}
+            onRenderFramePost={(ctx, scale) => {
+              const placed: { x0: number; y0: number; x1: number; y1: number }[] = [];
+              const labels = labelsRef.current.sort((a, b) => b.rank - a.rank);
+              for (const l of labels) {
+                ctx.font = `${l.strong ? 600 : 500} ${(l.strong ? 12 : 11) / scale}px Inter, sans-serif`;
+                const w = ctx.measureText(l.text).width, h = (l.strong ? 13 : 12) / scale;
+                const box = { x0: l.x - 1 / scale, y0: l.y - h * 0.8, x1: l.x + w + 1 / scale, y1: l.y + h * 0.25 };
+                if (placed.length && placed.some(p => box.x0 < p.x1 && box.x1 > p.x0 && box.y0 < p.y1 && box.y1 > p.y0)) continue;
+                placed.push(box);
+                ctx.lineWidth = 3 / scale; ctx.strokeStyle = "rgba(255,255,255,0.92)"; ctx.lineJoin = "round";
+                ctx.strokeText(l.text, l.x, l.y);
+                ctx.fillStyle = l.strong ? "#4338ca" : "#1f2937";
+                ctx.fillText(l.text, l.x, l.y);
+              }
+              labelsRef.current = [];
+            }}
+            onRenderFramePre={(ctx, scale) => {
+              labelsRef.current = [];
+              if (!clustering) { halosRef.current = []; return; }
+              // A soft circle around each cluster, labelled when it is big enough on screen.
+              const halos: { id: number; x: number; y: number; r: number }[] = [];
+              for (const c of clustering.clusters) {
+                const ms = c.members.map(id => nodeById.get(id)).filter((m): m is GNode => m?.x !== undefined && m.y !== undefined);
+                if (!ms.length) continue;
+                const x = ms.reduce((t, m) => t + m.x!, 0) / ms.length, y = ms.reduce((t, m) => t + m.y!, 0) / ms.length;
+                const rms = Math.sqrt(ms.reduce((t, m) => t + (m.x! - x) ** 2 + (m.y! - y) ** 2, 0) / ms.length);
+                const r = rms * 1.5 + 18;
+                halos.push({ id: c.id, x, y, r });
+                const color = clusterColor(c.id), active = activeCluster === c.id;
+                ctx.beginPath();
+                ctx.arc(x, y, r, 0, 2 * Math.PI);
+                ctx.fillStyle = color + (active ? "26" : "12");
+                ctx.fill();
+                ctx.strokeStyle = color + (active ? "aa" : "44");
+                ctx.lineWidth = (active ? 2 : 1) / scale;
+                ctx.stroke();
+                if (r * scale < 28 && !active) continue;
+                ctx.font = `700 ${(active ? 14 : 12) / scale}px sans-serif`;
+                ctx.textAlign = "center";
+                ctx.fillStyle = color;
+                ctx.fillText(c.name.length > 48 ? `${c.name.slice(0, 47)}…` : c.name, x, y - r - 5 / scale);
+                ctx.textAlign = "start";
+              }
+              halosRef.current = halos;
+            }}
+            linkLineDash={l => (l.relationship_type === "SAME_ENTITY" ? [4, 2] : null)}
+            linkColor={l => {
+              if (l.relationship_type === "SAME_ENTITY") return "rgba(217,119,6,0.8)";
+              if (guide) {
+                const m = guide.link(l);
+                return m === "hop" ? "#4f46e5" : m === "tree" || m === "trail" ? "rgba(99,102,241,0.5)"
+                  : m === "choice" ? "rgba(217,119,6,0.75)" : m === "option" ? "rgba(100,116,139,0.45)" : "rgba(226,232,240,0.3)";
+              }
+              return isLit(l.source as GNode) && isLit(l.target as GNode) ? "rgba(148,163,184,0.55)" : "rgba(226,232,240,0.25)";
+            }}
+            linkWidth={l => {
+              if (guide) {
+                const m = guide.link(l);
+                return m === "hop" ? 3 : m === "choice" ? 1.6 : m === "tree" || m === "trail" ? 1.3 : m === "option" ? 0.8 : 0.5;
+              }
+              return selectedNodeId && (endId(l.source) === selectedNodeId || endId(l.target) === selectedNodeId) ? 1.8 : 0.6;
+            }}
+            linkDirectionalArrowLength={focusId || layout !== "force" || guide ? 3 : 0}
+            linkDirectionalArrowRelPos={1}
+            linkDirectionalParticles={l => (guide?.link(l) === "hop" ? 3 : 0)}
+            linkDirectionalParticleWidth={3}
+            linkDirectionalParticleColor={() => "#4f46e5"}
+            linkLabel={l => `${esc((l.source as GNode).name)} → ${esc(l.relationship_type)} → ${esc((l.target as GNode).name)}`}
+            onNodeClick={(n, e) => {
+              const additive = e.shiftKey || e.metaKey || e.ctrlKey;
+              toggleUnits([{ kind: "node", id: n.id }], additive);
+              if (additive) return;
+              onSelectNode(allNodes.find(x => x.id === n.id) ?? n);
+              // In Explore a click on a next step takes it; in the tour it jumps to that node's step.
+              const m = guide?.mark(n.id);
+              if (exploring && (m === "choice" || m === "option")) setTrail([...liveTrail, n.id]);
+              const i = walk?.order.get(n.id);
+              if (touring && i !== undefined) { setWalkPlaying(false); setWalkStep(i); }
+            }}
+            onNodeRightClick={(n, e) => {
+              e.preventDefault();
+              const r = containerRef.current!.getBoundingClientRect();
+              setMenu({ x: e.clientX - r.left, y: e.clientY - r.top, node: n });
+            }}
+            onBackgroundRightClick={e => {
+              e.preventDefault();
+              const r = containerRef.current!.getBoundingClientRect();
+              setMenu({ x: e.clientX - r.left, y: e.clientY - r.top, node: null });
+            }}
+            onBackgroundClick={e => {
+              const additive = e.shiftKey || e.metaKey || e.ctrlKey;
+              if (!additive) { onSelectNode(null); setSelection([]); }
+              if (!clustering || !fgRef.current) return;
+              const p = fgRef.current.screen2GraphCoords(e.offsetX, e.offsetY);
+              const hit = halosRef.current.filter(h => Math.hypot(h.x - p.x, h.y - p.y) <= h.r).sort((a, b) => a.r - b.r)[0];
+              const unit = hit ? clusterUnit(hit.id) : null;
+              if (unit) toggleUnits([unit], additive);
+              if (!additive) pickCluster(hit ? hit.id : null);
+            }}
+            onNodeDragEnd={n => {
+              n.fx = n.x; n.fy = n.y;
+              if (!isTree(layout) && n.x !== undefined && n.y !== undefined) pinnedRef.current.set(n.id, { x: n.x, y: n.y });
+            }}
+          />
+        )}
+  
+        {menu && !menu.node && (
+          <div className="absolute z-20 bg-white border border-gray-200 rounded-lg shadow-lg text-xs py-1" style={{ left: menu.x, top: menu.y }}>
+            <button className="block w-full text-left px-3 py-1.5 hover:bg-indigo-50" onClick={() => { onToggleNerdStats(); setMenu(null); }}>
+              {nerdStats ? "Hide stats for nerds" : "Stats for nerds"}
+            </button>
+          </div>
+        )}
+  
+        {menu && menu.node && (() => { const node = menu.node; return (
+          <div className="absolute z-20 bg-white border border-gray-200 rounded-lg shadow-lg text-xs py-1" style={{ left: menu.x, top: menu.y }}>
+            <div className="px-3 py-1 font-bold text-gray-500 max-w-[220px] truncate">{node.name}</div>
+            <button className="block w-full text-left px-3 py-1.5 hover:bg-indigo-50" onClick={() => { openWalk(node.id); setMenu(null); }}>
+              Walk from here
+            </button>
+            <button className="block w-full text-left px-3 py-1.5 hover:bg-indigo-50" onClick={() => { setRootId(node.id); setMenu(null); }}>
+              Use as tree root
+            </button>
+            <button className="block w-full text-left px-3 py-1.5 hover:bg-indigo-50" onClick={() => { setFocusId(node.id); setMenu(null); }}>
+              Start from here
+            </button>
+            {!isTree(layout) && (
+              <button className="block w-full text-left px-3 py-1.5 hover:bg-indigo-50" onClick={() => {
+                delete node.fx; delete node.fy; pinnedRef.current.delete(node.id); fgRef.current?.d3ReheatSimulation(); setMenu(null);
+              }}>
+                Unpin
+              </button>
+            )}
+          </div>
+        ); })()}
+  
+        {selectMode && nodes.length > 0 && (
+          <SelectionBox points={nodePoints} onSelect={(ids, additive) => {
+            toggleUnits(ids.map(id => ({ kind: "node" as const, id })), additive);
+            if (ids.length === 1 && !additive) { const n = allNodes.find(x => x.id === ids[0]); if (n) onSelectNode(n); }
+          }} />
+        )}
         </div>
-      )}
+      {(touring && walk) || (exploring && explore) || clustering ? (
+        <aside className="kg-side flex flex-col min-h-0 border-gray-100 bg-white" onClick={e => e.stopPropagation()}>
       {touring && walk && (
-        <GraphWalkPanel namespaceId={namespaceId} walk={walk} step={walkStep} onStep={setWalkStep} playing={walkPlaying} onPlaying={setWalkPlaying}
-          speedMs={walkSpeed} onSpeed={setWalkSpeed} follow={walkFollow} onFollow={setWalkFollow} nameOf={nameOf} typeOf={typeOf} onClose={closeWalk}
-          mode={walkMode} onMode={switchMode} />
-      )}
-      {exploring && explore && (
-        <GraphExplorePanel namespaceId={namespaceId} trail={liveTrail} onTrail={setTrail} choices={explore.choices} more={explore.more}
-          allOnTrail={explore.allOnTrail} nameOf={nameOf} typeOf={typeOf} linksOf={id => pairs?.get(id)?.size ?? 0} docsOf={id => nodeById.get(id)?.doc_count}
-          follow={walkFollow} onFollow={setWalkFollow} mode={walkMode} onMode={switchMode} onClose={closeWalk} />
-      )}
-      {duplicatesOpen && (
-        <DuplicatesPanel key={namespaceId} namespaceId={namespaceId} onClose={() => setDuplicatesOpen(false)}
-          onSelect={id => { const n = allNodes.find(x => x.id === id); if (n) onSelectNode(n); }} />
-      )}
-
-      {clustering && (
-        <GraphClusterPanel clustering={clustering} active={activeCluster} colorOf={clusterColor} onPick={id => {
-          pickCluster(id);
-          const unit = id === null ? null : clusterUnit(id);
-          setSelection(unit ? [unit] : []);
-          const c = clustering.clusters.find(x => x.id === id);
-          if (c) { const ids = new Set(c.members); fgRef.current?.zoomToFit(600, 60, n => ids.has(n.id as string)); }
-        }} />
-      )}
-
-      {!oldView && view && (
-        <div className="absolute bottom-3 right-3 z-10 bg-white/95 border border-gray-200 rounded-lg shadow-sm px-2 py-1 text-[11px] text-gray-500 tabular-nums">
-          {hiddenSummary(view.hidden, view.view.min_docs)}
-        </div>
-      )}
-
+          <GraphWalkPanel namespaceId={namespaceId} walk={walk} step={walkStep} onStep={setWalkStep} playing={walkPlaying} onPlaying={setWalkPlaying}
+            speedMs={walkSpeed} onSpeed={setWalkSpeed} follow={walkFollow} onFollow={setWalkFollow} nameOf={nameOf} typeOf={typeOf} onClose={closeWalk}
+            mode={walkMode} onMode={switchMode} />
+        )}
+        {exploring && explore && (
+          <GraphExplorePanel namespaceId={namespaceId} trail={liveTrail} onTrail={setTrail} choices={explore.choices} more={explore.more}
+            allOnTrail={explore.allOnTrail} nameOf={nameOf} typeOf={typeOf} linksOf={id => pairs?.get(id)?.size ?? 0} docsOf={id => nodeById.get(id)?.doc_count}
+            follow={walkFollow} onFollow={setWalkFollow} mode={walkMode} onMode={switchMode} onClose={closeWalk} />
+        )}
+            {!walkOpen && clustering && (
+  <GraphClusterPanel clustering={clustering} active={activeCluster} colorOf={clusterColor} onPick={id => {
+            pickCluster(id);
+            const unit = id === null ? null : clusterUnit(id);
+            setSelection(unit ? [unit] : []);
+            const c = clustering.clusters.find(x => x.id === id);
+            if (c) { const ids = new Set(c.members); fgRef.current?.zoomToFit(600, 60, n => ids.has(n.id as string)); }
+          }} />
+          )}
+        </aside>
+      ) : null}
+      </div>
+      <div className="relative flex flex-wrap items-center gap-x-4 gap-y-1.5 px-3 py-2 border-t border-gray-100 bg-white" onClick={e => e.stopPropagation()}>
       {nodes.length > 0 && (
-        <div className="absolute bottom-3 left-3 z-10 bg-white/95 border border-gray-200 rounded-lg shadow-sm p-2 text-xs max-h-48 overflow-y-auto">
-          {allTypes.map(([t, c]) => (
-            <label key={t} className="flex items-center gap-1.5 cursor-pointer py-0.5">
-              <input type="checkbox" checked={!hiddenTypes.has(t)} onChange={() => toggleType(t)} disabled={!!focusId} />
-              <span className="w-2.5 h-2.5 rounded-full" style={clustering ? { border: `2px solid ${getNodeColor(t)}` } : { background: getNodeColor(t) }} />
-              <span className={hiddenTypes.has(t) ? "text-gray-400 line-through" : "text-gray-700"}>{t}</span>
-              <span className="text-gray-400 tabular-nums ml-auto pl-2">{c}</span>
-            </label>
-          ))}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+            {allTypes.map(([t, c]) => (
+              <label key={t} className="flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                <input type="checkbox" checked={!hiddenTypes.has(t)} onChange={() => toggleType(t)} disabled={!!focusId} />
+                <span className="w-2.5 h-2.5 rounded-full" style={clustering ? { border: `2px solid ${getNodeColor(t)}` } : { background: getNodeColor(t) }} />
+                <span className={hiddenTypes.has(t) ? "text-gray-400 line-through" : "text-gray-700"}>{t}</span>
+                <span className="text-gray-400 tabular-nums ">{c}</span>
+              </label>
+            ))}
+          </div>
+        )}
         </div>
-      )}
     </div>
   );
 }

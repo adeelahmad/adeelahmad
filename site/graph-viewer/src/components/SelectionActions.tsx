@@ -118,22 +118,14 @@ export default function SelectionActions({ units, nodeOf, screenPos, onChanged, 
   return (
     <>
       {units.length > 0 && (
-        <div data-selection-toolbar className="absolute z-30 bottom-14 left-1/2 -translate-x-1/2 flex items-center gap-1 whitespace-nowrap bg-white border border-gray-200 rounded-lg shadow-lg text-xs font-semibold text-gray-700 px-2 py-1"
+        <div data-selection-toolbar className="flex items-center gap-1 whitespace-nowrap bg-indigo-50 border border-indigo-100 rounded-lg text-xs font-semibold text-gray-700 px-2 py-0.5"
           onClick={e => e.stopPropagation()}>
           <span className="px-1 text-gray-500 font-normal tabular-nums">
             {units.length} selected{clusters ? ` (${clusters} cluster${clusters > 1 ? "s" : ""}, ${members.length} entities)` : ""}
           </span>
-          <button className={btn} disabled={busy || !renameTarget || STRUCTURAL.includes(renameTarget.type)}
-            title={renameTarget ? (units[0].kind === "cluster" ? `Clusters have no stored name: renames the central node "${renameTarget.name}"` : "Rename") : "Select one node or cluster to rename"}
-            onClick={() => renameTarget && setRenaming({ id: renameTarget.id, value: renameTarget.name })}>
-            <Pencil size={12} /> Rename
-          </button>
           <button className={btn} disabled={busy} onClick={exportZip} title="Download a zip: nodes, edges, documents, evidence, notes and a manifest">
             <Download size={12} /> Export
           </button>
-          <span title={mergeBlock ?? "Merge into one node"}>
-            <button className={btn} disabled={busy || !!mergeBlock} onClick={merge}><GitMerge size={12} /> Merge</button>
-          </span>
           <button className={btn} onClick={onClear} title="Clear selection"><X size={12} /></button>
         </div>
       )}
@@ -148,7 +140,7 @@ export default function SelectionActions({ units, nodeOf, screenPos, onChanged, 
         </form>
       )}
       {toast && (
-        <div role="status" className="absolute z-30 top-14 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs rounded-lg px-3 py-1.5 shadow-lg max-w-[80%]">
+        <div role="status" className="absolute z-30 bottom-full mb-2 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs rounded-lg px-3 py-1.5 shadow-lg max-w-[80%]">
           {toast}
         </div>
       )}

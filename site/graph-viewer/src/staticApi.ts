@@ -193,12 +193,12 @@ function edgeEvidence(st: Store, id: string) {
 function graphView(st: Store, q: URLSearchParams) {
   const flag = (k: string, d: boolean) => (q.has(k) ? !/^(0|false|off|no)$/i.test(q.get(k)!) : d);
   const view = {
-    min_docs: q.has("min_docs") ? Number(q.get("min_docs")) : 2, include_documents: flag("include_documents", false), hide_owner: flag("hide_owner", true),
+    min_docs: q.has("min_docs") ? Number(q.get("min_docs")) : 2, include_documents: flag("include_documents", true), hide_owner: flag("hide_owner", false),
     hide_listed: flag("hide_listed", true), hide_calendar: flag("hide_calendar", true), hide_type_words: flag("hide_type_words", true), hide_short: flag("hide_short", true),
   };
   const listed = new Set(load<string[]>("hidden_names", []).map(x => x.trim().toLowerCase()));
   const owners = new Set(st.ownerNames.map(norm));
-  const typeWords = new Set([...TYPE_WORDS, ...ENTITY_TYPES.map(t => t.toLowerCase()), ...st.sectionNames]);
+  const typeWords = new Set([...TYPE_WORDS, ...ENTITY_TYPES.map(t => t.toLowerCase())]);
   const hidden = { owner: 0, listed: 0, type_words: 0, calendar: 0, short: 0, min_docs: 0, documents: 0 };
   const shown = new Set<string>();
   let entities = 0, docs = 0;
@@ -206,7 +206,9 @@ function graphView(st: Store, q: URLSearchParams) {
     const isDoc = n.type === "Document";
     isDoc ? docs++ : entities++;
     const name = n.name.trim().toLowerCase();
-    const by = isDoc ? (view.include_documents ? null : "documents")
+    // Adeel, the site sections, the themes and the projects are the frame of the graph: always shown.
+    const anchor = n.type === "Person" || n.type === "Section" || n.type === "Theme" || n.type === "Project";
+    const by = anchor ? null : isDoc ? (view.include_documents ? null : "documents")
       : view.hide_owner && owners.has(norm(n.name)) ? "owner"
       : view.hide_listed && listed.has(name) ? "listed"
       : view.hide_type_words && typeWords.has(name) ? "type_words"
