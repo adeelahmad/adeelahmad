@@ -14,7 +14,7 @@ export const SITE = {
   domain: 'adeelahmad.net',
   eyebrow: 'Staff platform engineer in Melbourne',
   headline: 'I got curious about security in grade 8. I didn’t become a security person, but it’s why I still ask early how something could break. These days I mostly build AI and platforms, a lot of it around identity and access.',
-  intro3: 'I like taking things all the way to production, and I think about security early because that\u2019s where I started. Mostly I learn by building small tools for myself. People tell me I should share more of what I learn, so this site is me trying.',
+  intro3: 'I like taking things all the way to production, and I think about security early because that\u2019s where I started. Mostly I learn by building small tools for myself. I often use the big AI tools to build smaller ones I can run myself. I like knowing how things work underneath, and I like being able to keep going without them. People tell me I should share more of what I learn, so this site is me trying.',
   intro2: 'Most of it comes from one habit: when something I depend on doesn\u2019t make sense to me, I go and learn the layer underneath it.',
   portrait: { src: 'assets/adeel-portrait.webp', alt: 'Adeel Ahmad' },
   url: 'https://adeelahmad.net/',
