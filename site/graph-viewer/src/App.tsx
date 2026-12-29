@@ -272,30 +272,6 @@ export default function App({ site, version }: { site: SiteGraph; version: numbe
               <kbd className="hidden lg:inline-flex items-center py-0.5 px-1.5 bg-white border border-gray-200 rounded text-[9px] font-bold text-gray-400 font-mono">⌘K</kbd>
             </button>
             <button onClick={() => setShowShortcuts(true)} className={head} title="Keyboard shortcuts (Ctrl+H)"><HelpCircle size={15} /><span className="hidden xl:inline">Shortcuts</span></button>
-            <div className="relative" ref={downloadRef}>
-              <button onClick={() => setShowDownload(v => !v)} className={`${head} ${showDownload ? "border-indigo-300 text-indigo-600" : ""}`} title="Download the graph (JSON or CSV)" aria-expanded={showDownload} aria-haspopup="menu">
-                <Download size={15} className="text-indigo-600" /><span className="hidden md:inline">Download</span><ChevronDown size={12} className={showDownload ? "rotate-180" : ""} />
-              </button>
-              {showDownload && (
-                <div role="menu" className="absolute right-0 mt-2 w-60 bg-white border border-gray-200 rounded-xl shadow-xl py-1.5 z-50 text-left">
-                  <div className="px-3.5 py-2 border-b border-gray-100">
-                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Export Graph Data</p>
-                    <p className="text-[11px] font-semibold text-gray-600 mt-0.5 font-mono">{nodes.length} nodes · {edges.length} edges</p>
-                  </div>
-                  <button role="menuitem" onClick={downloadJSON} className="w-full px-3.5 py-2.5 flex items-start gap-2.5 hover:bg-indigo-50/60 cursor-pointer text-left">
-                    <FileJson size={16} className="text-indigo-600 mt-0.5 shrink-0" /><div><div className="text-xs font-bold text-gray-800">Download as JSON</div><div className="text-[10px] text-gray-500">Structured nodes & edges (.json)</div></div>
-                  </button>
-                  <button role="menuitem" onClick={downloadCSV} className="w-full px-3.5 py-2.5 flex items-start gap-2.5 hover:bg-indigo-50/60 cursor-pointer text-left">
-                    <FileSpreadsheet size={16} className="text-emerald-600 mt-0.5 shrink-0" /><div><div className="text-xs font-bold text-gray-800">Download as CSV</div><div className="text-[10px] text-gray-500">Spreadsheet table of nodes & edges (.csv)</div></div>
-                  </button>
-                </div>
-              )}
-            </div>
-            {edited && (
-              <button onClick={() => { resetEdits(); setRefresh(r => r + 1); }} className={head} title="Undo every rename, merge, edit and removal you made in this browser">
-                <RotateCcw size={15} /><span className="hidden md:inline">Reset my edits</span>
-              </button>
-            )}
             <button onClick={() => setRefresh(r => r + 1)} disabled={loading} className="p-2.5 bg-white border border-gray-200 text-gray-400 hover:text-indigo-600 rounded-xl cursor-pointer shadow-sm" title="Reload the graph">
               <RefreshCw size={15} className={loading ? "animate-spin text-indigo-600" : ""} />
             </button>

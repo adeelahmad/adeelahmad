@@ -242,53 +242,6 @@ export default function GraphExplorer({
           </button>
         </div>
 
-        {/* Export Graph Dropdown */}
-        <div className="relative">
-          <button
-            onClick={() => setShowExportDropdown(!showExportDropdown)}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-gray-200 hover:border-indigo-500 rounded-lg text-[11px] font-semibold text-gray-600 hover:text-indigo-600 shadow-sm transition duration-150 cursor-pointer"
-            title="Export Graph Data"
-          >
-            <Download size={12} />
-            <span>Export</span>
-            <ChevronDown size={10} />
-          </button>
-
-          {showExportDropdown && (
-            <>
-              <div 
-                className="fixed inset-0 z-20" 
-                onClick={() => setShowExportDropdown(false)} 
-              />
-              <div className="absolute right-0 mt-1.5 w-40 bg-white border border-gray-200 rounded-xl shadow-lg z-30 py-1 font-sans text-xs">
-                <button
-                  onClick={handleExportJSON}
-                  className="w-full text-left px-3 py-1.5 hover:bg-indigo-50 hover:text-indigo-600 font-semibold transition cursor-pointer"
-                >
-                  Export JSON
-                </button>
-                <button
-                  onClick={handleExportNodesCSV}
-                  className="w-full text-left px-3 py-1.5 hover:bg-indigo-50 hover:text-indigo-600 font-semibold transition cursor-pointer"
-                >
-                  Export Nodes CSV
-                </button>
-                <button
-                  onClick={handleExportEdgesCSV}
-                  className="w-full text-left px-3 py-1.5 hover:bg-indigo-50 hover:text-indigo-600 font-semibold transition cursor-pointer"
-                >
-                  Export Edges CSV
-                </button>
-                <button
-                  onClick={handleExportMermaid}
-                  className="w-full text-left px-3 py-1.5 hover:bg-indigo-50 hover:text-indigo-600 font-semibold transition cursor-pointer"
-                >
-                  Export Mermaid.js
-                </button>
-              </div>
-            </>
-          )}
-        </div>
       </div>
 
       <div className="flex-1 flex flex-col md:flex-row overflow-hidden divide-y md:divide-y-0 md:divide-x divide-gray-200">
@@ -401,13 +354,6 @@ export default function GraphExplorer({
                           )}
                         </div>
                       </div>
-                      <button
-                        onClick={() => onDeleteDocument(doc.id)}
-                        className="p-1 text-gray-400 hover:text-red-500 rounded hover:bg-gray-100 transition cursor-pointer"
-                        title="Delete Source & associated edges"
-                      >
-                        <Trash2 size={13} />
-                      </button>
                     </div>
 
                     <SourceMeta metadata={doc.metadata} expandable />
@@ -455,108 +401,6 @@ export default function GraphExplorer({
 
               {/* Sidebar Content */}
               {sidebarTab === 'details' ? (
-                isEditing ? (
-                  <div className="flex-1 overflow-y-auto space-y-4 pr-1 min-h-0">
-                    <div className="flex justify-between items-center border-b border-gray-100 pb-2">
-                      <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider font-mono">Edit Entity</h3>
-                      <button
-                        onClick={() => setIsEditing(false)}
-                        className="text-xs font-bold text-gray-400 hover:text-gray-600 cursor-pointer"
-                      >
-                        Cancel
-                      </button>
-                    </div>
-
-                    <div className="space-y-3">
-                      {/* Name Input */}
-                      <div className="space-y-1">
-                        <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider">Name</label>
-                        <input
-                          type="text"
-                          value={editName}
-                          onChange={(e) => setEditName(e.target.value)}
-                          className="w-full bg-white border border-gray-200 rounded-lg py-1.5 px-3 text-xs text-gray-900 outline-none focus:border-indigo-500 transition font-medium"
-                        />
-                      </div>
-
-                      {/* Type Selection */}
-                      <div className="space-y-1">
-                        <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider">Category / Type</label>
-                        <select
-                          value={editType}
-                          onChange={(e) => setEditType(e.target.value)}
-                          className="w-full bg-white border border-gray-200 rounded-lg py-1.5 px-3 text-xs text-gray-900 outline-none focus:border-indigo-500 transition font-medium cursor-pointer"
-                        >
-                          {allowedEntityTypes.map((t, i) => (
-                            <option key={i} value={t}>{t}</option>
-                          ))}
-                          {!allowedEntityTypes.includes(editType) && (
-                            <option value={editType}>{editType}</option>
-                          )}
-                        </select>
-                      </div>
-
-                      {/* Description Input */}
-                      <div className="space-y-1">
-                        <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider">Description</label>
-                        <textarea
-                          value={editDescription}
-                          onChange={(e) => setEditDescription(e.target.value)}
-                          rows={3}
-                          className="w-full bg-white border border-gray-200 rounded-lg py-1.5 px-3 text-xs text-gray-900 outline-none focus:border-indigo-500 transition leading-relaxed font-medium resize-none"
-                        />
-                      </div>
-
-                      {/* Custom Attributes Input Fields */}
-                      {allowedCustomAttributes.length > 0 && (
-                        <div className="space-y-2.5 pt-2 border-t border-gray-100">
-                          <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-wider font-mono">Custom Attributes</h4>
-                          {allowedCustomAttributes.map((attr, idx) => (
-                            <div key={idx} className="space-y-1">
-                              <label className="block text-[10px] font-semibold text-gray-500">{attr}</label>
-                              <input
-                                type="text"
-                                value={editProperties[attr] || ""}
-                                onChange={(e) => {
-                                  setEditProperties((prev: any) => ({
-                                    ...prev,
-                                    [attr]: e.target.value
-                                  }));
-                                }}
-                                className="w-full bg-white border border-gray-200 rounded-lg py-1.5 px-3 text-xs text-gray-900 outline-none focus:border-indigo-500 transition"
-                              />
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="flex gap-2 pt-3 border-t border-gray-100">
-                      <button
-                        onClick={() => setIsEditing(false)}
-                        className="flex-1 px-3 py-1.5 bg-gray-50 hover:bg-gray-100 border border-gray-200 text-gray-600 rounded-lg text-xs font-semibold cursor-pointer transition"
-                      >
-                        Cancel
-                      </button>
-                      <button
-                        onClick={() => {
-                          if (onUpdateNode) {
-                            onUpdateNode(selectedNode.id, {
-                              name: editName,
-                              type: editType,
-                              description: editDescription,
-                              properties: editProperties
-                            });
-                          }
-                          setIsEditing(false);
-                        }}
-                        className="flex-1 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-bold cursor-pointer transition shadow-sm"
-                      >
-                        Save
-                      </button>
-                    </div>
-                  </div>
-                ) : (
                   <div className="flex-1 flex flex-col min-h-0 justify-between">
                     <div className="flex-1 overflow-y-auto space-y-4 pr-1 min-h-0">
                       <div className="flex justify-between items-start">
@@ -574,24 +418,6 @@ export default function GraphExplorer({
                           )}
                         </div>
                         <div className="flex items-center gap-1">
-                          {onUpdateNode && (
-                            <button
-                              onClick={() => setIsEditing(true)}
-                              disabled={isPending}
-                              className="disabled:opacity-40 disabled:cursor-not-allowed px-2 py-1 bg-white border border-gray-200 text-gray-500 hover:text-indigo-600 rounded-lg hover:bg-gray-50 transition cursor-pointer text-[10px] font-semibold shadow-sm"
-                              title="Edit entity properties"
-                            >
-                              Edit
-                            </button>
-                          )}
-                          <button
-                            onClick={() => onDeleteNode(selectedNode.id)}
-                            disabled={isPending}
-                            className="disabled:opacity-40 disabled:cursor-not-allowed p-1.5 text-gray-400 hover:text-red-500 rounded-lg hover:bg-gray-100 transition cursor-pointer"
-                            title="Remove Node"
-                          >
-                            <Trash2 size={13} />
-                          </button>
                         </div>
                       </div>
 
@@ -705,7 +531,6 @@ export default function GraphExplorer({
                       </button>
                     )}
                   </div>
-                )
               ) : (
                 /* Chatbot Tab Content */
                 <div className="flex-1 flex flex-col min-h-0 justify-between">
