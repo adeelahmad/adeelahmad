@@ -5,6 +5,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {summarize,fromEdge} from './interests.mjs';
 import {summarizeTopics} from './topics.mjs';
+import {groupTopics} from './starred-topics.mjs';
 const ROOT=path.join(path.dirname(fileURLToPath(import.meta.url)),'..');
 const LOGIN='adeelahmad';
 let edges=[];
@@ -31,3 +32,6 @@ if(model.total<100)throw Error('Only '+model.total+' stars found; keeping the sa
 fs.writeFileSync(path.join(ROOT,'data/interests.json'),JSON.stringify(model,null,1)+'\n');
 fs.writeFileSync(path.join(ROOT,'data/interest-topics.json'),JSON.stringify(summarizeTopics(stars,asOf))+'\n');
 console.log(JSON.stringify({total:model.total,years:model.years.map(y=>y.year+':'+y.total).join(' ')}));
+// Regroup my starred topics (kept by hand in data/starred-topics.json) with today's stars.
+const STF=path.join(ROOT,'data/starred-topics.json');
+if(fs.existsSync(STF)){const ST=JSON.parse(fs.readFileSync(STF,'utf8'));const month=new Map(ST.topics.map(t=>[t[0],t[2]]));ST.topics=groupTopics(ST.topics.map(t=>t[0]),stars).map(([t,f])=>month.get(t)?[t,f,month.get(t)]:[t,f]);fs.writeFileSync(STF,JSON.stringify(ST)+'\n');}

@@ -59,9 +59,15 @@ export default function App({ site, version }: { site: SiteGraph; version: numbe
     return () => { stop = true; };
   }, [refresh, version]);
 
+  // GA4 events through the site's site.js (no-op if analytics is blocked).
+  const track = (name: string, p: Record<string, string> = {}) => {
+    const t = (window as unknown as { trackEvent?: (n: string, p: Record<string, string>) => void }).trackEvent;
+    if (typeof t === "function") t(name, { search_area: "graph", ...p });
+  };
   // The address keeps the selected item, so a view can be shared and the back button works.
   const select = (n: GraphNode | null) => {
     setSelectedNode(n);
+    if (n && n.id !== selectedNode?.id) track("graph_select", { link_text: n.name, filter: n.type });
     const h = n ? "#" + encodeURIComponent(n.id).replace(/%3A/g, ":").replace(/%2F/g, "/") : "";
     if (location.hash !== h) history.pushState(null, "", h || location.pathname + location.search);
   };
@@ -114,7 +120,7 @@ export default function App({ site, version }: { site: SiteGraph; version: numbe
     setActiveTab("visual"); setShowGlobalSearch(false);
     if (n) select(n);
   };
-  const showChapter = (i: number) => { setChapter(i); goToNode(site.tour[i].node); };
+  const showChapter = (i: number) => { track("graph_tour", { link_text: String(i + 1) }); setChapter(i); goToNode(site.tour[i].node); };
 
   const download = (text: string, name: string, type: string) => {
     const a = document.createElement("a");
@@ -166,7 +172,7 @@ export default function App({ site, version }: { site: SiteGraph; version: numbe
   };
 
   const tabBtn = (t: Tab, icon: React.ReactNode, label: string, title: string) => (
-    <button onClick={() => { setActiveTab(t); if (window.innerWidth < 768) setSidebarOpen(false); }} title={title}
+    <button onClick={() => { track("graph_tab", { filter: t }); setActiveTab(t); if (window.innerWidth < 768) setSidebarOpen(false); }} title={title}
       className={`w-full flex items-center gap-3 px-3 py-2 text-xs font-bold rounded-xl transition ${activeTab === t ? "bg-indigo-50/80 text-indigo-600 border border-indigo-100/30 shadow-sm" : "text-gray-500 hover:bg-gray-100 hover:text-gray-800"}`}>
       {icon}{sidebarOpen && <span className="truncate">{label}</span>}
     </button>
@@ -261,7 +267,7 @@ export default function App({ site, version }: { site: SiteGraph; version: numbe
             <button onClick={() => setNerdOverlay(v => !v)} className={`${head} ${nerdOverlay ? "border-indigo-300 text-indigo-600 bg-indigo-50/40" : ""}`} title="Stats for nerds over the canvas">
               <Gauge size={15} /><span className="hidden lg:inline">Stats for nerds</span>
             </button>
-            <button onClick={() => setShowGlobalSearch(true)} className="flex items-center gap-2 bg-gray-50 border border-gray-200 hover:border-indigo-200 rounded-xl px-3 py-2 text-xs text-gray-500 cursor-pointer shadow-sm" title="Search everything (Ctrl+K)">
+            <button onClick={() => { track("graph_search_open"); setShowGlobalSearch(true); }} className="flex items-center gap-2 bg-gray-50 border border-gray-200 hover:border-indigo-200 rounded-xl px-3 py-2 text-xs text-gray-500 cursor-pointer shadow-sm" title="Search everything (Ctrl+K)">
               <Search size={14} className="text-indigo-600" /><span className="font-semibold text-gray-700 hidden md:inline">Search nodes & docs...</span>
               <kbd className="hidden lg:inline-flex items-center py-0.5 px-1.5 bg-white border border-gray-200 rounded text-[9px] font-bold text-gray-400 font-mono">⌘K</kbd>
             </button>
@@ -305,7 +311,7 @@ export default function App({ site, version }: { site: SiteGraph; version: numbe
               <div className="xl:col-span-9 flex flex-col gap-6 min-h-0 order-1 xl:order-2">
                 <div data-graph-canvas className={fullView ? "fixed inset-0 z-[100] bg-white" : "kg-canvas bg-white border border-gray-200/80 rounded-2xl relative shadow-sm overflow-hidden"}>
                   <GraphCanvas namespaceId={NS} nodes={nodes} edges={edges} selectedNodeId={selectedNode?.id || null} onSelectNode={select} searchQuery={searchQuery}
-                    fullView={fullView} onToggleFullView={() => setFullView(v => !v)} graphVersion={graphVersion} nerdStats={nerdOverlay}
+                    fullView={fullView} onToggleFullView={() => { if (!fullView) track("graph_fullscreen"); setFullView(v => !v); }} graphVersion={graphVersion} nerdStats={nerdOverlay}
                     onToggleNerdStats={() => setNerdOverlay(v => !v)} onGraphChanged={() => setRefresh(r => r + 1)} />
                   {nerdOverlay && <NerdOverlay namespaceId={NS} stats={nerdStats} graph={{ nodes: nodes.length, edges: edges.length, documents: documents.length }} onClose={() => setNerdOverlay(false)} />}
                 </div>

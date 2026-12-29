@@ -5,12 +5,13 @@ import crypto from 'node:crypto';
 import { gaHead, gaCsp } from '../scripts/analytics.mjs';
 import { rows as githubRows } from '../scripts/github-stats.mjs';
 import { addJsonLd } from './seo.mjs';
+import { icon, linkKind } from './icons.mjs';
 
 export const SITE = {
   name: 'Adeel Ahmad',
   location: 'Melbourne',
   domain: 'adeelahmad.net',
-  eyebrow: 'Software engineer in Melbourne',
+  eyebrow: 'Staff platform engineer in Melbourne',
   headline: 'I started with security in grade 8. Today I build AI, mostly around identity and access.',
   intro3: 'I like taking things all the way to production, and I think about security early because that\u2019s where I started. Mostly I learn by building small tools for myself. People tell me I should share more of what I learn, so this site is me trying.',
   intro2: 'Most of it comes from one habit: when something I depend on doesn\u2019t make sense to me, I go and learn the layer underneath it.',
@@ -149,12 +150,17 @@ ${body}
 
 // Pages that exist in this build; renderSite fills it in before rendering, so the nav only links pages that are there.
 export const PAGES = { graph: false, interests: false, garden: false };
+const navIcon = k => icon(k, 15);
+// Default icons for outside links with no site icon of their own, cloned by site.js when a site icon fails to load.
+export const KINDS = ['article', 'video', 'code', 'paper', 'tool', 'podcast', 'web'];
+const kindTemplate = () => `<template id="link-kinds">${KINDS.map(k => `<span data-k="${k}">${icon(k, 32, 'kicon')}</span>`).join('')}</template>`;
+
 function navLinks(root, canonical = '') {
   const here = String(canonical || '').replace(SITE.url, '/');
   const items = [['projects', 'Projects', root + '#projects'], ['blog', 'Writing', root + 'blog/'], ['publications', 'Talks', root + 'publications/'],
     PAGES.garden && ['garden', 'Garden', root + 'garden/'], PAGES.interests && ['interests', 'Interests', root + 'interests/'],
     PAGES.graph && ['graph', 'Graph', root + 'graph/'], ['cv', 'CV', root + 'cv/']].filter(Boolean);
-  return items.map(([k, t, h]) => `<a href="${h}"${here.startsWith('/' + k + '/') ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+  return items.map(([k, t, h]) => `<a href="${h}"${here.startsWith('/' + k + '/') ? ' aria-current="page"' : ''}>${navIcon(k)}${t}</a>`).join('');
 }
 
 function siteFooter(D, root = '') {
@@ -179,13 +185,14 @@ export function renderEntry(e, root = '', level = 4) {
   const permalink = `${root}#${e.id}`;
   const links = e.links.map(l => `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)} ↗</a> · `).join('');
   const page = e.page ? `<p class="entry__page"><a href="${root}${esc(e.page)}">${esc(e.pageLabel || 'More')} →</a></p>` : '';
-  const text = norm([e.date, e.title, e.body, e.kind, e.track, ...e.skills].join(' '));
+  const story = e.story && e.story.length ? `<details class="notes entry__story"><summary>How it came about</summary><div>${e.story.map(t => `<p>${esc(t)}</p>`).join('')}</div></details>` : '';
+  const text = norm([e.date, e.title, e.body, ...(e.story || []), e.kind, e.track, ...e.skills].join(' '));
   return `<article class="entry" id="${e.id}" data-period="${esc(e.period)}" data-kind="${esc(e.kind)}" data-track="${esc(e.track)}" data-skills="${esc(e.skills.join('|'))}" data-text="${esc(text)}">
   <div class="entry__when"><a href="${permalink}" title="Link to this entry">${esc(e.date)}</a><div class="entry__kind${e.kind === 'Merged' ? ' entry__kind--merged' : ''}">${esc(e.kind)}</div></div>
   <div class="entry__main">
     <h${level} class="entry__title">${esc(e.title)}</h${level}>
     <p>${esc(e.body)}</p>
-    <p class="entry__skills">${skillLinks(e.skills, root)}</p>
+    ${story}<p class="entry__skills">${skillLinks(e.skills, root)}</p>
     ${page}<details class="notes"><summary>Notes &amp; links</summary><div>${esc(e.evidence)}.${e.note ? ' ' + esc(e.note) : ''} ${links}<a href="${permalink}">Link to this entry</a></div></details>
   </div>
 </article>`;
@@ -335,20 +342,60 @@ function graphDots() {
 }
 function renderDoors({ interests: I, garden: GD, publications: P, medium: M, graphCounts }) {
   const doors = [];
-  if (PAGES.graph) doors.push(`<a class="door door--key" href="graph/"><h3>Explore the graph</h3>${graphDots()}<p>${graphCounts ? esc(graphCounts) + '. ' : ''}Skills, projects, writing, readings and stars, drawn as one map of how they connect.</p><span class="door__go">Open the graph \u2192</span></a>`);
+  if (PAGES.graph) doors.push(`<a class="door door--key" href="graph/"><h3>${icon('graph', 28)}Explore the graph</h3>${graphDots()}<p>${graphCounts ? esc(graphCounts) + '. ' : ''}Skills, projects, writing, readings and stars, drawn as one map of how they connect.</p><span class="door__go">Open the graph \u2192</span></a>`);
   if (PAGES.garden && GD) {
     const tree = gardenTree(GD, I);
     const total = tree.reduce((n, c) => n + c.count, 0);
-    doors.push(`<a class="door" href="garden/"><h3>Garden</h3>${spark(tree.map(c => c.count))}<p>${num(total)} links I saved to read, in ${tree.length} topics.</p><span class="door__go">What I read \u2192</span></a>`);
+    doors.push(`<a class="door" href="garden/"><h3>${icon('garden', 28)}Garden</h3>${spark(tree.map(c => c.count))}<p>${num(total)} links I saved to read, in ${tree.length} topics.</p><span class="door__go">What I read \u2192</span></a>`);
   }
-  if (PAGES.interests && I) doors.push(`<a class="door" href="interests/"><h3>Interests</h3>${spark(I.years.map(y => y.total), 18)}<p>${num(I.total)} GitHub repositories I starred since ${I.years[0].year}, by theme and year.</p><span class="door__go">What I was curious about \u2192</span></a>`);
-  if (P) doors.push(`<a class="door" href="publications/"><h3>Talks and reports</h3><p>${P.items.length} public talks and reports, with the recording where there is one.</p><span class="door__go">Publications \u2192</span></a>`);
-  doors.push(`<a class="door" href="cv/"><h3>CV</h3><p>The full CV as a PDF, to read here or download.</p><span class="door__go">Open the CV \u2192</span></a>`);
+  if (PAGES.interests && I) doors.push(`<a class="door" href="interests/"><h3>${icon('interests', 28)}Interests</h3>${spark(I.years.map(y => y.total), 18)}<p>${num(I.total)} GitHub repositories I starred since ${I.years[0].year}, by theme and year.</p><span class="door__go">What I was curious about \u2192</span></a>`);
+  if (P) doors.push(`<a class="door" href="publications/"><h3>${icon('publications', 28)}Talks and reports</h3><p>${P.items.length} public talks and reports, with the recording where there is one.</p><span class="door__go">Publications \u2192</span></a>`);
+  doors.push(`<a class="door" href="cv/"><h3>${icon('cv', 28)}CV</h3><p>The full CV as a PDF, to read here or download.</p><span class="door__go">Open the CV \u2192</span></a>`);
   return `
 <section class="section" id="explore" aria-labelledby="explore-title">
   <h2 class="h2" id="explore-title">Go deeper</h2>
   <p class="lede">The rest of the site, each part from its own data: what I read, what I starred, what I said in public.</p>
   <div class="doors">${doors.join('\n')}</div>
+</section>`;
+}
+
+// Four stories that lead the home page, told with the scroll (site.js sets --p on each scene from 0 to 1).
+// Every word comes from the site's own data: journey chapters and the Fusion timeline entry. Without JavaScript,
+// or with reduced motion, they are plain sections with all their text and pictures showing.
+function renderStories(D, J, PI) {
+  const ch = id => J.chapters.find(c => c.id === id);
+  const sentences = t => (t.match(/[^.!?]+[.!?]+(\s|$)/g) || [t]).map(x => x.trim());
+  const c1 = ch('chapter-1'), c3 = ch('chapter-3');
+  const fusionEvent = D.events.find(e => e.id === 'milestone-138');
+  const fusion = D.projects.find(p => p.name === 'Fusion');
+  if (!c1 || !c3 || !fusionEvent || !fusion) return '';
+  const s3 = sentences(c3.story), archive = s3.findIndex(t => /archive/i.test(t));
+  const xoho = archive > 0 ? s3.slice(0, archive) : s3, arch = archive > 0 ? s3.slice(archive) : [];
+  const fig = CHAPTER_FIGURES['chapter-3'];
+  const stats = [...((fusion.usage && fusion.usage.note) || '').matchAll(/([\d,]+)\s+([a-z]+)/g)].map(m => [m[1], m[2]]);
+  const scene = (id, cls, kicker, title, paras, more, vis) => `<article class="sc sc--${cls}" id="${id}" data-scene aria-labelledby="${id}-h">
+  <div class="sc__pin">
+    <div class="sc__text"><p class="sc__kicker">${kicker}</p><h3 class="sc__h" id="${id}-h">${esc(title)}</h3>${paras.map(t => `<p>${esc(t)}</p>`).join('')}${more}</div>
+    <div class="sc__vis">${vis}</div>
+  </div>
+</article>`;
+  const chain = (items, cls = '') => `<ol class="sc__chain ${cls}" aria-label="One thing led to the next">${items.map((t, i) => `<li data-step="${i}">${esc(t)}</li>`).join('')}</ol>`;
+  const xohoSteps = ['Power cuts', 'Development in the browser', 'Containers', 'A home lab: virtualisation and storage', 'Firecracker microVMs'];
+  const archSteps = ['Search', 'OCR', 'Speech recognition', 'Machine learning'];
+  const fusionPic = PI.Fusion ? `<img class="sc__shot" src="${esc(PI.Fusion)}" alt="Fusion, from its repository" width="800" height="400" loading="lazy" decoding="async">` : '';
+  const fusionText = fusionEvent.story && fusionEvent.story.length ? [fusionEvent.story[0], fusionEvent.story[fusionEvent.story.length - 1]] : [fusionEvent.body];
+  return `
+<section class="stories" id="stories" aria-labelledby="stories-title">
+  <h2 class="h2" id="stories-title">Four stories, oldest first</h2>
+  <p class="lede">The parts that shaped the rest. Everything below them, the map, the projects and the timeline, has the detail.</p>
+${scene('story-security', 'years', `${icon('interests', 16, 'nicon sc__ki')}${esc(c1.when)}`, c1.title, [c1.story], `<a class="sc__more" href="#${c1.id}">Part 1 of how it fits together \u2192</a>`,
+    `<div class="yrs" aria-hidden="true"><span class="yr yr--a">Grade 8</span><span class="yr yr--b">2006</span><span class="yr__cap">First formal vulnerability assessment, still at school</span></div>`)}
+${scene('story-xoho', 'chain', `${icon('projects', 16, 'nicon sc__ki')}${esc(c3.when)} \u00b7 Xoho Tech`, 'Power cuts moved our development into the browser', [xoho.join(' ')], `<a class="sc__more" href="#${c3.id}">Part 3 of how it fits together \u2192</a>`, chain(xohoSteps))}
+${arch.length ? scene('story-archives', 'photo', `${icon('paper', 16, 'nicon sc__ki')}Xoho years \u00b7 archive and media work`, 'Archives led me to machine learning', [arch.join(' ')], fig ? `<p class="sc__cap">${fig.caption}</p>` : '',
+    `${fig ? `<figure class="sc__photo"><img src="${fig.src}" alt="${esc(fig.alt)}" width="1200" height="800" loading="lazy" decoding="async"></figure>` : ''}${chain(archSteps, 'sc__chain--row')}`) : ''}
+${scene('story-fusion', 'fusion', `${icon('garden', 16, 'nicon sc__ki')}${esc(fusionEvent.date.replace(/^\d+\s+/, ''))} \u00b7 Fusion`, fusionEvent.title, fusionText,
+    `<p class="sc__links">${fusion.links[0] ? `<a href="${esc(fusion.links[0].url)}" rel="noopener">${esc(fusion.links[0].label)}</a>` : ''}<a href="#${fusionEvent.id}">How it came about \u2192</a></p>`,
+    `${fusionPic}${stats.length ? `<dl class="sc__stats">${stats.map(([n, w]) => `<div><dt>${esc(w)}${w === 'hours' ? ' transcribed' : ''}</dt><dd data-count="${esc(n.replace(/,/g, ''))}">${esc(n)}</dd></div>`).join('')}</dl>` : ''}`)}
 </section>`;
 }
 
@@ -380,7 +427,8 @@ export function renderHome(data) {
   <img class="hero__portrait" src="${SITE.portrait.src}" alt="${esc(SITE.portrait.alt)}" width="240" height="240">
 </section>
 
-<nav class="chips chips--nav" aria-label="On this page"><a class="chip chip--key" href="#map">The map</a><a class="chip" href="#journey">How it fits together</a><a class="chip" href="#projects">Projects</a><a class="chip" href="#writing">Writing</a><a class="chip" href="#explore">Go deeper</a>${PAGES.graph ? '<a class="chip" href="graph/">Graph</a>' : ''}<a class="chip" href="#timeline">Timeline</a><a class="chip" href="#skills">Skills</a>${G ? '<a class="chip" href="#github">GitHub</a>' : ''}</nav>
+<nav class="chips chips--nav" aria-label="On this page"><a class="chip chip--key" href="#stories">Four stories</a><a class="chip" href="#map">The map</a><a class="chip" href="#journey">How it fits together</a><a class="chip" href="#projects">Projects</a><a class="chip" href="#writing">Writing</a><a class="chip" href="#explore">Go deeper</a>${PAGES.graph ? '<a class="chip" href="graph/">Graph</a>' : ''}<a class="chip" href="#timeline">Timeline</a><a class="chip" href="#skills">Skills</a>${G ? '<a class="chip" href="#github">GitHub</a>' : ''}</nav>
+${renderStories(D, J, PI)}
 ${renderWorkMap(D)}
 
 <section class="section" id="journey" aria-labelledby="journey-title">
@@ -609,7 +657,7 @@ const num = n => n.toLocaleString('en-AU');
 // Lower-case a topic name for a sentence, but keep names like MCP, SQLite or iOS as they are.
 const lower = t => /^[A-Z][a-z]/.test(t) && !/[A-Z]/.test(t.slice(1)) ? t.toLowerCase() : t;
 const andList = xs => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
-export function renderInterests({ timeline: D, interests: I, interestTopics: T, interestNotes: NOTES = {} }) {
+export function renderInterests({ timeline: D, interests: I, interestTopics: T, interestNotes: NOTES = {}, starredTopics: ST = null }) {
   const root = '../';
   if (!T) return '';
   // A chapter can carry my own words (data/interest-notes.json), for years the stars can't explain.
@@ -641,7 +689,17 @@ export function renderInterests({ timeline: D, interests: I, interestTopics: T, 
     </ol>
   </section>
 
-  <section class="ix-section ix-js" aria-labelledby="ix-cal-title">
+${ST && ST.topics.length ? (() => {
+    const groups = [...T.fams.map((f, i) => [f, ST.topics.filter(t => t[1] === i)]), ['Other', ST.topics.filter(t => t[1] < 0)]].filter(g => g[1].length);
+    return `<section class="ix-section" aria-labelledby="ix-tags-title">
+    <h2 class="ix-h2" id="ix-tags-title">Topics I follow</h2>
+    <p>I also star GitHub topics to keep up with them: ${num(ST.topics.length)} since ${esc(ST.topics.map(t => t[2]).filter(Boolean).sort()[0]?.slice(0, 4) || '')}, newest first in each group. ${(() => { const y = {}; ST.topics.forEach(t => { if (t[2]) y[t[2].slice(0, 4)] = (y[t[2].slice(0, 4)] || 0) + 1; }); return 'By year: ' + Object.keys(y).sort().map(k => k + ' ' + y[k]).join(', ') + '.'; })()} They\u2019re grouped by where most of my starred repositories with that topic went.</p>
+    ${(ST.periods || []).length ? `<ol class="ix-periods">${ST.periods.map(([m, t]) => `<li><span class="ix-periods__m">${esc(new Date(m + '-01T00:00:00Z').toLocaleDateString('en-AU', { month: 'short', year: 'numeric', timeZone: 'UTC' }))}</span><span>${esc(t)}</span></li>`).join('')}</ol>` : ''}
+    <div class="ix-tags">${groups.map(([f, list]) => `<div class="ix-tags__group"><h3 class="ix-tags__h">${esc(f)} <span class="ix-tags__n">${list.length}</span></h3><p class="ix-tags__list">${list.map(([t, , m]) => `<a href="https://github.com/topics/${esc(t)}" rel="noopener"${m ? ` title="Starred ${esc(new Date(m + '-01T00:00:00Z').toLocaleDateString('en-AU', { month: 'short', year: 'numeric', timeZone: 'UTC' }))}"` : ''}>${esc(t)}</a>`).join(' ')}</p></div>`).join('')}</div>
+  </section>
+
+  `;
+  })() : ''}<section class="ix-section ix-js" aria-labelledby="ix-cal-title">
     <h2 class="ix-h2" id="ix-cal-title">Day by day</h2>
     <p class="ix-dim" id="ix-cals"></p>
     <div class="ix-chips" id="ix-years" role="group" aria-label="Year"></div>
@@ -680,11 +738,11 @@ export function gardenTree(G, I) {
 // A link card: the page's own picture when we saved one (served from this site), else a tile with the site's icon.
 function gardenItem(x, G, root) {
   const c = G.cards[x.url], im = (G.images && G.images.links) || {}, ic = (G.images && G.images.icons) || {};
-  const h = host(x.url), icon = ic[h] ? `<img class="gd__icon" src="${root}garden/icon/${esc(ic[h])}" alt="" width="16" height="16" loading="lazy">` : '';
+  const h = host(x.url), k = linkKind(x.url), small = ic[h] ? `<img class="gd__icon" src="${root}garden/icon/${esc(ic[h])}" alt="" width="16" height="16" loading="lazy">` : icon(k, 16, 'gd__icon kicon');
   const pic = im[x.url]
     ? `<img class="gd__pic" src="${root}garden/img/${esc(im[x.url])}" alt="" width="480" height="252" loading="lazy" decoding="async">`
-    : `<span class="gd__pic gd__pic--none" aria-hidden="true">${ic[h] ? `<img src="${root}garden/icon/${esc(ic[h])}" alt="" width="32" height="32" loading="lazy">` : `<b>${esc(h.charAt(0).toUpperCase())}</b>`}<span>${esc(h)}</span></span>`;
-  return `<li class="gd__card"><a class="gd__link" href="${esc(x.url)}" rel="noopener">${pic}<span class="gd__body"><span class="gd__title">${esc(x.title)}</span>${c && c.d ? `<span class="gd__desc">${esc(c.d)}</span>` : ''}<span class="gd__meta">${icon}${esc(h)}${x.month ? ' · ' + esc(monthLabel(x.month)) : ''}</span></span></a>${x.note ? `<span class="gd__note">${esc(x.note)}</span>` : ''}</li>`;
+    : `<span class="gd__pic gd__pic--none" aria-hidden="true">${ic[h] ? `<img src="${root}garden/icon/${esc(ic[h])}" alt="" width="32" height="32" loading="lazy">` : icon(k, 32, 'kicon')}<span>${esc(h)}</span></span>`;
+  return `<li class="gd__card" data-kind="${k}"><a class="gd__link" href="${esc(x.url)}" rel="noopener">${pic}<span class="gd__body"><span class="gd__title">${esc(x.title)}</span>${c && c.d ? `<span class="gd__desc">${esc(c.d)}</span>` : ''}<span class="gd__meta">${small}${esc(h)}${x.month ? ' · ' + esc(monthLabel(x.month)) : ''}</span></span></a>${x.note ? `<span class="gd__note">${esc(x.note)}</span>` : ''}</li>`;
 }
 function gardenLinks(links, G, root) {
   const groups = new Map();
@@ -702,9 +760,9 @@ export function renderGardenExplore({ timeline: D, garden: G, interests: I }) {
   tree.forEach((c, ci) => [{ slug: '', title: c.title, links: c.links }, ...c.topics].forEach(t => t.links.forEach(x => {
     const h = host(x.url); if (!hi.has(h)) { hi.set(h, hosts.length); hosts.push([h, ic[h] || '']); }
     const d = G.cards[x.url];
-    links.push([x.title, x.url, hi.get(h), x.month || '', ci, t.slug ? t.title : '', d && d.d ? d.d : '', im[x.url] || '', c.slug + '/' + (t.slug ? t.slug + '/' : '')]);
+    links.push([x.title, x.url, hi.get(h), x.month || '', ci, t.slug ? t.title : '', d && d.d ? d.d : '', im[x.url] || '', c.slug + '/' + (t.slug ? t.slug + '/' : ''), KINDS.indexOf(linkKind(x.url))]);
   })));
-  const data = JSON.stringify({ cats, hosts, links }).replace(/</g, '\\u003c');
+  const data = JSON.stringify({ cats, hosts, links, kinds: KINDS }).replace(/</g, '\\u003c');
   const body = `
 <main id="main" class="gx">
   <h1 class="h2 page-title">Explore the garden</h1>
@@ -733,6 +791,7 @@ export function renderGardenExplore({ timeline: D, garden: G, interests: I }) {
   <div class="hair"></div>
 </main>
 <script id="gx-data" type="application/json">${data}</script>
+${kindTemplate()}
 <script src="${root}garden-explore.js" defer></script>
 ${siteFooter(D, root)}`;
   return layout({ title: 'Explore the garden · ' + SITE.name, description: 'Search and explore every link in ' + SITE.name + '\u2019s garden by topic, site and month.', body, root, label: `<a class="q" href="../">Garden</a><span aria-hidden="true">/</span><span>Explore</span>`, canonical: SITE.url + 'garden/explore/', wide: true });
@@ -758,6 +817,7 @@ export function renderGardenIndex({ timeline: D, garden: G, interests: I }) {
   </section>
   <div class="hair"></div>
 </main>
+${kindTemplate()}
 ${siteFooter(D, root)}`;
   return layout({ title: 'Garden · ' + SITE.name, description: num(total) + ' articles, papers and tools ' + SITE.name + ' saved to read, sorted into ' + tree.length + ' topics, each with a short summary.', body, root, label: '<span>Garden</span>', canonical: SITE.url + 'garden/' });
 }
@@ -772,6 +832,7 @@ export function renderGardenCategory(c, { timeline: D, garden: G }) {
   <p class="more more--small"><a href="${root}garden/">All topics</a> · <a href="${root}interests/#heatmap">This theme in my GitHub stars</a> · ${editLink(c.file)}</p>
   <div class="hair"></div>
 </main>
+${kindTemplate()}
 ${siteFooter(D, root)}`;
   return layout({ title: c.title + ' · Garden · ' + SITE.name, description: num(c.count) + ' links on ' + lower(c.title) + ' that ' + SITE.name + ' saved to read, sorted by topic, each with a short summary.', body, root, label: `<a class="q" href="${root}garden/">Garden</a>`, canonical: SITE.url + 'garden/' + c.slug + '/' });
 }
@@ -787,6 +848,7 @@ export function renderGardenTopic(t, c, { timeline: D, garden: G }) {
   <p class="more more--small"><a href="../">${esc(c.title)}</a> · <a href="${root}garden/">All topics</a> · ${editLink(t.file)}</p>
   <div class="hair"></div>
 </main>
+${kindTemplate()}
 ${siteFooter(D, root)}`;
   return layout({ title: t.title + ' · Garden · ' + SITE.name, description: t.links.length + ' links on ' + lower(t.title) + ' (' + lower(c.title) + ') that ' + SITE.name + ' saved to read, each with a short summary.', body, root, label: `<a class="q" href="${root}garden/">Garden</a><span aria-hidden="true">/</span><a class="q" href="../">${esc(c.title)}</a>`, canonical: SITE.url + 'garden/' + c.slug + '/' + t.slug + '/' });
 }
