@@ -8,6 +8,8 @@
   var raw = document.getElementById('graph-data');
   if (!box || !raw) return;
   var G = JSON.parse(raw.textContent);
+  // GA4 events through site.js (no-op if analytics is blocked).
+  function T(name, p) { if (typeof window.trackEvent === 'function') window.trackEvent(name, Object.assign({ search_area: 'graph' }, p || {})); }
   var N = G.nodes, adj = N.map(function () { return []; });
   G.edges.forEach(function (e) { adj[e[0]].push(e[1]); adj[e[1]].push(e[0]); });
   var byId = {}; N.forEach(function (n, i) { byId[n.id] = i; });
@@ -276,8 +278,9 @@
     info(i); showTrail(); rows();
     var h = hashFor();
     if (push && location.hash !== h) history.pushState(null, '', h || location.pathname);
+    if (push) T(keepTour ? 'graph_tour' : 'graph_select', { link_text: N[i].label, filter: N[i].type, section: view });
   }
-  function setView(v, push) { view = v; viewSel.value = v; zoom = { k: 1, x: 0, y: 0 }; draw(); info(current); if (push) history.pushState(null, '', hashFor() || location.pathname); }
+  function setView(v, push) { if (push) T('graph_view', { filter: 'view', section: v }); view = v; viewSel.value = v; zoom = { k: 1, x: 0, y: 0 }; draw(); info(current); if (push) history.pushState(null, '', hashFor() || location.pathname); }
   function fromHash() {
     var parts = location.hash.slice(1).split('&'), id = '', v = 'around';
     parts.forEach(function (p) { if (/^view=/.test(p)) v = p.slice(5); else if (p) id = decodeURIComponent(p); });
@@ -349,20 +352,22 @@
     else if (t.getAttribute('data-tour') === 'end') endTour();
     else if (t.hasAttribute('data-graph-zoom')) { var z = t.getAttribute('data-graph-zoom'); if (z === 'reset') { zoom = { k: 1, x: 0, y: 0 }; applyZoom(); } else zoomBy(z === 'in' ? 1.3 : 1 / 1.3); }
     else if (t.hasAttribute('data-graph-pause')) { if (!sim) return; if (sim.paused) { t.textContent = 'Pause'; sim.resume(); } else { sim.paused = true; t.textContent = 'Resume'; } }
-    else if (t.hasAttribute('data-graph-export')) exportAs(t.getAttribute('data-graph-export'));
-    else if (t.hasAttribute('data-graph-full')) { if (document.fullscreenElement) document.exitFullscreen(); else if (box.requestFullscreen) box.requestFullscreen(); }
+    else if (t.hasAttribute('data-graph-export')) T('graph_export', { filter: t.getAttribute('data-graph-export') }), exportAs(t.getAttribute('data-graph-export'));
+    else if (t.hasAttribute('data-graph-full')) { if (document.fullscreenElement) document.exitFullscreen(); else if (box.requestFullscreen) { box.requestFullscreen(); T('graph_fullscreen'); } }
     else if (t === moreBtn) { rowLimit += 60; rows(); }
   });
   document.addEventListener('fullscreenchange', function () { var b = $('[data-graph-full]'); b.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; draw(); });
   if (!document.fullscreenEnabled) $('[data-graph-full]').hidden = true;
-  box.querySelectorAll('.gx__chips input').forEach(function (c) { c.addEventListener('change', function () { hidden[c.value] = !c.checked; draw(); rows(); }); });
+  box.querySelectorAll('.gx__chips input').forEach(function (c) { c.addEventListener('change', function () { hidden[c.value] = !c.checked; draw(); rows(); T('graph_filter', { filter: 'kind', link_text: c.value + (c.checked ? ' on' : ' off') }); }); });
   viewSel.addEventListener('change', function () { endTour(); setView(viewSel.value, true); });
-  minIn.addEventListener('input', function () { minLinks = +minIn.value; minVal.textContent = minLinks; draw(); rows(); });
-  labelsIn.addEventListener('change', function () { svg.classList.toggle('no-labels', !labelsIn.checked); draw(); });
-  filterIn.addEventListener('input', function () { rowLimit = 40; rows(); });
+  var mt; minIn.addEventListener('input', function () { minLinks = +minIn.value; minVal.textContent = minLinks; draw(); rows(); clearTimeout(mt); mt = setTimeout(function () { T('graph_filter', { filter: 'min_links', link_text: String(minLinks) }); }, 1000); });
+  labelsIn.addEventListener('change', function () { svg.classList.toggle('no-labels', !labelsIn.checked); draw(); T('graph_filter', { filter: 'labels', link_text: labelsIn.checked ? 'on' : 'off' }); });
+  var ft; filterIn.addEventListener('input', function () { rowLimit = 40; rows(); clearTimeout(ft); ft = setTimeout(function () { var v = filterIn.value.trim(); if (v.length > 1) T('search', { search_term: v, search_area: 'graph_list' }); }, 1500); });
   find.addEventListener('input', function () {
     var q = find.value.trim().toLowerCase();
+    clearTimeout(find._t);
     if (q.length < 2) { hits.hidden = true; return; }
+    find._t = setTimeout(function () { T('search', { search_term: q }); }, 1500);
     var found = [];
     N.forEach(function (n, i) { var at = n.label.toLowerCase().indexOf(q); if (at >= 0) found.push([at === 0 ? 0 : 1, -adj[i].length, i]); });
     found.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });

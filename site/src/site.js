@@ -46,9 +46,10 @@
     var v = e.target.closest('[data-video-play]');
     if (v) { var box = v.closest('[data-video]'); if (box) track('video_play', { video_title: box.dataset.title || box.dataset.video }); }
   }, true);
-  document.addEventListener('toggle', function (e) {
-    var d = e.target;
-    if (d.tagName === 'DETAILS' && d.open) track('details_open', { link_text: label(d.querySelector('summary') || d), link_section: where(d) });
+  // Only openings a visitor clicks, not <details open> that scripts render.
+  document.addEventListener('click', function (e) {
+    var sm = e.target.closest('summary'), d = sm && sm.parentElement;
+    if (d && d.tagName === 'DETAILS' && !d.open) track('details_open', { link_text: label(sm), link_section: where(d) });
   }, true);
   // Which parts of a page people actually reach (once per section per visit).
   if ('IntersectionObserver' in window) {
