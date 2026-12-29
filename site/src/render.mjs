@@ -557,7 +557,7 @@ ${siteFooter(D, root)}`;
 /* ---------- interests (from GitHub stars) ---------- */
 const num = n => n.toLocaleString('en-AU');
 const andList = xs => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
-export function renderInterests({ timeline: D, interests: I, interestTopics: T, interestNotes: NOTES = {} }) {
+export function renderInterests({ timeline: D, interests: I, interestTopics: T, interestNotes: NOTES = {}, starredTopics: ST = null }) {
   const root = '../';
   if (!T) return '';
   // A chapter can carry my own words (data/interest-notes.json), for years the stars can't explain.
@@ -589,7 +589,17 @@ export function renderInterests({ timeline: D, interests: I, interestTopics: T, 
     </ol>
   </section>
 
-  <section class="ix-section ix-js" aria-labelledby="ix-cal-title">
+${ST && ST.topics.length ? (() => {
+    const groups = [...T.fams.map((f, i) => [f, ST.topics.filter(t => t[1] === i)]), ['Other', ST.topics.filter(t => t[1] < 0)]].filter(g => g[1].length);
+    return `<section class="ix-section" aria-labelledby="ix-tags-title">
+    <h2 class="ix-h2" id="ix-tags-title">Topics I follow</h2>
+    <p>I also star GitHub topics to keep up with them: ${num(ST.topics.length)} since ${esc(ST.topics.map(t => t[2]).filter(Boolean).sort()[0]?.slice(0, 4) || '')}, newest first in each group. ${(() => { const y = {}; ST.topics.forEach(t => { if (t[2]) y[t[2].slice(0, 4)] = (y[t[2].slice(0, 4)] || 0) + 1; }); return 'By year: ' + Object.keys(y).sort().map(k => k + ' ' + y[k]).join(', ') + '.'; })()} They\u2019re grouped by where most of my starred repositories with that topic went.</p>
+    ${(ST.periods || []).length ? `<ol class="ix-periods">${ST.periods.map(([m, t]) => `<li><span class="ix-periods__m">${esc(new Date(m + '-01T00:00:00Z').toLocaleDateString('en-AU', { month: 'short', year: 'numeric', timeZone: 'UTC' }))}</span><span>${esc(t)}</span></li>`).join('')}</ol>` : ''}
+    <div class="ix-tags">${groups.map(([f, list]) => `<div class="ix-tags__group"><h3 class="ix-tags__h">${esc(f)} <span class="ix-tags__n">${list.length}</span></h3><p class="ix-tags__list">${list.map(([t, , m]) => `<a href="https://github.com/topics/${esc(t)}" rel="noopener"${m ? ` title="Starred ${esc(new Date(m + '-01T00:00:00Z').toLocaleDateString('en-AU', { month: 'short', year: 'numeric', timeZone: 'UTC' }))}"` : ''}>${esc(t)}</a>`).join(' ')}</p></div>`).join('')}</div>
+  </section>
+
+  `;
+  })() : ''}<section class="ix-section ix-js" aria-labelledby="ix-cal-title">
     <h2 class="ix-h2" id="ix-cal-title">Day by day</h2>
     <p class="ix-dim" id="ix-cals"></p>
     <div class="ix-chips" id="ix-years" role="group" aria-label="Year"></div>
