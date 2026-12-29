@@ -1,4 +1,4 @@
-/* render.mjs — turns the publication JSON into static HTML (the "Ledger" design). No dependencies.
+/* render.mjs — turns the publication JSON into static HTML (the "Atlas" look). No dependencies.
    build.mjs validates the data, then calls renderSite() and writes the result to dist/.
    Every page carries a hashed Content-Security-Policy and Google Analytics. */
 import crypto from 'node:crypto';
@@ -9,6 +9,9 @@ export const SITE = {
   name: 'Adeel Ahmad',
   location: 'Melbourne',
   domain: 'adeelahmad.net',
+  eyebrow: 'Software engineer in Melbourne',
+  headline: 'I started with security in grade 8. Today I build AI, mostly around identity and access.',
+  intro3: 'I like taking things all the way to production, and I think about security early because that\u2019s where I started. Mostly I learn by building small tools for myself. People tell me I should share more of what I learn, so this site is me trying.',
   intro2: 'Most of it comes from one habit: when something I depend on doesn\u2019t make sense to me, I go and learn the layer underneath it.',
   portrait: { src: 'assets/adeel-portrait.webp', alt: 'Adeel Ahmad' },
   url: 'https://adeelahmad.net/',
@@ -43,6 +46,17 @@ export const PROJECT_AREAS = [
   ['Storage and networks', ['JuiceFS fork', 'OpenWrt trafficctl', 'rclone / Emby integration', 'Snapback', 'ReqWall', 'Developer workspaces', 'Zoraxy Mesh']],
   ['Apps and devices', ['Mock', 'gadgetcast', 'Desktop app template']]
 ];
+
+// Area icons, drawn for this site (24px grid, 1.5px stroke, currentColor). They mark a project's area,
+// and stand in on cards for projects that have no logo of their own; they are not those projects' logos.
+const AREA_ICONS = {
+  'Knowledge and media tools': '<path d="M5 4.5h9.5L19 9v10.5H5z"/><path d="M14.5 4.5V9H19"/><path d="M8 13h8M8 16h5"/>',
+  'Agents': '<rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 8V5M9.5 12.5v1M14.5 12.5v1M3 12v2M21 12v2"/>',
+  'Training models': '<path d="M4 19.5h16"/><path d="M5 16c3-1 4.5-7 7.5-7s4 4 6.5 4"/><circle cx="12.5" cy="9" r="1.2"/>',
+  'Storage and networks': '<ellipse cx="12" cy="6.5" rx="7" ry="2.5"/><path d="M5 6.5v5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-5M5 11.5v5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-5"/>',
+  'Apps and devices': '<rect x="7" y="3.5" width="10" height="17" rx="2.5"/><path d="M10.5 17.5h3"/>'
+};
+const areaIcon = (a, size = 20) => AREA_ICONS[a] ? `<svg class="aicon" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${AREA_ICONS[a]}</svg>` : '';
 
 const METHOD_LABELS = { scope: 'What is here', evidence: 'Sources', dates: 'Dates', skills: 'Skill tags', research: 'Experiments', personal: 'Views' };
 
@@ -99,7 +113,7 @@ ${extra}</head>
     ? `<nav class="crumbs" aria-label="Breadcrumb"><a class="top__name" href="${root}">${esc(SITE.name)}</a><span aria-hidden="true">/</span>${label}</nav>`
     : `<a class="top__name" href="#top">${esc(SITE.name)}</a>`}
   <div class="top__end">
-    <nav class="top__nav" aria-label="Site"><a href="${root}blog/">Writing</a><a href="${root}publications/">Publications</a><a href="${root}garden/">Garden</a><a href="${root}cv/">CV</a></nav>
+    <nav class="top__nav" aria-label="Site">${navLinks(root, canonical)}</nav>
     <nav class="top__social" aria-label="Profiles">${SOCIAL}</nav>
     <button type="button" class="btn-theme js-only" data-theme-toggle>Dark mode</button>
   </div>
@@ -111,9 +125,21 @@ ${body}
 `;
 }
 
+// Pages that exist in this build; renderSite fills it in before rendering, so the nav only links pages that are there.
+export const PAGES = { graph: false, interests: false, garden: false };
+function navLinks(root, canonical = '') {
+  const here = String(canonical || '').replace(SITE.url, '/');
+  const items = [['projects', 'Projects', root + '#projects'], ['blog', 'Writing', root + 'blog/'], ['publications', 'Talks', root + 'publications/'],
+    PAGES.garden && ['garden', 'Garden', root + 'garden/'], PAGES.interests && ['interests', 'Interests', root + 'interests/'],
+    PAGES.graph && ['graph', 'Graph', root + 'graph/'], ['cv', 'CV', root + 'cv/']].filter(Boolean);
+  return items.map(([k, t, h]) => `<a href="${h}"${here.startsWith('/' + k + '/') ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+}
+
 function siteFooter(D, root = '') {
   const method = D && D.method ? Object.entries(D.method).map(([k, t]) => `<div><dt>${esc(METHOD_LABELS[k] || k)}.</dt> <dd>${esc(t)}</dd></div>`).join('') : '';
   return `<footer class="footer">
+  <p class="footer__brand">${esc(SITE.name)}</p>
+  <nav class="chips" aria-label="Site">${navLinks(root).replace(/<a /g, '<a class="chip" ')}</nav>
   <div class="footer__row">
     <span>${esc(SITE.name)} · ${esc(SITE.location)} · Last updated ${esc(SITE.updated)} · ${esc(SITE.views)}</span>
     <span><a href="${root}cv/">CV</a><a href="${SITE.links.github}" rel="noopener">GitHub</a><a href="${SITE.links.medium}" rel="noopener">Medium</a><a href="${root}#top">Top ↑</a></span>
@@ -132,7 +158,7 @@ export function renderEntry(e, root = '') {
   const links = e.links.map(l => `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)} ↗</a> · `).join('');
   const page = e.page ? `<p class="entry__page"><a href="${root}${esc(e.page)}">${esc(e.pageLabel || 'More')} →</a></p>` : '';
   const text = norm([e.date, e.title, e.body, e.kind, e.track, ...e.skills].join(' '));
-  return `<article class="entry" id="${e.id}" data-period="${esc(e.period)}" data-kind="${esc(e.kind)}" data-skills="${esc(e.skills.join('|'))}" data-text="${esc(text)}">
+  return `<article class="entry" id="${e.id}" data-period="${esc(e.period)}" data-kind="${esc(e.kind)}" data-track="${esc(e.track)}" data-skills="${esc(e.skills.join('|'))}" data-text="${esc(text)}">
   <div class="entry__when"><a href="${permalink}" title="Link to this entry">${esc(e.date)}</a><div class="entry__kind${e.kind === 'Merged' ? ' entry__kind--merged' : ''}">${esc(e.kind)}</div></div>
   <div class="entry__main">
     <h4 class="entry__title">${esc(e.title)}</h4>
@@ -160,24 +186,132 @@ function renderChapter(c, i, D) {
 }
 
 /* ---------- home ---------- */
-function renderGithub(G, I) {
+function renderGithub(G) {
   if (!G) return '';
   let x = 0;
   const sum = G.languages.reduce((a, l) => a + l.share, 0) || 1;
   const bar = G.languages.map(l => { const w = Math.max(0.4, l.share / sum * 100); const r = `<rect x="${x.toFixed(2)}" y="0" width="${w.toFixed(2)}" height="8" fill="${esc(l.color)}"/>`; x += w; return r; }).join('');
   return `
 <section class="section" id="github" aria-labelledby="github-title">
-  <h2 class="h2" id="github-title">On GitHub</h2>
-  <p class="lede">Counted from GitHub each day. Public activity only, so work done for employers isn\u2019t in here. Last counted ${esc(G.asOf)}.</p>
-  <dl class="gh">${githubRows(G).map(([n, label, note]) => `<div class="gh__row"><dt>${esc(n)}</dt><dd>${esc(label)} <span class="gh__note">${esc(note)}</span></dd></div>`).join('')}</dl>
+  <div class="section__head"><div><h2 class="h2" id="github-title">On GitHub</h2>
+  <p class="lede">Counted from GitHub each day. Public activity only, so work done for employers isn\u2019t in here. Last counted ${esc(G.asOf)}.</p></div>
+  <a class="section__more" href="${SITE.links.github}" rel="noopener">Profile on GitHub \u2197</a></div>
+  <dl class="nums">${githubRows(G).map(([n, label, note]) => `<div><dt>${esc(n)}</dt><dd>${esc(label)} <span class="gh__note">${esc(note)}</span></dd></div>`).join('')}</dl>
   <h3 class="label gh__label">Languages, by share of code in my public repositories</h3>
   <svg class="gh__bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">${bar}</svg>
   <ul class="gh__langs">${G.languages.map(l => `<li><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="5" fill="${esc(l.color)}"/></svg>${esc(l.name)} <span class="count">${l.share}%</span></li>`).join('')}</ul>
-  <p class="more more--small">${I ? '<a href="interests/">What I star, by theme and year</a> · ' : ''}<a href="${SITE.links.github}" rel="noopener">Profile on GitHub \u2197</a></p>
 </section>`;
 }
 
-export function renderHome({ timeline: D, journey: J, medium: M, github: G, interests: I }) {
+// Bars drawn as SVG: the Content-Security-Policy allows no inline styles.
+const vbar = f => { const h = Math.round(f * 100); return `<svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="0" y="${100 - h}" width="10" height="${h}" rx="1"/></svg>`; };
+const hbar = f => `<svg class="hbar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="0" y="0" width="${Math.round(f * 100)}" height="6" rx="1"/></svg>`;
+// Colour step for a count, same scale as the interests page: 0, 1, 2–3, 4–6, 7–11, 12+.
+const step = n => n <= 0 ? 0 : n === 1 ? 1 : n <= 3 ? 2 : n <= 6 ? 3 : n <= 11 ? 4 : 5;
+const shortPeriod = p => p.replace('2026 · January–June', '2026 Jan–Jun').replace('2026 · July–October', '2026 Jul–Oct').replace('2026 · November–December', '2026 Nov–Dec');
+
+// Work map: one row per workstream, one column per period; each cell counts the dated entries.
+function renderWorkMap(D) {
+  const cols = D.periods.filter(p => p !== 'Cross-period');
+  const tracks = Array.from(new Set(D.events.map(e => e.track)));
+  const count = (t, p) => D.events.filter(e => e.track === t && e.period === p).length;
+  tracks.sort((a, b) => {
+    const avg = t => { const es = D.events.filter(e => e.track === t && cols.includes(e.period)); return es.reduce((n, e) => n + cols.indexOf(e.period), 0) / (es.length || 1); };
+    return avg(a) - avg(b);
+  });
+  const colTotals = cols.map(p => D.events.filter(e => e.period === p).length);
+  const maxCol = Math.max(...colTotals);
+  const busiest = cols[colTotals.indexOf(maxCol)];
+  const head = `<span class="wm__corner">Entries per period</span>${cols.map((p, j) => `<span class="wm__colbar" title="${esc(p)}: ${colTotals[j]} entries">${vbar(colTotals[j] / maxCol)}</span>`).join('')}
+  <span></span>${cols.map(p => `<span class="wm__col">${esc(shortPeriod(p))}</span>`).join('')}`;
+  const rows = tracks.map(t => {
+    const es = D.events.filter(e => e.track === t);
+    return `<div class="wm__row" data-track="${esc(t)}"><button type="button" class="wm__label" aria-expanded="false" data-wm="${esc(t)}">${esc(t)} <span class="count">${es.length}</span></button>${cols.map(p => {
+      const n = count(t, p);
+      const first = D.events.find(e => e.track === t && e.period === p);
+      return n ? `<a class="wm__cell b${step(n)}" href="#${first.id}" data-tip="${esc(t)}|${esc(p)} · ${n} ${n === 1 ? 'entry' : 'entries'}" aria-label="${esc(t)}, ${esc(p)}: ${n}">${n}</a>` : `<span class="wm__cell b0" aria-hidden="true"></span>`;
+    }).join('')}</div>
+  <div class="wm__more" data-wm-more="${esc(t)}" hidden>${es.slice(-8).reverse().map(e => `<a href="#${e.id}">${esc(e.title)}</a>`).join('')}<a class="qd" href="#timeline" data-track="${esc(t)}">All ${es.length} in the timeline \u2192</a></div>`;
+  }).join('\n');
+  return `
+<section class="section section--first" id="map" aria-labelledby="map-title">
+  <h2 class="h2" id="map-title">Twenty years of work, on one page</h2>
+  <p class="lede">Each row is a kind of work and each column a period of my life, oldest on the left. A cell counts the dated entries in the timeline below. Rows are sorted by when the work started, so the oldest threads sit at the top. Pick a row to see what is in it.</p>
+  <div class="bar"><p><strong>${D.events.length} dated entries</strong>, the most in ${esc(busiest)} (${maxCol})</p><div class="key" aria-hidden="true">Entries<span></span><i class="b0"></i><span>0</span><i class="b1"></i><span>1</span><i class="b2"></i><span>2</span><i class="b3"></i><span>4</span><i class="b4"></i><span>7</span><i class="b5"></i><span>12+</span></div></div>
+  <div class="wm wm--c${cols.length}" role="group" aria-label="Dated entries by kind of work and period">
+  ${head}
+  ${rows}
+  </div>
+</section>`;
+}
+
+// Timeline explorer: a bar per period that narrows the list, and the skills that stood out in the chosen period.
+function renderExplore(D, counts) {
+  const max = Math.max(...D.periods.map(p => counts[p] || 0));
+  const cloud = (es, key) => {
+    const c = new Map(); es.forEach(e => e.skills.forEach(s => c.set(s, (c.get(s) || 0) + 1)));
+    const top = [...c.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 28);
+    const hi = top.length ? top[0][1] : 1;
+    top.sort((a, b) => a[0].localeCompare(b[0]));
+    return `<p class="cloud" data-cloud="${esc(key)}"${key ? ' hidden' : ''}>${top.map(([s, n]) => `<a class="cloud__w cloud--${Math.max(1, Math.ceil(n / hi * 5))}" href="skills/${slug(s)}/" data-skill="${esc(s)}" title="${esc(s)}: ${n} ${n === 1 ? 'entry' : 'entries'}">${esc(s)}</a>`).join(' ')}</p>`;
+  };
+  return `<div class="pbars js-only" role="group" aria-label="Narrow the timeline to one period" hidden>${D.periods.map(p => `<button type="button" class="pbar" data-set-period="${esc(p)}" aria-pressed="false" data-tip="${esc(p)}|${counts[p]} ${counts[p] === 1 ? 'entry' : 'entries'}"><span class="pbar__bar">${vbar((counts[p] || 0) / max)}</span><span class="pbar__n">${counts[p]}</span><span class="pbar__label">${esc(shortPeriod(p))}</span></button>`).join('')}</div>
+  <div class="cloudbox"><p class="label" data-cloud-label>What stood out, across everything</p>${cloud(D.events, '')}${D.periods.map(p => cloud(D.events.filter(e => e.period === p), p)).join('')}</div>`;
+}
+
+function renderEra(c, i, D, max) {
+  const fig = CHAPTER_FIGURES[c.id];
+  const es = c.eventIds.map(id => D.events.find(e => e.id === id)).filter(Boolean);
+  return `<li class="era" id="${esc(c.id)}">
+  <div class="era__when">${esc(c.when)}</div>
+  <div class="era__n">${es.length}<small>entries</small>${hbar(Math.max(0.06, es.length / max))}</div>
+  <div><h3>${esc(c.title)}</h3><p>${esc(c.story)}</p>
+    ${fig ? `<figure class="figure"><img src="${fig.src}" alt="${esc(fig.alt)}" loading="lazy"><figcaption>${fig.caption}</figcaption></figure>` : ''}</div>
+  <div class="era__side"><span class="label">Skills</span>${c.skills.map(s => `<span>${esc(s)}</span>`).join('')}<a href="#timeline" data-ids="${c.eventIds.join(' ')}">The ${es.length} entries \u2192</a></div>
+</li>`;
+}
+
+function projectCard(p, area, D, img, logo) {
+  const href = p.page || (p.links[0] && p.links[0].url) || '';
+  const first = D.events.find(e => e.id === p.eventIds[0]);
+  return `<article class="card" data-area="${esc(area)}">
+  ${img ? `<img class="card__img${/^projects\/cards\//.test(img) ? '' : ' card__img--cover'}" src="${esc(img)}" alt="" loading="lazy" width="800" height="400">` : `<div class="card__img card__img--blank card__img--area" aria-hidden="true">${areaIcon(area, 56)}</div>`}
+  <div class="card__body"><span class="card__kicker">${areaIcon(area, 15)}${esc(area)}</span>
+    <h3 class="card__title">${logo ? `<img class="card__logo" src="${esc(logo)}" alt="" width="32" height="32" loading="lazy">` : `<span class="card__logo card__logo--area" title="No logo of its own; this is the icon for its area">${areaIcon(area)}</span>`}${href ? `<a href="${esc(href)}"${p.page ? '' : ' rel="noopener"'}>${esc(p.name)}</a>` : `<span>${esc(p.name)}</span>`}</h3>
+    <p>${esc(p.description)}</p>
+    <p class="card__foot"><span class="status${/merged/i.test(p.status) ? ' status--merged' : ''}">${esc(p.status)}</span> &nbsp;<a class="qd" href="#${first ? first.id : 'timeline'}" data-ids="${p.eventIds.join(' ')}">Dated entries</a></p>
+  </div>
+</article>`;
+}
+
+const spark = (vals, n = 24) => { const v = vals.slice(-n); const m = Math.max(1, ...v); return `<span class="spark" aria-hidden="true"><svg viewBox="0 0 ${v.length * 10} 100" preserveAspectRatio="none" focusable="false">${v.map((x, i) => { const h = Math.max(3, Math.round(x / m * 100)); return `<rect x="${i * 10 + 1}" y="${100 - h}" width="8" height="${h}" rx="1"/>`; }).join('')}</svg></span>`; };
+function graphDots() {
+  // A small fixed drawing of nodes and links: decoration for the graph door only.
+  const pts = [[8, 50], [22, 18], [30, 58], [44, 30], [52, 64], [62, 14], [70, 44], [84, 24], [92, 60], [38, 8]];
+  const ln = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [3, 5], [5, 6], [4, 6], [6, 7], [7, 8], [6, 8], [1, 9], [9, 5]];
+  return `<svg class="dots" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">${ln.map(([a, b]) => `<line x1="${pts[a][0]}" y1="${pts[a][1]}" x2="${pts[b][0]}" y2="${pts[b][1]}" stroke-width=".6"/>`).join('')}${pts.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1.6 : 2.6}"/>`).join('')}</svg>`;
+}
+function renderDoors({ interests: I, garden: GD, publications: P, medium: M, graphCounts }) {
+  const doors = [];
+  if (PAGES.graph) doors.push(`<a class="door door--key" href="graph/"><h3>Explore the graph</h3>${graphDots()}<p>${graphCounts ? esc(graphCounts) + '. ' : ''}Skills, projects, writing, readings and stars, drawn as one map of how they connect.</p><span class="door__go">Open the graph \u2192</span></a>`);
+  if (PAGES.garden && GD) {
+    const tree = gardenTree(GD, I);
+    const total = tree.reduce((n, c) => n + c.count, 0);
+    doors.push(`<a class="door" href="garden/"><h3>Garden</h3>${spark(tree.map(c => c.count))}<p>${num(total)} links I saved to read, in ${tree.length} topics.</p><span class="door__go">What I read \u2192</span></a>`);
+  }
+  if (PAGES.interests && I) doors.push(`<a class="door" href="interests/"><h3>Interests</h3>${spark(I.years.map(y => y.total), 18)}<p>${num(I.total)} GitHub repositories I starred since ${I.years[0].year}, by theme and year.</p><span class="door__go">What I was curious about \u2192</span></a>`);
+  if (P) doors.push(`<a class="door" href="publications/"><h3>Talks and reports</h3><p>${P.items.length} public talks and reports, with the recording where there is one.</p><span class="door__go">Publications \u2192</span></a>`);
+  doors.push(`<a class="door" href="cv/"><h3>CV</h3><p>The full CV as a PDF, to read here or download.</p><span class="door__go">Open the CV \u2192</span></a>`);
+  return `
+<section class="section" id="explore" aria-labelledby="explore-title">
+  <h2 class="h2" id="explore-title">Go deeper</h2>
+  <p class="lede">The rest of the site, each part from its own data: what I read, what I starred, what I said in public.</p>
+  <div class="doors">${doors.join('\n')}</div>
+</section>`;
+}
+
+export function renderHome(data) {
+  const { timeline: D, journey: J, medium: M, github: G, projectImages: PI = {}, projectLogos: PL = {}, covers = {} } = data;
   const skillMap = new Map();
   D.events.forEach(e => e.skills.forEach(s => { if (!skillMap.has(s)) skillMap.set(s, []); skillMap.get(s).push(e.id); }));
   const kinds = Array.from(new Set(D.events.map(e => e.kind))).sort();
@@ -187,25 +321,46 @@ export function renderHome({ timeline: D, journey: J, medium: M, github: G, inte
   const moreSkills = Array.from(skillMap.entries()).map(([n, ids]) => [n, ids.length]).filter(x => x[1] < 3).sort((a, b) => a[0].localeCompare(b[0]));
   const skillLink = ([n, c], cls) => `<a class="skill ${cls || ''}" href="skills/${slug(n)}/" data-skill="${esc(n)}" data-name="${esc(n)}">${esc(n)} <span class="count">${c}</span></a>`;
   const byName = new Map(D.projects.map(p => [p.name, p]));
+  const maxEra = Math.max(...J.chapters.map(c => c.eventIds.length));
+  const projects = PROJECT_AREAS.flatMap(([area, names]) => names.map(n => byName.get(n)).filter(Boolean).map(p => [p, area]));
+  const posts = M.posts.slice(0, 6);
 
   const body = `
 <main id="main">
-<section class="intro" aria-labelledby="name" id="top">
-  <img class="intro__portrait" src="${SITE.portrait.src}" alt="${esc(SITE.portrait.alt)}" width="180" height="180">
-  <div class="intro__text">
-    <h1 id="name">${esc(SITE.name)}</h1>
+<section class="hero" aria-labelledby="name" id="top">
+  <div class="hero__text">
+    <p class="hero__eyebrow"><span id="name">${esc(SITE.name)}</span> \u00b7 ${esc(SITE.eyebrow)}</p>
+    <h1 class="display">${esc(SITE.headline)}</h1>
     <p>${esc(D.intro)}</p>
     <p>${esc(SITE.intro2)}</p>
+    <p>${esc(SITE.intro3)}</p>
   </div>
+  <img class="hero__portrait" src="${SITE.portrait.src}" alt="${esc(SITE.portrait.alt)}" width="240" height="240">
 </section>
 
-<nav class="toc" aria-label="On this page"><span>On this page</span><a href="#journey">How it fits together</a><a href="#timeline">Timeline</a><a href="#skills">Skills</a><a href="#projects">Projects</a>${G ? '<a href="#github">GitHub</a>' : ''}<a href="#writing">Writing</a>${I ? '<a href="interests/">Interests</a>' : ''}<a href="cv/">CV</a></nav>
+<nav class="chips chips--nav" aria-label="On this page"><a class="chip chip--key" href="#map">The map</a><a class="chip" href="#journey">How it fits together</a><a class="chip" href="#projects">Projects</a><a class="chip" href="#writing">Writing</a><a class="chip" href="#explore">Go deeper</a>${PAGES.graph ? '<a class="chip" href="graph/">Graph</a>' : ''}<a class="chip" href="#timeline">Timeline</a><a class="chip" href="#skills">Skills</a>${G ? '<a class="chip" href="#github">GitHub</a>' : ''}</nav>
+${renderWorkMap(D)}
 
-<section class="section section--first" id="journey" aria-labelledby="journey-title">
+<section class="section" id="journey" aria-labelledby="journey-title">
   <h2 class="h2" id="journey-title">How it fits together</h2>
-  <p class="lede">${esc(J.intro)}</p>
-  <div class="chapters">${J.chapters.map((c, i) => renderChapter(c, i, D)).join('\n')}</div>
+  <p class="lede">${esc(J.intro)} The bar is how many dated entries each part has.</p>
+  <ol class="eras">${J.chapters.map((c, i) => renderEra(c, i, D, maxEra)).join('\n')}</ol>
 </section>
+
+<section class="section" id="projects" aria-labelledby="projects-title">
+  <h2 class="h2" id="projects-title">Projects</h2>
+  <p class="lede">Personal projects, separate from my employer, plus one hackathon prototype. Many are experiments or still in progress. Logos and pictures come from each project\u2019s own repository: its banner where it has one, otherwise its card on GitHub.</p>
+  <div class="chips js-only" role="group" aria-label="Filter projects" data-filter="projects"><button type="button" class="chip" aria-pressed="true" data-value="">Everything <span class="count">${projects.length}</span></button>${PROJECT_AREAS.map(([a, ns]) => `<button type="button" class="chip" aria-pressed="false" data-value="${esc(a)}">${areaIcon(a, 18)}${esc(a)} <span class="count">${ns.filter(n => byName.has(n)).length}</span></button>`).join('')}</div>
+  <div class="cards" data-filter-list="projects">${projects.map(([p, a]) => projectCard(p, a, D, PI[p.name], PL[p.name])).join('\n')}</div>
+</section>
+
+<section class="section" id="writing" aria-labelledby="writing-title">
+  <div class="section__head"><div><h2 class="h2" id="writing-title">Writing</h2>
+  <p class="lede">Things I\u2019ve written, newest first. Each first appeared on Medium; readable copies live here.</p></div>
+  <a class="section__more" href="blog/">All ${M.posts.length} posts \u2192</a></div>
+  <div class="cards">${posts.map(p => `<article class="card">${covers[p.id] ? `<img class="card__img" src="${esc(covers[p.id])}" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="${esc(p.title)}">` : `<div class="card__img card__img--blank card__img--post" aria-hidden="true"><span>${esc(p.title)}</span></div>`}<div class="card__body"><time class="card__kicker" datetime="${p.date}">${longDate(p.date)}</time><h3><a href="${postHref(p, '')}">${esc(p.title)}</a></h3>${p.excerpt ? `<p>${esc(p.excerpt.length > 150 ? p.excerpt.slice(0, 147).replace(/\s+\S*$/, '') + '\u2026' : p.excerpt)}</p>` : ''}</div></article>`).join('\n')}</div>
+</section>
+${renderDoors(data)}
 
 <section class="section" id="timeline" aria-labelledby="timeline-title">
   <h2 class="h2" id="timeline-title">Timeline</h2>
@@ -219,13 +374,14 @@ export function renderHome({ timeline: D, journey: J, medium: M, github: G, inte
     </div>
     <div class="status"><span><span aria-live="polite" data-status>${D.events.length} entries · oldest first</span> <a href="#timeline" data-clear hidden>Clear filters</a></span><button type="button" class="linkbtn" data-order>Newest first ↑</button></div>
   </form>
+  ${renderExplore(D, counts)}
   <p class="jump"><span>Jump to</span>${D.periods.map(p => `<a href="#${periodId(p)}">${esc(p)} <span class="count">${counts[p]}</span></a>`).join('')}</p>
   <div class="empty" data-empty hidden><p><strong>Nothing matches</strong></p><p>Try another word or clear a filter. <a href="#timeline" data-clear>Show everything</a></p></div>
   <div class="timeline__list" data-timeline>
   ${D.periods.map(p => {
     const es = D.events.filter(e => e.period === p);
     return `<section class="period" id="${periodId(p)}" aria-labelledby="${periodId(p)}-title" data-period="${esc(p)}">
-    <h3 class="period__head label" id="${periodId(p)}-title"><span>${esc(p)}</span><span class="period__count" data-total="${es.length}">${es.length} ${es.length === 1 ? 'entry' : 'entries'}</span></h3>
+    <h3 class="period__head" id="${periodId(p)}-title"><span>${esc(p)}</span><span class="period__count" data-total="${es.length}">${es.length} ${es.length === 1 ? 'entry' : 'entries'}</span></h3>
     ${es.map(e => renderEntry(e)).join('\n')}
   </section>`;
   }).join('\n')}
@@ -243,28 +399,12 @@ export function renderHome({ timeline: D, journey: J, medium: M, github: G, inte
   <p class="lede">Self-reported. Some of these I used deeply, some briefly. Linked ones have a dated entry.</p>
   <div class="inventory">${Object.entries(D.domains).map(([name, items]) => `<div class="inventory__area"><h4>${esc(name)}</h4><p>${items.map(n => skillMap.has(n) ? `<a class="q" href="skills/${slug(n)}/" data-skill="${esc(n)}">${esc(n)}</a>` : esc(n)).join(', ')}</p></div>`).join('\n')}</div>
 </section>
-
-<section class="section" id="projects" aria-labelledby="projects-title">
-  <h2 class="h2" id="projects-title">Projects</h2>
-  <p class="lede">Personal projects, separate from my employer, plus one hackathon prototype. Many are experiments or still in progress.</p>
-  ${PROJECT_AREAS.map(([area, names]) => `<div class="pgroup"><h3 class="label">${esc(area)}</h3>${names.map(n => byName.get(n)).filter(Boolean).map(p => `<div class="project">
-    <h4>${p.page ? `<a class="q" href="${esc(p.page)}">${esc(p.name)}</a>` : p.links.length ? `<a class="q" href="${esc(p.links[0].url)}" rel="noopener">${esc(p.name)}</a>` : esc(p.name)}</h4>
-    <p>${esc(p.description)} <a class="qd" href="#${p.eventIds.length && D.events.find(e => e.id === p.eventIds[0]) ? periodId(D.events.find(e => e.id === p.eventIds[0]).period) : 'timeline'}" data-ids="${p.eventIds.join(' ')}">dated entries →</a></p>
-    <span class="project__status${/merged/i.test(p.status) ? ' project__status--merged' : ''}">${esc(p.status)}</span>
-  </div>`).join('')}<div class="hair"></div></div>`).join('\n')}
-</section>
-${renderGithub(G, I)}
-<section class="section section--writing" id="writing" aria-labelledby="writing-title">
-  <h2 class="h2" id="writing-title">Writing</h2>
-  <p class="lede">Things I've written, newest first. Each first appeared on Medium; readable copies live here.</p>
-  ${M.posts.map(p => `<div class="post"><time datetime="${p.date}">${longDate(p.date)}</time><div class="post__main"><h3><a class="q" href="${postHref(p, '')}">${esc(p.title)}</a></h3></div></div>`).join('\n')}
-  <div class="hair"></div>
-  <p class="more more--small"><a href="blog/">All posts →</a> &nbsp;·&nbsp; <a href="${SITE.links.medium}" rel="noopener">On Medium ↗</a></p>
-</section>
+${renderGithub(G)}
 </main>
 ${siteFooter(D)}`;
-  return layout({ title: SITE.name, description: D.description, body, canonical: SITE.url });
+  return layout({ title: SITE.name, description: D.description, body, canonical: SITE.url, remoteImages: Object.keys(covers).length > 0 });
 }
+
 
 /* ---------- writing ---------- */
 export function renderWritingIndex({ timeline: D, medium: M }) {
@@ -612,12 +752,89 @@ export function renderCV({ cvPdf }) {
 }
 
 /* ---------- everything ---------- */
+/* ---------- graph: how skills, work, writing, readings and stars connect (data from scripts/graph.mjs) ---------- */
+const GRAPH_TYPES = [['theme', 'Themes'], ['skill', 'Skills'], ['entry', 'Timeline'], ['project', 'Projects'], ['post', 'Writing'], ['talk', 'Talks and reports'], ['reading', 'Reading topics']];
+export function renderGraph({ timeline: D, graph: g }) {
+  const root = '../';
+  const adj = g.nodes.map(() => []);
+  g.edges.forEach(([a, b]) => { adj[a].push(b); adj[b].push(a); });
+  const href = n => !n.href ? '' : /^https:\/\//.test(n.href) ? n.href : root + n.href;
+  const a = n => href(n) ? `<a href="${esc(href(n))}"${/^https:/.test(n.href) ? ' rel="noopener"' : ''}>${esc(n.label)}</a>` : esc(n.label);
+  const of = (i, type) => adj[i].map(j => g.nodes[j]).filter(n => n.type === type);
+  const themes = g.nodes.map((n, i) => [n, i]).filter(([n]) => n.type === 'theme');
+  const list = themes.map(([t, i]) => {
+    const skills = of(i, 'skill').sort((x, y) => y.n - x.n || x.label.localeCompare(y.label));
+    const skillIdx = new Set(adj[i].filter(j => g.nodes[j].type === 'skill'));
+    const projects = [...new Set([...skillIdx].flatMap(j => adj[j]).filter(j => g.nodes[j].type === 'project'))].map(j => g.nodes[j]);
+    const entries = new Set([...skillIdx].flatMap(j => adj[j]).filter(j => g.nodes[j].type === 'entry'));
+    const posts = of(i, 'post'), reads = of(i, 'reading');
+    const row = (label, xs) => xs.length ? `<p><span class="gx__k">${label}</span> ${xs.map(a).join(', ')}</p>` : '';
+    return `<details class="gx__theme" id="list-${esc(slug(t.label))}">
+  <summary><span class="gx__name">${esc(t.label)}</span> <span class="count">${skills.length} skills · ${entries.size} timeline entries · ${num(t.reads)} links read · ${num(t.stars)} stars</span></summary>
+  ${row('Skills:', skills)}${row('Projects:', projects)}${row('Writing:', posts)}${row('Reading topics:', reads)}
+  <p class="more more--small">${t.href ? `<a href="${esc(root + t.href)}">Everything I saved on this theme →</a>` : ''}</p>
+</details>`;
+  }).join('\n');
+  const data = JSON.stringify({ asOf: g.asOf, nodes: g.nodes, edges: g.edges, tour: g.tour || [] }).replace(/</g, '\\u003c');
+  const chips = GRAPH_TYPES.map(([k, l]) => `<label class="gx__chip gx--${k}"><input type="checkbox" value="${k}" checked> ${esc(l)} <span class="count" data-graph-n="${k}">${g.nodes.filter(n => n.type === k).length}</span></label>`).join('');
+  const body = `
+<main id="main">
+  <h1 class="h2 page-title">Graph</h1>
+  <p class="lede page-lede">How the parts of this site connect. Pick a theme, a skill or a project and the graph moves to it, showing what sits next to it: where I used it on the timeline, what I built and wrote, what I read about it and how much I starred on GitHub. Switch the view to see it as a tree or a whole map, or press Walk through to follow the journey one chapter at a time. The same connections are listed as plain text below the graph.</p>
+
+  <section class="gx js-only" aria-label="Graph explorer" data-graph>
+    <div class="gx__bar">
+      <label class="field gx__find"><span class="sr-only">Find in the graph</span><input class="input" type="search" placeholder="Find a skill, project, post or topic" autocomplete="off" data-graph-find></label>
+      <ul class="gx__hits" data-graph-hits hidden></ul>
+      <label class="gx__ctl"><span>View</span><select data-graph-view>
+        <option value="around">Around one item</option><option value="radial">Radial tree</option><option value="tree">Tree, left to right</option><option value="force">Whole map</option><option value="clusters">Clusters by theme</option>
+      </select></label>
+      <button type="button" class="gx__btn gx__btn--tour" data-graph-tour>Walk through</button>
+    </div>
+    <div class="gx__bar gx__bar--tools">
+      <label class="gx__ctl gx__min"><span>At least</span><input type="range" min="1" max="12" value="1" data-graph-min><span><b data-graph-minval>1</b> links</span><output class="gx__count" data-graph-count></output></label>
+      <label class="gx__ctl"><input type="checkbox" checked data-graph-labels> Labels</label>
+      <span class="gx__tools">
+        <button type="button" class="gx__btn" data-graph-zoom="in" aria-label="Zoom in" title="Zoom in">+</button><button type="button" class="gx__btn" data-graph-zoom="out" aria-label="Zoom out" title="Zoom out">−</button><button type="button" class="gx__btn" data-graph-zoom="reset" title="Fit to view">Fit</button><button type="button" class="gx__btn" data-graph-pause hidden>Pause</button><button type="button" class="gx__btn" data-graph-export="png">PNG</button><button type="button" class="gx__btn" data-graph-export="svg">SVG</button><button type="button" class="gx__btn" data-graph-full>Full screen</button>
+      </span>
+    </div>
+    <fieldset class="gx__chips"><legend class="sr-only">Show these kinds of item</legend>${chips}</fieldset>
+    <div class="gx__tour" data-graph-tourbox hidden aria-live="polite"></div>
+    <nav class="gx__trail" aria-label="Where you have been" data-graph-trail></nav>
+    <div class="gx__stage">
+      <svg class="gx__svg" data-graph-svg role="img" aria-label="Graph around the selected item"></svg>
+      <aside class="gx__panel" data-graph-panel aria-live="polite"></aside>
+    </div>
+    <div class="gx__all">
+      <h2 class="h3 gx__alltitle">Everything in the graph</h2>
+      <label class="field"><span class="sr-only">Filter the list</span><input class="input" type="search" placeholder="Filter by name" autocomplete="off" data-graph-filter></label>
+      <ul class="gx__rows" data-graph-rows></ul>
+      <p><button type="button" class="gx__btn" data-graph-more hidden>Show more</button></p>
+    </div>
+  </section>
+  <script type="application/json" id="graph-data">${data}</script>
+
+  <section class="section" id="list" aria-labelledby="list-title">
+    <h2 class="h2" id="list-title">By theme, as a list</h2>
+    <p class="lede">Each theme with the skills that belong to it, the projects and writing that use them, and the topics I read about. Open one to see it.</p>
+    <div class="gx__list">${list}</div>
+  </section>
+
+  <p class="more more--small">Built from the timeline, the blog, the <a href="${root}garden/">garden</a> and my <a href="${root}interests/">GitHub stars</a>, and rebuilt whenever one of them changes${g.asOf ? `; stars last counted on ${esc(g.asOf)}` : ''}. A skill joins a theme by the words in its name, or else by where it is listed on the home page, so a few sit in an odd place.</p>
+  <div class="hair"></div>
+</main>
+${siteFooter(D, root)}`;
+  return layout({ title: 'Graph · ' + SITE.name, description: 'How ' + SITE.name + '\u2019s skills, work, writing, readings and GitHub stars connect.', body, root, label: '<span>Graph</span>', canonical: SITE.url + 'graph/', wide: true, extra: `<link rel="stylesheet" href="${root}graph.css">\n<script src="${root}graph.js" defer></script>\n` });
+}
+
 export function renderSite(data) {
   const out = {};
+  PAGES.graph = !!data.graph; PAGES.interests = !!data.interests; PAGES.garden = !!(data.garden && data.garden.topics.length);
   out['index.html'] = renderHome(data);
   out['blog/index.html'] = renderWritingIndex(data);
   if (data.cvPdf) out['cv/index.html'] = renderCV(data);
   if (data.interestTopics) out['interests/index.html'] = renderInterests(data);
+  if (data.graph) out['graph/index.html'] = renderGraph(data);
   if (data.garden && data.garden.topics.length) {
     out['garden/index.html'] = renderGardenIndex(data);
     out['garden/explore/index.html'] = renderGardenExplore(data);

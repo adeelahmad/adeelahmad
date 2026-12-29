@@ -101,6 +101,77 @@
     box.replaceChildren(f);
   });
 
+
+  /* ---------- a remote card picture that fails to load becomes a title card ---------- */
+  document.addEventListener('error', function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== 'IMG' || img.dataset.fallback === undefined) return;
+    var d = document.createElement('div');
+    d.className = 'card__img card__img--blank card__img--post';
+    d.setAttribute('aria-hidden', 'true');
+    var sp = document.createElement('span'); sp.textContent = img.dataset.fallback; d.appendChild(sp);
+    img.replaceWith(d);
+  }, true);
+
+  /* ---------- reveal sections and cards as they scroll in (skipped for reduced motion; see styles.css) ---------- */
+  if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    Array.prototype.forEach.call(document.querySelectorAll('.era, .card, .door, .nums > div'), function (el) {
+      if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('reveal'); io.observe(el); }
+    });
+  }
+
+  /* ---------- tooltip for cells with data-tip="Title|detail" ---------- */
+  var tip = document.createElement('div');
+  tip.className = 'tip'; tip.hidden = true; tip.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(tip);
+  document.addEventListener('pointerover', function (e) {
+    var c = e.target.closest && e.target.closest('[data-tip]');
+    if (!c) { tip.hidden = true; return; }
+    var parts = c.dataset.tip.split('|');
+    var st = document.createElement('strong'); st.textContent = parts[0];
+    tip.replaceChildren(st, document.createTextNode(parts[1] || ''));
+    tip.hidden = false;
+  });
+  document.addEventListener('pointermove', function (e) {
+    if (tip.hidden) return;
+    var x = Math.min(e.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
+    tip.style.left = x + 'px'; tip.style.top = (e.clientY + 16) + 'px';
+  });
+
+  /* ---------- chip filters: [data-filter=name] buttons show matching [data-area] cards in [data-filter-list=name] ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-filter]'), function (group) {
+    var listEl = document.querySelector('[data-filter-list="' + group.dataset.filter + '"]');
+    group.hidden = false;
+    group.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-value]');
+      if (!b || !listEl) return;
+      Array.prototype.forEach.call(group.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      Array.prototype.forEach.call(listEl.children, function (c, i) {
+        var was = c.hidden;
+        c.hidden = !!b.dataset.value && c.dataset.area !== b.dataset.value;
+        c.classList.remove('settle', 'reveal'); c.classList.add('in');
+        if (!c.hidden) { void c.offsetWidth; c.style.animationDelay = Math.min(i, 8) * 18 + 'ms'; c.classList.add('settle'); }
+      });
+    });
+  });
+
+  /* ---------- work map: a row opens its recent entries and dims the others ---------- */
+  var wm = document.querySelector('.wm');
+  if (wm) wm.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-wm]');
+    if (!b) return;
+    var open = b.getAttribute('aria-expanded') !== 'true';
+    Array.prototype.forEach.call(wm.querySelectorAll('[data-wm]'), function (x) {
+      var on = open && x === b;
+      x.setAttribute('aria-expanded', on ? 'true' : 'false');
+      var row = x.closest('.wm__row');
+      Array.prototype.forEach.call(row.querySelectorAll('.wm__cell'), function (c) { c.classList.toggle('off', open && !on); });
+      var more = wm.querySelector('[data-wm-more="' + x.dataset.wm.replace(/"/g, '\\"') + '"]');
+      if (more) more.hidden = !on;
+    });
+  });
+
   /* ---------- timeline ---------- */
   var list = document.querySelector('[data-timeline]');
   if (!list) return;
@@ -116,13 +187,14 @@
   var clearBtn = document.querySelector('[data-clear]');
   var orderBtn = document.querySelector('[data-order]');
   var empty = document.querySelector('[data-empty]');
-  var state = { q: '', period: '', kind: '', skill: '', ids: null, order: 'oldest' };
+  var state = { q: '', period: '', kind: '', skill: '', track: '', ids: null, order: 'oldest' };
 
   function norm(s) { return String(s || '').normalize('NFKD').toLowerCase(); }
-  function active() { return !!(state.q || state.period || state.kind || state.skill || state.ids); }
+  function active() { return !!(state.q || state.period || state.kind || state.skill || state.track || state.ids); }
   function matches(el) {
     if (state.period && el.dataset.period !== state.period) return false;
     if (state.kind && el.dataset.kind !== state.kind) return false;
+    if (state.track && el.dataset.track !== state.track) return false;
     if (state.skill && el.dataset.skills.split('|').indexOf(state.skill) < 0) return false;
     if (state.ids && state.ids.indexOf(el.id) < 0) return false;
     if (state.q && norm(el.dataset.text).indexOf(norm(state.q)) < 0) return false;
@@ -146,18 +218,22 @@
       shown += n;
     });
     if (status) status.textContent = active()
-      ? shown + ' of ' + total + ' entries' + (state.skill ? ' · ' + state.skill : '') + (state.ids ? ' · selected' : '')
+      ? shown + ' of ' + total + ' entries' + (state.skill ? ' · ' + state.skill : '') + (state.track ? ' · ' + state.track : '') + (state.ids ? ' · selected' : '')
       : total + ' entries · ' + state.order + ' first';
     if (clearBtn) clearBtn.hidden = !active();
     if (empty) empty.hidden = shown !== 0;
     if (orderBtn) orderBtn.textContent = state.order === 'oldest' ? 'Newest first ↑' : 'Oldest first ↓';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-set-period]'), function (b) { b.setAttribute('aria-pressed', b.dataset.setPeriod === state.period ? 'true' : 'false'); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-cloud]'), function (c) { c.hidden = c.dataset.cloud !== state.period; });
+    var cl = document.querySelector('[data-cloud-label]');
+    if (cl) cl.textContent = state.period ? 'What stood out in ' + state.period : 'What stood out, across everything';
     if (q && q.value !== state.q) q.value = state.q;
     if (selPeriod) selPeriod.value = state.period;
     if (selKind) selKind.value = state.kind;
     if (selSkill) selSkill.value = selSkill.querySelector('option[value="' + state.skill.replace(/"/g, '\\"') + '"]') ? state.skill : '';
   }
   function reset(patch) {
-    state.q = ''; state.period = ''; state.kind = ''; state.skill = ''; state.ids = null;
+    state.q = ''; state.period = ''; state.kind = ''; state.skill = ''; state.track = ''; state.ids = null;
     Object.assign(state, patch || {});
   }
   function scrollTo(id) {
@@ -178,14 +254,24 @@
     if (selKind) selKind.addEventListener('change', function () { state.kind = selKind.value; state.ids = null; apply(); track('timeline_filter', { filter: 'type', value: state.kind || 'all' }); });
     if (selSkill) selSkill.addEventListener('change', function () { state.skill = selSkill.value; state.ids = null; apply(); track('timeline_filter', { filter: 'skill', value: state.skill || 'all' }); });
   }
+  var pbars = document.querySelector('.pbars');
+  if (pbars) {
+    pbars.hidden = false;
+    pbars.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-set-period]');
+      if (!b) return;
+      state.period = state.period === b.dataset.setPeriod ? '' : b.dataset.setPeriod; state.ids = null; apply();
+    });
+  }
   if (clearBtn) clearBtn.addEventListener('click', function (e) { e.preventDefault(); reset(); apply(); });
   if (orderBtn) orderBtn.addEventListener('click', function () { state.order = state.order === 'oldest' ? 'newest' : 'oldest'; apply(); track('timeline_filter', { filter: 'order', value: state.order }); });
 
   // Skill tags and "dated entries" links filter in place; their hrefs still work without JS.
   document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[data-skill], a[data-ids], a[data-clear]');
+    var a = e.target.closest('a[data-skill], a[data-ids], a[data-track], a[data-clear]');
     if (!a) return;
     if (a.dataset.skill !== undefined) { track('skill_select', { skill: a.dataset.skill, link_section: where(a) }); e.preventDefault(); reset({ skill: a.dataset.skill }); apply(); scrollTo('timeline'); }
+    else if (a.dataset.track !== undefined) { track('track_select', { track_name: a.dataset.track, link_section: where(a) }); e.preventDefault(); reset({ track: a.dataset.track }); apply(); scrollTo('timeline'); }
     else if (a.dataset.ids !== undefined) { track('entries_select', { link_text: label(a), link_section: where(a) }); e.preventDefault(); reset({ ids: a.dataset.ids.split(' ') }); apply(); scrollTo('timeline'); }
   });
 

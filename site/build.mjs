@@ -5,9 +5,10 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {phraseHashes} from './scripts/terms.mjs';
 import {buildPages,sanitize} from './scripts/pages.mjs';
-import {renderSite} from './src/render.mjs';
+import {renderSite,gardenTree} from './src/render.mjs';
 import {renderSvg} from './scripts/github-stats.mjs';
 import {loadGarden} from './scripts/garden.mjs';
+import {buildGraph} from './scripts/graph.mjs';
 const ROOT=path.dirname(fileURLToPath(import.meta.url));
 const read=p=>fs.readFileSync(path.join(ROOT,p),'utf8');
 const D=JSON.parse(read('data/public-timeline.json'));
@@ -102,6 +103,21 @@ validate();
 const articles=Object.fromEntries(writing.filter(p=>p.local).map(p=>[p.id,sanitize(fs.readFileSync(path.join(ROOT,'data/medium-content',p.id+'.html'),'utf8'),p.title)]));
 const CV=JSON.parse(read('data/cv.json'));
 const cvPdf=fs.existsSync(path.join(ROOT,'static/cv.pdf'))?'../cv.pdf':'';
+// Project pictures: the GitHub card of each repository, saved in static/projects/cards/<slug>.webp (see README),
+// or the first screen of a project's own walkthrough.
+const cardSlug=n=>n.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const projectImages={};
+for(const p of D.projects){
+  if(p.page==='projects/'+W.slug+'/')projectImages[p.name]='projects/'+W.slug+'/'+W.chapters[0].image;
+  else if(fs.existsSync(path.join(ROOT,'static/projects/cards',cardSlug(p.name)+'.webp')))projectImages[p.name]='projects/cards/'+cardSlug(p.name)+'.webp';
+}
+// Project logos: each project's own icon from its public repository, in static/projects/logos/<slug>.webp or .svg (see README).
+const projectLogos={};
+for(const p of D.projects)for(const ext of ['webp','svg'])if(!projectLogos[p.name]&&fs.existsSync(path.join(ROOT,'static/projects/logos',cardSlug(p.name)+'.'+ext)))projectLogos[p.name]='projects/logos/'+cardSlug(p.name)+'.'+ext;
+for(const f of fs.readdirSync(path.join(ROOT,'static/projects/logos')).filter(f=>f.endsWith('.svg')))if(/<script|\bon\w+=|(?:href|src)=["']?(?:https?:|\/\/|javascript:)/i.test(fs.readFileSync(path.join(ROOT,'static/projects/logos',f),'utf8')))throw Error('Project logo '+f+' has a script or an outside link.');
+// Writing cards: the first picture in each saved post, if it is on Medium's image hosts.
+const covers={};
+for(const p of writing.filter(p=>p.local)){const m=/<img[^>]+src="(https:\/\/[^"]+)"/.exec(articles[p.id]);if(m&&['miro.medium.com','cdn-images-1.medium.com'].includes(new URL(m[1]).hostname))covers[p.id]=m[1];}
 // Finer topics for the interests page: per day and topic counts, plus example repos (data/interest-topics.json).
 const IT=fs.existsSync(path.join(ROOT,'data/interest-topics.json'))?JSON.parse(read('data/interest-topics.json')):null;
 if(IT){
@@ -112,7 +128,9 @@ if(IT){
     &&Array.isArray(IT.eras)&&IT.eras.every(e=>['y','h','t'].every(k=>typeof e[k]==='string')&&Number.isInteger(e.n)&&e.r.every(repo));
   if(!ok)throw Error('Invalid data/interest-topics.json.');
 }
-const files=renderSite({timeline:D,journey:J,medium:{posts:writing},writingLinks:WL,articles,cv:CV,cvPdf,publications:P,walkthroughs:[W],github:G,interests:I,interestTopics:IT,interestNotes:fs.existsSync(path.join(ROOT,'data/interest-notes.json'))?JSON.parse(read('data/interest-notes.json')):{},garden:GD});
+// The graph explorer joins the timeline, writing, publications, garden and stars; it changes when any of them does.
+const GR=buildGraph({journey:J,timeline:D,medium:{posts:writing},writingLinks:WL,publications:P,interests:I,garden:GD,gardenTree});
+const files=renderSite({graph:GR,projectImages,projectLogos,covers,timeline:D,journey:J,medium:{posts:writing},writingLinks:WL,articles,cv:CV,cvPdf,publications:P,walkthroughs:[W],github:G,interests:I,interestTopics:IT,interestNotes:fs.existsSync(path.join(ROOT,'data/interest-notes.json'))?JSON.parse(read('data/interest-notes.json')):{},garden:GD});
 // Everything that is published, not just the data, goes through the private-term check.
 const blocked=new Set(read('data/private-terms.sha256').split('\n').map(s=>s.trim()).filter(Boolean));
 for(const [rel,html] of Object.entries(files)){
@@ -124,7 +142,7 @@ fs.rmSync(dist,{recursive:true,force:true});
 for(const [rel,html] of Object.entries(files)){const f=path.join(dist,rel);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html);}
 fs.cpSync(path.join(ROOT,'static'),dist,{recursive:true});
 if(G)fs.writeFileSync(path.join(dist,'github-stats.svg'),renderSvg(G));
-for(const f of ['styles.css','site.js','walkthrough.css','walkthrough.js','interests.js','garden-explore.js'])fs.copyFileSync(path.join(ROOT,'src',f),path.join(dist,f));
+for(const f of ['styles.css','site.js','walkthrough.css','walkthrough.js','interests.js','graph.css','graph.js','garden-explore.js'])fs.copyFileSync(path.join(ROOT,'src',f),path.join(dist,f));
 const md=['# Adeel Ahmad','','Last updated December 2026','',D.intro,'','## How it fits together',''];
 for(const c of J.chapters)md.push('### '+c.when+' — '+c.title,'',c.story,'');
 md.push('# Timeline','');
@@ -132,5 +150,5 @@ for(const period of D.periods){md.push('## '+period,'');for(const e of D.events.
 md.push('## Projects','');for(const p of D.projects)md.push('### '+p.name,'',p.description,'','Status: '+p.status+'.','',...(p.page?['['+(p.page===('projects/'+W.slug+'/')?'Walk through the screens':'More')+']('+SITE_URL+p.page+')','']:[]));
 md.push('## Everything I’ve used','',D.method.skills,'');for(const [k,skills] of Object.entries(D.domains))md.push('### '+k,'',skills.join(', ')+'.','');
 md.push('## About this page','');Object.values(D.method).forEach(p=>md.push(p,''));
-buildPages({dist,site:SITE_URL,posts:writing,intro:D.intro,journey:J,timelineMd:md.join('\n')+'\n',publications:P.items,walkthroughs:[W],interests:!!IT,garden:GD.topics.length>0,links:{blog:BLOG_URL,linkedin:LINKEDIN_URL},files});
+buildPages({dist,site:SITE_URL,posts:writing,intro:D.intro,journey:J,timelineMd:md.join('\n')+'\n',publications:P.items,walkthroughs:[W],interests:!!IT,garden:GD.topics.length>0,graph:!!files['graph/index.html'],links:{blog:BLOG_URL,linkedin:LINKEDIN_URL},files});
 console.log(JSON.stringify({chapters:J.chapters.length,milestones:D.events.length,projects:D.projects.length,posts:writing.length,postPages:Object.keys(articles).length,publications:P.items.length,pages:Object.keys(files).length,csp:'hashed inline script; self-hosted assets; Google Analytics only',build:'complete'}));
