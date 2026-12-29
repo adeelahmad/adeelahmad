@@ -129,7 +129,7 @@ export default function GraphExplorePanel<L extends LinkLike & { relationship_ty
     }
     if (states.some(x => x === undefined)) return <span className="not-italic text-gray-400">Loading evidence…</span>;
     if (states.every(x => x === "error")) return <span className="not-italic text-red-500">Could not load the evidence.</span>;
-    return <span className="not-italic text-gray-400">No stored evidence sentence for this link.</span>;
+    return <span className="not-italic text-gray-400">No quote: this link comes from how the site is organised.</span>;
   };
 
   const docs = docsOf(current);

@@ -5,6 +5,7 @@ import crypto from 'node:crypto';
 import { gaHead, gaCsp } from '../scripts/analytics.mjs';
 import { rows as githubRows } from '../scripts/github-stats.mjs';
 import { addJsonLd } from './seo.mjs';
+import { graphMarkdown } from '../scripts/graph.mjs';
 import { icon, linkKind } from './icons.mjs';
 
 export const SITE = {
@@ -962,7 +963,7 @@ export function renderSite(data) {
   out['blog/index.html'] = renderWritingIndex(data);
   if (data.cvPdf) out['cv/index.html'] = renderCV(data);
   if (data.interestTopics) out['interests/index.html'] = renderInterests(data);
-  if (data.graph) out['graph/index.html'] = renderGraph(data);
+  if (data.graph) { out['graph/index.html'] = renderGraph(data); out['graph/index.md'] = graphMarkdown(data.graph, SITE.url || 'https://adeelahmad.net/'); }
   if (data.garden && data.garden.topics.length) {
     out['garden/index.html'] = renderGardenIndex(data);
     out['garden/explore/index.html'] = renderGardenExplore(data);
