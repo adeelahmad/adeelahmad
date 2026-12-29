@@ -11,7 +11,7 @@ export const SITE = {
   name: 'Adeel Ahmad',
   location: 'Melbourne',
   domain: 'adeelahmad.net',
-  eyebrow: 'Software engineer in Melbourne',
+  eyebrow: 'Staff platform engineer in Melbourne',
   headline: 'I started with security in grade 8. Today I build AI, mostly around identity and access.',
   intro3: 'I like taking things all the way to production, and I think about security early because that\u2019s where I started. Mostly I learn by building small tools for myself. People tell me I should share more of what I learn, so this site is me trying.',
   intro2: 'Most of it comes from one habit: when something I depend on doesn\u2019t make sense to me, I go and learn the layer underneath it.',
@@ -359,6 +359,46 @@ function renderDoors({ interests: I, garden: GD, publications: P, medium: M, gra
 </section>`;
 }
 
+// Four stories that lead the home page, told with the scroll (site.js sets --p on each scene from 0 to 1).
+// Every word comes from the site's own data: journey chapters and the Fusion timeline entry. Without JavaScript,
+// or with reduced motion, they are plain sections with all their text and pictures showing.
+function renderStories(D, J, PI) {
+  const ch = id => J.chapters.find(c => c.id === id);
+  const sentences = t => (t.match(/[^.!?]+[.!?]+(\s|$)/g) || [t]).map(x => x.trim());
+  const c1 = ch('chapter-1'), c3 = ch('chapter-3');
+  const fusionEvent = D.events.find(e => e.id === 'milestone-138');
+  const fusion = D.projects.find(p => p.name === 'Fusion');
+  if (!c1 || !c3 || !fusionEvent || !fusion) return '';
+  const s3 = sentences(c3.story), archive = s3.findIndex(t => /archive/i.test(t));
+  const xoho = archive > 0 ? s3.slice(0, archive) : s3, arch = archive > 0 ? s3.slice(archive) : [];
+  const fig = CHAPTER_FIGURES['chapter-3'];
+  const stats = [...((fusion.usage && fusion.usage.note) || '').matchAll(/([\d,]+)\s+([a-z]+)/g)].map(m => [m[1], m[2]]);
+  const scene = (id, cls, kicker, title, paras, more, vis) => `<article class="sc sc--${cls}" id="${id}" data-scene aria-labelledby="${id}-h">
+  <div class="sc__pin">
+    <div class="sc__text"><p class="sc__kicker">${kicker}</p><h3 class="sc__h" id="${id}-h">${esc(title)}</h3>${paras.map(t => `<p>${esc(t)}</p>`).join('')}${more}</div>
+    <div class="sc__vis">${vis}</div>
+  </div>
+</article>`;
+  const chain = (items, cls = '') => `<ol class="sc__chain ${cls}" aria-label="One thing led to the next">${items.map((t, i) => `<li data-step="${i}">${esc(t)}</li>`).join('')}</ol>`;
+  const xohoSteps = ['Power cuts', 'Development in the browser', 'Containers', 'A home lab: virtualisation and storage', 'Firecracker microVMs'];
+  const archSteps = ['Search', 'OCR', 'Speech recognition', 'Machine learning'];
+  const fusionPic = PI.Fusion ? `<img class="sc__shot" src="${esc(PI.Fusion)}" alt="Fusion, from its repository" width="800" height="400" loading="lazy" decoding="async">` : '';
+  const fusionText = fusionEvent.story && fusionEvent.story.length ? [fusionEvent.story[0], fusionEvent.story[fusionEvent.story.length - 1]] : [fusionEvent.body];
+  return `
+<section class="stories" id="stories" aria-labelledby="stories-title">
+  <h2 class="h2" id="stories-title">Four stories, oldest first</h2>
+  <p class="lede">The parts that shaped the rest. Everything below them, the map, the projects and the timeline, has the detail.</p>
+${scene('story-security', 'years', `${icon('interests', 16, 'nicon sc__ki')}${esc(c1.when)}`, c1.title, [c1.story], `<a class="sc__more" href="#${c1.id}">Part 1 of how it fits together \u2192</a>`,
+    `<div class="yrs" aria-hidden="true"><span class="yr yr--a">Grade 8</span><span class="yr yr--b">2006</span><span class="yr__cap">First formal vulnerability assessment, still at school</span></div>`)}
+${scene('story-xoho', 'chain', `${icon('projects', 16, 'nicon sc__ki')}${esc(c3.when)} \u00b7 Xoho Tech`, 'Power cuts moved our development into the browser', [xoho.join(' ')], `<a class="sc__more" href="#${c3.id}">Part 3 of how it fits together \u2192</a>`, chain(xohoSteps))}
+${arch.length ? scene('story-archives', 'photo', `${icon('paper', 16, 'nicon sc__ki')}Xoho years \u00b7 archive and media work`, 'Archives led me to machine learning', [arch.join(' ')], fig ? `<p class="sc__cap">${fig.caption}</p>` : '',
+    `${fig ? `<figure class="sc__photo"><img src="${fig.src}" alt="${esc(fig.alt)}" width="1200" height="800" loading="lazy" decoding="async"></figure>` : ''}${chain(archSteps, 'sc__chain--row')}`) : ''}
+${scene('story-fusion', 'fusion', `${icon('garden', 16, 'nicon sc__ki')}${esc(fusionEvent.date.replace(/^\d+\s+/, ''))} \u00b7 Fusion`, fusionEvent.title, fusionText,
+    `<p class="sc__links">${fusion.links[0] ? `<a href="${esc(fusion.links[0].url)}" rel="noopener">${esc(fusion.links[0].label)}</a>` : ''}<a href="#${fusionEvent.id}">How it came about \u2192</a></p>`,
+    `${fusionPic}${stats.length ? `<dl class="sc__stats">${stats.map(([n, w]) => `<div><dt>${esc(w)}${w === 'hours' ? ' transcribed' : ''}</dt><dd data-count="${esc(n.replace(/,/g, ''))}">${esc(n)}</dd></div>`).join('')}</dl>` : ''}`)}
+</section>`;
+}
+
 export function renderHome(data) {
   const { timeline: D, journey: J, medium: M, github: G, projectImages: PI = {}, projectLogos: PL = {}, covers = {} } = data;
   const skillMap = new Map();
@@ -387,7 +427,8 @@ export function renderHome(data) {
   <img class="hero__portrait" src="${SITE.portrait.src}" alt="${esc(SITE.portrait.alt)}" width="240" height="240">
 </section>
 
-<nav class="chips chips--nav" aria-label="On this page"><a class="chip chip--key" href="#map">The map</a><a class="chip" href="#journey">How it fits together</a><a class="chip" href="#projects">Projects</a><a class="chip" href="#writing">Writing</a><a class="chip" href="#explore">Go deeper</a>${PAGES.graph ? '<a class="chip" href="graph/">Graph</a>' : ''}<a class="chip" href="#timeline">Timeline</a><a class="chip" href="#skills">Skills</a>${G ? '<a class="chip" href="#github">GitHub</a>' : ''}</nav>
+<nav class="chips chips--nav" aria-label="On this page"><a class="chip chip--key" href="#stories">Four stories</a><a class="chip" href="#map">The map</a><a class="chip" href="#journey">How it fits together</a><a class="chip" href="#projects">Projects</a><a class="chip" href="#writing">Writing</a><a class="chip" href="#explore">Go deeper</a>${PAGES.graph ? '<a class="chip" href="graph/">Graph</a>' : ''}<a class="chip" href="#timeline">Timeline</a><a class="chip" href="#skills">Skills</a>${G ? '<a class="chip" href="#github">GitHub</a>' : ''}</nav>
+${renderStories(D, J, PI)}
 ${renderWorkMap(D)}
 
 <section class="section" id="journey" aria-labelledby="journey-title">

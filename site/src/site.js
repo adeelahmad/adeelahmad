@@ -126,6 +126,42 @@
     img.replaceWith(d);
   }, true);
 
+  /* ---------- four stories on the home page: each scene gets --p (0 to 1) from the scroll ----------
+     Wide screens pin a scene while --p runs; phones let it scroll and use its pass through the screen.
+     Skipped for reduced motion, so the scenes stay plain sections with everything showing. */
+  (function () {
+    var scenes = [].slice.call(document.querySelectorAll('[data-scene]'));
+    if (!scenes.length || !window.requestAnimationFrame || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    doc.classList.add('motion');
+    var top = document.querySelector('.top'), queued = false;
+    function hdr() { doc.style.setProperty('--hdr', (top ? top.offsetHeight : 0) + 'px'); }
+    var counters = [].slice.call(document.querySelectorAll('[data-count]')).map(function (el) {
+      var to = +el.getAttribute('data-count'); el.textContent = '0'; return { el: el, to: to, done: false };
+    });
+    function count(c) {
+      c.done = true; var t0 = performance.now();
+      (function step(t) { var k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 3);
+        c.el.textContent = Math.round(c.to * e).toLocaleString('en'); if (k < 1) requestAnimationFrame(step); })(t0);
+    }
+    function frame() {
+      queued = false; var vh = window.innerHeight;
+      scenes.forEach(function (sc) {
+        var r = sc.getBoundingClientRect();
+        if (r.bottom < -vh || r.top > 2 * vh) return;
+        var pinned = r.height > vh * 1.3, p = pinned ? -r.top / (r.height - vh) : (vh - r.top) / (vh * 0.55 + r.height * 0.6);
+        p = Math.max(0, Math.min(1, p));
+        sc.style.setProperty('--p', p.toFixed(4));
+        var steps = sc.querySelectorAll('[data-step]'), n = steps.length;
+        for (var i = 0; i < n; i++) steps[i].classList.toggle('on', p >= 0.08 + (i / n) * 0.72);
+        if (p > 0.3) counters.forEach(function (c) { if (!c.done && sc.contains(c.el)) count(c); });
+      });
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
+    hdr(); frame();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', function () { hdr(); queue(); });
+  })();
+
   /* ---------- reveal sections and cards as they scroll in (skipped for reduced motion; see styles.css) ---------- */
   if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { rootMargin: '0px 0px -8% 0px' });

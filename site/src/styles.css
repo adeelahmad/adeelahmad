@@ -598,3 +598,65 @@ html:not(.js) .gx-js{display:none}
 .ix-periods{list-style:none;padding:0;margin:20px 0 6px;max-width:820px}
 .ix-periods li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:9px 0;border-top:1px solid var(--border);font-size:15px;line-height:1.5}
 .ix-periods__m{color:var(--blue);font-variant-numeric:tabular-nums}
+/* ---------- Four stories (home). Plain sections by default; html.motion (site.js, motion allowed) pins each
+   scene for a stretch of scroll and drives it with --p from 0 to 1. Text is always in the page. ---------- */
+.stories{margin-top:56px}
+.sc{--p:1;border-top:1px solid var(--border)}
+.sc__pin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 64px;align-items:center;padding:56px 0}
+.sc__kicker{display:flex;align-items:center;gap:8px;font:500 13px/1.4 var(--font-ui);letter-spacing:.02em;color:var(--blue);margin:0 0 12px}
+.sc__ki{opacity:.9}
+.sc__h{font:500 clamp(30px,3.6vw,46px)/1.08 var(--font-serif);letter-spacing:-.01em;margin:0 0 18px;text-wrap:balance}
+.sc__text p{font-size:17px;line-height:1.65;color:var(--text-strong);margin:0 0 12px;max-width:34em}
+.sc__more,.sc__links a{font-size:15px}.sc__links{display:flex;gap:20px;flex-wrap:wrap}
+.sc__cap{font-size:14px!important;color:var(--text-secondary)!important}
+.sc__vis{position:relative;min-height:300px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+/* scene 1: years */
+.yrs{display:grid;gap:6px;align-content:center}
+.yr{font:500 clamp(72px,11vw,150px)/.95 var(--font-serif);letter-spacing:-.03em;color:var(--text-primary)}
+.yr--b{color:var(--blue)}
+.yr__cap{font:400 15px/1.4 var(--font-ui);color:var(--text-secondary);margin-top:10px}
+/* scene 2 and 3: one thing led to the next */
+.sc__chain{list-style:none;margin:0;padding:0 0 0 26px;position:relative;display:grid;gap:14px}
+.sc__chain::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--border)}
+.sc__chain::after{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--blue);transform-origin:top;transform:scaleY(var(--p))}
+.sc__chain li{position:relative;font:500 clamp(20px,2.2vw,28px)/1.2 var(--font-serif);color:var(--text-primary);transition:color .4s,opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.sc__chain li::before{content:"";position:absolute;left:-26px;top:.3em;width:16px;height:16px;border-radius:50%;background:var(--background);border:2px solid var(--blue);box-sizing:border-box;transition:background .3s,transform .3s}
+.sc__chain li.on::before,html:not(.motion) .sc__chain li::before{background:var(--blue)}
+.sc__chain--row{padding:0;grid-auto-flow:column;justify-content:start;gap:8px 10px}
+.sc__chain--row::before,.sc__chain--row::after{display:none}
+.sc__chain--row li{font:500 15px/1 var(--font-ui);padding:9px 14px 9px 30px;border:1px solid var(--border);border-radius:20px}
+.sc__chain--row li::before{left:11px;top:50%;width:10px;height:10px;margin-top:-5px;border-width:1.5px}
+/* scene 3: photo */
+.sc__photo{margin:0;overflow:hidden;border-radius:18px;box-shadow:0 20px 60px -30px rgba(10,14,40,.45)}
+.sc__photo img{display:block;width:100%;height:auto}
+/* scene 4: Fusion */
+.sc__shot{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--border);background:#fff;box-shadow:0 24px 60px -34px rgba(10,14,40,.5)}
+.sc__stats{display:flex;gap:40px;margin:0}
+.sc__stats div{display:flex;flex-direction:column-reverse}
+.sc__stats dd{margin:0;font:500 clamp(40px,5vw,64px)/1 var(--font-serif);color:var(--blue);font-variant-numeric:tabular-nums}
+.sc__stats dt{font:400 14px/1.4 var(--font-ui);color:var(--text-secondary);margin-top:6px}
+
+html.motion .sc__text{opacity:calc(.2 + .8 * min(1, var(--p) * 3.2));transform:translateY(calc((1 - min(1, var(--p) * 3.2)) * 28px))}
+html.motion .sc__chain li{opacity:.28;transform:translateX(-6px)}
+html.motion .sc__chain li.on{opacity:1;transform:none}
+html.motion .yr--a{opacity:calc(1 - clamp(0, (var(--p) - .32) * 3.5, .82));transform:scale(calc(1 - clamp(0, (var(--p) - .32) * 3.5, 1) * .18));transform-origin:left bottom}
+html.motion .yr--b{opacity:clamp(0, (var(--p) - .38) * 3.2, 1);transform:translateY(calc((1 - clamp(0, (var(--p) - .38) * 3.2, 1)) * 60px))}
+html.motion .yr__cap{opacity:clamp(0, (var(--p) - .6) * 4, 1)}
+html.motion .sc__photo{transform:scale(calc(.8 + .2 * min(1, var(--p) * 1.7)));border-radius:calc(40px - 22px * min(1, var(--p) * 1.7))}
+html.motion .sc__photo img{transform:scale(calc(1.18 - .18 * var(--p)))}
+html.motion .sc__shot{transform:translateY(calc((.5 - var(--p)) * 70px)) rotate(calc((.5 - var(--p)) * -3deg))}
+html.motion .sc__stats{opacity:clamp(0, (var(--p) - .25) * 4, 1)}
+
+@media (min-width:901px){
+  html.motion .sc--years,html.motion .sc--chain{height:220vh}
+  html.motion .sc--photo,html.motion .sc--fusion{height:200vh}
+  html.motion .sc__pin{position:sticky;top:var(--hdr,64px);height:calc(100vh - var(--hdr,64px));padding:0}
+}
+@media (max-width:900px){
+  .sc__pin{grid-template-columns:minmax(0,1fr);padding:40px 0;gap:24px}
+  .sc__vis{min-height:0}
+  .yr{font-size:clamp(64px,22vw,110px)}
+  .sc__chain--row{grid-auto-flow:row;grid-template-columns:repeat(2,max-content)}
+  .sc__stats{gap:28px}
+}
+@media print{html.motion .sc{height:auto}html.motion .sc__pin{position:static;height:auto}}
