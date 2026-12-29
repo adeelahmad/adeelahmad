@@ -2967,7 +2967,14 @@
      "url": "https://github.com/adeelahmad/fusion.app"
     }
    ],
-   "featured": false
+   "featured": false,
+   "story": [
+    "Fusion started as pytts, a small script to transcribe my own recordings in batches. I had kept years of them because I always felt they would be useful one day. The script kept growing: search, a graph of who and what came up, then a desktop app.",
+    "At the same time I had another problem. I follow a lot of feeds, and I was scrolling forever to find the one post that mattered. I wanted something like a nine o'clock news bulletin made from my own sources: short, grounded, and running on my own machine. I worked that idea out over many conversations with Claude, and I called it Fusion.",
+    "Before building it, I wanted proof. I took one day of public feeds and set up a bench that tried small local models with helper tools, one change at a time, and scored each result. It showed me where small models fall short. A 4B model couldn't check its own writing, so a separate model checks it. The graph only helped once code used it to plan the bulletin, with the model writing.",
+    "pytts already had the hard parts working on real data, so I folded Fusion into it and gave it the name. One agent wrote the code, another drew the screens, and a third helped me plan and review. I made the decisions. My private recordings stayed on my own machines, and the tests ran on public feeds.",
+    "I use it every day. It's open source and still in alpha."
+   ]
   }
  ],
  "projects": [

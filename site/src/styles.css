@@ -330,6 +330,7 @@ button{font:inherit;color:inherit}
 .video iframe{display:block;width:100%;height:100%;border:0}
 
 /* A timeline entry with its own page (a project walkthrough) */
+.entry__story{margin:8px 0 0}.entry__story summary{font:400 13px/1.5 var(--font-ui)}.entry__story p{max-width:66ch}
 .entry__page{margin:8px 0 0;font:400 13px/1.5 var(--font-ui)}
 
 /* Interests heatmap: one row per theme, one cell per year. Shade = share of that year's stars, scaled to the theme's peak. */
