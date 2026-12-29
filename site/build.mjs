@@ -136,7 +136,7 @@ const GR=buildGraph({journey:J,timeline:D,medium:{posts:writing},writingLinks:WL
 // The viewer ported from my knowledge-graph app (graph-viewer/, built with npm in CI). Without its build, /graph/ uses graph.js.
 const VIEWER=path.join(ROOT,'graph-viewer/dist');
 const graphViewer=['graph-viewer.js','graph-viewer.css'].every(f=>fs.existsSync(path.join(VIEWER,f)));
-const files=renderSite({graph:GR,graphViewer,projectImages,projectLogos,covers,timeline:D,journey:J,medium:{posts:writing},writingLinks:WL,articles,cv:CV,cvPdf,publications:P,walkthroughs:[W],github:G,interests:I,interestTopics:IT,interestNotes:fs.existsSync(path.join(ROOT,'data/interest-notes.json'))?JSON.parse(read('data/interest-notes.json')):{},garden:GD});
+const files=renderSite({graph:GR,graphViewer,projectImages,projectLogos,covers,timeline:D,journey:J,medium:{posts:writing},writingLinks:WL,articles,cv:CV,cvPdf,publications:P,walkthroughs:[W],github:G,interests:I,interestTopics:IT,starredTopics:(()=>{const f=path.join(ROOT,'data/starred-topics.json');if(!fs.existsSync(f))return null;const S=JSON.parse(read('data/starred-topics.json'));if(!Array.isArray(S.topics)||!S.topics.every(t=>Array.isArray(t)&&/^[a-z0-9][a-z0-9-]{0,49}$/.test(t[0])&&Number.isInteger(t[1])&&(t[2]===undefined||/^\d{4}-\d{2}$/.test(t[2]))))throw Error('Invalid data/starred-topics.json.');return S;})(),interestNotes:fs.existsSync(path.join(ROOT,'data/interest-notes.json'))?JSON.parse(read('data/interest-notes.json')):{},garden:GD});
 // Everything that is published, not just the data, goes through the private-term check.
 const blocked=new Set(read('data/private-terms.sha256').split('\n').map(s=>s.trim()).filter(Boolean));
 for(const [rel,html] of Object.entries(files)){
