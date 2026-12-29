@@ -1,0 +1,178 @@
+# Fine-tuning
+
+<!-- A few lines about this topic, in your own words. -->
+
+## Links
+
+- [DoRA: The Evolution That Makes LoRA Even Better](https://medium.com/p/dora-the-evolution-that-makes-lora-even-better-84bd1bea4ebd) 2026-04
+- [From Fine-tuning to LLM Evaluation: Building a Reliable LLM with MLX and Promptfoo](https://medium.com/p/from-fine-tuning-to-llm-evaluation-building-a-reliable-llm-with-mlx-and-promptfoo-6e8cd19cd404) 2026-04
+- [PEFT Techniques- LoRA, AdaLoRA, QLoRA, DoRA](https://medium.com/p/peft-techniques-lora-adalora-qlora-dora-61fbb375f338) 2026-04
+- [Fine-Tuning LLMs for Refusal](https://medium.com/p/fine-tuning-llms-for-refusal-221db650bb83) 2026-03
+- [The Complete Guide to Model Fine-Tuning](https://medium.com/p/the-complete-guide-to-model-fine-tuning-1c8bb0699481) 2026-03
+- [Training a Local LLM (Qwen3.5–2B) to Generate Git Commit Messages Using MLX + LoRA](https://medium.com/p/training-a-local-llm-qwen3-5-2b-to-generate-git-commit-messages-using-mlx-lora-a6d8348f303d) 2026-03
+- [Master LoRA: Efficient LLM Fine-Tuning Mechanics and Strategies to Avoiding Common Pitfalls](https://medium.com/p/master-lora-efficient-llm-fine-tuning-mechanics-strategies-and-common-pitfalls-9d2f92e05307) 2026-02
+- [machinelearningmastery.com](https://machinelearningmastery.com/pretraining-a-llama-model-on-your-local-gpu/) 2025-12
+- [Fine-Tuning LLMs Locally Using MLX LM](https://dzone.com/articles/fine-tuning-llms-locally-using-mlx-lm-guide) 2025-09
+- [Fine-Tuning of Small Embedding Models | Hetzner Community](https://community.hetzner.com/tutorials/ai-fine-tuning-embedding-models) 2025-08
+- [A Practical Guide To Fast Fine-Tuning Your LLMs With Unsloth](https://medium.com/p/a-practical-guide-to-fast-fine-tuning-your-llms-with-unsloth-02c772f1fcd1) 2025-05
+- [Fine-Tune LLM for Real-Time Network Attach Detection with Apple MLX](https://medium.com/p/fine-tune-llm-for-real-time-network-attach-detection-with-apple-mlx-b6c70f5c843a) 2025-05
+- [Train Your Own LLM on MacBook: A Finetuning Guide with MLX](https://medium.com/p/train-your-own-llm-on-macbook-a-15-minute-guide-with-mlx-6c6ed9ad036a) 2025-04
+- [Fine-Tuning Google’s Gemma-3-12B for Reasoning: How GRPO Turned a Good Model into a Brilliant…](https://medium.com/p/fine-tuning-googles-gemma-3-12b-for-reasoning-how-grpo-turned-a-good-model-into-a-brilliant-db8c272c67ea) 2025-03
+- [Fine-tuning ModernBERT as an Efficient Guardrail for LLMs](https://medium.com/p/fine-tuning-modernbert-as-an-efficient-guardrail-for-llms-c0016cc83350) 2025-03
+- [Generative Reward Models: Enhancing AI with Unified RLHF & RLAIF](https://medium.com/p/generative-reward-models-enhancing-ai-with-unified-rlhf-rlaif-4141071e3fe7) 2025-03
+- [How To Train Your PyTorch Models With Less Memory](https://medium.com/p/how-to-optimize-memory-usage-for-training-llms-in-pytorch-b012f3008798) 2025-03
+- [Learn Reinforcement Learning from Human Feedback (RLHF): Your 9-Hour Study Plan](https://medium.com/p/learn-reinforcement-learning-from-human-feedback-rlhf-your-9-hour-study-plan-2bb0b8314e94) 2025-03
+- [LLM Journey from Next token prediction to RLHF/DPO](https://medium.com/p/llm-journey-from-next-token-prediction-to-rlhf-dpo-3c6403f56376) 2025-03
+- [Reinforcement Learning from Human Feedback(RLHF)-ChatGPT](https://medium.com/p/reinforcement-learning-from-human-feedback-rlhf-532e014fb4ae) 2025-03
+- [RewardBench: the first benchmark & leaderboard for reward models used in RLHF](https://medium.com/p/rewardbench-the-first-benchmark-leaderboard-for-reward-models-used-in-rlhf-1d4d7d04a90b) 2025-03
+- [RLHF Data Leakage](https://medium.com/p/rlhf-data-leakage-5b1324e6817f) 2025-03
+- [RLHF with Trl PPOTrainer](https://medium.com/p/rlhf-with-trl-ppotrainer-6567f3e073a5) 2025-03
+- [Training an LLM Re-Ranker using Direct Preference Optimization](https://medium.com/p/training-an-llm-re-ranker-using-direct-preference-optimization-981c732e92b0) 2025-03
+- [Beginner’s guide to fine-tuning models using MLX on Apple Silicon.](https://medium.com/p/beginners-guide-to-fine-tuning-models-using-mlx-on-apple-silicon-1a21ebb70aed) 2024-12
+- [Dora vs Lora : the new solution to finetune LLMs](https://medium.com/p/dora-vs-lora-the-new-solution-to-finetune-llms-ed11142bf19b) 2024-12
+- [Fine-Tuning Llama-3.1-8B for Function Calling using LoRA](https://medium.com/p/fine-tuning-llama-3-1-8b-for-function-calling-using-lora-159b9ee66060) 2024-11
+- [Fine-tuning Embeddings for Specific Domains: A Comprehensive Guide](https://medium.com/p/fine-tuning-embeddings-for-specific-domains-a-comprehensive-guide-5e4298b42185) 2024-10
+- [Getting Started with Parler-TTS: Tips for Fine-Tuning and Inference 🎤🤗](https://medium.com/p/getting-started-with-parler-tts-tips-for-fine-tuning-and-inference-1911171b2e5a) 2024-10
+- [Bringing Your Fine-Tuned MLX Model to Life with Ollama Integration](https://medium.com/p/bringing-your-fine-tuned-mlx-model-to-life-with-ollama-integration-c54274de6491) 2024-09
+- [Build Your Own LLM with LLM Fine-Tuning on MacOS Using MLX](https://medium.com/p/fine-tuning-llms-on-macos-using-mlx-and-run-with-ollama-182a20f1fd2c) 2024-09
+- [Fine-Tuning LLaMA 3.1: Step-by-Step Guide, Everything Explained in Detail](https://medium.com/p/fine-tuning-llama-3-1-step-by-step-everything-explained-in-detail-d2da32fc97b5) 2024-09
+- [Local LLM Fine-Tuning on Mac (M1 16GB)](https://medium.com/p/local-llm-fine-tuning-on-mac-m1-16gb-f59f4f598be7) 2024-09
+- [Fine-Tune Llama 3.1 Model by just One Command: Unlocking the Power of Praison AI Train](https://medium.com/p/train-a-language-model-in-one-command-unlocking-the-power-of-praison-ai-train-1be288cee282) 2024-08
+- [Fine-Tune Tiny Adapters for Llama 3 with VeRA](https://medium.com/p/fine-tune-tiny-adapters-for-llama-3-with-vera-7c48f4391d84) 2024-07
+- [Fine-Tuning Florence-2: A Vision Language Model for Image Understanding](https://medium.com/p/fine-tuning-florence-2-a-vision-language-model-for-image-understanding-374361853b31) 2024-07
+- [Function Calling: Fine-Tuning Llama 3 on xLAM](https://medium.com/p/function-calling-fine-tuning-llama-3-on-xlam-f9b490d4f063) 2024-07
+- [Instruction Fine-Tuning: Dataset and Library Landscape](https://medium.com/p/instruction-fine-tuning-dataset-and-library-landscape-ef901dda3e00) 2024-07
+- [Bridging the Gap: Fine-Tuning Phi-3 for SQL Query Generation with Natural Language Queries:](https://medium.com/p/bridging-the-gap-fine-tuning-phi-3-for-sql-query-generation-with-natural-language-queries-8fbe6a58b1ec) 2024-06
+- [Fine-tune Llama3 with function calling via MLX-LM](https://medium.com/p/fine-tune-llama3-with-function-calling-via-mlx-lm-5ebbee41558f) 2024-05
+- [Fine-tune LLMs on Laptop With QLoRA & MLX](https://medium.com/p/fine-tune-llms-on-your-pc-with-qlora-apple-mlx-c2aedf1f607d) 2024-05
+- [Fine-tuning Llama 3: 70B for Code-Related Tasks](https://medium.com/p/fine-tuning-llama-3-70b-for-code-related-tasks-852efb7c4faa) 2024-05
+- [Fine-Tuning Small Language Models: Practical Recommendations](https://medium.com/p/fine-tuning-small-language-models-practical-recommendations-68f32b0535ca) 2024-05
+- [Fine-Tuning Tiny Llama: Custom Data Collection for Writing Style Mimicry](https://medium.com/p/fine-tuning-tiny-llama-custom-data-collection-for-writing-style-mimicry-b95d7bd017fa) 2024-05
+- [How to Fine-Tune Custom Embedding Models Using AutoTrain](https://huggingface.co/blog/abhishek/finetune-custom-embeddings-autotrain) 2024-05
+- [Representation fine-tuning (ReFT): A Powerful Parameter-Efficient Way to Fine-tune Language Models](https://medium.com/p/representation-fine-tuning-reft-a-powerful-parameter-efficient-way-to-fine-tune-language-models-3bc6dd14e8b5) 2024-05
+- [The Role of Feature Stores in Fine-Tuning LLMs](https://medium.com/p/the-role-of-feature-stores-in-fine-tuning-llms-22bd60afd4b9) 2024-05
+- [Aligning LLMs with Direct Preference Optimization (DPO)— background, overview, intuition and paper…](https://medium.com/p/aligning-llms-with-direct-preference-optimization-dpo-background-overview-intuition-and-paper-0a72b9dc539c) 2024-04
+- [Automating Instruction Generation off any Document for LLM Fine-Tuning](https://medium.com/p/automating-instruction-generation-off-any-document-for-llm-fine-tuning-5180d7288ccc) 2024-04
+- [Clone the Abilities of Powerful LLMs into Small Local Models Using Knowledge Distillation](https://medium.com/p/clone-the-abilities-of-powerful-llms-into-small-local-models-using-knowledge-distillation-12e954d256c2) 2024-04
+- [Crafting Your Own Dataset for Fine-Tuning Llama2 in Google Colab: A Step-by-Step Guide (part 2)](https://medium.com/p/crafting-your-own-dataset-for-fine-tuning-llama2-in-google-colab-a-step-by-step-guide-part-2-8059a063b5e0) 2024-04
+- [Fine-Tuning Llama-3 with Unsloth: Unleashing Speed and Efficiency](https://medium.com/p/fine-tuning-llama-3-with-unsloth-unleashing-speed-and-efficiency-3cde835ef531) 2024-04
+- [Finetune Llama 3](https://medium.com/p/finetune-llama-3-b91a31ade62c) 2024-04
+- [JetMoE: Pre-training an 8B LLM Better than Llama 2 7B](https://medium.com/p/jetmoe-pre-training-an-8b-llm-better-than-llama-2-7b-ecbcf5765c6c) 2024-04
+- [Llama-Bitnet | Training a 1.58 bit LLM](https://medium.com/p/llama-bitnet-training-a-1-58-bit-llm-3831e517430a) 2024-04
+- [SOTA Python Streaming Pipelines for Fine-tuning LLMs and RAG — in Real-Time!](https://medium.com/p/sota-python-streaming-pipelines-for-fine-tuning-llms-and-rag-in-real-time-82eb07795b87) 2024-04
+- [The Math Behind Fine-Tuning Deep Neural Networks](https://medium.com/p/the-math-behind-fine-tuning-deep-neural-networks-8138d548da69) 2024-04
+- [Training FinGPT — Application of LoRA on Baichuan2–7B](https://medium.com/p/training-fingpt-application-of-lora-on-baichuan2-7b-aed581669996) 2024-04
+- [Tutorial: Create adult content with LoRA model in Stable diffusion — part 2](https://medium.com/p/tutorial-create-adult-content-with-lora-model-in-stable-diffusion-part-2-98f9b7f2400a) 2024-04
+- [Use Unsloth LORA Adapter with Ollama in 3 Steps](https://medium.com/p/unsloth-lora-with-ollama-lightweight-solution-to-full-cycle-llm-development-edadb6d9e0f0) 2024-04
+- [a small peak into LoRA : Low-Rank Adaptation of LLMs.](https://medium.com/p/a-small-peak-into-lora-low-rank-adaptation-of-llms-bef5e0cbb16f) 2024-03
+- [BERT compression (1) — Quantization & Knowledge Distillation](https://medium.com/p/bert-compression-1-quantization-knowledge-distillation-d864879f01d8) 2024-03
+- [Build Your Own RLHF LLM — Forget Human Labelers!](https://medium.com/p/build-your-own-rlhf-llm-forget-human-labelers-77ec8cf7111a) 2024-03
+- [Democratizing AI! Fine-Tuning LLaMA 2🦙: A Step-by-Step Instructional Guide](https://medium.com/p/democratizing-ai-fine-tuning-llama-2-a-step-by-step-instructional-guide-19d3dad84202) 2024-03
+- [Fine-tune an LLM on your personal data: create a “The Lord of the Rings” storyteller.](https://medium.com/p/fine-tune-an-llm-on-your-personal-data-create-a-the-lord-of-the-rings-storyteller-6826dd614fa9) 2024-03
+- [Fine-Tune LLM on Custom Data](https://medium.com/p/fine-tune-llm-on-custom-data-f107370279ea) 2024-03
+- [Fine-Tuning AWS EC2 Performance: Select the Right Placement Group for Your Workloads](https://medium.com/p/fine-tuning-aws-ec2-performance-select-the-right-placement-group-for-your-workloads-40b20f1f8bf8) 2024-03
+- [Fine-Tuning PaddleOCR’s Recognition Model For Dummies by A Dummy](https://medium.com/p/finetuning-paddleocrs-recognition-model-for-dummies-by-a-dummy-89ac7d7edcf6) 2024-03
+- [Fine-Tuning the Model: What, Why, and How](https://medium.com/p/fine-tuning-the-model-what-why-and-how-e7fa52bc8ddf) 2024-03
+- [Finetuning LLMs for ReAct](https://medium.com/p/finetuning-llms-for-react-9ab291d84ddc) 2024-03
+- [Lightweight RoBERTa Sequence Classification Fine-Tuning with LORA using the Hugging Face PEFT…](https://medium.com/p/lightweight-roberta-sequence-classification-fine-tuning-with-lora-using-the-hugging-face-peft-8dd9edf99d19) 2024-03
+- [LLM By Examples — Using LoRA and QLoRA](https://medium.com/p/llm-by-examples-using-lora-and-qlora-0284318b7b3d) 2024-03
+- [LLMs customization with Low-Rank Adaptation (LoRA)](https://medium.com/p/llms-customization-with-low-rank-adaptation-lora-53696d580cc2) 2024-03
+- [LoRA fine-tuning of embedding models using LlamaIndex](https://medium.com/p/lora-fine-tuning-of-embedding-models-using-llamaindex-a60b823a2c94) 2024-03
+- [LoRA Serving on Amazon SageMaker — Serve 100’s of Fine-Tuned LLMs For the Price of 1](https://medium.com/p/lora-serving-on-amazon-sagemaker-serve-100s-of-fine-tuned-llms-for-the-price-of-1-85034ef889c5) 2024-03
+- [Quantized Fine-tuning LLaMa-2 for RAG Question Answering](https://medium.com/p/quantized-fine-tuning-llama-2-for-rag-question-answering-426114daa09a) 2024-03
+- [The Ultimate Guide to Fine-Tune LLaMA 2, With Evaluations](https://medium.com/p/the-definitive-guide-to-fine-tune-llama-2-with-evaluations-75c3fdfec0c2) 2024-03
+- [Training LLMs Taking Too Much Time? Technique you need to know to train it faster](https://medium.com/p/training-and-using-llms-can-be-a-hefty-task-by-using-this-technique-you-can-acheive-more-output-4eebbf54b1ad) 2024-03
+- [Your Ultimate Guide to Instinct Fine-Tuning and Optimizing Google’s Gemma 2B Using LoRA](https://medium.com/p/your-ultimate-guide-to-instinct-fine-tuning-and-optimizing-googles-gemma-2b-using-lora-51ac81467ad2) 2024-03
+- [Fine-tuning LLMs for text generation | LocalAI documentation](https://localai.io/docs/advanced/fine-tuning/) 2024-02
+- [LoRA Land: Fine-Tuned Open-Source LLMs that Outperform GPT-4 - Predibase - Predibase](https://predibase.com/blog/lora-land-fine-tuned-open-source-llms-that-outperform-gpt-4) 2024-02
+- [CodeLLama Fine-tuning](https://medium.com/p/codellama-fine-tuning-7d40e6ad33b4) 2024-01
+- [Data Acquisition and Finetuning for Text Generation (GPT-2)](https://medium.com/p/data-acquisition-and-finetuning-for-text-generation-gpt-2-97c17ba54163) 2024-01
+- [Efficient Fine-Tuning of Quantized Llama 2](https://medium.com/p/efficient-fine-tuning-of-quantized-llama-2-da383228ee1e) 2024-01
+- [Exploring mergekit for Model Merge, AutoEval for Model Evaluation, and DPO for Model Fine-tuning](https://medium.com/p/exploring-mergekit-for-model-merge-and-autoeval-for-model-evaluation-c681766fd1f3) 2024-01
+- [Fine-tune open source LLMs in AWS Jumpstart](https://medium.com/p/fine-tune-open-source-llms-in-aws-jumpstart-e86ac811890d) 2024-01
+- [Fine-Tuning a Custom GPT Model with Personal Chat History using Infinite.Tech](https://medium.com/p/fine-tuning-a-custom-gpt-model-with-personal-chat-history-using-infinite-tech-13d731728403) 2024-01
+- [Fine-Tuning vs RAG: Choosing the Right Approach for Your Question-Answering System](https://medium.com/p/fine-tuning-vs-rag-choosing-the-right-approach-for-your-question-answering-system-7c7fbf5d4131) 2024-01
+- [Finetuning Microsoft phi-2 Small Language Model on viggo dataset using LoRA](https://medium.com/p/finetuning-microsoft-phi-2-small-language-model-on-veggo-dataset-using-qlora-8bcf70ab625e) 2024-01
+- [Finetuning Zephyr 7B with QLoRa and PERF for Customer Support Chatbot](https://medium.com/p/finetuning-zephyr-7b-with-qlora-and-perf-for-customer-support-chatbot-57a52d95b7aa) 2024-01
+- [GPT-LLM Trainer : Train any task-specific LLM with a single sentence](https://medium.com/p/gpt-llm-trainer-train-any-task-specific-llm-with-a-single-sentence-dd2f59121243) 2024-01
+- [GPTQ Quantization on a Llama 2 7B Fine-Tuned Model With HuggingFace](https://medium.com/p/gptq-quantization-on-a-llama-2-7b-fine-tuned-model-with-huggingface-a7b291fbb871) 2024-01
+- [Harnessing the Power of AI: An Introduction to Parameter-Efficient Fine-Tuning (PEFT)](https://medium.com/p/harnessing-the-power-of-ai-an-introduction-to-parameter-efficient-fine-tuning-peft-196e4f6e3b7a) 2024-01
+- [How much data from the public Internet is used for training LLMs?](https://medium.com/p/how-much-data-from-the-public-internet-is-used-for-training-llms-dff5bc5ebb02) 2024-01
+- [How to efficiently fine-tune your own open-source LLM using novel techniques — code provided](https://medium.com/p/how-to-efficiently-fine-tune-your-own-open-source-llm-using-novel-techniques-code-provided-03a4e67d1b48) 2024-01
+- [How To Fine-Tune An LLM for A Question Answer (QA) Task Locally](https://medium.com/p/how-to-fine-tune-an-llm-for-a-question-answer-qa-task-locally-b3540886587f) 2024-01
+- [How to fine-tune Llama-2 on Mac Studio?](https://medium.com/p/how-to-fine-tune-llama-2-on-mac-studio-4b42f317c975) 2024-01
+- [LLM Safety Training and Jail-Breaking](https://medium.com/p/llm-safety-training-and-jail-breaking-57417f486d9f) 2024-01
+- [LLM Tutorial 11 — DistilBERT: Distilled BERT for Efficiency](https://medium.com/p/llm-tutorial-11-distilbert-distilled-bert-for-efficiency-35eb85a93c3a) 2024-01
+- [Notes on fine-tuning Llama 2 using QLoRA: A detailed breakdown](https://medium.com/p/notes-on-fine-tuning-llama-2-using-qlora-a-detailed-breakdown-370be42ccca1) 2024-01
+- [Optimizing GenAI: Comparing Model Training, Fine-Tuning, RAG, and Prompt Engineering](https://medium.com/p/optimizing-genai-comparing-model-training-fine-tuning-rag-and-prompt-engineering-7a7c6c65e0f0) 2024-01
+- [Optimizing Phi-2: A Deep Dive into Fine-Tuning Small Language Models](https://medium.com/p/optimizing-phi-2-a-deep-dive-into-fine-tuning-small-language-models-9d545ac90a99) 2024-01
+- [Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models: A Critical Review and…](https://medium.com/p/parameter-efficient-fine-tuning-methods-for-pretrained-language-models-a-critical-review-and-15a6a7350608) 2024-01
+- [QLoRA — Train your LLMs on a Single GPU](https://medium.com/p/qlora-train-your-llms-on-a-single-gpu-ec639ca446d1) 2024-01
+- [Reasoning Through Finetuning: A Path To Improving LLMs](https://medium.com/p/reasoning-through-finetuning-a-path-to-improving-llms-1e6bb91a61fe) 2024-01
+- [The Art of Fine-Tuning Large Language Models (LLMs)](https://medium.com/p/fine-tuning-llm-enhancing-ais-understanding-with-specificity-a5f62c51bea4) 2024-01
+- [The secret of writing generic code to fine-tune any LLM using QLoRA](https://medium.com/p/the-secret-of-writing-generic-code-to-fine-tune-any-llm-using-qlora-9b1822f3c6a4) 2024-01
+- [Things need to know before fine-tuning LLM models](https://medium.com/p/things-need-to-know-before-fine-tuning-llm-models-56f8d77abb55) 2024-01
+- [Training at Scale: Chinchilla Scaling Laws for Compute-Optimal Training of LLMs](https://medium.com/p/training-at-scale-chinchilla-scaling-laws-for-compute-optimal-training-of-llms-eca49f58c358) 2024-01
+- [Uh-oh! Fine-tuning LLMs compromises their safety, study finds](https://medium.com/p/uh-oh-fine-tuning-llms-compromises-their-safety-study-finds-85dfb297f067) 2024-01
+- [A Beginner’s Guide to LLM Fine-Tuning](https://medium.com/p/a-beginners-guide-to-llm-fine-tuning-4bae7d4da672) 2023-12
+- [A Step-by-Step Guide to Training Your Own Large Language Models (LLMs).](https://medium.com/p/a-step-by-step-guide-to-training-your-own-llm-2d81ff810695) 2023-12
+- [All the hype about finetuning an LLM (lLama 2)](https://medium.com/p/all-the-hype-about-finetuning-an-llm-llama-2-f204b78535d8) 2023-12
+- [An Intuitive Guide to Fine-Tuning Large Language Model](https://medium.com/p/an-intuitive-guide-to-fine-tuning-large-language-model-a52958c24785) 2023-12
+- [Combine Multiple LoRA Adapters for Llama 2](https://medium.com/p/combine-multiple-lora-adapters-for-llama-2-ea0bef9025cf) 2023-12
+- [Dive Into LoRA Adapters](https://medium.com/p/dive-into-lora-adapters-38f4da488ede) 2023-12
+- [Domain Training Your LLM](https://medium.com/p/domain-training-your-llm-6c77f53e3e27) 2023-12
+- [Exploring Code Llama and Its Fine-Tuned Alternatives](https://medium.com/p/exploring-code-llama-and-its-fine-tuned-alternatives-9e2b376c6e4b) 2023-12
+- [Fine-tune Quantized Language model using LORA with peft & transformers on T4 GPU](https://medium.com/p/fine-tune-quantized-language-model-using-lora-with-peft-transformers-on-t4-gpu-287da2d5d7f1) 2023-12
+- [Fine-Tuning Insights: Lessons from Experimenting with RedPajama Large Language Model on Flyte Slack…](https://medium.com/p/fine-tuning-insights-lessons-from-experimenting-with-redpajama-large-language-model-on-flyte-slack-3c64e1fad0b9) 2023-12
+- [How MechGPT Uses Fine-Tuning an LLM To Generate a Knowledge Graph](https://medium.com/p/how-mechgpt-uses-fine-tuning-an-llm-to-generate-a-knowledge-graph-69a26bcceb93) 2023-12
+- [Implementing LoRA from Scratch](https://medium.com/p/implementing-lora-from-scratch-20f838b046f1) 2023-12
+- [In-depth LLM finetuning guide: Properly combining LoRA and GPTQ quantization to efficiently…](https://medium.com/p/in-depth-llm-fine-tuning-guide-efficiently-fine-tune-and-use-zephyr-7b-beta-assistant-using-lora-e23d8151e067) 2023-12
+- [Understanding LoRA — Low Rank Adaptation For Finetuning Large Models](https://medium.com/p/understanding-lora-low-rank-adaptation-for-finetuning-large-models-936bce1a07c6) 2023-12
+- [Efficiently Run Your Fine-Tuned LLM Locally Using Llama.cpp 🚀](https://medium.com/p/efficiently-run-your-fine-tuned-llm-locally-using-llama-cpp-66e2a7c51300) 2023-11
+- [Inside ReAugKD: Amazon’s Method that Combines RAG and Knowledge Distillation for Generative AI Models](https://jrodthoughts.medium.com/inside-reaugkd-amazons-method-that-combines-rag-and-knowledge-distillation-for-generative-ai-0e77e6efe6b5) 2023-11
+- [Instruct Fine-Tuning Falcon 7B Using LoRA](https://medium.com/p/instruct-fine-tuning-falcon-7b-using-lora-6f79c3f234b0) 2023-11
+- [Memory-efficient Fine-tuning with with QLoRA | Niklas Heidloff](https://heidloff.net/article/qlora/) 2023-11
+- [Mistral Mastery: Fine-Tuning & Fast Inference Guide](https://medium.com/p/mistral-mastery-fine-tuning-fast-inference-guide-62e163198b06) 2023-11
+- [Understanding Fine-Tuning in Machine Learning](https://medium.com/p/understanding-fine-tuning-in-machine-learning-85ead735b949) 2023-11
+- [Understanding LoRA and QLoRA — The Powerhouses of Efficient Finetuning in Large Language Models](https://medium.com/p/understanding-lora-and-qlora-the-powerhouses-of-efficient-finetuning-in-large-language-models-7ac1adf6c0cf) 2023-11
+- [Unleash Mistral 7B’ Power: How to Efficiently Fine-tune a LLM on Your Own Data](https://medium.com/p/unleash-mistral-7b-power-how-to-efficiently-fine-tune-a-llm-on-your-own-data-4e4386a6bbdc) 2023-11
+- [VeRA: LoRA but 10x Smaller](https://medium.com/p/vera-lora-but-10x-smaller-4a3f2402f5c7) 2023-11
+- [Fine-Tune Your Own Llama 2 Model in a Colab Notebook](https://medium.com/p/fine-tune-your-own-llama-2-model-in-a-colab-notebook-df9823a04a32) 2023-10
+- [Fine-Tuning LLMs With Retrieval Augmented Generation (RAG)](https://medium.com/p/fine-tuning-llms-with-retrieval-augmented-generation-rag-c66e56aec858) 2023-10
+- [Finetuning using Zephyr 7B Quantized model on a custom task of customer support chatbot](https://medium.com/p/finetuning-using-zephyr-7b-quantized-model-on-a-custom-task-of-customer-support-chatbot-7f4fff56059d) 2023-10
+- [How I created an instruction dataset using GPT 3.5 to fine-tune Llama 2 for news classification](https://medium.com/p/how-i-created-an-instruction-dataset-using-gpt-3-5-to-fine-tune-llama-2-for-news-classification-ed02fe41c81f) 2023-10
+- [How to Successfully Run a LLM Fine-Tuning Project: My Personal Insights on Choosing the Right…](https://medium.com/p/how-to-successfully-run-a-llm-fine-tuning-project-my-personal-insights-on-choosing-the-right-c3640d00665d) 2023-10
+- [Mistral 7B: Recipes for Fine-tuning and Quantization on Your Computer](https://medium.com/p/mistral-7b-recipes-for-fine-tuning-and-quantization-on-your-computer-631401583f77) 2023-10
+- [2 easy ways for fine-tuning LLAMA-2 and other Open source LLMs](https://medium.com/p/4-easier-ways-for-fine-tuning-llama-2-and-other-open-source-llms-eb3218657f6e) 2023-09
+- [CompanionLLama: Your AI Sentient Companion — A Journey into Fine-Tuning LLama2](https://medium.com/p/companionllama-your-ai-sentient-companion-a-journey-into-fine-tuning-llama2-1ae843050359) 2023-09
+- [Company-Specific AI: Getting Started with Fine-Tuning Large Language Models](https://medium.com/p/language-modelling-fine-tuning-the-llama2-46a947b0720d) 2023-09
+- [Fine Tuning LLM: Parameter Efficient Fine Tuning (PEFT) — LoRA & QLoRA — Part 2](https://medium.com/p/fine-tuning-llm-parameter-efficient-fine-tuning-peft-lora-qlora-part-2-d8e23877ac6f) 2023-09
+- [Fine-tune Llama 2 with SFT and DPO](https://medium.com/p/fine-tune-llama-2-with-sft-and-dpo-8b57cf3ec69) 2023-09
+- [Fine-tuning GPT2 for Text Generation Using Pytorch](https://medium.com/p/fine-tuning-gpt2-for-text-generation-using-pytorch-2ee61a4f1ba7) 2023-09
+- [Fine-tuning Llama2 takes less than 200 lines of code!](https://medium.com/p/fine-tuning-llama2-takes-less-than-200-lines-of-code-b93dd91f9541) 2023-09
+- [Supervised Fine-tuning: customizing LLMs](https://medium.com/p/supervised-fine-tuning-customizing-llms-a2c1edbf22c3) 2023-09
+- [Fine-Tuning LLaMA 2 Model: Harnessing Single-GPU Efficiency with QLoRA](https://medium.com/p/fine-tuning-llama-2-model-harnessing-single-gpu-efficiency-with-qlora-f89d1862a94) 2023-08
+- [Converting data into SQuAD format for fine-tuning LLM models](https://medium.com/p/converting-data-into-squad-format-for-fine-tuning-llm-models-229497b4e774) 2023-07
+- [Create a Clone of Yourself With a Fine-tuned LLM](https://medium.com/p/unleash-your-digital-twin-how-fine-tuning-llm-can-create-your-perfect-doppelganger-b5913e7dda2e) 2023-07
+- [Effortless Fine-Tuning of Large Language Models with Open-Source H2O LLM Studio](https://medium.com/p/effortless-fine-tuning-of-large-language-models-with-open-source-h2o-llm-studio-3a54e897da95) 2023-07
+- [Fine-Tune OpenAI’s GPT-2 Model To Take Content Creation to the Next Level](https://medium.com/p/optimise-ai-generated-content-how-fine-tuning-openais-gpt-2-model-can-take-automated-content-488ac6168507) 2023-07
+- [Fine-Tuning BERT for Text Classification | by Nicolo Cosimo Albanese | Towards Data Science](https://towardsdatascience.com/fine-tuning-bert-for-text-classification-54e7df642894) 2023-07
+- [From Word Embedding To Transformer-Based Architecture: Fine-Tuning Bert For Text Classification Of Spam Emails Using Sentiment Analysis | by Ismail Vohra | Jul, 2023 | Level Up Coding](https://levelup.gitconnected.com/from-word-embedding-to-transformer-based-architecture-fine-tuning-bert-for-text-classification-of-577e0b004b95) 2023-07
+- [From Word Embedding To Transformer-Based Architecture: Fine-Tuning Bert For Text Classification Of…](https://medium.com/p/from-word-embedding-to-transformer-based-architecture-fine-tuning-bert-for-text-classification-of-577e0b004b95) 2023-07
+- [Inside Lamini: A New Framework for Fine-Tuning LLMs](https://medium.com/p/inside-lamini-a-new-framework-for-fine-tuning-llms-82b4f2615e09) 2023-07
+- [🔍 Few-Shot Prompting vs. Fine-Tuning: A Cost Efficiency Perspective 🔍](https://medium.com/p/few-shot-prompting-vs-fine-tuning-a-cost-efficiency-perspective-5bf00257c3e8) 2023-06
+- [Fine-tune BERT for Text Classification on AWS Trainium](https://www.philschmid.de/getting-started-trainium) 2023-06
+- [Fine-tune GPT-J: a cost-effective GPT-4 alternative for many NLP tasks](https://www.graphcore.ai/posts/fine-tuned-gpt-j-a-cost-effective-alternative-to-gpt-4-for-nlp-tasks) 2023-06
+- [Fine-Tune Transformer Models For Question Answering On Custom Data | by Skanda Vivek | Towards Data Science](https://towardsdatascience.com/fine-tune-transformer-models-for-question-answering-on-custom-data-513eaac37a80) 2023-06
+- [Fine-tune your own “GPT-4” on your data: create a “The Lord of the Rings” storyteller](https://medium.com/@jeremyarancio/fine-tune-an-llm-on-your-personal-data-create-a-the-lord-of-the-rings-storyteller-6826dd614fa9) 2023-06
+- [Fine-tuning an LLM model with H2O LLM Studio to generate Cypher statements](https://medium.com/p/fine-tuning-an-llm-model-with-h2o-llm-studio-to-generate-cypher-statements-3f34822ad5) 2023-06
+- [Fine-tuning GPT-2 in 4 steps](https://medium.com/p/fine-tuning-gpt-2-in-4-steps-2d4a64d6c0c3) 2023-06
+- [Fine-tuning My First WizardLM LoRA | by Paolo Rechia | May, 2023 | Better Programming](https://betterprogramming.pub/fine-tuning-my-first-wizardlm-lora-ca75aa35363d) 2023-06
+- [Knowledge Graphs & LLMs: Fine-Tuning Vs. Retrieval-Augmented Generation | by Tomaz Bratanic | Neo4j Developer Blog | Jun, 2023](https://medium.com/neo4j/knowledge-graphs-llms-fine-tuning-vs-retrieval-augmented-generation-30e875d63a35) 2023-06
+- [List of Open Sourced Fine-Tuned Large Language Models (LLM)](https://medium.com/p/list-of-open-sourced-fine-tuned-large-language-models-llm-8d95a2e0dc76) 2023-06
+- [Parameter-Efficient Fine-Tuning using 🤗 PEFT](https://huggingface.co/blog/peft) 2023-06
+- [RLHF: Reinforcement Learning from Human Feedback](https://huyenchip.com/2023/05/02/rlhf.html) 2023-06
+- [Training Your Own LLM using privateGPT | by Wei-Meng Lee | May, 2023 | Level Up Coding](https://levelup.gitconnected.com/training-your-own-llm-using-privategpt-f36f0c4f01ec) 2023-06
+- [LLaMA & Alpaca: Fine-Tuning, Code Generation, RAM Requirements and More | Answers to Your Questions](https://medium.com/p/llama-alpaca-fine-tuning-code-generation-ram-requirements-and-more-answers-to-your-questions-b7e20b28e9e1) 2023-03
+- [A Comprehensive Guide to Training a Stable Diffusion XL LoRa: Optimal Settings, Dataset Building…](https://medium.com/p/844113a6d5b3)
+- [Fine-tuning BERT model for arbitrarily long texts, Part 1](https://medium.com/p/299f1533b976)

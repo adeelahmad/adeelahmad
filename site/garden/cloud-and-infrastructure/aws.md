@@ -1,0 +1,158 @@
+# AWS
+
+<!-- A few lines about this topic, in your own words. -->
+
+## Links
+
+- [Deploying Keycloak on AWS ECS with Fargate using Terraform](https://medium.com/p/deploying-keycloak-on-aws-ecs-with-fargate-using-terraform-c8e4656d50c7) 2025-10
+- [AWS Cli — ECR display only image tags in the repository](https://medium.com/p/aws-cli-ecr-display-only-image-tags-in-the-repository-b6c01e2acf1e) 2024-10
+- [Block expensive AWS actions with SCPs](https://blog.rowanudell.com/block-expensive-aws-actions-with-scps/) 2024-09
+- [Containerized Python Application Using AWS ECS With Fargate +ALB+ VPC And Automate it using…](https://medium.com/p/containerized-python-application-using-aws-ecs-with-fargate-alb-vpc-and-automate-it-using-8248a19ce968) 2024-09
+- [Optimizing AWS Glue cost: local Python script development using Docker](https://medium.com/p/optimizing-aws-glue-cost-local-python-script-development-using-docker-356a89717f94) 2024-08
+- [A Step-by-Step Approach to Building Generative AI App Using Amazon Bedrock](https://medium.com/p/a-step-by-step-approach-to-building-generative-ai-app-using-amazon-bedrock-c4060b72da5d) 2024-06
+- [AWS Bedrock: A Comprehensive Guide🌐](https://medium.com/p/aws-bedrock-a-comprehensive-guide-ec5ea70d4220) 2024-06
+- [Bedrock Runtime Python Client](https://medium.com/p/bedrock-runtime-python-client-f13a9eec3d72) 2024-06
+- [Build your own Generative AI app in minutes with AWS PartyRock](https://medium.com/p/build-your-own-generative-ai-app-in-minutes-with-aws-partyrock-f2440b4db994) 2024-06
+- [Building a Serverless AI Assistant with AWS Bedrock and Lambda | kloudbuddy.io](https://medium.com/p/building-a-serverless-ai-assistant-with-aws-bedrock-and-lambda-kloudbuddy-io-a9de9e23276c) 2024-06
+- [Homepage - AWS Lambda Handler CookBook](https://ran-isenberg.github.io/aws-lambda-handler-cookbook/) 2024-06
+- [INSIDE AWS BEDROCK : CAPABILITIES | ANALYSIS | IMPACT |](https://medium.com/p/inside-aws-bedrock-capabilities-analysis-impact-159900f345c3) 2024-06
+- [Insurance Assistant Using AWS Bedrock](https://medium.com/p/insurance-assistant-using-aws-bedrock-6c45c74a1509) 2024-06
+- [Key Differences between Amazon Bedrock, Amazon Sagemaker Jumpstart & Amazon Q](https://medium.com/p/key-differences-between-amazon-bedrock-amazon-sagemaker-jumpstart-amazon-q-0a2776db4efd) 2024-06
+- [Slack AI Bot with AWS Bedrock Part 2](https://medium.com/p/slack-ai-bot-with-aws-bedrock-part-2-331f7ce009e1) 2024-06
+- [Text Summarization with AWS Bedrock](https://medium.com/p/text-summarization-with-aws-bedrock-2e66d0222557) 2024-06
+- [Using AWS Bedrock to Query a MySQL Database](https://medium.com/p/using-aws-bedrock-to-query-a-mysql-database-5c33c083324f) 2024-06
+- [A Data Engineer’s Perspective on AWS Managed Airflow vs. AWS Step Function (State Machine)](https://medium.com/p/a-data-engineers-perspective-on-aws-managed-airflow-and-aws-step-function-state-machine-d4d11517e042) 2024-05
+- [Accelerating AWS deployments](https://medium.com/p/accelerating-aws-deployments-69faed925bc9) 2024-05
+- [Analyzing Text Data with AWS Comprehend](https://medium.com/p/analyzing-text-data-with-aws-26e498b4c9c2) 2024-05
+- [Automating Machine Learning Workflows with AWS Glue, SageMaker and AWS Step Functions Data Science…](https://medium.com/p/automating-machine-learning-workflows-with-aws-glue-sagemaker-and-aws-step-functions-data-science-b4ed59e4d7f9) 2024-05
+- [AWS Step Function Tricks (part 2).](https://medium.com/p/aws-step-function-tricks-part-2-328fa3bc9e50) 2024-05
+- [AWS Step Functions — A User’s Guide](https://medium.com/p/aws-step-functions-a-users-guide-f8d313dfdfeb) 2024-05
+- [AWS Step Functions — why you should use them.](https://medium.com/p/aws-step-functions-why-you-should-use-them-eb40cc359f2a) 2024-05
+- [AWS Step Functions (unofficial) FAQ](https://medium.com/p/aws-step-functions-unofficial-faq-72fff47f85f8) 2024-05
+- [AWS Step Functions Data Science Python SDK — stepfunctions 2.3.0 documentation](https://aws-step-functions-data-science-sdk.readthedocs.io/en/stable/) 2024-05
+- [AWS Step functions Map State & Parallel State](https://medium.com/p/aws-step-functions-map-state-parallel-state-3d1be5be8fc5) 2024-05
+- [AWS Step Functions: A Low Code Workflow Service to Build Serverless Applications](https://medium.com/p/aws-step-functions-a-low-code-workflow-service-to-build-serverless-applications-introduction-652e59eae423) 2024-05
+- [AWS Step Functions: An Introduction to Visual Workflow Orchestration](https://medium.com/p/aws-step-functions-an-introduction-to-visual-workflow-orchestration-b172ce881ee3) 2024-05
+- [AWS StepFunction and the Importance of Idempotent Functions](https://medium.com/p/aws-stepfunction-and-the-importance-of-idempotent-functions-a14502d1d502) 2024-05
+- [AWS StepFunctions : Sample workflow to process file event using Lambda functions.](https://medium.com/p/aws-stepfunctions-sample-workflow-to-process-file-event-using-lambda-functions-5781e7c9601c) 2024-05
+- [AWS Textract will help you get hired !!!](https://medium.com/p/aws-textract-will-help-you-get-hired-ce77447ee1e9) 2024-05
+- [AWS Textract, DynamoDB and S3 in Action: Building a Responsive Next.js Data Extraction System](https://medium.com/p/aws-textract-dynamodb-and-s3-in-action-building-a-responsive-next-js-data-extraction-system-6da165b613f3) 2024-05
+- [AWS Textract: Extracting Text and Data Made Easy | Cullan Carey](https://medium.com/p/aws-textract-extracting-text-and-data-made-easy-cullan-carey-b3a4b7204033) 2024-05
+- [Build Asynchronous Workflows with Wait For Callback in AWS Step Functions](https://medium.com/p/build-asynchronous-workflows-with-wait-for-callback-in-aws-step-functions-59f6cd7f1d31) 2024-05
+- [Deploy AWS Lambda Python functions through GitLab CI](https://medium.com/p/aws-lambda-in-production-deploy-python-functions-through-gitlab-ci-9c4aa1392600) 2024-05
+- [Elevating Orchestration: Navigating AWS Step Functions’ Latest Features](https://medium.com/p/elevating-orchestration-navigating-aws-step-functions-latest-features-a66d1e948cc9) 2024-05
+- [Enabling Blue/Green, Canary Deployments with AWS Step Functions](https://medium.com/p/enabling-blue-green-canary-deployments-with-aws-step-functions-e265be238244) 2024-05
+- [Exploring AWS Textract, Comprehend, and S3 using Streamlit](https://medium.com/p/exploring-aws-textract-comprehend-and-s3-using-streamlit-13a9653bf6f2) 2024-05
+- [Extracting Expense Document Information Using AWS Textract](https://medium.com/p/extracting-expense-document-information-using-aws-textract-58384e4b6d94) 2024-05
+- [How to handle execution timeouts in AWS Step Functions](https://medium.com/p/how-to-handle-execution-timeouts-in-aws-step-functions-d18788c5b65b) 2024-05
+- [How to Redact PII in Snowflake with AWS Comprehend and External Net Access](https://medium.com/p/how-to-redact-pii-in-snowflake-with-aws-comprehend-and-external-net-access-857f7990bcec) 2024-05
+- [How to trigger events every 30 seconds in AWS](https://medium.com/p/how-to-trigger-events-every-30-seconds-in-aws-dd00a92d3352) 2024-05
+- [Infrastructure as Code and CI/CD in Practice with AWS CDK](https://medium.com/p/infrastructure-as-code-and-ci-cd-in-practice-with-aws-cdk-bd0685b361f8) 2024-05
+- [Integrate Bedrock With Alexa skill](https://medium.com/p/integrate-bedrock-with-alexa-skill-6d561e52fe96) 2024-05
+- [Introduction to AWS Step Function](https://medium.com/p/introduction-to-aws-step-function-afb7c12e3e7b) 2024-05
+- [Introduction to AWS Step Functions: Workflow Orchestration Made Easy](https://medium.com/p/introduction-to-aws-step-functions-workflow-orchestration-made-easy-5af653fc9d29) 2024-05
+- [Local testing of CDK-defined Step Functions state machine](https://medium.com/p/local-testing-of-cdk-defined-step-functions-state-machine-20759ad3c2a6) 2024-05
+- [Making PDFs Searchable Using AWS Textract and CloudSearch](https://medium.com/p/making-pdfs-searchable-using-aws-textract-and-cloudsearch-d29193d02a6a) 2024-05
+- [Managing workflows with AWS Step Functions](https://medium.com/p/managing-workflows-with-aws-step-functions-bc8501cf5d10) 2024-05
+- [Massive Parallel Processing with AWS Step Functions: Distributed Maps to the Rescue](https://medium.com/p/massive-parallel-processing-with-aws-step-functions-distributed-maps-to-the-rescue-296a2f0dffe3) 2024-05
+- [Mastering AWS Step Functions: Unleashing the Power of Nested Workflows](https://medium.com/p/orchestrating-aws-workflows-with-step-functions-triggering-nested-workflows-a52ad63d38c0) 2024-05
+- [Named Entity Recognition with AWS Comprehend](https://medium.com/p/named-entity-recognition-with-aws-comprehend-b7c5ee94f34b) 2024-05
+- [Nesting multiple lambda functions in a single step function in AWS](https://medium.com/p/nesting-multiple-lambda-functions-in-a-single-step-function-in-aws-9664454f6398) 2024-05
+- [New Redrive Feature in AWS Step Functions Saves Time and Money](https://medium.com/p/new-redrive-feature-in-aws-step-functions-saves-time-and-money-4a0d7492fe1e) 2024-05
+- [Passing data between Lambdas with AWS Step Functions](https://medium.com/p/passing-data-between-lambdas-with-aws-step-functions-6f8d45f717c3) 2024-05
+- [Quick Tips: Optimizing AWS Step Functions for Performance](https://medium.com/p/quick-tips-optimizing-aws-step-functions-for-performance-9fdbdd19e973) 2024-05
+- [Setting up CDK projects based on Typescript to implement a step function with AWS Step Functions.](https://medium.com/p/setting-up-cdk-projects-based-on-typescript-to-implement-a-step-function-with-aws-step-functions-ec092ef4815c) 2024-05
+- [Simple Sentiment Analysis using AWS Comprehend and Visualization with AWS QuickSight Services](https://medium.com/p/simple-sentiment-analysis-using-aws-comprehend-and-visualization-with-aws-quicksight-services-38861c9ca676) 2024-05
+- [Simplify Serverless Development with Cookiecutter and aws sam](https://medium.com/p/simplify-serverless-development-with-cookiecutter-and-aws-sam-47d8aeb4f050) 2024-05
+- [Simplifying Workflows with AWS Step Functions](https://medium.com/p/simplifying-workflows-with-aws-step-functions-cd96a10c0250) 2024-05
+- [Slack AI Bot with AWS Bedrock](https://medium.com/p/slack-ai-bot-with-aws-bedrock-f95e7997a666) 2024-05
+- [State Machine Execution With S3](https://medium.com/p/state-machine-execution-with-s3-45c151bab2d2) 2024-05
+- [Streamlining Workflows: My Experience with AWS Step Functions](https://medium.com/p/streamlining-workflows-my-experience-with-aws-step-functions-92c0d470bee3) 2024-05
+- [The Good, The Bad, and The Ugly: Reflections on AWS Step Functions One Year in Production Later](https://medium.com/p/the-good-the-bad-and-the-ugly-reflections-on-aws-step-functions-one-year-in-production-later-4240d331b3ed) 2024-05
+- [The Insider’s Guide to AWS Textract, AWS S3 Streams, and Lambdas: Tips, Tricks, and Pitfalls](https://medium.com/p/the-insiders-guide-to-aws-textract-aws-s3-streams-and-lambdas-tips-tricks-and-pitfalls-400600030cce) 2024-05
+- [Trigger AWS StepFunction using S3 Bucket Event](https://medium.com/p/trigger-aws-stepfunction-using-s3-bucket-event-a43629cf0fa3) 2024-05
+- [Unlock the Power of Data with AWS Textract: A Comprehensive Guide](https://medium.com/p/unlock-the-power-of-data-with-aws-textract-a-comprehensive-guide-394a8e463254) 2024-05
+- [What is AWS Bedrock? AWS Bedrock Pricing Simplified](https://medium.com/p/what-is-aws-bedrock-aws-bedrock-pricing-simplified-17bc1cea565d) 2024-05
+- [Why Step Functions is the Best AWS Service You Are Not Using](https://medium.com/p/why-step-functions-is-the-best-aws-service-you-are-not-using-4f3c133d7d0d) 2024-05
+- [AI Clean Code Generation through a Plop CLI using TypeScript & Amazon Bedrock](https://medium.com/p/ai-clean-code-generation-through-a-plop-cli-using-typescript-amazon-bedrock-64bb7ae08a76) 2024-03
+- [Setting Up Automated Model Training Workflows with AWS S3](https://medium.com/p/setting-up-automated-model-training-workflows-with-aws-s3-cd0587b42f34) 2024-03
+- [Bedrock unveiled: A Quick Lambda example](https://medium.com/p/bedrock-unveiled-a-quick-lambda-example-bceaf38cb33b) 2024-02
+- [Bedrock unveiled: Indexing own data to OpenSearch Serverless via a Lambda](https://medium.com/p/bedrock-unveiled-indexing-own-data-to-opensearch-serverless-via-a-lambda-3dcdb8a1a4fb) 2024-02
+- [Creating Twitch Highlights and Posting Daily to Reddit with Python, Docker and AWS ECS Fargate…](https://medium.com/p/creating-twitch-highlights-and-posting-daily-to-reddit-with-python-docker-and-aws-ecs-fargate-c9127eeb72bd) 2024-02
+- [My one month experience using AWS SageMaker](https://medium.com/p/my-one-month-experience-using-aws-sagemaker-ca732e1ef488) 2024-02
+- [Scaling LlamaIndex with AWS and Hugging Face](https://medium.com/p/scaling-llamaindex-with-aws-and-hugging-face-e2c71aa64716) 2024-02
+- [Boto3: AWS SDK for Python](https://medium.com/p/boto3-aws-sdk-for-python-e7391b9901c5) 2024-01
+- [Explaining AWS PrivateLink VS AWS VPC Peering](https://medium.com/p/explaining-aws-privatelink-vs-aws-vpc-peering-f26c87e13d8f) 2024-01
+- [Access expert technical guidance and AWS Knowledge Center | AWS re:Post](https://repost.aws/?nc1=f_dr) 2023-12
+- [AWS Well-Architected Labs :: AWS Well-Architected Labs](https://wellarchitectedlabs.com/) 2023-12
+- [Knowledge Center | AWS re:Post](https://repost.aws/knowledge-center?nc1=f_dr) 2023-12
+- [An intro to codegen with AWS Smithy — Setup](https://medium.com/p/an-intro-to-codegen-with-aws-smithy-setup-98dca1f589fe) 2023-11
+- [Cdk Graph Diagram Plugin - AWS Project Development Kit (PDK)](https://aws.github.io/aws-pdk/developer_guides/cdk-graph-plugin-diagram/index.html) 2023-11
+- [How to use MLflow on AWS to Better Track Your Machine Learning Experiments](https://medium.com/p/how-to-use-mlflow-on-aws-to-better-track-machine-learning-experiments-bbcb8acded65) 2023-11
+- [Using Amazon Bedrock with AWS Lambda](https://medium.com/p/using-amazon-bedrock-with-aws-lambda-3c123bc360e8) 2023-11
+- [Exposing AWS KMS Asymmetric Keys as a JWKS](https://medium.com/p/exposing-aws-kms-asymmetric-keys-as-a-jwks-7f183657f0d9) 2023-09
+- [Managing Encryption Keys With AWS KMS In Node.js](https://medium.com/p/managing-encryption-keys-with-aws-kms-in-node-js-c320c860019a) 2023-09
+- [How to setup AWS Transit Gateway – Prasad Domala](https://prasaddomala.com/2020/05/02/how-to-setup-aws-transit-gateway/) 2023-08
+- [PEX — The secret sauce for the perfect PySpark deployment of AWS EMR workloads](https://medium.com/p/pex-the-secret-sauce-for-the-perfect-pyspark-deployment-of-aws-emr-workloads-9aef0d8fa3a5) 2023-08
+- [Ten Ways to Leverage Generative AI for Development on AWS](https://medium.com/p/ten-ways-to-leverage-generative-ai-for-development-on-aws-c0a11145aa4d) 2023-08
+- [ESP32-S3 Edge-AI｜Human Activity Recognition Using Accelerometer Data and ESP-DL](https://medium.com/p/esp32-s3-edge-ai-human-activity-recognition-using-accelerometer-data-and-esp-dl-3afa97ca553c) 2023-06
+- [AWS open source newsletter, #157 - DEV Community](https://dev.to/aws/aws-open-source-newsletter-157-956) 2023-05
+- [Six years as a solutions architect in AWS](https://medium.com/p/six-years-as-solutions-architect-in-aws-bcff21e0d125) 2023-05
+- [A typical day of an AWS Architect](https://medium.com/p/a-typical-day-of-an-aws-architect-1b30d412d462) 2023-04
+- [Boost local development with AWS AppSync Simulator🚀✨](https://medium.com/p/boost-local-development-with-appsync-simulator-c32487ec12) 2023-04
+- [Create your first Serverless GraphQL API with AWS Lambda and MySQL Database](https://medium.com/p/create-your-first-serverless-graphql-api-with-aws-lambda-and-mysql-database-69d5c4d76457) 2023-04
+- [Creating a Highly Available 3 Tier AWS Architecture](https://medium.com/p/creating-a-highly-available-3-tier-aws-architecture-a510fc1f513c) 2023-04
+- [How to implement DynamoDB single table designs with AWS Amplify (AppSync, Lambda)](https://medium.com/p/how-to-implement-dynamodb-single-table-designs-with-aws-amplify-appsync-lambda-8838e86b2f71) 2023-04
+- [5 Things that will change the way you use AWS Lambda](https://medium.com/p/5-things-that-will-change-the-way-you-use-aws-lambda-8f8255cd27b4) 2023-02
+- [S3 mit Hetzner StorageBox](https://medium.com/p/s3-mit-hetzner-storagebox-1c00378c860d) 2023-02
+- [Amplify AppSync - AWS X-Ray Integration - DEV Community 👩‍💻👨‍💻](https://dev.to/t04glovern/amplify-appsync-aws-x-ray-integration-499a) 2023-01
+- [AWS Amplify / Appsync Custom resolvers](https://medium.com/p/aws-amplify-appsync-custom-resolvers-6239658748dd) 2023-01
+- [AWS Amplify AppSync GraphQL custom resolver examples - DEV Community 👩‍💻👨‍💻](https://dev.to/yinlinchen/aws-amplify-appsync-graphql-custom-resolver-examples-1ek4) 2023-01
+- [AWS Amplify CI/CD: Code Lint & End-to-End Testing](https://medium.com/p/aws-amplify-ci-cd-code-lint-end-to-end-testing-eb837dedb952) 2023-01
+- [AWS Amplify how to set user session manually - DEV Community 👩‍💻👨‍💻](https://dev.to/alessandro_prencipe/aws-amplify-how-to-set-user-session-manually-6oi) 2023-01
+- [AWS Amplify-CLI Headless & CI/CD](https://medium.com/p/aws-amplify-cli-headless-ci-cd-81385e91d334) 2023-01
+- [AWS AppSync Velocity Templates Guide](https://medium.com/p/aws-appsync-velocity-templates-guide-55b9d2bff053) 2023-01
+- [AWS AppSync- Backend caching optimization with CloudFront](https://medium.com/p/aws-appsync-backend-caching-optimization-with-cloudfront-21779ca2ffbb) 2023-01
+- [Build a Todo App with Next.js and AWS Amplify](https://dev.to/aws-builders/build-a-todo-app-with-nextjs-and-aws-amplify-59ld) 2023-01
+- [Building a DynamoDB List Resolver for AWS AppSync](https://medium.com/p/building-a-dynamodb-list-resolver-for-aws-appsync-eb42d30a8791) 2023-01
+- [Deploying Next.js 13 with Amplify CDK](https://dev.to/kumo/deploying-nextjs-13-with-amplify-cdk-1dgd) 2023-01
+- [Finding the nearest locations around you using AWS Amplify — Part 3](https://medium.com/p/finding-the-nearest-locations-around-you-using-aws-amplify-part-3-9df4503c1ada) 2023-01
+- [How to sort query results with GraphQL and AWS AppSync](https://medium.com/p/how-to-sort-query-results-with-graphql-and-aws-appsync-80b3233ec0a1) 2023-01
+- [How to use Typescript with AWS Amplify Function](https://medium.com/p/how-to-use-typescript-with-aws-amplify-function-d3e271b11d01) 2023-01
+- [Multiple Developer Setup in AWS Amplify - DEV Community 👩‍💻👨‍💻](https://dev.to/sweenr/multiple-developer-setup-in-aws-amplify-f0b) 2023-01
+- [Nested GraphQL API queries on knowledge graphs in AWS Neptune](https://medium.com/p/nested-graphql-api-queries-on-knowledge-graphs-in-aws-neptune-a3366593e73f) 2023-01
+- [Orchestrating Credit Check on AWS StepFunction, CallBack Pattern, SQS, and TaskToken.](https://medium.com/p/orchestrating-credit-check-on-aws-stepfunction-callback-pattern-sqs-and-tasktoken-3364bb021a91) 2023-01
+- [Pagination using AWS AppSync - DEV Community 👩‍💻👨‍💻](https://dev.to/myteax/pagination-using-aws-appsync-304m) 2023-01
+- [Prevent costly Amazon DynamoDB operations in AWS Amplify CLI projects - DEV Community 👩‍💻👨‍💻](https://dev.to/aws-builders/prevent-costly-amazon-dynamodb-operations-in-aws-amplify-cli-projects-45k) 2023-01
+- [React app fast deploy on Aws Amplify](https://medium.com/p/aws-amplify-4021d678e01) 2023-01
+- [Resizing S3 Images With AWS Lambda Trigger](https://medium.com/p/resizing-s3-images-with-aws-lambda-trigger-ca4cf2372d0e) 2023-01
+- [Securing your NextJS Web Application with AWS Amplify and Cognito - DEV Community 👩‍💻👨‍💻](https://dev.to/czetsuya/securing-your-nextjs-web-application-with-aws-amplify-and-cognito-1hne) 2023-01
+- [Use S3 Trigger to create a DynamoDb entry when uploading images to S3 (Part 9)](https://medium.com/p/use-s3-trigger-to-create-a-dynamodb-entry-when-uploading-images-to-s3-part-9-4d7489a4584b) 2023-01
+- [Using Relay with AWS AppSync](https://medium.com/p/using-relay-with-aws-appsync-55c89ca02066) 2023-01
+- [API (GraphQL) - Data modeling - AWS Amplify Docs](https://docs.amplify.aws/cli/graphql/data-modeling/) 2022-12
+- [AWS Amplify Pitfalls and Solutions](https://medium.com/p/aws-amplify-pitfalls-and-solutions-e011621a65e0) 2022-12
+- [Creating GraphQL Batch Operations for AWS Amplify with AppSync and Cognito](https://medium.com/p/creating-graphql-batch-operations-for-aws-amplify-with-appsync-and-cognito-ecee6938e8ee) 2022-12
+- [Custom Appsync / Amplify GraphQL Resolver - BatchGetItem](https://stefanmajiros.medium.com/implementing-custom-graphql-resolver-for-batchgetitem-in-aws-amplify-appsync-3e867da06bbd) 2022-12
+- [How to increment an atomic counter on Amazon DynamoDB? | Jun711 blog](https://jun711.github.io/aws/how-to-increment-an-atomic-counter-on-amazon-dynamodb/) 2022-12
+- [Implementing Custom GraphQL Resolver for BatchGetItem in AWS Amplify, AppSync](https://medium.com/p/implementing-custom-graphql-resolver-for-batchgetitem-in-aws-amplify-appsync-3e867da06bbd) 2022-12
+- [Using the API.ts Typescript types generated by AWS Amplify](https://medium.com/p/using-typescript-with-aws-amplify-api-3788d722869) 2022-11
+- [AWS Amplify Contributor Program](https://www.contributetoamplify.com/) 2022-05
+- [Cdk fargate run task](https://www.npmjs.com/package/cdk-fargate-run-task) 2022-04
+- [serverless-architectures-with-aws-lambda.pdf](https://d1.awsstatic.com/whitepapers/serverless-architectures-with-aws-lambda.pdf) 2021-07
+- [Amazon Aws Graviton Contest & Offer - Promotion not started](https://gravitonchallengecontest.com/) 2021-06
+- [Homepage - Lambda Powertools Python](https://awslabs.github.io/aws-lambda-powertools-python/latest/) 2021-06
+- [AWS Fargate: Running a serverless Node.js app on AWS ECS.](https://levelup.gitconnected.com/aws-fargate-running-a-serverless-node-js-app-on-aws-ecs-c5d8dea0a85a?gi=ed47c5d9b5d5) 2021-05
+- [lambdash: AWS Lambda Shell Hack: New And Improved! · Alestic.com - A Personal AWS Blog by Eric Hammond](https://alestic.com/2015/06/aws-lambda-shell-2/) 2021-05
+- [AWS Amplify beyond the quickstart | by Christophe Bougère](https://medium.com/@christophe.bougere/aws-amplify-beyond-the-quickstart-c389f8e44c92) 2021-02
+- [Advanced Design Patterns for Amazon DynamoDB - Wo…](https://www.slideshare.net/AmazonWebServices/advanced-design-patterns-for-amazon-dynamodb-workshop-dat404r1-aws-reinvent-2018/) 2021-01
+- [AWS S3 File Integrity Monitoring](https://medium.com/p/aws-s3-file-integrity-monitoring-17bc3aa41e72) 2021-01
+- [File Integrity Monitoring on AWS using OSQuery, Kinesis and Lambda](https://medium.com/p/file-integrity-monitoring-on-aws-using-osquery-kinesis-and-lambda-d7459f6dee2b) 2021-01
+- [AWS Identity: Using Amazon Cognito for serverless consumer apps](https://serverless-idm.awssecworkshops.com/) 2020-11
+- [Infrastructure as Code Library: HashiCorp Nomad](https://www.gruntwork.io/infrastructure-as-code-library/v0.5.2/terraform-aws-nomad) 2020-11
+- [Deploying AWS Firecracker for Development](https://medium.com/@Pawlrus/deploying-aws-firecracker-for-development-2b571e8b5ca8) 2020-03
+- [Making a Custom MicroVM for AWS Firecracker!](https://medium.com/@Pawlrus/making-a-custom-microvm-for-aws-firecracker-f22c761a6ceb) 2020-03
+- [Cloud IDE shoot-out: AWS Cloud9 vs. Eclipse Che vs. Eclipse Theia](https://www.infoworld.com/article/3342624/cloud-ide-shoot-out-aws-cloud9-vs-eclipse-che-vs-eclipse-theia.html) 2011-11
+- [Build an AWS Multi-Account Strategy According to Best Practices](https://medium.com/p/20f77cc35a2a)
+- [How I earned $1,500 in just 15 mins due to Amazon S3 bucket misconfiguration?](https://medium.com/p/953b28242f95)
+- [Juggle between AWS accounts in your CLI like never before!](https://medium.com/p/15076066fc80)
+- [Rust Once Again Chosen for Cost Savings! Rust Replaces Python, Slashing Amazon Cloud Costs by 75%!](https://medium.com/p/af2710d2f0b1)

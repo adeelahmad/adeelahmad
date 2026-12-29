@@ -1,0 +1,66 @@
+# Agents and coding assistants
+
+<!-- A few lines about this topic, in your own words. -->
+
+## Links
+
+- [Agent Router](https://theagentrouter.ai/) 2026-11
+- [Announcing the Agentic Resource Discovery specification - Google Developers Blog](https://developers.googleblog.com/announcing-the-agentic-resource-discovery-specification/) 2026-07
+- [Building scalable AI agents with modular prompt transpilation - Google Developers Blog](https://developers.googleblog.com/building-scalable-ai-agents-with-modular-prompt-transpilation/) 2026-07
+- [AG-UI Overview - Agent User Interaction Protocol](https://docs.ag-ui.com/introduction) 2026-06
+- [Agentic Resource Discovery Specification - AgenticResourceDiscovery.org](https://agenticresourcediscovery.org/) 2026-06
+- [AI Agents - Schmidt Sciences](https://www.schmidtsciences.org/ai-agents/) 2026-06
+- [Home - Agentic AI Foundation (AAIF)](https://aaif.io/) 2026-06
+- [Plug Your AI Agents Into Any AI Provider | Manifest](https://manifest.build/) 2026-06
+- [Tool Calls - Agent Client Protocol](https://agentclientprotocol.com/protocol/v1/tool-calls) 2026-06
+- [Ontology-Driven Agents: The Missing Layer for Enterprise AI](https://medium.com/p/ontology-driven-agents-the-missing-layer-for-enterprise-ai-6d4b9182ee2b) 2026-04
+- [How to Evaluate LLM Applications with DeepEval— Part 1](https://medium.com/p/evaluating-agents-with-deepeval-fecefbb81479) 2025-07
+- [Emotion Recognition from EEG Features and Gemini 2.0: Enhancing AI Agents](https://medium.com/p/emotion-recognition-from-eeg-features-and-gemini-2-0-enhancing-ai-agents-ca88d93322fb) 2025-06
+- [AI Agent: Workflow vs Agent (Part-5)](https://medium.com/p/ai-agent-workflow-vs-agent-part-5-2026a890a33d) 2025-04
+- [Fine-Tuning LLMs for Function-Calling with MLX-LM](https://medium.com/p/fine-tuning-a-model-for-function-calling-with-mlx-lm-d00d587e2559) 2025-04
+- [Advancing Autonomous Agentic Operating Systems: Integrating Monte Carlo Procedures with…](https://medium.com/p/advancing-autonomous-agentic-operating-systems-integrating-monte-carlo-procedures-with-99e6a7b478ff) 2025-03
+- [Beyond Traditional OCR: How Agentic Extraction is Changing the Game](https://medium.com/p/beyond-traditional-ocr-how-agentic-extraction-is-changing-the-game-7f857c0ef092) 2025-03
+- [Building AI Agents with Python: From Curiosity to Innovation](https://medium.com/p/building-ai-agents-with-python-from-curiosity-to-innovation-689eabd261cc) 2025-03
+- [From AI Workflows to Autonomous AI Agents and How We Can Get There](https://medium.com/p/ai-workflows-vs-ai-agents-and-why-building-ai-agents-is-messier-than-you-think-58c426c5eebb) 2025-03
+- [Leak Detection Using an AI Agent with Python and LLM](https://medium.com/p/leak-detection-using-an-ai-agent-with-python-and-llm-e3b4f0fa7cb1) 2025-03
+- [Serverless Agentic Workflows with Amazon Bedrock](https://medium.com/p/serverless-agentic-workflows-with-amazon-bedrock-979104396799) 2025-03
+- [Build your own Blocks - AutoGPT Documentation](https://docs.agpt.co/server/new_blocks/) 2024-10
+- [Using Instructor for Structured Data Output in AI Agents](https://medium.com/p/using-instructor-for-structured-data-output-in-ai-agents-e085797a7ba7) 2024-09
+- [Engineering with Gen AI — Autonomous LLM Agents Solving Solid Mechanics & Fluid Dynamics](https://medium.com/p/autonomous-llm-agents-solving-solid-mechanics-fluid-dynamics-496cedf96073) 2024-08
+- [Personal Knowledge Vault: AI Research Agent](https://medium.com/p/personal-knowledge-vault-ai-research-agent-e87a2d0d99ca) 2024-08
+- [Llama-Cpp-Agent 007](https://medium.com/p/llama-cpp-agent-007-87855676d7a6) 2024-07
+- [Agentic RAG With Llama-index | Multi-step Reasoning Capability #03](https://medium.com/p/agentic-rag-with-llama-index-multi-step-reasoning-capability-03-fd0419c86fd5) 2024-06
+- [Agents for Amazon Bedrock - Powertools for AWS Lambda (Python)](https://docs.powertools.aws.dev/lambda/python/latest/core/event_handler/bedrock_agents/) 2024-06
+- [How to Build Enterprise-Scale Generative AI Agents with AWS Bedrock: A Comprehensive Guide](https://medium.com/p/how-to-build-enterprise-scale-generative-ai-agents-with-aws-bedrock-a-comprehensive-guide-a8b643cd97d4) 2024-06
+- [No code AWS Bedrock Agent and MongoDB Knowledge Base Native Integration](https://medium.com/p/no-code-aws-bedrock-and-mongodb-knowledge-base-integration-03d681501d69) 2024-06
+- [On AWS CDK and Agents for Amazon Bedrock](https://medium.com/p/aws-cdk-and-agents-for-amazon-bedrock-e313be7543fe) 2024-06
+- [Text-to-SQL: How Amazon Bedrock Agents and Amazon DataZone enable non-technical users to get to…](https://medium.com/p/text-to-sql-how-amazon-bedrock-agents-and-amazon-datazone-enable-non-technical-users-to-get-to-d9c63d810298) 2024-06
+- [Multi-document Agentic RAG using Llama-Index and Mistral](https://medium.com/p/multi-document-agentic-rag-using-llama-index-and-mistral-b334fa45d3ee) 2024-05
+- [DSPy: Developing an AI Decision-Making Agent Using Finite State Machines](https://medium.com/p/dspy-developing-an-ai-decision-making-agent-using-finite-state-machines-6779a74839c6) 2024-04
+- [Representative LLM-Based Agents 01: AutoGPT](https://medium.com/p/representative-llm-based-agents-01-autogpt-6f2af5ed0d0e) 2024-04
+- [Intro of AI agent, & AI agent projects summary](https://medium.com/p/intro-of-ai-agent-ai-agent-projects-summary-52f4a364ab86) 2024-03
+- [A Prompt Template for Generating AutoGPT Input Summaries With ChatGPT](https://medium.com/p/a-prompt-template-for-generating-autogpt-input-summaries-with-chatgpt-a98388059673) 2024-02
+- [Augmented RAG : Knowledge Graphs and Agents](https://medium.com/p/augmented-rag-knowledge-graphs-and-agents-02d4bd1fe7c0) 2024-02
+- [How to Combine RAG, Reinforcement Learning, and Knowledge Graphs for More Robust AI Agents](https://medium.com/p/how-to-combine-rag-reinforcement-learning-and-knowledge-graphs-for-more-robust-ai-agents-141a54864d3e) 2024-02
+- [Multi agent Modelfile | OpenWebUI Community](https://openwebui.com/m/stewart/multi-agent:latest) 2024-02
+- [An objective comparison of LLM Agents](https://medium.com/p/an-objective-comparison-of-llm-agents-1584acfd2682) 2024-01
+- [AutoGPT Forge: Interacting with your Agent](https://medium.com/p/autogpt-forge-interacting-with-your-agent-1214561b06b) 2024-01
+- [AutoGPT: The heart of the open-source Agent Ecosystem](https://medium.com/p/autogpt-the-heart-of-the-open-source-agent-ecosystem-75297897d94a) 2024-01
+- [FuncReAct: ReAct Agent Using OpenAI Function Calling](https://medium.com/p/funcreact-react-agent-using-openai-function-calling-10fafc4dcdac) 2024-01
+- [How to Web Scrape Wikipedia with LLM Agents](https://medium.com/p/how-to-web-scrape-wikipedia-using-llm-agents-f0dba8400692) 2024-01
+- [Unleashing Conversational Power: RAG, Agent Tools, and Trulens-Eval Revolutionize Document Chatting…](https://medium.com/p/unleashing-conversational-power-rag-agent-tools-and-trulens-eval-revolutionize-document-chatting-32845ea2215b) 2024-01
+- [Autonomous Agent Building Blocks and Architecture Ideas](https://medium.com/p/autonomous-agent-building-blocks-and-architecture-ideas-10fe41e3287f) 2023-12
+- [Develop Your First AI Agent: Deep Q-Learning](https://medium.com/p/develop-your-first-ai-agent-deep-q-learning-375876ee2472) 2023-12
+- [How I Transformed My Friends into AI Agents](https://medium.com/p/how-i-transformed-my-friends-into-ai-agents-921daee10485) 2023-12
+- [Multimodal Agent: Image Captioning with Mistral 7B on CPU](https://medium.com/p/multimodal-agent-image-captioning-with-mistral-7b-on-cpu-a82d35c84549) 2023-12
+- [TaskWeaver + Planner + Plugin = Super AI Agent](https://medium.com/p/taskweaver-planner-plugin-super-ai-agent-55dc1b1741ca) 2023-12
+- [Autonomous Task Management: The Next Productivity Revolution, Powered by AI Agents | Taskade Blog](https://www.taskade.com/blog/autonomous-task-management/) 2023-08
+- [Master Python: Develop a Custom LLM Agent from Scratch](https://medium.com/p/master-python-develop-a-custom-llm-agent-from-scratch-51d2f4cd2ccf) 2023-08
+- [Vector Databases as Memory for your AI Agents](https://medium.com/p/vector-databases-as-memory-for-your-ai-agents-986288530443) 2023-08
+- [Autonomous GPT-4: from ChatGPT to AutoGPT, AgentGPT, BabyAGI, HuggingGPT, and Beyond](https://medium.com/p/autonomous-gpt-4-from-chatgpt-to-autogpt-agentgpt-babyagi-hugginggpt-and-beyond-9871ceabd69e) 2023-07
+- [Building Better Tools for LLM Agents](https://medium.com/p/building-better-tools-for-llm-agents-f8c5a6714f11) 2023-07
+- [e2b - Deploy, Test, and Monitor AI Agents](https://www.e2b.dev/) 2023-07
+- [Superagent - Build, deploy, and manage LLM-powered agents](https://www.superagent.sh/) 2023-07
+- [What is Scraping Agent | Agenty](https://www.agenty.com/docs/scraping-agent) 2021-02
+- [AWS Bedrock agents | Overview](https://medium.com/p/5c1028c05a70)
+- [AWS Bedrock Agents | Part 1](https://medium.com/p/becfff823ad1)

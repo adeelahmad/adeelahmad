@@ -1,0 +1,65 @@
+# Video
+
+<!-- A few lines about this topic, in your own words. -->
+
+## Links
+
+- [How Andrej Karpathy Stirred Emotions With His YouTube Video](https://medium.com/p/how-andrej-karpathy-stirred-emotions-with-his-youtube-video-6d335b9d03f5) 2025-03
+- [Build an AI Video Generator](https://medium.com/p/build-an-ai-video-generator-ee66c3a12300) 2024-10
+- [Numaflow - Data/streaming processing platform on Kubernetes](https://numaflow.numaproj.io/) 2024-08
+- [Winxvideo AI Upgrade: Sharper & Faster Image/Video Enhancer Giveaway](https://medium.com/p/winxvideo-ai-releases-v3-1-new-models-and-new-modes-5cde0c218af3) 2024-07
+- [Building a Serverless Video Transcoding and Analysis Pipeline with Step Functions](https://medium.com/p/building-a-serverless-video-transcoding-and-analysis-pipeline-with-step-functions-352a24982916) 2024-05
+- [Automating video creation with MoviePy](https://medium.com/p/automating-video-creation-with-moviepy-6a39d1515c84) 2024-02
+- [DIY your Own Video Editor with Screen Recording](https://medium.com/p/diy-your-own-video-editor-with-screen-recording-eb6046f5cea7) 2024-02
+- [How I created a Video from Image Sequence for my Presentation using Moviepy in Python](https://medium.com/p/how-i-created-a-video-from-image-sequence-for-my-presentation-using-moviepy-in-python-e00f13d110e7) 2024-02
+- [How to extract audio from video in Python](https://medium.com/p/how-to-extract-audio-from-video-in-python-51c4dcd5989f) 2024-02
+- [My YouTube Automation Journey](https://medium.com/p/my-youtube-automation-journey-bb66c5cc7fcb) 2024-02
+- [Rendering Text on Video using Python](https://medium.com/p/rendering-text-on-video-using-python-1c006519c0aa) 2024-02
+- [Video editing with Python](https://medium.com/p/video-editing-with-python-32bd46fd37cb) 2024-02
+- [Working With Video Files in Python](https://medium.com/p/working-with-video-files-in-python-6530c35a6b10) 2024-02
+- [Reconstructing Videos In Just 14 Seconds: Meta AI’s Fairy Accelerates Video Synthesis by 44×](https://medium.com/p/reconstructing-videos-in-just-14-seconds-meta-ais-fairy-accelerates-video-synthesis-by-44-3c8d958db6c9) 2023-12
+- [Building In-Video Search](https://medium.com/p/building-in-video-search-936766f0017c) 2023-11
+- [How to Count Objects from a Video with YOLOv5 in Python | by Fernando López | Nov, 2023 | Python in Plain English](https://python.plainenglish.io/how-to-count-objects-from-a-video-with-opencv-in-python-b7f6d68cb4e6) 2023-11
+- [Meet Savant: a New High-Performance Python Video Analytics Framework For Nvidia Hardware](https://medium.com/p/meet-savant-a-new-high-performance-python-video-analytics-framework-for-nvidia-hardware-22cc830ead4d) 2023-11
+- [“Have You Ever Had a Dream”?- Meme: A Video Emotion Analysis](https://medium.com/p/have-you-ever-had-a-dream-meme-a-video-emotion-analysis-fc13c067a099) 2023-10
+- [Advanced Image and Video Processing Techniques using Python](https://medium.com/p/advanced-image-and-video-processing-techniques-using-python-549fb1cf224e) 2023-10
+- [AutoVideo: An Automated Video Action Recognition System](https://medium.com/p/autovideo-an-automated-video-action-recognition-system-43198beff99d) 2023-10
+- [Computer Vision — Lesson 9: Introduction to Video Analysis](https://medium.com/p/computer-vision-lesson-9-introduction-to-video-analysis-f32124218d19) 2023-10
+- [Making Video Analysis Accessible to All](https://medium.com/p/making-video-analysis-accessible-to-all-95f09a72631f) 2023-10
+- [TubeR — Video Action Detection](https://medium.com/p/tuber-video-action-detection-1e345721e7a0) 2023-10
+- [How I Built A Video Recommendation System Using Large Language Models and Vector Database](https://medium.com/p/how-i-built-a-video-recommendation-system-using-large-language-models-and-vector-database-5becc67f776e) 2023-08
+- [OCR’ing Video Streams - PyImageSearch](https://pyimagesearch.com/2022/03/07/ocring-video-streams/) 2023-08
+- [Search inside our videos — Part 2: content discovery](https://medium.com/p/video-image-search-94bed300ca22) 2023-08
+- [Unveiling the Magic of Video Analysis and Understanding](https://medium.com/p/unveiling-the-magic-of-video-analysis-and-understanding-df168f52a422) 2023-08
+- [Video and Live-Feed Detection and Analysis — ImageAI 3.0.2 documentation](https://imageai.readthedocs.io/en/latest/video/index.html) 2023-08
+- [Video Object Recognition and Detection: Overview & Tools](https://www.itransition.com/blog/video-object-recognition-detection) 2023-08
+- [Are webcam-based invigilated assessments secure? The ways and danger of cheating](https://medium.com/p/are-webcam-based-invigilated-assessments-secure-the-ways-and-danger-of-cheating-7920126160c7) 2023-07
+- [The most insightful stories about Streaming](https://medium.com/tag/streaming) 2023-07
+- [browser - How do we download a blob url video - Stack Overflow](https://stackoverflow.com/questions/42901942/how-do-we-download-a-blob-url-video) 2023-06
+- [Unraid | Video](https://unraid.net/community/apps/c/mediaapp-video) 2023-06
+- [How to Update Firmware of JMicron JMS578 - USB3.0 - Sata Enclosure (Black Screen/Lock/Music Stop) | Page 2 | GBAtemp.net - The Independent Video Game Community](https://gbatemp.net/threads/how-to-update-firmware-of-jmicron-jms578-usb3-0-sata-enclosure-black-screen-lock-music-stop.569158/page-2) 2023-04
+- [Janus WebRTC Server (multistream): About Janus](https://janus.conf.meetecho.com/) 2022-09
+- [Create Timelapse from IP Camera using cURL/Wget and FFmpeg](https://www.rickmakes.com/create-timelapse-from-ip-camera-using-curl-wget-and-ffmpeg/) 2021-10
+- [Creating a 2×2 Security Camera Matrix using FFmpeg](https://www.rickmakes.com/creating-a-2x2-security-camera-matrix-using-ffmpeg/) 2021-10
+- [FFmpeg Hardware Encoding on a Mac](https://www.rickmakes.com/ffmpeg-hardware-encoding-on-a-mac/) 2021-10
+- [FFmpeg: Add Background Image to an Audio File](https://www.rickmakes.com/ffmpeg-add-background-image-to-an-audio-file/) 2021-10
+- [FFmpeg: Add Silent Audio Track to a Video File](https://www.rickmakes.com/ffmpeg-add-silent-audio-track-to-a-video-file/) 2021-10
+- [FFmpeg: Extract Audio from Video, Edit and Reinsert](https://www.rickmakes.com/ffmpeg-extract-audio-from-video-edit-and-reinsert/) 2021-10
+- [FFmpeg: Extract Audio/Remove Video from a Video File](https://www.rickmakes.com/ffmpeg-extract-audio-remove-video-from-a-video-file/) 2021-10
+- [FFmpeg: Remove Duplicate Frames with mpdecimate while Retaining Audio](https://www.rickmakes.com/ffmpeg-remove-duplicate-frames-with-mpdecimate-while-retaining-audio/) 2021-10
+- [FFmpeg: Timelapse from Video, Speed Up vs Every n-th Frame](https://www.rickmakes.com/ffmpeg-timelapse-from-video-speed-up-vs-every-n-th-frame/) 2021-10
+- [Live Stream IP Camera (no audio) to YouTube using FFmpeg - RickMakes](https://www.rickmakes.com/live-stream-ip-camera-no-audio-to-youtube-using-ffmpeg/) 2021-10
+- [RecordRTC | WebRTC Audio+Video+Screen Recording](https://www.webrtc-experiment.com/RecordRTC/) 2021-10
+- [Reflexive Photo Mosaic Video Concept - RickMakes](https://www.rickmakes.com/reflexive-photo-mosaic-video-concept/) 2021-10
+- [Sample Video Editing Workflow using FFmpeg](https://www.rickmakes.com/sample-video-editing-workflow-using-ffmpeg/) 2021-10
+- [Stream a Mac Screen to a Raspberry Pi using FFmpeg](https://www.rickmakes.com/stream-a-mac-screen-to-a-raspberry-pi-using-ffmpeg/) 2021-10
+- [Using FFmpeg to Convert JPEG Images To and From MJPEG (Losslessly)](https://www.rickmakes.com/using-ffmpeg-to-convert-jpeg-images-to-and-from-mjpeg-losslessly/) 2021-10
+- [Plyr - A simple, customizable HTML5 Video, Audio, YouTube and Vimeo player](https://plyr.io/) 2021-04
+- [TESmart 4 Port KVM HDMI 2.0 Video Switch - 4K 60Hz UHD - Audio Output, USB Sharing](https://buytesmart.com/products/tesmart-4-port-kvm-hdmi-2-0-video-switch-4k-60hz-uhd-audio-output-usb-sharing?variant=31286286712889) 2021-04
+- [Open Streaming Platform - Open Collective](https://opencollective.com/open-streaming-platform) 2021-03
+- [Ultra Low Latency WebRTC Live Streaming - Open Source Media Server](https://antmedia.io/) 2021-03
+- [Remote video streaming with face detection - Quantum - Medium - AA-Web-Chrome](https://medium.com/@Quantum_inc/remote-video-streaming-with-face-detection-d52ce2d71419) 2020-11
+- [Workflow documentation - Avalon Media System - Confluence](https://wiki.dlib.indiana.edu/display/VarVideo/Workflow+documentation) 2020-11
+- [Wistia Pricing - Pick a Plan to Grow Your Business With Video](https://wistia.com/pricing) 2020-05
+- [ClipBucket](https://www.softaculous.com/softaculous/apps/video/ClipBucket) 2020-01
+- [Setup a Single Sign On SAML Test Environment with Docker and NodeJS](https://medium.com/disney-streaming/setup-a-single-sign-on-saml-test-environment-with-docker-and-nodejs-c53fc1a984c9) 2019-12

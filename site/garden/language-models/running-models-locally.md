@@ -1,0 +1,111 @@
+# Running models locally
+
+<!-- A few lines about this topic, in your own words. -->
+
+## Links
+
+- [Prefill vs Decode: Profiling Causal LLM Inference in Practice](https://medium.com/p/prefill-vs-decode-profiling-causal-llm-inference-in-practice-e3b32f4c7bdc) 2026-05
+- [How to make LLMs go fast](https://vgel.me/posts/faster-inference/) 2026-04
+- [Temperature & Top-K in LLM Inference: What Actually Happens Inside the Model](https://medium.com/p/temperature-top-k-in-llm-inference-what-actually-happens-inside-the-model-60d1769a9dce) 2026-03
+- [The Model Router: Running a Team of Local LLMs Instead of One Big One](https://medium.com/p/the-model-router-running-a-team-of-local-llms-instead-of-one-big-one-fd75eeec9d39) 2026-03
+- [MLX_LM Continuous Batching](https://medium.com/p/mlx-lm-continuous-batching-e060c73e7d98) 2026-01
+- [Why Local LLMs Matter in 2025](https://medium.com/p/why-local-llms-matter-in-2025-be0b46eb6f8c) 2025-05
+- [Indexing Arrays — MLX 0.24.2 documentation](https://ml-explore.github.io/mlx/build/html/usage/indexing.html) 2025-04
+- [Tips and Tricks for Using Ollama](https://medium.com/p/tips-and-tricks-for-using-ollama-3a4807ab2852) 2025-03
+- [Accelerating Hugging Face Pre-trained Models on Apple Silicon Using MLX-LM and MPS](https://medium.com/p/accelerating-hugging-face-pre-trained-models-on-apple-silicon-using-mlx-lm-and-mps-eb7465e4f502) 2024-10
+- [Deploy AI Services with a REST-API: Combining Local LLMs and OpenAI Services](https://medium.com/p/deploy-ai-services-with-a-rest-api-combining-local-llms-and-openai-services-a35fb7f3779e) 2024-10
+- [Enhance OCR with Custom Yolov10 & Ollama (Llama 3.1)](https://medium.com/p/enhance-ocr-with-a-custom-yolov10-ollama-llama-3-1-d13747164c96) 2024-10
+- [CLIP with MLX — Adopting the advancement in multimodal learning](https://medium.com/p/clip-with-mlx-adopting-the-advancement-in-multimodal-learning-8674358e8f16) 2024-09
+- [Deploying your Llama Model via vLLM using SageMaker Endpoint](https://medium.com/p/deploying-your-llama-model-via-vllm-using-sagemaker-endpoint-f02b424da124) 2024-09
+- [Generating Synthetic Data Locally: A Guide Using Ollama and small LLMs](https://medium.com/p/generating-synthetic-data-locally-a-guide-using-ollama-and-small-llms-9dafa4bd0f93) 2024-09
+- [GPT from Scratch with MLX](https://medium.com/p/gpt-from-scratch-with-mlx-acf2defda30e) 2024-09
+- [NanoFlow: Faster than vLLM and TensorRT-LLM](https://medium.com/p/nanoflow-faster-than-vllm-and-tensorrt-llm-f9f5718b9988) 2024-09
+- [Ollama vs VLLM: Which Tool Handles AI Models Better?](https://medium.com/p/ollama-vs-vllm-which-tool-handles-ai-models-better-a93345b911e6) 2024-09
+- [Running LLM with apple’s MLX framework](https://medium.com/p/running-llm-with-apples-mlx-framework-96b8d872df71) 2024-09
+- [Function calling in Ollama 0.3.0](https://medium.com/p/function-calling-in-ollama-0-3-0-0360f3485712) 2024-08
+- [A local YouTube Q&A Engine using Llama.cpp and Microsoft Phi-3-Mini](https://medium.com/p/a-local-youtube-q-a-engine-using-llama-cpp-and-microsoft-phi-3-mini-5b6bab1d26d3) 2024-06
+- [Setting up AWS Bedrock for API-based text inference](https://medium.com/p/setting-up-aws-bedrock-for-api-based-text-inference-dc25ab2b216b) 2024-06
+- [Dive into MLX: Performance & Flexibility for Apple Silicon](https://medium.com/p/dive-into-mlx-performance-flexibility-for-apple-silicon-651d79080c4c) 2024-05
+- [MLX: Develop Machine Learning on Apple Silicon Chips](https://medium.com/p/mlx-developer-machine-learning-on-apple-silicon-chips-34346d81cf89) 2024-05
+- [PyTorch and MLX for Apple Silicon](https://medium.com/p/pytorch-and-mlx-for-apple-silicon-4f35b9f60e39) 2024-05
+- [Quantifying Impact: MLX’s Influence on Machine Learning Research](https://medium.com/p/quantifying-impact-mlxs-influence-on-machine-learning-research-a58c4bdecdd5) 2024-05
+- [Quantize Llama 3 8B with Bitsandbytes to Preserve Its Accuracy](https://medium.com/p/quantize-llama-3-8b-with-bitsandbytes-to-preserve-its-accuracy-e84283b233f7) 2024-05
+- [Unlocking AI: Multi-Layer Perceptron with Apple’s MLX](https://medium.com/p/unlocking-ai-multi-layer-perceptron-with-apples-mlx-41e1cd9e0c70) 2024-05
+- [Whisper.cpp + Llama.cpp + ElevenLabs: Local GPT-4o-like Voice Heaven](https://medium.com/p/whisper-cpp-llama-cpp-elevenlabs-local-gpt-4o-like-voice-heaven-b6c3c185d912) 2024-05
+- [🦙 Optimize Your LLM Models and Save Costs with llama.cpp Quantization 🦙](https://medium.com/p/optimize-your-llm-models-and-save-costs-with-llama-cpp-quantization-9c5c244b8d58) 2024-04
+- [Build Your Own Local GPT](https://medium.com/p/build-your-own-local-gpt-d29f615d0887) 2024-04
+- [Build your own voice assistant and run it locally: Whisper + Ollama + Bark](https://medium.com/p/build-your-own-voice-assistant-and-run-it-locally-whisper-ollama-bark-c80e6f815cba) 2024-04
+- [Building Llama 3 ChatBot Part 1: Quantization using AutoGPTQ](https://medium.com/p/building-llama-3-chatbot-part-1-quantization-using-autogptq-0f5bc5abfbcf) 2024-04
+- [Deploying Large Language Models with SageMaker Asynchronous Inference](https://medium.com/p/deploying-large-language-models-with-sagemaker-asynchronous-inference-c00038b70b3e) 2024-04
+- [Deploying LLMs on Small Devices: An Introduction to Quantization](https://medium.com/p/deploying-llms-on-small-devices-an-introduction-to-quantization-76502d28d0b2) 2024-04
+- [How is LLaMa.cpp possible?](https://finbarr.ca/how-is-llama-cpp-possible/) 2024-04
+- [Knowledge Graph Extraction & Visualization with local LLM from Unstructured Text: a History example](https://medium.com/p/knowledge-graph-extraction-visualization-with-local-llm-from-unstructured-text-a-history-example-94c63b366fed) 2024-04
+- [Llama 3 on Your Local Computer | Free GPT-4 Alternative](https://medium.com/p/llama-3-on-your-local-computer-free-gpt-4-alternative-1f533e9abff7) 2024-04
+- [Llamafile LLM driver project boosts performance on CPU cores • The Register](https://www.theregister.com/2024/04/03/llamafile_performance_gains/) 2024-04
+- [Meta Llama 3 Optimized CPU Inference with Hugging Face and PyTorch](https://medium.com/p/meta-llama-3-optimized-cpu-inference-with-hugging-face-and-pytorch-9dde2926be5c) 2024-04
+- [Quantize Llama models with GGUF and llama.cpp](https://medium.com/p/quantize-llama-models-with-ggml-and-llama-cpp-3612dfbcc172) 2024-04
+- [Run Llama on your Raspberry Pi 5 without using Ollama](https://medium.com/p/run-llama-on-your-raspberry-pi-5-without-using-ollama-7ebc128ff34e) 2024-04
+- [Running LLaMA-3 on Personal Linux Machine (GPU/CPU) Locally](https://medium.com/p/running-llama-3-on-personal-linux-hardware-gpu-cpu-dc7c1e019161) 2024-04
+- [Simple Tutorial to Quantize Models using llama.cpp from safetensors to gguf](https://medium.com/p/simple-tutorial-to-quantize-models-using-llama-cpp-from-safetesnsors-to-gguf-c42acf2c537d) 2024-04
+- [Step-by-Step Guide to Running Latest LLM Model Meta Llama 3 on Apple Silicon Macs (M1, M2 or M3)](https://medium.com/p/step-by-step-guide-to-running-latest-llm-model-meta-llama-3-on-apple-silicon-macs-m1-m2-or-m3-b9424ada6840) 2024-04
+- [What is GGML and GGUF , Llama.cpp supports only GGUF?- Exploring the Latest Changes in Llama.cpp](https://medium.com/p/llama-cpp-and-gguf-exploring-the-latest-changes-and-integration-updates-f57c195f1809) 2024-04
+- [1-Bit LLM and the 1.58 Bit LLM- The Magic of Model Quantization](https://medium.com/p/1-bit-llm-and-the-1-58-bit-llm-the-magic-of-model-quantization-ee47697c561a) 2024-03
+- [BERT is eating your cash: quantization and ONNXRuntime to save💰](https://medium.com/p/bert-is-eating-your-cash-quantization-and-onnxruntime-to-save-ea6dc84dcd88) 2024-03
+- [Home Surveillance with LLMs? Ollama using LLaVa 1.6](https://medium.com/p/home-surveillance-with-llms-ollama-using-llava-1-6-005f193293d3) 2024-03
+- [How to shrink Large Language Models. Quantization and 1-bit LLMs explained](https://medium.com/p/how-to-shrink-large-language-models-quantization-and-1-bit-llms-explained-c50c76df0b42) 2024-03
+- [Overview of LLM Quantization Techniques & Where to Learn Each of Them?](https://medium.com/p/overview-of-llm-quantization-techniques-where-to-learn-each-of-them-0d8599acfec8) 2024-03
+- [Tiny LLM hack: testing ExLlamaV2 inference speed.](https://medium.com/p/tiny-llm-hack-testing-exllamav2-inference-speed-f34684ce97ef) 2024-03
+- [Tiny LLM hacks: Loading quantized model using Python/llama_cpp_python.](https://medium.com/p/tiny-llm-hacks-loading-quantized-model-using-python-7bc212a672f1) 2024-03
+- [Apple MLX vs Llama.cpp vs Hugging Face Candle Rust for Lightning-Fast LLMs Locally](https://medium.com/p/apple-mlx-vs-llama-cpp-vs-hugging-face-candle-rust-for-lightning-fast-llms-locally-5447f6e9255a) 2024-02
+- [Deploy Your LLM API on CPU](https://medium.com/p/deploy-your-llm-api-on-cpu-d350e38a7dbd) 2024-02
+- [Machine Learning Inference on AWS Lambda Functions powered by AWS Graviton2 Processors](https://medium.com/p/machine-learning-inference-on-aws-lambda-functions-powered-by-aws-graviton2-processors-eae8de8f7043) 2024-02
+- [Run Llama 2 Locally with Python](https://swharden.com/blog/2023-07-29-ai-chat-locally-with-python/) 2024-02
+- [Run LLM inference using Apple Hardware](https://medium.com/p/run-llm-inference-using-apple-hardware-00a4a5d455b7) 2024-02
+- [Running the 70B LLaMA 2 LLM locally on Metal via llama.cpp on Mac Studio M2 Ultra](https://medium.com/p/running-the-70b-llama-2-llm-locally-on-metal-via-llama-cpp-on-mac-studio-m2-ultra-32b3179e9cbe) 2024-02
+- [Saddle Up Your Llama.cpp: Run Large Language Models like a Pro on Windows](https://medium.com/p/saddle-up-your-llama-cpp-run-large-language-models-like-a-pro-on-windows-7dd1841598a7) 2024-02
+- [Using Llama 2 to Answer Questions About Local Documents](https://swharden.com/blog/2023-07-30-ai-document-qa/) 2024-02
+- [A Deep Dive into Apple’s Machine Learning Framework (MLX) — Step by Step Introduction](https://medium.com/p/a-deep-dive-into-apples-machine-learning-framework-mlx-step-by-step-introduction-d00681e56de2) 2024-01
+- [Automate Anything on your PC for free, using Local LLM’s and open-soure no-code tools](https://medium.com/p/automate-anything-on-your-pc-for-free-using-local-llms-and-open-soure-no-code-tools-48c11f954fe1) 2024-01
+- [Benchmarking Apple’s MLX vs. llama.cpp](https://medium.com/p/benchmarking-apples-mlx-vs-llama-cpp-bbbebdc18416) 2024-01
+- [Can You Run a Large Language Model (LLM) Locally on an M1 MacBook Air with only 16 GB of Memory ?](https://medium.com/p/can-you-run-a-large-language-model-llm-locally-on-an-m1-macbook-air-with-only-16-gb-of-memory-cd9741af27bb) 2024-01
+- [Deploying LLMs locally with Apple’s MLX framework](https://medium.com/p/deploying-llms-locally-with-apples-mlx-framework-2b3862049a93) 2024-01
+- [How to deploy LLama 2 as an AWS Lambda function for scalable serverless inference](https://medium.com/p/how-to-deploy-llama-2-as-an-aws-lambda-function-for-scalable-serverless-inference-e9f5476c7d1e) 2024-01
+- [llama.cpp Performance & Apple Silicon](https://medium.com/p/llama-cpp-performance-apple-silicon-051241dd6eae) 2024-01
+- [LLM by Examples — Use GGML Quantization](https://medium.com/p/llm-by-examples-use-ggml-quantization-699eb7895953) 2024-01
+- [Open-interpreter : using locally deployed LLM.](https://medium.com/p/open-interpreter-using-locally-deployed-llm-3ecb2a4736b5) 2024-01
+- [Unbelievable! Run 70B LLM Inference on a Single 4GB GPU with This NEW Technique | by Gavin Li | AI Advances](https://ai.gopubby.com/unbelievable-run-70b-llm-inference-on-a-single-4gb-gpu-with-this-new-technique-93e2057c7eeb) 2024-01
+- [Use LlamaIndex and a Local LLM to Summarize YouTube Videos](https://medium.com/p/use-llamaindex-and-a-local-llm-to-summarize-youtube-videos-29817440e671) 2024-01
+- [Use Open Source LLMs in AutoGen without GPU/CPU Resources](https://medium.com/p/use-open-source-llms-in-autogen-without-gpu-cpu-resources-73d1fa64052d) 2024-01
+- [“ExLlamaV2” : A New Era in LLM Fast Inference at great Efficiency](https://medium.com/p/exllamav2-a-new-era-in-llm-fast-inference-at-great-efficiency-1a5348c0b70a) 2023-12
+- [Adding One Function, Your AutoGen App Can Use Open-Source LLMs Locally](https://medium.com/p/adding-one-function-your-autogen-app-can-use-open-source-llms-locally-b1074639685f) 2023-12
+- [Adding One Function, Your AutoGen App Can Use Open-Source LLMs Locally | by Yeyu Huang | Dec, 2023 | Level Up Coding](https://levelup.gitconnected.com/adding-one-function-your-autogen-app-can-use-open-source-llms-locally-b1074639685f) 2023-12
+- [Apple’s MLX: A Game Changer for On-Device Deep Learning?](https://medium.com/p/apples-mlx-a-game-changer-for-on-device-deep-learning-43746b01a7b6) 2023-12
+- [Autogen with Local LLM](https://medium.com/p/autogen-with-local-llm-4b0e4aed76c9) 2023-12
+- [Configure LM Studio for Apple Silicon: Run Local LLMs with faster time to completion.](https://medium.com/p/configure-lm-studio-on-apple-silicon-with-87-7-faster-generations-b713cb4de6d4) 2023-12
+- [I tested Apple’s new MLX framework against Torch on M2 Air](https://medium.com/p/i-tested-apples-new-mlx-framework-against-torch-on-m2-air-0ad982394276) 2023-12
+- [Whisper ASR in MLX: How much faster is speech recognition, really?](https://medium.com/p/whisper-asr-in-mlx-how-much-faster-is-speech-recognition-really-5389e3c87aa2) 2023-12
+- [Compiling Llama.cpp for Nvidia on Pop!_OS](https://medium.com/p/compiling-llama-cpp-for-nvidia-on-pop-os-17be5ee70324) 2023-11
+- [Evaluating the Suitability of CPU-based LLMs for Online Usage](https://medium.com/p/evaluating-the-suitability-of-cpu-based-llms-for-online-usage-31be657a27be) 2023-11
+- [Guide for running Llama 2 using LLAMA.CPP on AWS Fargate](https://medium.com/p/guide-for-running-llama-2-using-llama-cpp-on-aws-fargate-7086bcd1ed3c) 2023-11
+- [Unbelievable! Run 70B LLM Inference on a Single 4GB GPU with This NEW Technique](https://medium.com/p/unbelievable-run-70b-llm-inference-on-a-single-4gb-gpu-with-this-new-technique-93e2057c7eeb) 2023-11
+- [Run LLAMA 2 models in a Colab instance using GGML and CTransformers | by Vilson Rodrigues](https://vilsonrodrigues.medium.com/run-llama-2-models-in-a-colab-instance-using-ggml-and-ctransformers-41c1d6f0e6ad) 2023-10
+- [Use AutoGen for Local LLMs | AutoGen](https://microsoft.github.io/autogen/blog/2023/07/14/Local-LLMs) 2023-10
+- [🦙 How to Run Llama 2 on Mac M1 and Train with Your Own Data](https://medium.com/p/how-to-run-llama-2-on-mac-m1-and-train-with-your-own-data-8aba7d5ef95e) 2023-09
+- [Building a private GPT with Haystack, part 3: using Llama 2 with GGML](https://medium.com/@fvanlitsenburg/building-a-private-gpt-with-haystack-part-3-using-llama-2-with-ggml-c2d994da40da) 2023-09
+- [Run LLAMA-2 models in a Colab instance using GGML and CTransformers](https://medium.com/p/run-llama-2-models-in-a-colab-instance-using-ggml-and-ctransformers-41c1d6f0e6ad) 2023-09
+- [A complete guide to running local LLM models](https://medium.com/p/a-complete-guide-to-running-local-llm-models-3225e4913620) 2023-08
+- [Super Quick: In-Context Learning with personal data using LLAMA 2.0 on CPU](https://medium.com/p/super-quick-fine-tuning-llama-2-0-on-cpu-with-personal-data-d2d284559f) 2023-08
+- [BERT inference cost/performance analysis CPU vs GPU | by Vincent Teyssier](https://vincentteyssier.medium.com/bert-inference-cost-performance-analysis-cpu-vs-gpu-b58a2420b2c8) 2023-07
+- [Building a Local ChatBot on your Local PC (100% Offline & 100% Privacy)](https://medium.com/p/building-a-local-chatbot-on-your-local-pc-100-offline-100-privacy-b617cc29558b) 2023-07
+- [Deployment / Inference - Coqui STT 1.4.0 documentation](https://stt.readthedocs.io/en/latest/DEPLOYMENT.html) 2023-07
+- [Inference any LLM with serverless in 15 minutes](https://medium.com/p/inference-any-llm-with-serverless-in-15-minutes-69eeb548a41d) 2023-07
+- [PersonalGPT: using OpenAI API to create your own local GPT](https://medium.com/p/personalgpt-using-openai-api-to-create-your-own-local-gpt-ff508e7aae5a) 2023-07
+- [Running Llama 2 on CPU Inference Locally for Document Q&A](https://medium.com/p/running-llama-2-on-cpu-inference-for-document-q-a-3d636037a3d8) 2023-07
+- [Say Goodbye to OpenAI: Create a Chatbot on your Local PC — Part 2](https://medium.com/p/say-goodbye-to-openai-create-a-chatbot-on-your-local-pc-part-2-104c8887d802) 2023-07
+- [A 7-step guide to install and run LaMini-LM on your computer: a small ChatGPT running on CPU only | by Fabio Matricardi | Jun, 2023 | Artificial Corner](https://artificialcorner.com/a-7-steps-guide-to-install-and-run-lamini-lm-on-your-computer-7841ea94522b) 2023-06
+- [GPT4All a free ChatGPT for your documents| by Fabio Matricardi | Artificial Corner](https://artificialcorner.com/gpt4all-is-the-local-chatgpt-for-your-documents-and-it-is-free-df1016bc335) 2023-06
+- [Introducing the Hugging Face LLM Inference Container for Amazon SageMaker](https://huggingface.co/blog/sagemaker-huggingface-llm) 2023-06
+- [Setup open source LLM model for local development](https://medium.com/p/setup-open-source-llm-model-for-local-development-dcbf80c8d818) 2023-06
+- [Did You Know That You Can Install An AI On Your Local Computer That Is As Strong As ChatGPT?](https://medium.com/p/did-you-know-that-you-can-install-an-ai-on-your-local-computer-that-is-as-strong-as-chatgpt-4d734874370c) 2023-03
+- [Type Inference in TypeScript](https://medium.com/p/yes-typescript-can-do-that-975dcc4ef72a) 2022-12
+- [Building Your Own Personal AI Assistant: A Step-by-Step Guide to Build a Text and Voice Local LLM](https://medium.com/p/07389c5fd874)

@@ -1,0 +1,116 @@
+# Agent frameworks
+
+<!-- A few lines about this topic, in your own words. -->
+
+## Links
+
+- [10 LangChain & LangGraph Concepts Every AI Engineer Should Know](https://medium.com/p/10-langchain-langgraph-concepts-every-ai-engineer-should-know-f661560f213c) 2026-06
+- [From Grocery Flyers to Plate: Cooking Up Meal Plans with LLM Agents using LangGraph](https://medium.com/p/from-grocery-flyers-to-plate-cooking-up-meal-plans-with-llm-agents-using-langgraph-c24a31df4664) 2025-05
+- [From Good to Great: Advanced LangChain Methods for Text Generation](https://medium.com/p/from-good-to-great-advanced-langchain-methods-for-text-generation-e4919190021d) 2025-03
+- [RAG-Gym: a unified framework for optimizing Agentic RAG with Process Supervision](https://medium.com/p/rag-gym-a-unified-framework-for-optimizing-agentic-rag-with-process-supervision-75fa61cbe7f5) 2025-03
+- [Build a Generative Search Engine for Google Drive Files Using RAG with LangChain](https://medium.com/p/build-a-generative-search-engine-for-google-drive-files-using-rag-with-langchain-fc9e7826318f) 2024-10
+- [Llama 3 Powered Voice Assistant: Integrating Local RAG with Qdrant, Whisper, and LangChain](https://medium.com/p/llama-3-powered-voice-assistant-integrating-local-rag-with-qdrant-whisper-and-langchain-b4d075b00ac5) 2024-09
+- [Creating an End-to-End Data Science Project with CrewAI Agents](https://medium.com/p/creating-an-end-to-end-data-science-project-with-crewai-agents-f98d02b4e203) 2024-07
+- [Image Extraction with Langchain and Gemini: A Step-by-Step Guide](https://medium.com/p/image-extraction-with-langchain-and-gemini-a-step-by-step-guide-02c79abcd679) 2024-07
+- [Unstructured Data Processing with LangChain — Extracting Insights from PowerPoint Presentations](https://medium.com/p/unstructured-data-processing-with-langchain-extracting-insights-from-powerpoint-presentations-a4ec770efe52) 2024-07
+- [Building an End-to-End Document Q&A Application with AWS Bedrock and LangChain](https://medium.com/p/building-an-end-to-end-document-q-a-application-with-aws-bedrock-and-langchain-145969c3665e) 2024-06
+- [Building with Claude 3 using Amazon Bedrock, Boto3 and LangChain (Part2)](https://medium.com/p/building-with-claude-3-using-amazon-bedrock-boto3-and-langchain-part2-5bf793e6b9db) 2024-06
+- [Create AI Agent Workflows with Autogen Studio, Ollama and Docker](https://medium.com/p/create-ai-agent-workflows-with-autogen-studio-ollama-and-docker-f14150d2b676) 2024-06
+- [Creating a Multi-Agent Chatbot Using AutoGen: An End-to-End Guide](https://medium.com/p/creating-a-multi-agent-chatbot-using-autogen-an-end-to-end-guide-78b6671a96b4) 2024-06
+- [Getting Started with AutoGen: AI Agentic Design Patterns (1/3](https://medium.com/p/getting-started-with-autogen-ai-agentic-design-patterns-1-3-766edac03758) 2024-06
+- [Learn to Build RAG Application using AWS Bedrock and LangChain](https://medium.com/p/learn-to-build-rag-application-using-aws-bedrock-and-langchain-54e168bfa6e3) 2024-06
+- [Understanding Different Types of Agents in AutoGen](https://medium.com/p/understanding-different-types-of-agents-in-autogen-41ddb987ed54) 2024-06
+- [Building a production grade Q&A System for Knowledge Graphs and PDFs with LangChain Agents, Neo4j…](https://medium.com/p/building-a-production-grade-q-a-system-for-knowledge-graphs-and-pdfs-with-langchain-agents-neo4j-b1988a29d499) 2024-05
+- [AutoGen: An Introduction to Building Multi-Agent AI Systems](https://medium.com/p/autogen-an-introduction-to-building-multi-agent-ai-systems-cad1fb6695ac) 2024-04
+- [Chat with your emails with this RAG pipeline (LangChain + ChromaDB)](https://medium.com/p/chat-with-your-emails-with-this-rag-pipeline-langchain-chromadb-78b65a68cf77) 2024-04
+- [Generate “Verified” Python Code Using AutoGen Conversable Agents](https://medium.com/p/generate-verified-python-code-using-autogen-conversable-agents-2102b4f706ba) 2024-04
+- [Building an AI agent using AutoGen to debug Kubernetes](https://medium.com/p/building-a-kubernetes-ai-agent-using-autogen-6c3b401f8c20) 2024-03
+- [Fireworks.ai Now Available on LangChain Prompt Playground](https://medium.com/p/fireworks-ai-now-available-on-langchain-prompt-playground-065067280ad0) 2024-03
+- [All you need to know about LangChain in 7 Minutes](https://medium.com/p/all-you-need-to-know-about-langchain-in-7-minutes-bdd486487a79) 2024-02
+- [Cloud Native Distributed Knowledge Graph Engineering with Neo4j, Argo Workflows, OpenAI, LangChain…](https://medium.com/p/cloud-native-distributed-knowledge-graph-engineering-with-neo4j-argo-workflows-openai-langchain-2bd21f609429) 2024-02
+- [Create A Chatbot with Internet Connectivity Powered by Langchain and Chainlit](https://medium.com/p/create-a-chatbot-with-internet-connectivity-powered-by-langchain-and-chainlit-cba86f57ab2e) 2024-02
+- [Evaluating Naive RAG and Advanced RAG pipeline using langchain v.0.1.0 and RAGAS](https://medium.com/p/evaluating-naive-rag-and-advanced-rag-pipeline-using-langchain-v-0-1-0-and-ragas-17d24e74e5cf) 2024-02
+- [LangChain + AWS Lambda = Serverless Q&A Chatbot](https://medium.com/p/langchain-aws-lambda-serverless-q-a-chatbot-203470b9906f) 2024-02
+- [Langroid: Multi-Agent Programming framework for LLMs](https://medium.com/p/langoid-multi-agent-programming-framework-for-llms-e609377de227) 2024-02
+- [Multi-Agent AutoGen with Functions - Step-by-Step with Code Examples](https://medium.com/p/multi-agent-autogen-with-functions-step-by-step-with-code-examples-2515b3ab2ac6) 2024-02
+- [Unlocking the Power of AutoGen, Langchain, and Spark: Transforming LLM Applications](https://medium.com/p/synergizing-autogen-langchain-spark-a-paradigm-shift-in-llm-applications-c943eb9e402e) 2024-02
+- [CrewAi + Solar/Hermes + Langchain + Ollama = Super Ai Agent](https://medium.com/p/crewai-solor-hermes-langchain-ollama-super-ai-agent-0ee348404428) 2024-01
+- [DSPy Is All You Need, Drop LangChain Now ! (1)](https://medium.com/p/dspy-is-all-you-need-drop-langchain-now-1-5914ac4e31bb) 2024-01
+- [Harnessing the Power of Autogen Multi-Agent Systems via API Integration](https://medium.com/p/harnessing-the-power-of-autogen-multi-agent-systems-via-api-integration-edb0b9651608) 2024-01
+- [How to Orchestrate the Conversation Between Multiple Agents in AutoGen](https://medium.com/p/how-to-orchestrate-the-conversation-between-multiple-agents-in-autogen-07512058c062) 2024-01
+- [HR Chatbot with LangChain and Chainlit](https://medium.com/p/hr-chatbot-with-langchain-and-chainlit-52728b2f8c5) 2024-01
+- [HR Chatbot with LangChain and Chainlit | by gil fernandes](https://medium.com/@gil.fernandes/hr-chatbot-with-langchain-and-chainlit-52728b2f8c5) 2024-01
+- [LangChain — Custom Functions With OpenAI Functions](https://medium.com/p/langchain-custom-functions-with-openai-functions-90e2deefd707) 2024-01
+- [LangChain Arxiv Tutor : Long Text Summarization, RetrievalQA and Vector Databases](https://medium.com/p/langchain-arxiv-tutor-long-text-summarization-retrievalqa-and-vector-databases-6d5cb1dc7e14) 2024-01
+- [LangChain Chat with Custom Tools, Functions and Memory](https://medium.com/p/langchain-chat-with-custom-tools-functions-and-memory-e34daa331aa7) 2024-01
+- [LangChain Chat with Custom Tools, Functions and Memory | by gil fernandes](https://medium.com/@gil.fernandes/langchain-chat-with-custom-tools-functions-and-memory-e34daa331aa7) 2024-01
+- [LangGraph : Create A Hyper AI Agent](https://medium.com/p/langgraph-create-a-hyper-ai-agent-0e74c61238cc) 2024-01
+- [The future of LLMs is here ! Discover LangChain 🦜️🔗 and Gorilla-Cli(and start using them today)](https://medium.com/p/the-future-of-llms-is-here-discover-langchain-%EF%B8%8F-and-gorilla-cli-and-start-using-them-today-807f65a37ac3) 2024-01
+- [The Future of LLMs is Here! Discover LangChain 🦜️🔗 and Gorilla-Cli(and Start Using Them Today) | by Azzedine Aitsaid | Python in Plain English](https://python.plainenglish.io/the-future-of-llms-is-here-discover-langchain-%EF%B8%8F-and-gorilla-cli-and-start-using-them-today-807f65a37ac3) 2024-01
+- [Understanding LangChain's RecursiveCharacterTextSplitter - DEV Community](https://dev.to/eteimz/understanding-langchains-recursivecharactertextsplitter-2846) 2024-01
+- [Unleashing Creativity with AutoGen Studio: Revolutionizing AI Agent Creation](https://medium.com/p/unleashing-creativity-with-autogen-studio-revolutionizing-ai-agent-creation-e17d9084bdb2) 2024-01
+- [Using Autonomous Agents to Find Cheap Flights — AutoGen Tutorial](https://medium.com/p/using-autogen-to-find-cheap-flights-and-more-2dfa0b95ea56) 2024-01
+- [Advanced RAG — Multi-Documents Agent with LlamaIndex](https://medium.com/p/advanced-rag-multi-documents-agent-with-llamaindex-43b604f84909) 2023-12
+- [AutoGen Essentials: Function Integration for Smarter Agents](https://medium.com/p/autogen-essentials-function-integration-for-smarter-agents-7c3b4a0fdc12) 2023-12
+- [Building a Unique RAG Pipeline with Unstructured, LangChain, and Ragas](https://medium.com/p/building-a-unique-rag-pipeline-with-unstructured-langchain-and-ragas-a43e50f218a5) 2023-12
+- [Fully Local RAG with Qdrant, Ollama, LangChain and LangServe](https://medium.com/p/fully-local-rag-with-qdrant-ollama-langchain-and-langserve-10d4dd1facbc) 2023-12
+- [Graph querying | 🦜️🔗 Langchain](https://python.langchain.com/docs/use_cases/graph/) 2023-12
+- [LangChain for Web Scraping](https://medium.com/p/langchain-for-web-scraping-988027d1fed5) 2023-12
+- [LangChain vs LlamaIndex vs Haystack](https://medium.com/p/langchain-vs-llamaindex-vs-haystack-0d12d25b189e) 2023-12
+- [Ask Your Web Pages Using Mistral-7b & LangChain](https://medium.com/p/ask-your-web-pages-using-mistral-7b-langchain-f976e1e151ca) 2023-11
+- [Mastering LangChain: A Beginner’s Guide](https://medium.com/p/mastering-langchain-a-beginners-guide-663f740f4b12) 2023-11
+- [Mastering ReAct Prompting: A Crucial Step in LangChain Implementation — A Guided Example for Agents](https://medium.com/p/mastering-react-prompting-a-crucial-step-in-langchain-implementation-a-guided-example-for-agents-efdf1b756105) 2023-11
+- [AutoGen - Automated Multi Agent Chat | AutoGen](https://microsoft.github.io/autogen/docs/Examples/AutoGen-AgentChat/) 2023-10
+- [AutoGen + LangChain + ChromaDB = Super AI Agents](https://medium.com/@01coder/autogen-langchain-chromadb-super-ai-agents-d16002f83607) 2023-10
+- [Build your Automated, Personalized Newsletter with LangChain for beginners](https://medium.com/p/build-your-automated-personalized-newsletter-with-langchain-for-beginners-c11e8e0a7a1d) 2023-10
+- [Building An AI Agent That Can Use Tools Without LangChain (Part 1)](https://medium.com/p/building-an-ai-agent-that-can-use-tools-without-langchain-part-1-13a7043482c9) 2023-10
+- [Generating Summaries for Large Documents with Llama2 using Hugging Face and Langchain](https://medium.com/p/generating-summaries-for-large-documents-with-llama2-using-hugging-face-and-langchain-f7de567339d2) 2023-10
+- [Graph your Document: How To Use Langchain and Matplotlib To Build a Knowledge Graph](https://medium.com/p/graph-your-document-how-to-use-langchain-and-matplotlib-to-build-a-knowledge-graph-57e15369d0f3) 2023-10
+- [Inside AutoGen: Microsoft Research New Autonomous Agent Framework](https://medium.com/p/inside-autogen-microsoft-research-new-autonomous-agent-framework-b413648af24d) 2023-10
+- [Jailbreaking LangChain](https://medium.com/p/jailbreaking-langchain-ad9415a7abb6) 2023-10
+- [BG Embeddings (BGE), Llama v2, LangChain, and Chroma for Retrieval QA](https://medium.com/p/bge-embeddings-langchain-and-chroma-for-retrieval-qa-9c684206d8f3) 2023-09
+- [LangChain Library Adds Full Support for Neo4j Vector Index](https://medium.com/p/langchain-library-adds-full-support-for-neo4j-vector-index-fa94b8eab334) 2023-09
+- [Spacy + LangChain: A Powerful Duo For Your NLP Projects](https://medium.com/p/spacy-langchain-a-powerful-duo-for-your-nlp-projects-6c9d89fcf077) 2023-09
+- [Agent Debates with Tools | 🦜️🔗 Langchain](https://python.langchain.com/docs/use_cases/agent_simulations/two_agent_debate_tools) 2023-08
+- [BabyAGI User Guide | 🦜️🔗 Langchain](https://python.langchain.com/docs/use_cases/agents/baby_agi) 2023-08
+- [BabyAGI with Tools | 🦜️🔗 Langchain](https://python.langchain.com/docs/use_cases/autonomous_agents/baby_agi_with_agent) 2023-08
+- [How to Build a Custom Conversational Agent with LangChain?](https://medium.com/p/how-to-build-a-custom-conversational-agent-with-langchain-fbe6ad99998f) 2023-08
+- [LanceChain: Using Lance as a LangChain Vector Store for Pandas Documentation](https://medium.com/p/lancechain-using-lance-as-a-langchain-vector-store-for-pandas-documentation-f3afb30cd48) 2023-08
+- [Low-Code and No-Code Task Automation With LlamaIndex Data Agents, Zapier NLA, Snowflake, &…](https://medium.com/p/low-code-and-no-code-task-automation-with-llamaindex-data-agents-zapier-nla-snowflake-85f2ab6144fe) 2023-08
+- [Reading Multiple PDFs and Identifying Sources using Langchain ChromeDB and OpenAI API](https://medium.com/p/reading-multiple-pdfs-and-identifying-sources-using-langchain-chromedb-and-openai-api-4e5a5ca47c42) 2023-08
+- [Summarize Webpages in Ten Lines of Code with Unstructured + LangChain](https://medium.com/p/summarize-webpages-in-ten-lines-of-code-with-unstructured-langchain-ce257cc1726d) 2023-08
+- [Using Embedchain — A powerful LangChain Python wrapper to build Chat Bots even faster!](https://medium.com/p/using-embedchain-a-powerful-langchain-python-wrapper-to-build-chat-bots-even-faster-35c12994a360) 2023-08
+- [Using LLaMA 2.0, FAISS and LangChain for Question-Answering on Your Own Data](https://medium.com/p/using-llama-2-0-faiss-and-langchain-for-question-answering-on-your-own-data-682241488476) 2023-08
+- [Agent simulations | 🦜️🔗 Langchain](https://python.langchain.com/docs/use_cases/agent_simulations/) 2023-07
+- [AWS S3 Directory | 🦜️🔗 Langchain](https://python.langchain.com/docs/modules/data_connection/document_loaders/integrations/aws_s3_directory) 2023-07
+- [Brave Search | 🦜️🔗 Langchain](https://python.langchain.com/docs/modules/data_connection/document_loaders/integrations/brave_search) 2023-07
+- [Building Better Tools for LLM Agents | by Adam Hofmann | LlamaIndex Blog | Jul, 2023](https://medium.com/llamaindex-blog/building-better-tools-for-llm-agents-f8c5a6714f11) 2023-07
+- [Building LangChain Agents With LangFlow](https://medium.com/p/building-langchain-agents-with-langflow-5ab2e25e4d4d) 2023-07
+- [Building Your Own DevSecOps Knowledge Base with OpenAI, LangChain, and LlamaIndex | by Wenqi Glantz | May, 2023 | Better Programming](https://betterprogramming.pub/building-your-own-devsecops-knowledge-base-with-openai-langchain-and-llamaindex-b28cda15abb7) 2023-07
+- [chatgpt_loader | 🦜️🔗 Langchain](https://python.langchain.com/docs/modules/data_connection/document_loaders/integrations/chatgpt_loader) 2023-07
+- [Conversational | 🦜️🔗 Langchain](https://python.langchain.com/docs/modules/agents/agent_types/chat_conversation_agent.html) 2023-07
+- [Dependents | 🦜️🔗 Langchain](https://python.langchain.com/docs/ecosystem/dependents) 2023-07
+- [Docugami | 🦜️🔗 Langchain](https://python.langchain.com/docs/modules/data_connection/document_loaders/integrations/docugami) 2023-07
+- [Document-Oriented Agents: A Journey with Vector Databases, LLMs, Langchain, FastAPI, and Docker](https://medium.com/p/document-oriented-agents-a-journey-with-vector-databases-llms-langchain-fastapi-and-docker-be0efcd229f4) 2023-07
+- [DuckDB | 🦜️🔗 Langchain](https://python.langchain.com/docs/modules/data_connection/document_loaders/integrations/duckdb) 2023-07
+- [Ecosystem | 🦜️🔗 Langchain](https://js.langchain.com/docs/ecosystem) 2023-07
+- [How to Fine-Tune Falcon LLM on Vast.ai with QLoRa and Utilize it with LangChain](https://medium.com/p/how-to-fine-tune-falcon-llm-on-vast-ai-with-qlora-and-utilize-it-with-langchain-4cdf30b1510b) 2023-07
+- [Iugu | 🦜️🔗 Langchain](https://python.langchain.com/docs/modules/data_connection/document_loaders/integrations/iugu) 2023-07
+- [LangChain Agents With OpenAI Function Calling](https://medium.com/p/langchain-agents-with-openai-function-calling-54a6e5573ec9) 2023-07
+- [LangChain’s New Tool: LangSmith for ChatBots and Web Apps](https://medium.com/p/getting-started-with-langsmith-integrating-langsmith-with-web-applications-chatbots-cf0268f3eafb) 2023-07
+- [LangSmith Walkthrough | 🦜️🔗 Langchain](https://python.langchain.com/docs/guides/langsmith/walkthrough) 2023-07
+- [LLM training pipelines with Langchain, Airbyte, and Dagster | Dagster Blog](https://dagster.io/blog/training-llms) 2023-07
+- [Memory | 🦜️🔗 Langchain](https://python.langchain.com/docs/modules/memory/) 2023-07
+- [Multi-step multi-PDF Q&A system with LLMs and Langchain](https://medium.com/p/multi-step-multi-pdf-q-a-system-with-llms-and-langchain-c53d5225509e) 2023-07
+- [Question Answering over text files with Falcon 7B and LangChain](https://medium.com/p/question-answering-over-text-files-with-falcon-7b-and-langchain-4d32a661dd48) 2023-07
+- [The most insightful stories about Langchain](https://medium.com/tag/langchain) 2023-07
+- [Voice Assistant | 🦜️🔗 Langchain](https://python.langchain.com/docs/use_cases/chatbots/voice_assistant.html) 2023-07
+- [Answering Questions about any kind of Documents using Langchain (Not GPT3/GPT4)](https://medium.com/p/answering-questions-about-any-kind-of-documents-using-langchain-not-gpt3-gpt4-3e65e5ceff6f) 2023-06
+- [Building a Document-based Question Answering System with LangChain using LLM model.](https://medium.com/p/building-a-document-based-question-answering-system-with-langchain-using-llm-model-fb22e47a965c) 2023-06
+- [Create your Document ChatBot with GPT-3 and Langchain | by Jeremy Arancio](https://medium.com/@jeremyarancio/create-your-document-chatbot-with-gpt-3-and-langchain-8eeb66b98656) 2023-06
+- [How to use Private LLM GPT4All with LangChain](https://medium.com/p/how-to-use-private-llm-gpt4all-with-langchain-9f890e6960f3) 2023-06
+- [Implementing Generative Agent With Local LLM, Guidance, and Langchain](https://medium.com/p/implement-generative-agent-with-local-llm-guidance-and-langchain-full-features-fa57655f3de1) 2023-06
+- [Talk to your Documents with free AI | by Fabio Matricardi | Artificial Corner](https://artificialcorner.com/answering-question-about-your-documents-using-langchain-and-not-openai-2f75b8d639ae) 2023-06
+- [Creating My First AI Agent With Vicuna and Langchain](https://medium.com/p/creating-my-first-ai-agent-with-vicuna-and-langchain-376ed77160e3) 2023-05
+- [Intro to Langchain LLM Templates and Agents 🦜](https://medium.com/p/intro-to-langchain-llm-templates-and-agents-8793f30f1837) 2023-04
+- [Mastering LangChain Agents: Your Personal Journey Begins Here](https://medium.com/p/e4dba27c8f56)

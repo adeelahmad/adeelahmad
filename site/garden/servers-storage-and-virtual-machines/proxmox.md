@@ -1,0 +1,67 @@
+# Proxmox
+
+<!-- A few lines about this topic, in your own words. -->
+
+## Links
+
+- [ProxCenter - Centralized Proxmox VE & PBS Management](https://www.proxcenter.io/) 2026-06
+- [Low Latency Storage Optimizations for Proxmox, KVM, & QEMU | Blockbridge Knowledgebase](https://kb.blockbridge.com/technote/proxmox-tuning-low-latency-storage/index.html) 2025-08
+- [Migrate Proxmox VE to smaller root disks – Aaron Lauterer](https://aaronlauterer.com/blog/2021/proxmox-ve-migrate-to-smaller-root-disks/) 2024-08
+- [How To Create A NAS Using ZFS and Proxmox (with pictures) - Operating Systems & Open Source / Open Source & Web-Based - Level1Techs Forums](https://forum.level1techs.com/t/how-to-create-a-nas-using-zfs-and-proxmox-with-pictures/117375) 2024-07
+- [Setup VE with Proxmox on Hetzner — HA Mode](https://medium.com/p/setup-ve-with-proxmox-on-hetzner-ha-mode-f6cd5a40eda3) 2024-03
+- [Proxmox VE Helper-Scripts | Scripts for Streamlining Your Homelab with Proxmox VE](https://tteck.github.io/Proxmox/) 2023-12
+- [Proxmox - The Image Builder Book](https://image-builder.sigs.k8s.io/capi/providers/proxmox) 2023-11
+- [Installing macOS 13 Ventura on Proxmox 7.2 – Nicholas Sherlock](https://www.nicksherlock.com/2022/10/installing-macos-13-ventura-on-proxmox/) 2023-02
+- [Pgu passthrough to vm](https://3os.org/infrastructure/proxmox/gpu-passthrough/pgu-passthrough-to-vm/) 2022-08
+- [Open vSwitch - Proxmox VE](https://pve.proxmox.com/wiki/Open_vSwitch) 2021-05
+- [Proxmox 手冊目錄 - pveCLI](https://pvecli.xuan2host.com/) 2021-04
+- [VMA - Proxmox VE](https://pve.proxmox.com/wiki/VMA) 2021-02
+- [Ceph conf | Proxmox Support Forum](https://forum.proxmox.com/threads/ceph-conf.29449/) 2020-11
+- [Performance Tweaks - Proxmox VE](https://pve.proxmox.com/wiki/Performance_Tweaks) 2020-11
+- [Proxmox 5 on Hetzner Root-Server with Dual-Stack IPv4/IPv6 for Host and Guests](https://www.sysorchestra.com/proxmox-5-on-hetzner-root-server-with-ipv4/) 2020-11
+- [Incremental Backups in Proxmox VE with VBR | by Nikolay Rubanov | Selectel | Jul, 2020](https://medium.com/selectel/incremental-backups-in-proxmox-ve-with-vbr-31c3a9e68d61) 2020-08
+- [Setting up a Proxmox VE cluster with Ceph shared storage | by Pavel Ladyzhenskyi](https://medium.com/@qwonkiwow/setting-up-a-proxmox-ve-cluster-with-ceph-shared-storage-e7a4f652f321) 2020-08
+- [SOLVED - Certain VMs from a cluster cannot be backed up and managed | Proxmox Support Forum](https://forum.proxmox.com/threads/certain-vms-from-a-cluster-cannot-be-backed-up-and-managed.57016/) 2020-06
+- [SOLVED - URGENT Proxmox gui not accessible ceph system died | Proxmox Support Forum](https://forum.proxmox.com/threads/urgent-proxmox-gui-not-accessible-ceph-system-died.37375/) 2020-06
+- [Deploy Proxmox with KVM on a Hetzner server](https://alex.thom.ae/2017/07/25/deploy-proxmox-hetzner-server/) 2020-06
+- [Disk partition and size problem | Proxmox Support Forum](https://forum.proxmox.com/threads/disk-partition-and-size-problem.49540/) 2020-06
+- [Extend Linux hard disk | Proxmox Support Forum](https://forum.proxmox.com/threads/extend-linux-hard-disk.38398/) 2020-06
+- [fdisk -l do not show second hrd | Proxmox Support Forum](https://forum.proxmox.com/threads/fdisk-l-do-not-show-second-hrd.23979/) 2020-06
+- [partition size | Proxmox Support Forum](https://forum.proxmox.com/threads/partition-size.5228/) 2020-06
+- [PVE 6.1-11: Impossible to restore VMs from backup files | Proxmox Support Forum](https://forum.proxmox.com/threads/pve-6-1-11-impossible-to-restore-vms-from-backup-files.69505/) 2020-06
+- [Read Capacity(16) failed: Result: hostbyte=DID_OK driverbyte=DRIVER_SENSE | Proxmox Support Forum](https://forum.proxmox.com/threads/read-capacity-16-failed-result-hostbyte-did_ok-driverbyte-driver_sense.26696/) 2020-06
+- [Restoring a vma.lzo backup | Proxmox Support Forum](https://forum.proxmox.com/threads/restoring-a-vma-lzo-backup.56551/) 2020-06
+- [SOLVED - Adding sencond node to cluster faled | Proxmox Support Forum](https://forum.proxmox.com/threads/adding-sencond-node-to-cluster-faled.40964/) 2020-05
+- [SOLVED - Dell H200 IT Mode - No disks | Proxmox Support Forum](https://forum.proxmox.com/threads/dell-h200-it-mode-no-disks.55007/) 2020-05
+- [SOLVED - invalid PVE ticket | Proxmox Support Forum](https://forum.proxmox.com/threads/invalid-pve-ticket.42195/) 2020-05
+- [SOLVED - Permission denied - invalid csrf token (401) | Proxmox Support Forum](https://forum.proxmox.com/threads/permission-denied-invalid-csrf-token-401.34961/) 2020-05
+- [SOLVED - USB passthrough: device shows up but hard disk is not listed | Proxmox Support Forum](https://forum.proxmox.com/threads/usb-passthrough-device-shows-up-but-hard-disk-is-not-listed.56374/) 2020-05
+- [Can't add node to the cluster - create shared ssh key database ? | Proxmox Support Forum](https://forum.proxmox.com/threads/cant-add-node-to-the-cluster-create-shared-ssh-key-database.13831/) 2020-05
+- [Change Cluster Nodes IP Addresses | Proxmox Support Forum](https://forum.proxmox.com/threads/change-cluster-nodes-ip-addresses.33406/) 2020-05
+- [Cluster Manager - Proxmox VE](https://pve.proxmox.com/wiki/Cluster_Manager) 2020-05
+- [Customize Proxmox VE 6.0 :: Lunar Computer — Tech Blog and Tutorials](https://lunar.computer/posts/customize-proxmox-60/) 2020-05
+- [Deploy Hyper-Converged Ceph Cluster - Proxmox VE](https://pve.proxmox.com/wiki/Deploy_Hyper-Converged_Ceph_Cluster) 2020-05
+- [High Availability - Proxmox VE](https://pve.proxmox.com/wiki/High_Availability) 2020-05
+- [Install on LSI MegaRAID 9260-8i , no drives detected | Proxmox Support Forum](https://forum.proxmox.com/threads/install-on-lsi-megaraid-9260-8i-no-drives-detected.51281/) 2020-05
+- [Installing macOS Catalina 10.15 on Proxmox 6.1 or 6.2 using OpenCore – Nicholas Sherlock](https://www.nicksherlock.com/2020/04/installing-macos-catalina-on-proxmox-with-opencore/) 2020-05
+- [Installing on LSI MegRAID SAS (ServeRAID M1015) , no boot | Proxmox Support Forum](https://forum.proxmox.com/threads/installing-on-lsi-megraid-sas-serveraid-m1015-no-boot.9772/) 2020-05
+- [Looking for advice: Three node HA cluster without shared storage? (Ceph?) | Proxmox Support Forum](https://forum.proxmox.com/threads/looking-for-advice-three-node-ha-cluster-without-shared-storage-ceph.37937/) 2020-05
+- [My macOS Catalina / Proxmox setup – Nicholas Sherlock](https://www.nicksherlock.com/2018/11/my-macos-vm-proxmox-setup/) 2020-05
+- [Pci passthrough - Proxmox VE](https://pve.proxmox.com/wiki/Pci_passthrough) 2020-05
+- [Proxmox VE 3.1 : Permission denied (invalid ticket 401) | Proxmox Support Forum](https://forum.proxmox.com/threads/proxmox-ve-3-1-permission-denied-invalid-ticket-401.17251/) 2020-05
+- [Proxmox ve with Glusterfs step by step note](https://forums.servethehome.com/index.php?threads/proxmox-ve-with-glusterfs-step-by-step-note.18879/) 2020-05
+- [Raid controller - Proxmox VE](https://pve.proxmox.com/wiki/Raid_controller) 2020-05
+- [Recommended HBA, what plays nice with ZFS | Proxmox Support Forum](https://forum.proxmox.com/threads/recommended-hba-what-plays-nice-with-zfs.32517/) 2020-05
+- [Unable to copy ssh ID | Proxmox Support Forum](https://forum.proxmox.com/threads/unable-to-copy-ssh-id.7748/) 2020-05
+- [VM not loading drive | Proxmox Support Forum](https://forum.proxmox.com/threads/vm-not-loading-drive.55632/) 2020-05
+- [ZFS or hardware Raid - new hardware setup | Proxmox Support Forum](https://forum.proxmox.com/threads/zfs-or-hardware-raid-new-hardware-setup.26586/) 2020-05
+- [Features - Proxmox Mail Gateway](https://www.proxmox.com/en/proxmox-mail-gateway/features) 2020-04
+- [PVE/LXC — ALT Linux Wiki](https://www.altlinux.org/PVE/LXC) 2020-02
+- [Developer Documentation - Proxmox VE](https://pve.proxmox.com/wiki/Developer_Documentation) 2019-11
+- [Enabling GPU passthrough on Proxmox VE 6.0 :: Lunar Computer — Development and operations - AA-Web-Chrome](https://lunar.computer/posts/gpu-passthrough-proxmox-60/) 2019-10
+- [GPU passthrough tutorial/reference | Proxmox Support Forum - AA-Web-Chrome](https://forum.proxmox.com/threads/gpu-passthrough-tutorial-reference.34303/) 2019-10
+- [Installing macOS Catalina 10.15 on Proxmox 6 – Nicholas Sherlock](https://www.nicksherlock.com/2019/10/installing-macos-catalina-10-15-on-proxmox-6/) 2019-10
+- [Installing macOS Mojave 10.14 on Proxmox 5.4 – Nicholas Sherlock - AA-Web-Chrome](https://www.nicksherlock.com/2018/06/installing-macos-mojave-on-proxmox/) 2019-10
+- [Proxmox - Best performance - Disable swappiness - AA-Web-Chrome](https://blog.lbdg.me/proxmox-best-performance-disable-swappiness/) 2019-10
+- [Proxmox - Storage Gateway · Mike Eder's Weblog - AA-Web-Chrome](https://mikeder.net/archives/proxmox-storage-gateway/) 2019-10
+- [VSCode server extension installs itself on host instead on the CT | Proxmox Support Forum](https://forum.proxmox.com/threads/vscode-server-extension-installs-itself-on-host-instead-on-the-ct.56418/) 2019-10

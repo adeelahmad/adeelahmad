@@ -7,6 +7,7 @@ import {phraseHashes} from './scripts/terms.mjs';
 import {buildPages,sanitize} from './scripts/pages.mjs';
 import {renderSite} from './src/render.mjs';
 import {renderSvg} from './scripts/github-stats.mjs';
+import {loadGarden} from './scripts/garden.mjs';
 const ROOT=path.dirname(fileURLToPath(import.meta.url));
 const read=p=>fs.readFileSync(path.join(ROOT,p),'utf8');
 const D=JSON.parse(read('data/public-timeline.json'));
@@ -21,6 +22,13 @@ const G=fs.existsSync(path.join(ROOT,'data/github.json'))?JSON.parse(read('data/
 // Saved by scripts/fetch-stars.mjs: yearly theme totals from my public stars, plus a few well-known repositories by name.
 const I=fs.existsSync(path.join(ROOT,'data/interests.json'))?JSON.parse(read('data/interests.json')):null;
 if(I&&(!/^\d{4}-\d{2}-\d{2}$/.test(I.asOf)||!Number.isInteger(I.total)||!Array.isArray(I.themes)||!Array.isArray(I.years)||I.years.some(y=>!Number.isInteger(y.year)||!Number.isInteger(y.total)||y.themes.length!==I.themes.length||y.themes.some(n=>!Number.isInteger(n))||y.examples.some(e=>!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(e.url)||!/^[\w.-]+\/[\w.-]+$/.test(e.name)))))throw Error('Invalid data/interests.json.');
+// The garden: one Markdown file per topic in garden/, plus short page descriptions saved by scripts/fetch-cards.mjs.
+const GD={topics:loadGarden(path.join(ROOT,'garden')),cards:fs.existsSync(path.join(ROOT,'data/link-cards.json'))?JSON.parse(read('data/link-cards.json')):{}};
+for(const t of GD.topics){
+  if(!/^[a-z0-9-]+$/.test(t.categorySlug)||!/^[a-z0-9-]*$/.test(t.slug)||!t.title)throw Error('Invalid garden file '+t.file+' (needs a # title).');
+  for(const x of t.links){const u=new URL(x.url);if(u.protocol!=='https:'||u.username||u.password||!x.title)throw Error('Invalid garden link in '+t.file+': '+x.url);}
+}
+for(const [u,c] of Object.entries(GD.cards))if(c!==null&&(typeof c.d!=='string'||/@|<|https?:/.test(c.d)))throw Error('Invalid link card for '+u+'.');
 if(G&&(!/^\d{4}-\d{2}-\d{2}$/.test(G.asOf)||!Array.isArray(G.languages)||['repos','stars','contributions','pullRequests','issues','contributedTo'].some(k=>!Number.isInteger(G[k]))||G.languages.some(l=>!/^#[0-9a-f]{3,8}$/i.test(l.color))))throw Error('Invalid data/github.json.');
 const SITE_URL='https://adeelahmad.net/';
 const BLOG_URL='https://blog.adeelahmad.net/';
@@ -88,7 +96,7 @@ validate();
 const articles=Object.fromEntries(writing.filter(p=>p.local).map(p=>[p.id,sanitize(fs.readFileSync(path.join(ROOT,'data/medium-content',p.id+'.html'),'utf8'),p.title)]));
 const CV=JSON.parse(read('data/cv.json'));
 const cvPdf=fs.existsSync(path.join(ROOT,'static/cv.pdf'))?'../cv.pdf':'';
-const files=renderSite({timeline:D,journey:J,medium:{posts:writing},writingLinks:WL,articles,cv:CV,cvPdf,publications:P,walkthroughs:[W],github:G,interests:I});
+const files=renderSite({timeline:D,journey:J,medium:{posts:writing},writingLinks:WL,articles,cv:CV,cvPdf,publications:P,walkthroughs:[W],github:G,interests:I,garden:GD});
 // Everything that is published, not just the data, goes through the private-term check.
 const blocked=new Set(read('data/private-terms.sha256').split('\n').map(s=>s.trim()).filter(Boolean));
 for(const [rel,html] of Object.entries(files)){
@@ -108,5 +116,5 @@ for(const period of D.periods){md.push('## '+period,'');for(const e of D.events.
 md.push('## Projects','');for(const p of D.projects)md.push('### '+p.name,'',p.description,'','Status: '+p.status+'.','',...(p.page?['['+(p.page===('projects/'+W.slug+'/')?'Walk through the screens':'More')+']('+SITE_URL+p.page+')','']:[]));
 md.push('## Everything I’ve used','',D.method.skills,'');for(const [k,skills] of Object.entries(D.domains))md.push('### '+k,'',skills.join(', ')+'.','');
 md.push('## About this page','');Object.values(D.method).forEach(p=>md.push(p,''));
-buildPages({dist,site:SITE_URL,posts:writing,intro:D.intro,journey:J,timelineMd:md.join('\n')+'\n',publications:P.items,walkthroughs:[W],interests:!!I,links:{blog:BLOG_URL,linkedin:LINKEDIN_URL}});
+buildPages({dist,site:SITE_URL,posts:writing,intro:D.intro,journey:J,timelineMd:md.join('\n')+'\n',publications:P.items,walkthroughs:[W],interests:!!I,garden:GD.topics.length>0,links:{blog:BLOG_URL,linkedin:LINKEDIN_URL}});
 console.log(JSON.stringify({chapters:J.chapters.length,milestones:D.events.length,projects:D.projects.length,posts:writing.length,postPages:Object.keys(articles).length,publications:P.items.length,pages:Object.keys(files).length,csp:'hashed inline script; self-hosted assets; Google Analytics only',build:'complete'}));

@@ -1,0 +1,99 @@
+# Search engines
+
+<!-- A few lines about this topic, in your own words. -->
+
+## Links
+
+- [Hister - Your Own Search Engine](https://hister.org/) 2026-06
+- [The AI Evolution of Graph Search | Netflix TechBlog](https://netflixtechblog.com/the-ai-evolution-of-graph-search-at-netflix-d416ec5b1151) 2026-02
+- [The AI Evolution of Graph Search at Netflix](https://medium.com/p/the-ai-evolution-of-graph-search-at-netflix-d416ec5b1151) 2026-02
+- [BTrees, Inverted Indices, and a Model for Full Text Search](https://ohadravid.github.io/posts/2025-04-08-btrees-and-mental-models/) 2025-12
+- [Mastering Vector and Similarity Search: Advanced Tools, Best Practices and Cutting-Edge Features](https://medium.com/p/mastering-vector-and-similarity-search-advanced-tools-best-practices-and-cutting-edge-features-f02c6301417b) 2025-05
+- [Vision Embedding Comparison for Image Similarity Search: EfficientNet vs.](https://medium.com/p/vision-embedding-comparison-for-image-similarity-search-efficientnet-vs-4eac6bf553c4) 2024-10
+- [A file’s place in the world: Transferring knowledge from file structures to semantic search](https://medium.com/p/a-files-place-in-the-world-transferring-knowledge-from-file-structures-to-semantic-search-daa737e2d4ee) 2024-05
+- [Create Simple Semantic Search Engine From Scratch](https://medium.com/p/create-simple-semantic-search-engine-from-scratch-29c81a30413b) 2024-05
+- [Building a Vector Search Engine Using HNSW and Cosine Similarity](https://medium.com/p/building-a-vector-search-engine-using-hnsw-and-cosine-similarity-753fb5268839) 2024-04
+- [Elasticsearch as a Graph Database](https://medium.com/p/elasticsearch-as-a-graph-database-bc0eee7f7622) 2024-04
+- [How to outrank any topic on search in 90 days](https://medium.com/p/how-to-outrank-any-topic-on-search-in-90-days-eb19e1cba8ca) 2024-04
+- [How to use the Google search operators or the depersonalized searches](https://medium.com/p/how-to-use-the-google-search-operators-or-the-depersonalized-searches-1bb01592567) 2024-03
+- [Sculpting Efficiency: SigLIP-Powered Indexing and Search with Faiss](https://medium.com/p/sculpting-efficiency-siglip-powered-indexing-and-search-with-faiss-2ce7711478dd) 2024-03
+- [Introducing Trinity: a modern, high performance, elegant IR(search) library](https://medium.com/p/introducing-trinity-a-modern-high-performance-elegant-ir-search-library-a1a3b4e287a7) 2024-02
+- [S3 Backed Full-Text Search with Tantivy (Part 1)](https://medium.com/p/s3-backed-full-text-search-with-tantivy-part-1-ac653017068b) 2024-02
+- [Semantic Search — Innovation at scale!](https://medium.com/p/semantic-search-innovation-at-scale-c77ed4412567) 2024-02
+- [How to Use FAISS to Build Your First Similarity Search](https://medium.com/p/how-to-use-faiss-to-build-your-first-similarity-search-bf0f708aa772) 2024-01
+- [Hybrid Search: Combining BM25 and Semantic Search for Better Results with Lan](https://medium.com/p/hybrid-search-combining-bm25-and-semantic-search-for-better-results-with-lan-1358038fe7e6) 2024-01
+- [NER-powered Semantic Search using LanceDB](https://medium.com/p/ner-powered-semantic-search-using-lancedb-51051dc3e493) 2024-01
+- [Real Time Deep Learning Vector Similarity Search](https://medium.com/p/real-time-deep-learning-vector-similarity-search-8d791821f3ad) 2024-01
+- [Serverless Multi-Modal search engine application](https://medium.com/p/how-to-build-a-serverless-multi-modal-search-engine-application-8c8224d3e2e3) 2024-01
+- [Synthetic Data and BM25 Search System](https://medium.com/p/synthetic-data-and-bm25-search-system-bbbe2ef733db) 2024-01
+- [Vector Search and BM 25 (hybrid search): Advanced Ensemble Retrieval with Code](https://medium.com/p/hybrid-search-and-bm-25-advanced-retrieval-with-code-8cc9801fa454) 2024-01
+- [Semantic search at billions scale](https://medium.com/p/semantic-search-at-billions-scale-95f21695689a) 2023-10
+- [Semantic search at billions scale | by Romain Beaumont](https://rom1504.medium.com/semantic-search-at-billions-scale-95f21695689a) 2023-10
+- [Facebook Research : Detectron Layout PDF Parser : Get Text with Bounding Box](https://medium.com/p/detectron-layout-pdf-parser-get-text-with-bounding-box-8cd292b7ff8b) 2023-09
+- [Hybrid search with Re-ranking](https://medium.com/p/hybrid-search-with-re-ranking-ff120c8a426d) 2023-09
+- [A detailed comparison between autocompletion strategies in ElasticSearch](https://medium.com/p/a-detailed-comparison-between-autocompletion-strategies-in-elasticsearch-66cb9e9c62c4) 2023-08
+- [A Simple Sorting for Full Text Search for in-memory object Collections.](https://medium.com/p/a-simple-sorting-for-full-text-search-for-in-memory-object-collections-f6850b49a7c7) 2023-08
+- [Build Semantic search applications using Open Source Vector database ChromaDB](https://medium.com/p/build-semantic-search-applications-using-open-source-vector-database-chromadb-a15e9e7f14ce) 2023-08
+- [Elasticsearch Architecture — 2](https://medium.com/p/elasticsearch-architecture-2-9c278efbe627) 2023-08
+- [Elasticsearch as NoSQL Database. In this article, I will introduce NoSQL… | by Vasiliy Sushko](https://medium.com/@vsushko/elasticsearch-as-nosql-database-8b887100b2c8) 2023-08
+- [From Keywords to Meaning: Embracing Semantic Fusion in Apache Solr’s Hybrid Search Paradigm](https://medium.com/p/from-keywords-to-meaning-embracing-semantic-fusion-in-apache-solrs-hybrid-search-paradigm-e7be29534ddd) 2023-08
+- [Full Text Search Indexing Best Practices by Use Case](https://medium.com/couchbase/full-text-search-indexing-best-practices-by-use-case-606dd620349e) 2023-08
+- [How Elasticsearch indexes documents](https://medium.com/p/how-elasticsearch-indexes-documents-3cb22723c6b8) 2023-08
+- [How Elasticsearch indexes documents | by milad barzideh](https://medium.com/@barzidehmilad/how-elasticsearch-indexes-documents-3cb22723c6b8) 2023-08
+- [How to run Apache Solr with docker.](https://medium.com/p/how-to-run-apache-solr-with-docker-dfb0d7660a89) 2023-08
+- [How to use Everything to search files by contents? So ea](https://medium.com/p/how-to-use-everything-to-search-files-by-contents-so-ea-61f4505fe524) 2023-08
+- [Know Your Tokens: Real Life Tokenization for Search Engines (and Sorting)](https://medium.com/p/know-your-tokens-real-life-tokenization-for-search-engines-and-sorting-943c21c343a) 2023-08
+- [Partial Text Search vs Full Text Search in mongoose](https://medium.com/p/partial-text-search-vs-full-text-search-in-mongoose-7e04f7bd0783) 2023-08
+- [Quickwit vs Elasticsearch: Comparing Two Powerful Search Solutions | by Ketan Somvanshi](https://medium.com/@ketansomvanshi007/quickwit-vs-elasticsearch-comparing-two-powerful-search-solutions-66c43dff4697) 2023-08
+- [Search inside our videos — Part 1: dialogue discovery](https://medium.com/p/search-inside-our-videos-d63aab921ca2) 2023-08
+- [Search Made Easy: Implement a Powerful Application Search | by Matthias Graf | Level Up Coding](https://levelup.gitconnected.com/search-made-easy-implement-a-powerful-application-search-fbc2ac10b784) 2023-08
+- [Semantic Search with Few Lines of Code](https://medium.com/p/semantic-search-with-few-lines-of-code-490df1d53fd6) 2023-08
+- [Setting up Solr Cloud 8.4.1 with Zookeeper 3.5.6](https://medium.com/p/setting-up-solr-cloud-6-3-0-with-zookeeper-3-4-6-867b96ec4272) 2023-08
+- [Step-by-Step Guide to Installing Elasticsearch on MacOS](https://www.w3schools.io/nosql/elasticsearch-install-macos/) 2023-08
+- [Vector Search Simplified: Part One | by AnyWhichWay](https://medium.com/@anywhichway/vector-search-simplified-part-one-3cdf55cbfb18) 2023-08
+- [AI-Powered Documentation Search — Navigate Your Database With Natural Language Queries](https://medium.com/p/efficiently-navigate-massive-documentations-ai-powered-natural-language-queries-for-knowledge-372f4711a7c8) 2023-07
+- [An overview of semantic search, knowledge graphs & vector databases](https://medium.com/the-techlife/an-overview-of-semantic-search-knowledge-graphs-vector-databases-27588925f33f) 2023-07
+- [Beam search decoder - Coqui STT 1.4.0 documentation](https://stt.readthedocs.io/en/latest/DECODER.html) 2023-07
+- [Blazing Fast Fuzzy Search in Python with Neofuzz](https://medium.com/p/blazing-fast-fuzzy-search-in-python-with-neofuzz-8848d9c4107f) 2023-07
+- [Empowering your Ecommerce Search Capabilities using Google Retail Search](https://medium.com/p/empowering-your-ecommerce-search-capabilities-using-google-retail-search-d4f13de47d9c) 2023-07
+- [Feder: A Powerful Visualization Tool for Vector Similarity Search - Zilliz Vector database blog](https://zilliz.com/blog/Visualize-Your-Approximate-Nearest-Neighbor-Search-with-Feder) 2023-07
+- [Fuzzy search and download files with rsync in the terminal](https://medium.com/p/fuzzy-search-and-download-files-with-rsync-in-the-terminal-4c225346aac9) 2023-07
+- [Grounded Information Extraction and Semantic Search using Large Language Models | by Matt Maufe | Filament-Syfter | Jul, 2023](https://medium.com/filament-ai/grounded-information-extraction-and-semantic-search-using-large-language-models-90d19e7655ff) 2023-07
+- [Learning To Rank :: Apache Solr Reference Guide](https://solr.apache.org/guide/solr/9_3/query-guide/learning-to-rank.html) 2023-07
+- [Metadata - Turn-key research data management repository](https://inveniordm.docs.cern.ch/reference/metadata/) 2023-07
+- [Open Semantic Desktop Search - Open Semantic Search](https://opensemanticsearch.org/doc/desktop_search/) 2023-07
+- [Reactivesearch.io Docs - Search stack for Elasticsearch, OpenSearch, Solr, MongoDB](https://docs.reactivesearch.io/docs/hosting/byoc) 2023-07
+- [Resources - Apache Solr](https://solr.apache.org/resources.html) 2023-07
+- [Search more with less | Quickwit](https://quickwit.io/) 2023-07
+- [Search operators - Open Semantic Search](https://opensemanticsearch.org/doc/search/operators/) 2023-07
+- [Search Pipeline: Part II](https://medium.com/p/search-pipeline-part-ii-3b43978607cd) 2023-07
+- [Search Types - zincsearch](https://zincsearch-docs.zinc.dev/api/search/types/) 2023-07
+- [Similarity Search, Part 5: Locality Sensitive Hashing (LSH)](https://medium.com/p/similarity-search-part-5-locality-sensitive-hashing-lsh-76ae4b388203) 2023-07
+- [Typesense | Fast, typo-tolerant open source search engine](https://typesense.org/) 2023-07
+- [Ultra Fast Search API using Meilisearch 🦀](https://medium.com/p/ultra-fast-search-api-using-meilisearch-c1cf70109c0a) 2023-07
+- [Unlocking Embedding based Search Capabilities with Elasticsearch and KNN](https://yahya12.medium.com/unlocking-embedding-based-search-capabilities-with-elasticsearch-and-knn-f2878907b6e3) 2023-07
+- [Elasticsearch vs OpenSearch — Feature Comparison and Considerations !!](https://medium.com/@bhongaleprathamesh/elasticsearch-vs-opensearch-feature-comparison-and-considerations-cd9c990e1482) 2023-06
+- [FAISS: The Turbo Boost for Search ⚡️🔍](https://medium.com/p/faiss-the-turbo-boost-for-search-%EF%B8%8F-e9158e0f5113) 2023-06
+- [Semantic Search with Milvus, Knowledge Graph QA, Web Crawlers and more!](https://medium.com/p/semantic-search-with-milvus-knowledge-graph-qa-web-crawlers-and-more-837451eae9fa) 2023-06
+- [Semantic Search: Hands On Text to Image Search Using CLIP and FAISS](https://medium.com/p/semantic-search-hands-on-text-to-image-search-using-clip-and-faiss-c1d387f66d00) 2023-06
+- [AWS Amplify ElasticSearch Query for Interface/Union type with AND/OR operations - DEV Community 👩‍💻👨‍💻](https://dev.to/tingtingjh/aws-amplify-elasticsearch-query-for-interface-union-type-with-and-or-operations-1ogp) 2023-01
+- [Build the Search functionality in a static blog with Next.js and Markdown](https://medium.com/p/build-the-search-functionality-in-a-static-blog-with-next-js-and-markdown-33ebc5a2214e) 2023-01
+- [How I Built a Serverless Geo-Search App with DynamoDB](https://medium.com/p/how-i-built-a-serverless-geo-search-app-with-dynamodb-491879233754) 2023-01
+- [How to add Geo Location Search with AWS Amplify and ElasticSearch - DEV Community 👩‍💻👨‍💻](https://dev.to/aws-builders/how-to-add-geo-location-search-with-aws-amplify-and-elasticsearch-22e7) 2023-01
+- [Implementing Search in GraphQL](https://medium.com/p/implementing-search-in-graphql-11d5f71f179) 2023-01
+- [Location-based search results with DynamoDB and Geohash](https://medium.com/p/location-based-search-results-with-dynamodb-and-geohash-267727e5d54f) 2023-01
+- [Search Filter in NextJS](https://medium.com/p/search-filter-in-nextjs-b30381c96f06) 2023-01
+- [How to Implement a Multiple Search Filter in Next.js](https://medium.com/p/multiple-search-filter-in-nextjs-63dba187e384) 2022-12
+- [Aggregations - ZincSearch](https://docs.zincsearch.com/api/search/aggregation/) 2022-09
+- [Search results · PyPI](https://pypi.org/search/?q=speech&o=) 2021-11
+- [Elassandra = Elasticsearch + Cassandra](https://www.elassandra.io/) 2021-10
+- [Yogesh Khatri's forensic blog: macOS](https://www.swiftforensics.com/search/label/macOS?updated-max=2017-04-27T23:35:00-04:00&max-results=20&start=33&by-date=false) 2021-07
+- [How to Search Emails in Gmail by Specific Time](https://www.labnol.org/internet/gmail-search-tips/29206/) 2021-02
+- [API Reference | Elasticsearch Node.js client 7.x | Elastic](https://www.elastic.co/guide/en/elasticsearch/client/javascript-api/current/api-reference.html) 2021-01
+- [ElastAlert - Easy & Flexible Alerting With Elasticsearch — ElastAlert 0.0.1 documentation](https://elastalert.readthedocs.io/en/latest/) 2020-11
+- [Snusbase - Database Search Engine](https://snusbase.com/search) 2020-09
+- [Debian -- Package Search Results -- mpt-status](https://packages.debian.org/search?keywords=mpt-status) 2020-06
+- [Class: SearchFlip::Criteria — Documentation for mrkamel/search_flip (master)](https://www.rubydoc.info/github/mrkamel/search_flip/SearchFlip/Criteria) 2020-05
+- [How To Install Elasticsearch, Logstash, and Kibana (Elastic Stack) on Ubuntu 18.04 | DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-install-elasticsearch-logstash-and-kibana-elastic-stack-on-ubuntu-18-04) 2020-01
+- [Alerting: Alerts & Notifications for Elasticsearch](https://www.elastic.co/what-is/elasticsearch-alerting) 2019-11
+- [MITM Proxy: New Search Hijack Method on Mojave - AiroAV](https://www.airoav.com/mitm-proxy-a-new-search-hijack-method-on-mojave/) 2019-11

@@ -1,0 +1,125 @@
+# Models and papers
+
+<!-- A few lines about this topic, in your own words. -->
+
+## Links
+
+- [Build a Custom Connector for Gemini Enterprise](https://medium.com/p/build-a-custom-connector-for-gemini-enterprise-ad3aab884645) 2026-07
+- [Building knowledge graphs with gemini](https://medium.com/google-cloud/building-knowledge-graphs-with-gemini-2ce7bfb3c256) 2026-07
+- [Anthropic's Hidden Vercel Competitor "Antspace" | AprilNEA](https://aprilnea.me/en/blog/reverse-engineering-claude-code-antspace) 2026-06
+- [Beyond Text: Unleashing the Power of Multi-Modal AI with Gemini 2.0 Flash Thinking](https://medium.com/p/beyond-text-unleashing-the-power-of-multi-modal-ai-with-gemini-2-0-flash-thinking-3c36d2274136) 2025-06
+- [Building Intelligent Audio Applications with Gemini AI and Google Cloud Build With AI 2025](https://medium.com/p/building-intelligent-audio-applications-with-gemini-ai-and-google-cloud-build-with-ai-2025-e919c2120a23) 2025-06
+- [Google’s Gemini 2.0 AI Model Advances Multi-Modal Learning and Reasoning Capabilities](https://medium.com/p/googles-gemini-2-0-ai-model-advances-multi-modal-learning-and-reasoning-capabilities-e13070c23052) 2025-06
+- [Query Audio with Gemini 1.5](https://medium.com/p/query-audio-with-gemini-1-5-bd59aa325d18) 2025-06
+- [Fine Tuning Llama 3.2 with GRPO](https://medium.com/p/fine-tuning-llama-3-2-with-grpo-0312ff0a6a76) 2025-04
+- [Breaking Down Meta's Llama 3 Herd of Models - Arize AI](https://arize.com/blog/breaking-down-meta-llama-3/) 2025-03
+- [Building AI’s Brain: Mastering Transformer Architecture from Scratch](https://medium.com/p/building-ais-brain-mastering-transformer-architecture-from-scratch-0bcca595e94b) 2025-03
+- [Multi-Headed Attention: How Transformers Think Smarter, Not Harder](https://medium.com/p/multi-headed-attention-how-transformers-think-smarter-not-harder-8c07afed14ac) 2025-03
+- [Introducing LLaMA-3.1 8B Omni: A Breakthrough in Seamless Speech Interaction](https://medium.com/p/introducing-llama-3-1-8b-omni-a-breakthrough-in-seamless-speech-interaction-868815eaddbc) 2024-10
+- [Llama Coder – AI Code Generator](https://llamacoder.together.ai/) 2024-10
+- [Moshi: GPT4-O Voice Mode at Home (overview)](https://medium.com/p/moshi-gpt4-o-voice-mode-at-home-overview-aeeaa274da2b) 2024-10
+- [LLAMA 3.2 Models: 1B is the New 8B 💥](https://medium.com/p/llama-3-2-models-1b-is-the-new-8b-42734a19872b) 2024-09
+- [Reflection LLaMA-3: A new era in AI reasoning](https://medium.com/p/reflection-llama-3-a-new-era-in-ai-reasoning-27a100a08564) 2024-09
+- [Reproducing GPT-2 (124M): Key Insights and Techniques](https://medium.com/p/reproducing-gpt-2-124m-key-insights-and-techniques-cd8899864bbe) 2024-09
+- [The Illustrated GPT-2 (Visualizing Transformer Language Models) – Jay Alammar – Visualizing machine learning one concept at a time.](https://jalammar.github.io/illustrated-gpt2/) 2024-08
+- [The Power of Knowledge Graphs: Comparing Claude, ChatGPT, and SpaCY in Generating RDFs](https://medium.com/p/the-power-of-knowledge-graphs-comparing-claude-chatgpt-and-spacy-in-generating-rdfs-ef129bdf404a) 2024-08
+- [LLaVA: An open-source alternative to GPT-4V(ision)](https://medium.com/p/llava-an-open-source-alternative-to-gpt-4v-ision-b06f88ce8efa) 2024-07
+- [Multimodal Visual Instruction Tuning with Phi-2 & CLIP using pytorch lightning — part 1](https://medium.com/p/multimodal-visual-instruction-tuning-with-phi-2-clip-using-pytorch-lightning-part-1-cc685e45513d) 2024-07
+- [An In-depth yet Simple Beginner Guide on AWS Bedrock with Claude AI](https://medium.com/p/an-in-depth-yet-simple-beginner-guide-on-aws-bedrock-with-claude-ai-092e0f2896c3) 2024-06
+- [Inside One of the Most Important Papers of the Year: Anthropic’s Dictionary Learning is a…](https://medium.com/p/inside-one-of-the-most-important-papers-of-the-year-anthropics-dictionary-learning-is-a-894c3a125bb8) 2024-06
+- [Meta Llama 3 Hackathon: Building projects with the Meta Llama 3 - Devpost](https://metallama3.devpost.com/) 2024-06
+- [Better Than GPT-4, the Stanford team’s large model that can be run on mobile phones became popular…](https://medium.com/p/better-than-gpt-4-the-stanford-teams-large-model-that-can-be-run-on-mobile-phones-became-popular-bc958501ec01) 2024-05
+- [Building LLaMA 3 From Scratch with Python](https://medium.com/p/building-llama-3-from-scratch-with-python-e0cf4dbbc306) 2024-05
+- [Building Transformer Models for Proteins From Scratch](https://medium.com/p/building-transformer-models-for-proteins-from-scratch-60884eab5cc8) 2024-05
+- [Classification using Transformers with Noisy Labels identification and correction](https://medium.com/p/classification-using-transformers-with-noisy-labels-identification-and-correction-6e107c64e9c3) 2024-05
+- [Generating blog content from image using Claude 3 sonnet on Amazon Bedrock](https://medium.com/p/generating-blog-content-from-image-using-claude-3-sonnet-on-amazon-bedrock-5dcbeef0c09a) 2024-05
+- [Sparse Llama: 70% Smaller, 3x Faster, and Full Accuracy](https://medium.com/p/sparse-llama-70-smaller-3x-faster-and-full-accuracy-5e76c4bdb761) 2024-05
+- [Chat Model Showdown: GPT-4 vs. GPT-3.5 vs. LLaMA-2 in a Simulated Debate— Part 1 | by Giuseppe Scalamogna | Towards AI](https://pub.towardsai.net/chat-model-showdown-gpt4-vs-gpt-3-5-vs-llama-2-in-a-simulated-debate-part-1-41e4f8dcc8bd) 2024-04
+- [Chat Model Showdown: GPT4 vs. GPT-3.5 vs. LLaMA-2 in a Simulated Debate— Part 1](https://medium.com/p/chat-model-showdown-gpt4-vs-gpt-3-5-vs-llama-2-in-a-simulated-debate-part-1-41e4f8dcc8bd) 2024-04
+- [Decoding Transformers: Exploring the Anatomy of Transformer Architecture](https://medium.com/p/decoding-transformers-exploring-the-anatomy-of-transformer-architecture-da62b42d7b46) 2024-04
+- [Knowledge Graph QA using Gemini and NebulaGraph Lite](https://medium.com/p/knowledge-graph-qa-using-gemini-and-nebulagraph-lite-2ca3a889f62c) 2024-04
+- [Meta Released Llama 3 — The Most Powerful Open-Source Language Model](https://medium.com/p/meta-released-llama-3-the-most-powerful-open-source-language-model-c472f303901a) 2024-04
+- [OCR Middleware: Solving Claude 3 Hallucinations](https://medium.com/p/ocr-middleware-solving-claude-3-hallucinations-f221a1b280f6) 2024-04
+- [AutoGen + Knowledge Graph + GPT-4 = Graph Chatbot](https://medium.com/p/autogen-knowledge-graph-gpt-4-graph-chatbot-2cd52cb51619) 2024-03
+- [Creating MacOS-Agent: Use LLM to Automate Your MacOS #1](https://medium.com/p/use-claude-and-aws-bedrock-to-automate-your-macos-1-376f2885d042) 2024-03
+- [The future of AI training: Self-Rewarding LLMs 🎁 (Paper Explained)](https://medium.com/p/the-future-of-ai-training-self-rewarding-llms-51744a7e5335) 2024-03
+- [Battle of the Transformers: ELECTRA, BERT, RoBERTa, or XLNet](https://medium.com/p/battle-of-the-transformers-electra-bert-roberta-or-xlnet-40607e97aba3) 2024-02
+- [Chatbot — ChatGPT-3.5](https://medium.com/p/chatbot-chatgpt-3-5-d8f439926f0c) 2024-02
+- [How to Build Your Own LLM Coding Assistant With Code Llama](https://medium.com/p/how-to-build-your-own-llm-coding-assistant-with-code-llama-04d8340900a3) 2024-02
+- [Knowledge Graphs in RAGs (with Llama-Index)](https://medium.com/p/knowledge-graphs-in-rags-with-llama-index-85830c0cbcc5) 2024-02
+- [Llama 2 — new best open-source LLM is here and it’s better than ChatGPT](https://medium.com/p/llama-2-new-best-open-source-llm-is-here-and-its-better-than-chatgpt-f04c3de9d39b) 2024-02
+- [Llama 2 for Mac M1](https://medium.com/p/llama-2-for-mac-m1-ed67bbd9a0c2) 2024-02
+- [Meta’s LLaMA 3: A Game-Changer in Natural Language Understanding](https://medium.com/p/metas-llama-3-a-game-changer-in-natural-language-understanding-3457b944d287) 2024-02
+- [Open-Source LLM Document Extraction Using Mistral 7B](https://medium.com/p/open-source-document-extraction-using-mistral-7b-llm-18bf437ca1d2) 2024-02
+- [Production Grade Llama](https://medium.com/p/production-grade-llama-9dc7056c4fdb) 2024-02
+- [Transformer — Attention Is All You Need Easily Explained With Illustrations](https://medium.com/p/transformer-attention-is-all-you-need-easily-explained-with-illustrations-d38fdb06d7db) 2024-02
+- [Automating Zero-Shot Classification Generating Model Labels with GPT-3](https://medium.com/p/automating-zero-shot-classification-generating-model-labels-with-gpt-3-2c688a917a97) 2024-01
+- [Deploy Mistral/Llama 7b on AWS in 10 mins](https://medium.com/p/deploy-mistral-llama-7b-on-aws-in-10-mins-cc80e88d13f2) 2024-01
+- [How to use Llama 2 with an API on AWS to power your AI apps](https://medium.com/p/how-to-use-llama-2-with-an-api-on-aws-to-power-your-ai-apps-3e5f93314b54) 2024-01
+- [Instruction-tuning Llama-2–7B for News Classification](https://medium.com/p/instruction-tuning-llama-2-7b-for-news-classification-1784e06441c8) 2024-01
+- [Let’s Build a Standalone Chatbot with Phi-2 and Rust](https://medium.com/p/lets-build-a-standalone-chatbot-with-phi-2-and-rust-48c0f714f915) 2024-01
+- [Mistral AI vs. Meta: Comparing Top Open-source LLMs](https://medium.com/p/mistral-ai-vs-meta-comparing-top-open-source-llms-565c1bc1516e) 2024-01
+- [The Power of Small LLM: Microsoft’s “Phi-2” and the Future of AI](https://medium.com/p/the-power-of-small-llm-microsofts-phi-2-and-the-future-of-ai-0204513c4692) 2024-01
+- [TinyLlama: Open Source Compact Language Model Rising from Llama 2](https://medium.com/p/tinyllama-open-source-compact-language-model-rising-from-llama-2-5238cbc6a0e2) 2024-01
+- [Zero and Few-Shot Classification with Transformers, LLMs and stormtrooper](https://medium.com/p/zero-and-few-shot-classification-with-transformers-llms-and-stormtrooper-bb2c6d139ef1) 2024-01
+- [Demystifying GQA — Grouped Query Attention for Efficient LLM Pre-training](https://medium.com/p/demystifying-gqa-grouped-query-attention-3fb97b678e4a) 2023-12
+- [Inside System 2 Attention: Meta AI New Method to Improve Reasoning in LLMs](https://medium.com/p/inside-system-2-attention-meta-ai-new-method-to-improve-reasoning-in-llms-4424751a6be1) 2023-12
+- [Large Language Models: DeBERTa — Decoding-Enhanced BERT with Disentangled Attention](https://medium.com/p/large-language-models-deberta-decoding-enhanced-bert-with-disentangled-attention-90016668db4b) 2023-12
+- [Mastering Document Extraction: Setting Up Zephyr 7b LLM with Llama Index](https://medium.com/p/mastering-document-extraction-setting-up-zephyr-7b-llm-with-llama-index-a0a6ffe96aa7) 2023-12
+- [Orca 2 vs GPT-4: The Smaller, Smarter LLM is Redefining Reasoning and Strategy](https://medium.com/p/orca-2-vs-gpt-4-the-smaller-smarter-llm-is-redefining-reasoning-and-strategy-9dae1d2085fd) 2023-12
+- [Transformer Architecture for LLMs](https://medium.com/p/transformer-architecture-for-llms-b984cf1f898b) 2023-12
+- [Unveiling the Future of AI: LM Studio, Microsoft AutoGen, and the Pinnacle of Mistral 7B LLM](https://medium.com/p/unveiling-the-future-of-ai-lm-studio-microsoft-autogen-and-the-pinnacle-of-mistral-7b-llm-f5775048707d) 2023-12
+- [Using the Transformer Model for storing knowledge and Question Answering](https://medium.com/p/using-transformer-model-for-storing-knowledge-and-question-answering-6af09f6fef76) 2023-12
+- [What we Know About Mixtral 8x7B: Mistral New Open Source LLM](https://medium.com/p/what-we-know-about-mixtral-8x7b-mistral-new-open-source-llm-042dcfc14181) 2023-12
+- [ExLlamaV2: The Fastest Library to Run LLMs](https://medium.com/p/exllamav2-the-fastest-library-to-run-llms-32aeda294d26) 2023-11
+- [Generating Cool Storylines Using a T5 Transformer and Having Fun](https://medium.com/p/generating-cool-storylines-using-a-t5-transformer-and-having-fun-4a79f6ab8adb) 2023-11
+- [Serverless compute for LLM — with a step-by-step guide for hosting Mistral 7B on AWS Lambda](https://medium.com/p/serverless-compute-for-llm-with-a-step-by-step-guide-for-hosting-mistral-7b-on-aws-lambda-0a267e153cae) 2023-11
+- [Structured Knowledge Extraction: from DbPedia Queries to Llama Index Knowledge Graphs](https://medium.com/p/structured-knowledge-extraction-from-dbpedia-queries-to-llama-index-knowledge-graphs-47899c38e767) 2023-11
+- [This AI Tool Turns A Screenshot Into An Entire Code Using GPT-4 Vision](https://medium.com/p/this-ai-tool-turns-a-screenshot-into-an-entire-code-using-gpt-4-vision-5a04bd910194) 2023-11
+- [Understanding LLaMA-2 Architecture & its Ginormous Impact on GenAI](https://medium.com/p/understanding-llama-2-architecture-its-ginormous-impact-on-genai-e278cb81bd5c) 2023-11
+- [Summarize Websites in Minutes with Python and Transformers](https://medium.com/p/summarize-websites-in-minutes-with-python-and-transformers-117c01d5e0fc) 2023-10
+- [Text Classification with Transformers: Zero-Shot Classification Pipeline](https://medium.com/p/text-classification-with-transformers-utilizing-zero-shot-classification-pipeline-511af1332d70) 2023-10
+- [Transformers for Text Summarization: A Step-by-Step Tutorial in Python](https://medium.com/p/transformers-for-text-summarization-a-step-by-step-tutorial-in-python-9d8e2c74233e) 2023-10
+- [Unlocking Zero-Shot Text Classification with Hugging Face’s Transformers](https://medium.com/p/unlocking-zero-shot-text-classification-with-hugging-faces-transformers-9e30de5c8455) 2023-10
+- [Video Classification Using CNN and Transformer](https://medium.com/p/video-classification-using-cnn-and-transformer-798b84c345bd) 2023-10
+- [Code LLama: a new and powerful help for coding](https://medium.com/p/code-llama-a-new-and-powerful-help-for-coding-707df14c66f9) 2023-09
+- [Code Llama: The AI Revolution in the World of Coding (LLAMA-2)](https://medium.com/p/code-llama-the-ai-revolution-in-the-world-of-coding-llama-2-f9f556f36007) 2023-09
+- [How To Chat With A Github Repository Using Llama-index](https://medium.com/p/how-to-chat-with-a-github-repository-using-llama-index-20dea106ae7d) 2023-09
+- [How to run Llama 2 and Code Llama on your laptop without GPU?](https://medium.com/p/how-to-run-llama-2-and-code-llama-on-your-laptop-without-gpu-3ab68dd15d4a) 2023-09
+- [HUGE 🔥 Llama 2 with 32K Context Length](https://medium.com/p/huge-llama-2-with-32k-context-length-9f7e11853d03) 2023-09
+- [Inside Code Llama: Meta AI’s Entrance in the Code LLM Space](https://medium.com/p/inside-code-llama-meta-ais-entrance-in-the-code-llm-space-9f286d13a48d) 2023-09
+- [Topic Modeling with Llama 2](https://medium.com/p/topic-modeling-with-llama-2-85177d01e174) 2023-09
+- [Analyzing Financial Reports With LlamaIndex and OpenAI](https://medium.com/p/analyzing-financial-reports-with-llamaindex-and-openai-62772d6ee57f) 2023-08
+- [Harnessing the Power of Llama 2 Using Google Colab](https://medium.com/p/harnessing-the-power-of-llama-2-using-google-colab-2e1dedc2d1d8) 2023-08
+- [LlamaIndex + Metaphor: Towards Automating Knowledge Work with LLMs](https://medium.com/p/llamaindex-metaphor-towards-automating-knowledge-work-with-llms-5520a32efa2f) 2023-08
+- [LlamaIndex: Try LLM Horizons through Personal Data Integration!](https://medium.com/p/llamaindex-try-llm-horizons-through-personal-data-integration-be1c00e92305) 2023-08
+- [NLP with Transformers](https://medium.com/p/nlp-with-transformers-626eda7a6e97) 2023-08
+- [Recurrent Neural Network — Lesson 7: Attention and Transformer Models](https://medium.com/p/recurrent-neural-network-lesson-7-attention-and-transformer-models-e5d655b9244d) 2023-08
+- [Review your documentation with GPT4ALL and Llama 2 LLM without coding or an Internet connection.](https://medium.com/p/review-your-documentation-with-gpt4all-and-llama-2-llm-without-coding-or-an-internet-connection-673ce7ecf09a) 2023-08
+- [Semantic Deduplication of Feature Requests Using Transformers and GPT](https://medium.com/p/semantic-deduplication-of-feature-requests-using-transformers-and-gpt-9afcf8f71bb5) 2023-08
+- [Semantic Deduplication of Feature Requests Using Transformers and GPT | by FS Ndzomga | MLearning.ai | Aug, 2023](https://medium.com/mlearning-ai/semantic-deduplication-of-feature-requests-using-transformers-and-gpt-9afcf8f71bb5) 2023-08
+- [Short introduction to BERT and GPT Transformers](https://medium.com/p/short-introduction-to-bert-and-gpt-transformers-d258353762b5) 2023-08
+- [Simplifying Transformers (in ML)](https://medium.com/p/simplifying-transformers-in-ml-3b5dc1587155) 2023-08
+- [Simplifying Transformers (in ML). My own version (attempt) of telling…](https://jedleee.medium.com/simplifying-transformers-in-ml-3b5dc1587155) 2023-08
+- [Transformers- Self Attention Detailed](https://medium.com/p/transformers-self-attention-detailed-65d80eb6b8f4) 2023-08
+- [GPT-4 API general availability and deprecation of older models in the Completions API](https://openai.com/blog/gpt-4-api-general-availability) 2023-07
+- [Image Classification with Vision Transformer | by Ruben Winastwan | Towards Data Science](https://towardsdatascience.com/image-classification-with-vision-transformer-8bfde8e541d4) 2023-07
+- [Knowledge Graph-Based Chatbot With GPT-3 and Neo4j](https://medium.com/p/knowledge-graph-based-chatbot-with-gpt-3-and-neo4j-c4ebbd325ed) 2023-07
+- [Llama Hub](https://llamahub.ai/) 2023-07
+- [Llama Index & Prem AI Join Forces | by Jerry Liu | LlamaIndex Blog | Jun, 2023](https://medium.com/llamaindex-blog/llama-index-prem-ai-join-forces-51702fecedec) 2023-07
+- [llama-index · PyPI](https://pypi.org/project/llama-index/) 2023-07
+- [LLaMA: LLMs for Everyone!. High-performing language models that… | by Cameron R. Wolfe, Ph.D. | Jul, 2023 | Towards Data Science](https://towardsdatascience.com/llama-llms-for-everyone-724e737835be) 2023-07
+- [LlamaIndex - Data Framework for LLM Applications](https://www.llamaindex.ai/) 2023-07
+- [OCR-Free Document Data Extraction with Transformers (1/2)](https://medium.com/p/ocr-free-document-data-extraction-with-transformers-1-2-b5a826bc2ac3) 2023-07
+- [Question answering](https://huggingface.co/docs/transformers/tasks/question_answering) 2023-07
+- [Text classification](https://huggingface.co/docs/transformers/tasks/sequence_classification) 2023-07
+- [Two minutes NLP — Sentence Transformers cheat sheet](https://medium.com/p/two-minutes-nlp-sentence-transformers-cheat-sheet-2e9865083e7a) 2023-07
+- [A New Document Summary Index for LLM-powered QA Systems | by Jerry Liu | LlamaIndex Blog | May, 2023](https://medium.com/llamaindex-blog/a-new-document-summary-index-for-llm-powered-qa-systems-9a32ece2f9ec) 2023-06
+- [ChatGPT vs Bard vs Google Gemini: A Short Comparative Study of AI Language Models](https://medium.com/p/chatgpt-vs-bard-vs-google-gemini-a-short-comparative-study-of-ai-language-models-98b5543af054) 2023-06
+- [https://huggingface.co/docs/transformers/model_doc/sequence_classification.mdx](https://huggingface.co/docs/transformers/model_doc/sequence_classification.mdx) 2023-06
+- [Llama, Alpaca and Vicuna: “Chatgpt” running on your laptop](https://medium.com/@jeremyarancio/exploring-llamas-family-models-how-we-achieved-running-llms-on-laptops-16bf2539a1bb) 2023-06
+- [Named Entity Recognition with Transformers: Extracting Metadata](https://medium.com/p/named-entity-recognition-with-transformers-extracting-metadata-69ecd91db730) 2023-06
+- [Transformers - Made With ML](https://madewithml.com/courses/foundations/transformers/) 2023-06
+- [Querying external KBs through GPT — GPT Index (LlamaIndex)](https://medium.com/p/querying-external-kbs-through-gpt-gpt-index-llamaindex-fd8cbad2a4c) 2023-04
+- [Using API Driven Architecture with GPT-3](https://medium.com/p/using-api-driven-architecture-with-gpt-3-28cb2b1d0ac9) 2023-04
+- [Build an AI-powered LinkedIn profile reviewer: OpenAI Assistants API and Gpt-4-vision](https://medium.com/p/cb8faca91731)
