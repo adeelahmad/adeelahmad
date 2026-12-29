@@ -3,8 +3,8 @@
  "since": "2010",
  "repos": 44,
  "stars": 118,
- "contributions": 6770,
- "pullRequests": 1368,
+ "contributions": 6779,
+ "pullRequests": 1374,
  "issues": 33,
  "contributedTo": 9,
  "languages": [
@@ -30,7 +30,7 @@
   },
   {
    "name": "JavaScript",
-   "share": 1.7,
+   "share": 1.8,
    "color": "#f1e05a"
   },
   {
