@@ -83,7 +83,7 @@ export function gardenPages(files,site){
     .map(([rel,html])=>'- ['+((html.match(/<title>([^<·]+)/)||[])[1]||rel).trim()+']('+site+rel.replace(/index\.html$/,'')+')');
 }
 
-export function buildPages({dist,site,posts,intro,journey,timelineMd,publications=[],walkthroughs=[],interests=false,garden=false,graph=false,links,files={}}){
+export function buildPages({dist,site,projects=[],usageText=()=>'',posts,intro,journey,timelineMd,publications=[],walkthroughs=[],interests=false,garden=false,graph=false,links,files={}}){
   const withPages=posts.filter(p=>p.local).map(p=>Object.assign({},p,{local:site+'blog/'+p.slug+'/'}));
   fs.writeFileSync(path.join(dist,'timeline.md'),timelineMd);
   const today=new Date().toISOString().slice(0,10);
@@ -93,6 +93,7 @@ export function buildPages({dist,site,posts,intro,journey,timelineMd,publication
     intro,'',
     '## How it fits together','',...journey.chapters.map(c=>'- '+c.when+': '+c.title+'. '+c.story),'',
     '## Pages','','- ['+'Full timeline]('+site+'timeline.md): every dated entry with the skills involved, as Markdown','- [Home]('+site+'): the same content as an interactive page','- [Writing]('+site+'blog/): blog posts, also published on Medium','- [Publications]('+site+'publications/): talks and reports',...(files['cv/index.html']?['- [CV]('+site+'cv/): his CV as a PDF']:[]),...(interests?['- [Interests]('+site+'interests/): what he has starred on GitHub, by theme and year']:[]),...(garden?['- [Garden]('+site+'garden/): articles and pages he saved to read, by theme']:[]),...(graph?['- [Graph]('+site+'graph/): how his skills, timeline, projects, writing, readings and stars connect, by theme']:[]),...walkthroughs.map(w=>'- ['+w.title+']('+site+'projects/'+w.slug+'/): '+w.summary),'',
+    ...(projects.length?['## Projects','','Most of these are tools I built for my own use. Each line says what it is, its state, and how often I use it.','',...projects.map(p=>{const u=p.page?site+p.page:(p.links&&p.links[0]?p.links[0].url:'');return '- '+(u?'['+p.name+']('+u+')':p.name)+': '+p.description+' ('+p.status+')'+(usageText(p)?' '+usageText(p):'');}),'']:[]),
     ...(garden?['## Garden','',...gardenPages(files,site),'']:[]),
     '## Publications','',...publications.map(p=>'- ['+p.title+']('+(p.page?site+'publications/'+p.id+'/':p.links[0].url)+'): '+p.venue+', '+p.date),'',
     '## Writing','',...posts.map(p=>{const w=withPages.find(x=>x.id===p.id);return '- ['+p.title+']('+(w?w.local:p.url)+'): '+p.date;}),'',

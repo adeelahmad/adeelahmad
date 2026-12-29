@@ -22,7 +22,7 @@
     return s ? (s.dataset.trackSection || s.id) : 'body';
   }
   function label(el) {
-    return (el.getAttribute('aria-label') || el.textContent || el.title || '').replace(/\s+/g, ' ').trim();
+    return (el.getAttribute('data-track-label') || el.getAttribute('aria-label') || el.textContent || el.title || '').replace(/\s+/g, ' ').trim();
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href]');

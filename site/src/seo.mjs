@@ -1,0 +1,100 @@
+/* seo.mjs: structured data (schema.org JSON-LD) for every rendered page, so search engines and AI
+   assistants can tell who the site is about, what each page is and where it sits. No dependencies.
+   It reads what render.mjs already wrote (title, description, canonical, breadcrumb) and adds one
+   <script type="application/ld+json"> before </head>. Data blocks are not run, so the CSP is unchanged. */
+
+const text = s => String(s || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
+const attr = (html, re) => text((html.match(re) || [])[1]);
+
+// Facts for the Person entry. Only things the site itself already says.
+export function person(SITE, D) {
+  return {
+    '@type': 'Person',
+    '@id': SITE.url + '#person',
+    name: SITE.name,
+    url: SITE.url,
+    image: SITE.url + 'og-image.jpg',
+    jobTitle: 'Software engineer',
+    description: 'Software engineer in Melbourne. Started with security in grade 8; now builds AI, mostly around identity and access. Most of his projects are tools he built for his own use.',
+    address: { '@type': 'PostalAddress', addressLocality: 'Melbourne', addressRegion: 'Victoria', addressCountry: 'AU' },
+    knowsAbout: Object.keys((D && D.domains) || {}).map(s => s.replace(/&/g, 'and')),
+    sameAs: [SITE.links.github, SITE.links.linkedin, SITE.links.medium, 'https://adeelahmadch.medium.com/', 'https://huggingface.co/adeelahmad']
+  };
+}
+
+// Breadcrumb items from the page's own breadcrumb nav: Home, each label item, then the page itself.
+function crumbs(html, pageUrl, SITE, name) {
+  const nav = (html.match(/<nav class="crumbs" aria-label="Breadcrumb">([\s\S]*?)<\/nav>/) || [])[1];
+  if (!nav) return null;
+  const items = [[SITE.name, SITE.url]];
+  const re = /<(a|span)\b([^>]*)>([\s\S]*?)<\/\1>/g; let m, first = true;
+  while ((m = re.exec(nav))) {
+    if (first) { first = false; continue; } // the site name, already Home
+    const t = text(m[3]); if (!t || t === '/') continue;
+    const href = (m[2].match(/href="([^"]*)"/) || [])[1];
+    items.push([t, href ? new URL(href.replace(/&amp;/g, '&'), pageUrl).href : pageUrl]);
+  }
+  if (items[items.length - 1][1] !== pageUrl) items.push([name, pageUrl]);
+  return { '@type': 'BreadcrumbList', itemListElement: items.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: u })) };
+}
+
+const COLLECTIONS = /^(blog|publications|garden|skills|interests)\b/;
+
+export function jsonLd(rel, html, data, SITE) {
+  const pageUrl = SITE.url + rel.replace(/index\.html$/, '');
+  const title = attr(html, /<title>([^<]*)<\/title>/);
+  const name = title.split(' · ')[0];
+  const description = attr(html, /<meta name="description" content="([^"]*)"/);
+  const canonical = attr(html, /<link rel="canonical" href="([^"]*)"/) || pageUrl;
+  const P = { '@id': SITE.url + '#person' };
+  const graph = [
+    { '@type': 'WebSite', '@id': SITE.url + '#website', url: SITE.url, name: SITE.name, inLanguage: 'en-AU', author: P, publisher: P },
+    person(SITE, data.timeline)
+  ];
+  const page = { '@type': 'WebPage', '@id': pageUrl + '#page', url: pageUrl, name, description, inLanguage: 'en-AU', isPartOf: { '@id': SITE.url + '#website' }, author: P };
+  if (rel === 'index.html') Object.assign(page, { '@type': 'ProfilePage', name: title, mainEntity: P, about: P });
+  else if (rel === 'cv/index.html') Object.assign(page, { '@type': 'ProfilePage', mainEntity: P, about: P });
+  else if (COLLECTIONS.test(rel) && rel.split('/').length <= 3 && !/^blog\/[^/]+\/index\.html$/.test(rel) && !/^publications\/[^/]+\/index\.html$/.test(rel)) page['@type'] = 'CollectionPage';
+  const bc = crumbs(html, pageUrl, SITE, name);
+  if (bc) { bc['@id'] = pageUrl + '#breadcrumb'; page.breadcrumb = { '@id': bc['@id'] }; graph.push(bc); }
+
+  let m;
+  if ((m = rel.match(/^blog\/([^/]+)\/index\.html$/))) {
+    const p = (data.medium.posts || []).find(x => x.slug === m[1]);
+    if (p) {
+      const post = { '@type': 'BlogPosting', '@id': pageUrl + '#post', headline: p.title, description: p.excerpt || undefined, datePublished: p.date, url: canonical, mainEntityOfPage: canonical, author: P, publisher: P, inLanguage: 'en', keywords: (p.topics || []).map(t => t.replace(/-/g, ' ')).join(', ') || undefined };
+      const img = data.covers && data.covers[p.id]; if (img && /^https:/.test(img)) post.image = img;
+      page.mainEntity = { '@id': post['@id'] }; graph.push(post);
+    }
+  } else if ((m = rel.match(/^publications\/([^/]+)\/index\.html$/))) {
+    const p = ((data.publications && data.publications.items) || []).find(x => x.id === m[1]);
+    if (p) {
+      const work = { '@type': 'CreativeWork', '@id': pageUrl + '#work', name: p.title, description: p.summary, dateCreated: p.date, author: P, inLanguage: 'en' };
+      if (p.type === 'Talk') {
+        work['@type'] = 'PresentationDigitalDocument';
+        work.publisher = { '@type': 'Organization', name: p.venue };
+      }
+      if (p.video) work.video = { '@type': 'VideoObject', name: p.title, description: p.summary, embedUrl: 'https://www.youtube-nocookie.com/embed/' + p.video, url: 'https://www.youtube.com/watch?v=' + p.video, thumbnailUrl: 'https://i.ytimg.com/vi/' + p.video + '/hqdefault.jpg', uploadDate: p.date };
+      page.mainEntity = { '@id': work['@id'] }; graph.push(work);
+    }
+  } else if ((m = rel.match(/^projects\/([^/]+)\/index\.html$/))) {
+    const W = (data.walkthroughs || []).find(x => x.slug === m[1]);
+    const proj = W && (data.timeline.projects || []).find(p => p.page && p.page.includes('projects/' + W.slug));
+    const repo = proj && (proj.links || []).map(l => l.url).find(u => /^https:\/\/github\.com\//.test(u));
+    if (W) {
+      const sw = { '@type': 'SoftwareSourceCode', '@id': pageUrl + '#software', name: proj ? proj.name : W.title, description: W.summary, author: P, codeRepository: repo || undefined };
+      page.mainEntity = { '@id': sw['@id'] }; graph.push(sw);
+    }
+  }
+  graph.splice(1, 0, page);
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+  return `<script type="application/ld+json">${json}</script>\n`;
+}
+
+export function addJsonLd(out, data, SITE) {
+  for (const rel of Object.keys(out)) {
+    if (!rel.endsWith('.html') || rel === '404.html') continue;
+    out[rel] = out[rel].replace('</head>', jsonLd(rel, out[rel], data, SITE) + '</head>');
+  }
+  return out;
+}

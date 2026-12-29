@@ -1,0 +1,11 @@
+/* Tailwind for the graph viewer only. No web fonts here: the page already loads the site's own. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@source "./";
+
+.kg { --font-sans: inherit; }
+.kg-canvas { height: min(72vh, 720px); }
+.kg-canvas--full { position: fixed; inset: 0; z-index: 50; height: 100vh; border-radius: 0; }
+body.kg-full { overflow: hidden; }
+@media (min-width: 900px) { .kg-lower { grid-template-columns: minmax(0, 1fr) 380px; } .kg-detail { border-top: 0; border-left: 1px solid #e5e7eb; } }
+.kg button { cursor: pointer; }

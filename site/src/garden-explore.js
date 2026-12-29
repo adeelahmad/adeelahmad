@@ -3,6 +3,9 @@
 const D = JSON.parse(document.getElementById('gx-data').textContent), $ = i => document.getElementById(i), N = n => n.toLocaleString('en');
 const el = (t, p = {}, ...k) => { const e = document.createElement(t); for (const a in p) e.setAttribute(a, p[a]); e.append(...k); return e; };
 const root = '../../';
+// GA4 events through site.js (no-op if analytics is blocked).
+const T = (n, p) => { if (typeof window.trackEvent === 'function') window.trackEvent(n, Object.assign({ search_area: 'garden' }, p)); };
+const opt = id => { const e = $(id); return e.value ? e.options[e.selectedIndex].text : 'all'; };
 const L = D.links.map(([title, url, h, month, cat, topic, desc, img, page], i) => ({ i, title, url, host: D.hosts[h][0], icon: D.hosts[h][1], month, cat, topic, desc, img, page, text: (title + ' ' + desc + ' ' + topic).toLowerCase() }));
 const mlabel = m => new Date(m + '-01T00:00:00Z').toLocaleDateString('en-AU', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 // Months from the first dated link to the last, with no gaps.
@@ -28,7 +31,7 @@ function card(x) {
   const meta = el('span', { class: 'gd__meta' }, icon, x.host + (x.month ? ' · ' + mlabel(x.month) : ''));
   const body = el('span', { class: 'gd__body' }, el('span', { class: 'gd__title' }, x.title), ...(x.desc ? [el('span', { class: 'gd__desc' }, x.desc)] : []), meta);
   const topic = el('a', { class: 'gx-topic', href: root + 'garden/' + x.page }, D.cats[x.cat] + (x.topic ? ' / ' + x.topic : ''));
-  return el('li', { class: 'gd__card' }, el('a', { class: 'gd__link', href: x.url, rel: 'noopener' }, pic, body), topic);
+  return el('li', { class: 'gd__card', 'data-track-section': 'garden_explorer' }, el('a', { class: 'gd__link', href: x.url, rel: 'noopener', 'data-track-label': x.title }, pic, body), topic);
 }
 function bars() {
   const all = filtered(true), m = {}; all.forEach(x => { if (x.month) m[x.month] = (m[x.month] || 0) + 1; });
@@ -36,7 +39,7 @@ function bars() {
   $('gx-months').replaceChildren(...shownMonths.map(k => {
     const n = m[k] || 0, b = el('button', { type: 'button', class: 'gx-m' + (k === month ? ' is-on' : '') + (n ? '' : ' is-empty'), title: mlabel(k) + ': ' + n + (n === 1 ? ' link' : ' links'), 'aria-pressed': String(k === month), 'aria-label': mlabel(k) + ', ' + n + ' links' });
     const i = el('i'); i.style.height = n ? Math.max(4, n / mx * 100) + '%' : '0'; b.append(i);
-    b.onclick = () => { month = month === k ? '' : k; shown = 60; draw(); };
+    b.onclick = () => { month = month === k ? '' : k; shown = 60; draw(); T('garden_filter', { filter: 'month', link_text: month || 'all' }); };
     return b;
   }));
   $('gx-axis').replaceChildren(...shownMonths.map(k => el('span', {}, k.endsWith('-01') ? k.slice(0, 4) : '')));
@@ -51,9 +54,9 @@ function list() {
 }
 const draw = () => { bars(); list(); };
 $('gx-more').onclick = () => { shown += 60; list(); };
-['gx-cat', 'gx-host', 'gx-sort'].forEach(id => { $(id).onchange = () => { shown = 60; draw(); }; });
-let t; $('gx-q').oninput = () => { clearTimeout(t); t = setTimeout(() => { shown = 60; draw(); }, 150); };
-$('gx-clear').onclick = () => { $('gx-q').value = ''; $('gx-cat').value = ''; $('gx-host').value = ''; month = ''; shown = 60; draw(); };
+['gx-cat', 'gx-host', 'gx-sort'].forEach(id => { $(id).onchange = () => { shown = 60; draw(); T('garden_filter', { filter: id.slice(3), link_text: opt(id) }); }; });
+let t, st; $('gx-q').oninput = () => { clearTimeout(t); t = setTimeout(() => { shown = 60; draw(); }, 150); clearTimeout(st); st = setTimeout(() => { const v = $('gx-q').value.trim(); if (v.length > 1) T('search', { search_term: v }); }, 1500); };
+$('gx-clear').onclick = () => { T('garden_filter', { filter: 'clear' }); $('gx-q').value = ''; $('gx-cat').value = ''; $('gx-host').value = ''; month = ''; shown = 60; draw(); };
 // Standout words: how much more often a title word appears in one year than across all years.
 const STOP = new Set('a an the and or of to in on for with by from at as is are be was were it its this that these those your you my our how what why when which who into over under vs via using use used new your guide part step best top ways way get make can will not more than most just about all one two three do does i we us so if up out no yes 2019 2020 2021 2022 2023 2024 2025 2026 medium'.split(' '));
 const tok = s => s.toLowerCase().replace(/[^a-z0-9+#.-]+/g, ' ').split(' ').map(w => w.replace(/^[.-]+|[.-]+$/g, '')).filter(w => w.length > 2 && !STOP.has(w) && !/^\d+$/.test(w));
@@ -67,10 +70,10 @@ function cloud() {
   const mx = Math.max(1, ...list.map(x => x[1]));
   $('gx-cloud').replaceChildren(...(list.length ? list.sort((a, b) => a[0].localeCompare(b[0])).map(([w, n, r]) => {
     const b = el('button', { type: 'button', class: 'gx-w gx-w' + Math.min(5, Math.ceil(n / mx * 5)), title: `${n} links in ${year}, ${r.toFixed(1)}× usual` }, w);
-    b.onclick = () => { $('gx-q').value = w; month = ''; shown = 60; draw(); $('gx-q').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+    b.onclick = () => { T('garden_filter', { filter: 'word', link_text: w, section: year }); $('gx-q').value = w; month = ''; shown = 60; draw(); $('gx-q').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
     return b;
   }) : [el('p', {}, 'Nothing stood out that year.')]));
-  $('gx-years').replaceChildren(...years.map(y => { const b = el('button', { type: 'button', 'aria-pressed': String(y === year) }, y + ' (' + per[y].n + ')'); b.onclick = () => { year = y; cloud(); }; return b; }));
+  $('gx-years').replaceChildren(...years.map(y => { const b = el('button', { type: 'button', 'aria-pressed': String(y === year) }, y + ' (' + per[y].n + ')'); b.onclick = () => { year = y; cloud(); T('garden_filter', { filter: 'year', link_text: y }); }; return b; }));
 }
 draw(); cloud();
 })();

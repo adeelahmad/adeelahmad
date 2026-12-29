@@ -5,7 +5,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {phraseHashes} from './scripts/terms.mjs';
 import {buildPages,sanitize} from './scripts/pages.mjs';
-import {renderSite,gardenTree} from './src/render.mjs';
+import {renderSite,gardenTree,usageText} from './src/render.mjs';
 import {renderSvg} from './scripts/github-stats.mjs';
 import {loadGarden} from './scripts/garden.mjs';
 import {buildGraph} from './scripts/graph.mjs';
@@ -46,7 +46,7 @@ const permittedTop=['schemaVersion','edition','asOf','author','title','location'
 // Hosts public links may point to. hdl.handle.net and raw.githubusercontent.com carry the 2018 report and the 2017 slides, which Adeel asked to link.
 const LINK_HOSTS=['github.com','www.linkedin.com','www.youtube.com','hdl.handle.net','raw.githubusercontent.com'];
 const approvedLink=url=>{const u=new URL(url);return u.protocol==='https:'&&LINK_HOSTS.includes(u.hostname)&&!u.username&&!u.password;};
-const permittedEvent=['id','date','period','title','body','skills','kind','track','evidence','note','links','featured','page','pageLabel'];
+const permittedEvent=['id','date','period','title','body','skills','kind','track','evidence','note','links','featured','page','pageLabel','story'];
 const pages=new Set(['projects/'+W.slug+'/']);
 function validate(){
   if(Object.keys(D).some(k=>!permittedTop.includes(k)))throw Error('Unexpected top-level field in public data.');
@@ -59,11 +59,14 @@ function validate(){
     ids.add(e.id);
     if(!D.periods.includes(e.period)||!Array.isArray(e.skills)||!e.skills.length)throw Error('Invalid period or skills.');
     if(e.page!==undefined&&!pages.has(e.page))throw Error('Unknown page on '+e.id+'.');
+    if(e.story!==undefined&&(!Array.isArray(e.story)||!e.story.length||e.story.some(t=>typeof t!=='string'||!t)))throw Error('Invalid story on '+e.id+'.');
     for(const l of e.links){
       if(!approvedLink(l.url))throw Error('Unapproved public reference.');
     }
   }
   for(const p of D.projects)if(!p.eventIds.length||p.eventIds.some(id=>!ids.has(id))||(p.page!==undefined&&!pages.has(p.page)))throw Error('Broken project reference.');
+  const projectNames=new Set(D.projects.map(p=>p.name));
+  for(const p of D.projects)if(p.usage!==undefined&&!(p.usage==='daily'||p.usage==='need'||(p.usage.via&&p.usage.via.every(n=>projectNames.has(n)))||p.usage.daily===true))throw Error('Bad usage note on project '+p.name+'.');
   if(!/^[a-z0-9-]+$/.test(W.slug)||!ids.has(W.eventId)||!W.chapters.length)throw Error('Invalid walkthrough.');
   for(const c of W.chapters){
     for(const k of ['id','image','where','title','text','alt'])if(typeof c[k]!=='string'||!c[k])throw Error('Missing walkthrough '+k);
@@ -130,7 +133,10 @@ if(IT){
 }
 // The graph explorer joins the timeline, writing, publications, garden and stars; it changes when any of them does.
 const GR=buildGraph({journey:J,timeline:D,medium:{posts:writing},writingLinks:WL,publications:P,interests:I,garden:GD,gardenTree});
-const files=renderSite({graph:GR,projectImages,projectLogos,covers,timeline:D,journey:J,medium:{posts:writing},writingLinks:WL,articles,cv:CV,cvPdf,publications:P,walkthroughs:[W],github:G,interests:I,interestTopics:IT,starredTopics:(()=>{const f=path.join(ROOT,'data/starred-topics.json');if(!fs.existsSync(f))return null;const S=JSON.parse(read('data/starred-topics.json'));if(!Array.isArray(S.topics)||!S.topics.every(t=>Array.isArray(t)&&/^[a-z0-9][a-z0-9-]{0,49}$/.test(t[0])&&Number.isInteger(t[1])&&(t[2]===undefined||/^\d{4}-\d{2}$/.test(t[2]))))throw Error('Invalid data/starred-topics.json.');return S;})(),interestNotes:fs.existsSync(path.join(ROOT,'data/interest-notes.json'))?JSON.parse(read('data/interest-notes.json')):{},garden:GD});
+// The viewer ported from my knowledge-graph app (graph-viewer/, built with npm in CI). Without its build, /graph/ uses graph.js.
+const VIEWER=path.join(ROOT,'graph-viewer/dist');
+const graphViewer=['graph-viewer.js','graph-viewer.css'].every(f=>fs.existsSync(path.join(VIEWER,f)));
+const files=renderSite({graph:GR,graphViewer,projectImages,projectLogos,covers,timeline:D,journey:J,medium:{posts:writing},writingLinks:WL,articles,cv:CV,cvPdf,publications:P,walkthroughs:[W],github:G,interests:I,interestTopics:IT,starredTopics:(()=>{const f=path.join(ROOT,'data/starred-topics.json');if(!fs.existsSync(f))return null;const S=JSON.parse(read('data/starred-topics.json'));if(!Array.isArray(S.topics)||!S.topics.every(t=>Array.isArray(t)&&/^[a-z0-9][a-z0-9-]{0,49}$/.test(t[0])&&Number.isInteger(t[1])&&(t[2]===undefined||/^\d{4}-\d{2}$/.test(t[2]))))throw Error('Invalid data/starred-topics.json.');return S;})(),interestNotes:fs.existsSync(path.join(ROOT,'data/interest-notes.json'))?JSON.parse(read('data/interest-notes.json')):{},garden:GD});
 // Everything that is published, not just the data, goes through the private-term check.
 const blocked=new Set(read('data/private-terms.sha256').split('\n').map(s=>s.trim()).filter(Boolean));
 for(const [rel,html] of Object.entries(files)){
@@ -142,6 +148,7 @@ fs.rmSync(dist,{recursive:true,force:true});
 for(const [rel,html] of Object.entries(files)){const f=path.join(dist,rel);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html);}
 fs.cpSync(path.join(ROOT,'static'),dist,{recursive:true});
 if(G)fs.writeFileSync(path.join(dist,'github-stats.svg'),renderSvg(G));
+if(graphViewer&&files['graph/index.html'])for(const f of ['graph-viewer.js','graph-viewer.css'])fs.copyFileSync(path.join(VIEWER,f),path.join(dist,'graph',f));
 for(const f of ['styles.css','site.js','walkthrough.css','walkthrough.js','interests.js','graph.css','graph.js','garden-explore.js'])fs.copyFileSync(path.join(ROOT,'src',f),path.join(dist,f));
 const md=['# Adeel Ahmad','','Last updated December 2026','',D.intro,'','## How it fits together',''];
 for(const c of J.chapters)md.push('### '+c.when+' — '+c.title,'',c.story,'');
@@ -150,5 +157,5 @@ for(const period of D.periods){md.push('## '+period,'');for(const e of D.events.
 md.push('## Projects','');for(const p of D.projects)md.push('### '+p.name,'',p.description,'','Status: '+p.status+'.','',...(p.page?['['+(p.page===('projects/'+W.slug+'/')?'Walk through the screens':'More')+']('+SITE_URL+p.page+')','']:[]));
 md.push('## Everything I’ve used','',D.method.skills,'');for(const [k,skills] of Object.entries(D.domains))md.push('### '+k,'',skills.join(', ')+'.','');
 md.push('## About this page','');Object.values(D.method).forEach(p=>md.push(p,''));
-buildPages({dist,site:SITE_URL,posts:writing,intro:D.intro,journey:J,timelineMd:md.join('\n')+'\n',publications:P.items,walkthroughs:[W],interests:!!IT,garden:GD.topics.length>0,graph:!!files['graph/index.html'],links:{blog:BLOG_URL,linkedin:LINKEDIN_URL},files});
+buildPages({dist,site:SITE_URL,projects:D.projects,posts:writing,intro:D.intro,journey:J,timelineMd:md.join('\n')+'\n',publications:P.items,walkthroughs:[W],interests:!!IT,garden:GD.topics.length>0,graph:!!files['graph/index.html'],links:{blog:BLOG_URL,linkedin:LINKEDIN_URL},files,usageText});
 console.log(JSON.stringify({chapters:J.chapters.length,milestones:D.events.length,projects:D.projects.length,posts:writing.length,postPages:Object.keys(articles).length,publications:P.items.length,pages:Object.keys(files).length,csp:'hashed inline script; self-hosted assets; Google Analytics only',build:'complete'}));

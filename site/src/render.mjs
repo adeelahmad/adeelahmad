@@ -4,6 +4,7 @@
 import crypto from 'node:crypto';
 import { gaHead, gaCsp } from '../scripts/analytics.mjs';
 import { rows as githubRows } from '../scripts/github-stats.mjs';
+import { addJsonLd } from './seo.mjs';
 
 export const SITE = {
   name: 'Adeel Ahmad',
@@ -75,7 +76,18 @@ const THEME = "try{var t=localStorage.getItem('adeel-theme');if(t==='light'||t==
 const hash = s => "'sha256-" + crypto.createHash('sha256').update(s).digest('base64') + "'";
 export const MEDIUM_IMG_HOSTS = ['miro.medium.com', 'cdn-images-1.medium.com'];
 
-function layout({ title, description, body, root = '', label, canonical, ogType = 'website', remoteImages = false, frames = false, frameSrc = '', wide = false, extra = '' }) {
+// Search results cut titles at about 60 characters: drop the middle parts, then the site name, until it fits.
+export function shortTitle(t, max = 60) {
+  const parts = String(t).split(' · ');
+  while (parts.length > 2 && parts.join(' · ').length > max) parts.splice(1, 1);
+  if (parts.length === 2 && parts.join(' · ').length > max) parts.pop();
+  return parts.join(' · ');
+}
+
+function layout({ title, description, body, root = '', label, canonical, ogType = 'website', remoteImages = false, frames = false, frameSrc = '', wide = false, extra = '', noindex = false }) {
+  title = shortTitle(title);
+  description = String(description || '').replace(/\s+/g, ' ').trim();
+  if (description.length > 160) description = description.slice(0, 157).replace(/\s+\S*$/, '') + '\u2026';
   const csp = "default-src 'none'; script-src 'self' " + hash(THEME) + ' ' + gaCsp.script + "; style-src 'self'; font-src 'self'; manifest-src 'self'; " + (frames || frameSrc ? "frame-src " + (frames ? "'self'" : '') + (frames && frameSrc ? ' ' : '') + frameSrc + '; ' : '') + "img-src 'self' data: " + gaCsp.img + (remoteImages ? ' ' + MEDIUM_IMG_HOSTS.map(h => 'https://' + h).join(' ') : '') + '; connect-src ' + gaCsp.connect + "; object-src 'none'; base-uri 'none'; form-action 'none';";
   return `<!doctype html>
 <html lang="en">
@@ -88,14 +100,24 @@ function layout({ title, description, body, root = '', label, canonical, ogType 
 ${gaHead}
 <meta name="description" content="${esc(description)}">
 <meta name="author" content="${esc(SITE.name)}">
+${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">'}
 <title>${esc(title)}</title>
 ${canonical ? `<link rel="canonical" href="${esc(canonical)}">` : ''}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="${ogType}">
+${canonical ? `<meta property="og:url" content="${esc(canonical)}">
+` : ''}<meta property="og:site_name" content="${esc(SITE.name)}">
+<meta property="og:locale" content="en_AU">
 <meta property="og:image" content="${SITE.url}og-image.jpg">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
 <meta property="og:image:alt" content="Photo of ${esc(SITE.name)}">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<link rel="alternate" type="application/rss+xml" title="${esc(SITE.name)} on Medium" href="https://blog.adeelahmad.net/feed">
+<link rel="alternate" type="text/markdown" title="Full timeline as Markdown" href="${SITE.url}timeline.md">
 <link rel="icon" href="${root}favicon.ico" sizes="any">
 <link rel="icon" href="${root}favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="${root}favicon-16x16.png" type="image/png" sizes="16x16">
@@ -139,7 +161,7 @@ function siteFooter(D, root = '') {
   const method = D && D.method ? Object.entries(D.method).map(([k, t]) => `<div><dt>${esc(METHOD_LABELS[k] || k)}.</dt> <dd>${esc(t)}</dd></div>`).join('') : '';
   return `<footer class="footer">
   <p class="footer__brand">${esc(SITE.name)}</p>
-  <nav class="chips" aria-label="Site">${navLinks(root).replace(/<a /g, '<a class="chip" ')}</nav>
+  <nav class="chips" aria-label="More pages">${navLinks(root).replace(/<a /g, '<a class="chip" ')}</nav>
   <div class="footer__row">
     <span>${esc(SITE.name)} · ${esc(SITE.location)} · Last updated ${esc(SITE.updated)} · ${esc(SITE.views)}</span>
     <span><a href="${root}cv/">CV</a><a href="${SITE.links.github}" rel="noopener">GitHub</a><a href="${SITE.links.medium}" rel="noopener">Medium</a><a href="${root}#top">Top ↑</a></span>
@@ -153,17 +175,18 @@ function skillLinks(skills, root, sep = ', ') {
   return skills.map(s => `<a class="qd" href="${root}skills/${slug(s)}/" data-skill="${esc(s)}">${esc(s)}</a>`).join(sep);
 }
 
-export function renderEntry(e, root = '') {
+export function renderEntry(e, root = '', level = 4) {
   const permalink = `${root}#${e.id}`;
   const links = e.links.map(l => `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)} ↗</a> · `).join('');
   const page = e.page ? `<p class="entry__page"><a href="${root}${esc(e.page)}">${esc(e.pageLabel || 'More')} →</a></p>` : '';
-  const text = norm([e.date, e.title, e.body, e.kind, e.track, ...e.skills].join(' '));
+  const story = e.story && e.story.length ? `<details class="notes entry__story"><summary>How it came about</summary><div>${e.story.map(t => `<p>${esc(t)}</p>`).join('')}</div></details>` : '';
+  const text = norm([e.date, e.title, e.body, ...(e.story || []), e.kind, e.track, ...e.skills].join(' '));
   return `<article class="entry" id="${e.id}" data-period="${esc(e.period)}" data-kind="${esc(e.kind)}" data-track="${esc(e.track)}" data-skills="${esc(e.skills.join('|'))}" data-text="${esc(text)}">
   <div class="entry__when"><a href="${permalink}" title="Link to this entry">${esc(e.date)}</a><div class="entry__kind${e.kind === 'Merged' ? ' entry__kind--merged' : ''}">${esc(e.kind)}</div></div>
   <div class="entry__main">
-    <h4 class="entry__title">${esc(e.title)}</h4>
+    <h${level} class="entry__title">${esc(e.title)}</h${level}>
     <p>${esc(e.body)}</p>
-    <p class="entry__skills">${skillLinks(e.skills, root)}</p>
+    ${story}<p class="entry__skills">${skillLinks(e.skills, root)}</p>
     ${page}<details class="notes"><summary>Notes &amp; links</summary><div>${esc(e.evidence)}.${e.note ? ' ' + esc(e.note) : ''} ${links}<a href="${permalink}">Link to this entry</a></div></details>
   </div>
 </article>`;
@@ -271,14 +294,34 @@ function renderEra(c, i, D, max) {
 </li>`;
 }
 
+// How often Adeel uses a project (his own words, 2026-12-29). "daily", "need", or { via: [project names] } for
+// projects he uses every day inside another one. Projects with no usage field (demos, templates, designs) say nothing.
+export function usageText(p) {
+  const u = p.usage;
+  if (!u) return '';
+  if (u === 'need') return 'I use it when I need it.';
+  if (u === 'daily') return 'I use it every day.';
+  if (u.via) return 'I use it every day through ' + u.via.join(' and ') + '.';
+  if (u.daily) return 'I use it every day' + (u.note ? ': ' + u.note : '') + '.';
+  return '';
+}
+function usageLine(p) {
+  const t = usageText(p);
+  if (!t) return '';
+  let h = esc(t);
+  ((p.usage && p.usage.via) || []).forEach(n => { h = h.replace(esc(n), `<a href="#project-${slug(n)}">${esc(n)}</a>`); });
+  return `<p class="card__use">${h}</p>`;
+}
+
 function projectCard(p, area, D, img, logo) {
   const href = p.page || (p.links[0] && p.links[0].url) || '';
   const first = D.events.find(e => e.id === p.eventIds[0]);
-  return `<article class="card" data-area="${esc(area)}">
+  return `<article class="card" id="project-${slug(p.name)}" data-area="${esc(area)}">
   ${img ? `<img class="card__img${/^projects\/cards\//.test(img) ? '' : ' card__img--cover'}" src="${esc(img)}" alt="" loading="lazy" width="800" height="400">` : `<div class="card__img card__img--blank card__img--area" aria-hidden="true">${areaIcon(area, 56)}</div>`}
   <div class="card__body"><span class="card__kicker">${areaIcon(area, 15)}${esc(area)}</span>
     <h3 class="card__title">${logo ? `<img class="card__logo" src="${esc(logo)}" alt="" width="32" height="32" loading="lazy">` : `<span class="card__logo card__logo--area" title="No logo of its own; this is the icon for its area">${areaIcon(area)}</span>`}${href ? `<a href="${esc(href)}"${p.page ? '' : ' rel="noopener"'}>${esc(p.name)}</a>` : `<span>${esc(p.name)}</span>`}</h3>
     <p>${esc(p.description)}</p>
+    ${usageLine(p)}
     <p class="card__foot"><span class="status${/merged/i.test(p.status) ? ' status--merged' : ''}">${esc(p.status)}</span> &nbsp;<a class="qd" href="#${first ? first.id : 'timeline'}" data-ids="${p.eventIds.join(' ')}">Dated entries</a></p>
   </div>
 </article>`;
@@ -365,7 +408,7 @@ ${renderDoors(data)}
 <section class="section" id="timeline" aria-labelledby="timeline-title">
   <h2 class="h2" id="timeline-title">Timeline</h2>
   <p class="lede">What I worked on and when, with the skills each piece involved. Everything is readable below; with JavaScript on, you can search and filter.</p>
-  <form class="toolbar js-only" data-toolbar role="search" hidden>
+  <form class="toolbar js-only" data-toolbar role="search" aria-label="Search the timeline" hidden>
     <label class="field"><span class="sr-only">Search the timeline</span><input class="input" type="search" name="q" placeholder="Search a project, technology or idea" autocomplete="off"></label>
     <div class="toolbar__row">
       <label class="field"><span>Period</span><select class="select" name="period"><option value="">All periods</option>${D.periods.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('')}</select></label>
@@ -402,7 +445,7 @@ ${renderDoors(data)}
 ${renderGithub(G)}
 </main>
 ${siteFooter(D)}`;
-  return layout({ title: SITE.name, description: D.description, body, canonical: SITE.url, remoteImages: Object.keys(covers).length > 0 });
+  return layout({ title: SITE.name + ' · ' + SITE.eyebrow, description: 'I started with security in grade 8 and today build AI, mostly around identity and access. A dated record of what I worked on and learned, and why.', body, canonical: SITE.url, remoteImages: Object.keys(covers).length > 0 });
 }
 
 
@@ -421,7 +464,7 @@ export function renderWritingIndex({ timeline: D, medium: M }) {
   <div class="hair"></div>
 </main>
 ${siteFooter(D, root)}`;
-  return layout({ title: 'Writing · ' + SITE.name, description: 'Posts by ' + SITE.name + ', first published on Medium.', body, root, label: '<span>Writing</span>', canonical: SITE.url + 'blog/' });
+  return layout({ title: 'Writing · ' + SITE.name, description: 'Posts by ' + SITE.name + ' on AI, small models, agents and building software, first published on Medium.', body, root, label: '<span>Writing</span>', canonical: SITE.url + 'blog/' });
 }
 
 /* articles: { [postId]: '<p>…</p>' } — full HTML bodies imported from Medium, if you have them */
@@ -453,6 +496,14 @@ ${siteFooter(D, root)}`;
 }
 
 /* ---------- skill pages (one per skill, readable with JS off) ---------- */
+function skillDescription(name, es) {
+  const ys = es.flatMap(e => String(e.date || '').match(/\b(19|20)\d{2}\b/g) || []).sort();
+  const span = ys.length ? (ys[0] === ys[ys.length - 1] ? ' in ' + ys[0] : ' from ' + ys[0] + ' to ' + ys[ys.length - 1]) : '';
+  const t = es.slice(0, 2).map(e => e.title).join('; ');
+  const d = `Where ${SITE.name} worked with ${name}: ${es.length} dated ${es.length === 1 ? 'entry' : 'entries'}${span}. ${t}.`;
+  return d.length > 160 ? d.slice(0, 157).replace(/\s+\S*$/, '') + '\u2026' : d;
+}
+
 export function renderSkill(name, ids, { timeline: D }) {
   const root = '../../';
   const es = D.events.filter(e => ids.includes(e.id));
@@ -461,11 +512,11 @@ export function renderSkill(name, ids, { timeline: D }) {
   <p class="label label--top">Skill</p>
   <h1 class="h2 page-title page-title--tight">${esc(name)}</h1>
   <p class="lede">${es.length} ${es.length === 1 ? 'entry mentions' : 'entries mention'} it. <a href="${root}#skills">All skills →</a></p>
-  <div class="timeline__list">${es.map(e => renderEntry(e, root)).join('\n')}</div>
+  <div class="timeline__list">${es.map(e => renderEntry(e, root, 2)).join('\n')}</div>
   <div class="hair"></div>
 </main>
 ${siteFooter(D, root)}`;
-  return layout({ title: name + ' · ' + SITE.name, description: `Entries on ${SITE.domain} that involved ${name}.`, body, root, label: `<a class="q" href="${root}#skills">Skills</a>`, canonical: SITE.url + 'skills/' + slug(name) + '/' });
+  return layout({ title: name + ' · Skills · ' + SITE.name, description: skillDescription(name, es), body, root, label: `<a class="q" href="${root}#skills">Skills</a>`, canonical: SITE.url + 'skills/' + slug(name) + '/' });
 }
 
 /* ---------- publications ---------- */
@@ -490,7 +541,7 @@ export function renderPublications({ timeline: D, publications: P }) {
   <div class="hair"></div>
 </main>
 ${siteFooter(D, root)}`;
-  return layout({ title: 'Publications · ' + SITE.name, description: 'Talks and reports by ' + SITE.name + '.', body, root, label: '<span>Publications</span>', canonical: SITE.url + 'publications/' });
+  return layout({ title: 'Publications · ' + SITE.name, description: 'Talks ' + SITE.name + ' has given and reports he worked on, with the recording or the report where there is one.', body, root, label: '<span>Publications</span>', canonical: SITE.url + 'publications/' });
 }
 
 export function renderPublication(p, { timeline: D }) {
@@ -556,6 +607,8 @@ ${siteFooter(D, root)}`;
 
 /* ---------- interests (from GitHub stars) ---------- */
 const num = n => n.toLocaleString('en-AU');
+// Lower-case a topic name for a sentence, but keep names like MCP, SQLite or iOS as they are.
+const lower = t => /^[A-Z][a-z]/.test(t) && !/[A-Z]/.test(t.slice(1)) ? t.toLowerCase() : t;
 const andList = xs => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
 export function renderInterests({ timeline: D, interests: I, interestTopics: T, interestNotes: NOTES = {}, starredTopics: ST = null }) {
   const root = '../';
@@ -717,7 +770,7 @@ export function renderGardenIndex({ timeline: D, garden: G, interests: I }) {
   <div class="hair"></div>
 </main>
 ${siteFooter(D, root)}`;
-  return layout({ title: 'Garden · ' + SITE.name, description: 'What ' + SITE.name + ' reads, sorted by topic.', body, root, label: '<span>Garden</span>', canonical: SITE.url + 'garden/' });
+  return layout({ title: 'Garden · ' + SITE.name, description: num(total) + ' articles, papers and tools ' + SITE.name + ' saved to read, sorted into ' + tree.length + ' topics, each with a short summary.', body, root, label: '<span>Garden</span>', canonical: SITE.url + 'garden/' });
 }
 export function renderGardenCategory(c, { timeline: D, garden: G }) {
   const root = '../../';
@@ -731,7 +784,7 @@ export function renderGardenCategory(c, { timeline: D, garden: G }) {
   <div class="hair"></div>
 </main>
 ${siteFooter(D, root)}`;
-  return layout({ title: c.title + ' · Garden · ' + SITE.name, description: 'Links on ' + c.title.toLowerCase() + ' that ' + SITE.name + ' saved to read.', body, root, label: `<a class="q" href="${root}garden/">Garden</a>`, canonical: SITE.url + 'garden/' + c.slug + '/' });
+  return layout({ title: c.title + ' · Garden · ' + SITE.name, description: num(c.count) + ' links on ' + lower(c.title) + ' that ' + SITE.name + ' saved to read, sorted by topic, each with a short summary.', body, root, label: `<a class="q" href="${root}garden/">Garden</a>`, canonical: SITE.url + 'garden/' + c.slug + '/' });
 }
 export function renderGardenTopic(t, c, { timeline: D, garden: G }) {
   const root = '../../../';
@@ -746,7 +799,7 @@ export function renderGardenTopic(t, c, { timeline: D, garden: G }) {
   <div class="hair"></div>
 </main>
 ${siteFooter(D, root)}`;
-  return layout({ title: t.title + ' · ' + c.title + ' · ' + SITE.name, description: 'Links on ' + t.title.toLowerCase() + ' that ' + SITE.name + ' saved to read.', body, root, label: `<a class="q" href="${root}garden/">Garden</a><span aria-hidden="true">/</span><a class="q" href="../">${esc(c.title)}</a>`, canonical: SITE.url + 'garden/' + c.slug + '/' + t.slug + '/' });
+  return layout({ title: t.title + ' · Garden · ' + SITE.name, description: t.links.length + ' links on ' + lower(t.title) + ' (' + lower(c.title) + ') that ' + SITE.name + ' saved to read, each with a short summary.', body, root, label: `<a class="q" href="${root}garden/">Garden</a><span aria-hidden="true">/</span><a class="q" href="../">${esc(c.title)}</a>`, canonical: SITE.url + 'garden/' + c.slug + '/' + t.slug + '/' });
 }
 
 /* ---------- CV ---------- */
@@ -758,13 +811,13 @@ export function renderCV({ cvPdf }) {
   <p class="cvpdf__bar"><a class="cvpdf__download" href="${cvPdf}" download>Download PDF</a></p>
   <iframe class="cvpdf__frame" src="${cvPdf}#view=FitH&navpanes=0" title="${esc(SITE.name)} CV (PDF)"></iframe>
 </main>`;
-  return layout({ title: 'CV · ' + SITE.name, description: 'Curriculum vitae of ' + SITE.name + ' (PDF).', body, root, label: '<span>CV</span>', canonical: SITE.url + 'cv/', frames: true, wide: true });
+  return layout({ title: 'CV · ' + SITE.name, description: 'The CV of ' + SITE.name + ', software engineer in Melbourne: work, education and skills, to read here or download as a PDF.', body, root, label: '<span>CV</span>', canonical: SITE.url + 'cv/', frames: true, wide: true });
 }
 
 /* ---------- everything ---------- */
 /* ---------- graph: how skills, work, writing, readings and stars connect (data from scripts/graph.mjs) ---------- */
 const GRAPH_TYPES = [['theme', 'Themes'], ['skill', 'Skills'], ['entry', 'Timeline'], ['project', 'Projects'], ['post', 'Writing'], ['talk', 'Talks and reports'], ['reading', 'Reading topics']];
-export function renderGraph({ timeline: D, graph: g }) {
+export function renderGraph({ timeline: D, graph: g, graphViewer = false }) {
   const root = '../';
   const adj = g.nodes.map(() => []);
   g.edges.forEach(([a, b]) => { adj[a].push(b); adj[b].push(a); });
@@ -792,7 +845,8 @@ export function renderGraph({ timeline: D, graph: g }) {
   <h1 class="h2 page-title">Graph</h1>
   <p class="lede page-lede">How the parts of this site connect. Pick a theme, a skill or a project and the graph moves to it, showing what sits next to it: where I used it on the timeline, what I built and wrote, what I read about it and how much I starred on GitHub. Switch the view to see it as a tree or a whole map, or press Walk through to follow the journey one chapter at a time. The same connections are listed as plain text below the graph.</p>
 
-  <section class="gx js-only" aria-label="Graph explorer" data-graph>
+${graphViewer ? `  <section class="kg-host js-only" aria-label="Graph explorer"><div id="kg-root"></div></section>
+` : `  <section class="gx js-only" aria-label="Graph explorer" data-graph>
     <div class="gx__bar">
       <label class="field gx__find"><span class="sr-only">Find in the graph</span><input class="input" type="search" placeholder="Find a skill, project, post or topic" autocomplete="off" data-graph-find></label>
       <ul class="gx__hits" data-graph-hits hidden></ul>
@@ -812,7 +866,7 @@ export function renderGraph({ timeline: D, graph: g }) {
     <div class="gx__tour" data-graph-tourbox hidden aria-live="polite"></div>
     <nav class="gx__trail" aria-label="Where you have been" data-graph-trail></nav>
     <div class="gx__stage">
-      <svg class="gx__svg" data-graph-svg role="img" aria-label="Graph around the selected item"></svg>
+      <svg class="gx__svg" data-graph-svg role="group" aria-label="Graph around the selected item"></svg>
       <aside class="gx__panel" data-graph-panel aria-live="polite"></aside>
     </div>
     <div class="gx__all">
@@ -822,7 +876,7 @@ export function renderGraph({ timeline: D, graph: g }) {
       <p><button type="button" class="gx__btn" data-graph-more hidden>Show more</button></p>
     </div>
   </section>
-  <script type="application/json" id="graph-data">${data}</script>
+`}  <script type="application/json" id="graph-data">${data}</script>
 
   <section class="section" id="list" aria-labelledby="list-title">
     <h2 class="h2" id="list-title">By theme, as a list</h2>
@@ -834,7 +888,20 @@ export function renderGraph({ timeline: D, graph: g }) {
   <div class="hair"></div>
 </main>
 ${siteFooter(D, root)}`;
-  return layout({ title: 'Graph · ' + SITE.name, description: 'How ' + SITE.name + '\u2019s skills, work, writing, readings and GitHub stars connect.', body, root, label: '<span>Graph</span>', canonical: SITE.url + 'graph/', wide: true, extra: `<link rel="stylesheet" href="${root}graph.css">\n<script src="${root}graph.js" defer></script>\n` });
+  return layout({ title: 'Graph · ' + SITE.name, description: 'How ' + SITE.name + '\u2019s skills, work, writing, readings and GitHub stars connect.', body, root, label: '<span>Graph</span>', canonical: SITE.url + 'graph/', wide: true, extra: graphViewer ? `<link rel="stylesheet" href="${root}graph.css">\n<link rel="stylesheet" href="graph-viewer.css">\n<script type="module" src="graph-viewer.js"></script>\n` : `<link rel="stylesheet" href="${root}graph.css">\n<script src="${root}graph.js" defer></script>\n` });
+}
+
+// GitHub Pages serves this for any missing path, so its links start at the site root.
+function renderNotFound({ timeline: D }) {
+  const body = `
+<main id="main">
+  <h1 class="h2 page-title">Page not found</h1>
+  <p class="lede">There is nothing at this address. It may have moved when the site was redone.</p>
+  <p>Try the <a href="/">home page</a>, <a href="/blog/">writing</a>, the <a href="/garden/">garden</a> or the <a href="/cv/">CV</a>.</p>
+  <div class="hair"></div>
+</main>
+${siteFooter(D, '/')}`;
+  return layout({ title: 'Page not found · ' + SITE.name, description: 'This page does not exist on ' + SITE.domain + '.', body, root: '/', label: '<span>Not found</span>', noindex: true });
 }
 
 export function renderSite(data) {
@@ -862,5 +929,6 @@ export function renderSite(data) {
   const skillMap = new Map();
   data.timeline.events.forEach(e => e.skills.forEach(s => { if (!skillMap.has(s)) skillMap.set(s, []); skillMap.get(s).push(e.id); }));
   skillMap.forEach((ids, name) => { out[`skills/${slug(name)}/index.html`] = renderSkill(name, ids, data); });
-  return out;
+  out['404.html'] = renderNotFound(data);
+  return addJsonLd(out, data, SITE);
 }
