@@ -2,6 +2,7 @@
 // The HTML pages themselves come from src/render.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
+import {execFileSync} from 'node:child_process';
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ALLOWED=new Set(['p','h1','h2','h3','h4','blockquote','pre','code','em','strong','b','i','a','ul','ol','li','figure','figcaption','img','br','hr']);
@@ -36,18 +37,62 @@ export function sanitize(html,title){
   return out.replace(/<p>\s*<\/p>/g,'').trim();
 }
 
-export function buildPages({dist,site,posts,intro,journey,timelineMd,publications=[],walkthroughs=[],interests=false,garden=false,links}){
+// Every rendered page whose canonical URL is on this site goes in the sitemap, so new pages can't be missed.
+// Blog post pages point their canonical URL at Medium, where they were first published, so they stay out.
+// lastmod is the last commit that touched the page's own source, not the build day.
+export function sources(rel){
+  const dir=rel.replace(/index\.html$/,'');
+  if(dir==='')return ['data/public-timeline.json','data/journey.json'];
+  if(dir==='blog/')return null;
+  if(dir==='cv/')return ['static/cv.pdf','data/cv.json'];
+  if(dir==='interests/')return ['data/interests.json'];
+  if(dir.startsWith('garden/')){const parts=dir.split('/').filter(Boolean);return parts.length===3?['garden/'+parts[1]+'/'+parts[2]+'.md']:['garden/'+(parts[1]||'')];}
+  if(dir.startsWith('publications/'))return ['data/publications.json'];
+  if(dir.startsWith('projects/'))return ['data/walkthrough.json'];
+  if(dir.startsWith('skills/'))return ['data/public-timeline.json'];
+  return ['data'];
+}
+const gitDates=new Map();
+export function lastCommitDate(paths,cwd=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..')){
+  const key=paths.join('|');
+  if(!gitDates.has(key)){
+    let d='';
+    try{d=execFileSync('git',['log','-1','--format=%cs','--',...paths],{cwd,encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();}catch{}
+    gitDates.set(key,/^\d{4}-\d{2}-\d{2}$/.test(d)?d:'');
+  }
+  return gitDates.get(key);
+}
+export function sitemap({site,files,posts=[],today}){
+  const urls=[];
+  for(const [rel,html] of Object.entries(files).sort(([a],[b])=>a.localeCompare(b))){
+    if(!rel.endsWith('index.html'))continue;
+    const canon=(html.match(/<link rel="canonical" href="([^"]+)"/)||[])[1];
+    if(!canon||!canon.startsWith(site)||/name="robots" content="[^"]*noindex/.test(html))continue;
+    const src=sources(rel);
+    const d=src===null?(posts[0]?.date||today):(lastCommitDate(src)||today);
+    urls.push([canon,d]);
+  }
+  urls.push([site+'timeline.md',lastCommitDate(['data/public-timeline.json','data/journey.json'])||today]);
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(([u,d])=>'  <url><loc>'+esc(u)+'</loc><lastmod>'+d+'</lastmod></url>').join('\n')+'\n</urlset>\n';
+}
+
+// Garden topic pages for llms.txt, by title.
+export function gardenPages(files,site){
+  return Object.entries(files).filter(([rel])=>/^garden\/[^/]+\/[^/]+\/index\.html$/.test(rel)||/^garden\/[^/]+\/index\.html$/.test(rel)).sort(([a],[b])=>a.localeCompare(b))
+    .map(([rel,html])=>'- ['+((html.match(/<title>([^<·]+)/)||[])[1]||rel).trim()+']('+site+rel.replace(/index\.html$/,'')+')');
+}
+
+export function buildPages({dist,site,posts,intro,journey,timelineMd,publications=[],walkthroughs=[],interests=false,garden=false,links,files={}}){
   const withPages=posts.filter(p=>p.local).map(p=>Object.assign({},p,{local:site+'blog/'+p.slug+'/'}));
   fs.writeFileSync(path.join(dist,'timeline.md'),timelineMd);
   const today=new Date().toISOString().slice(0,10);
-  // Post pages point their canonical URL at Medium, where they were first published, so they stay out of the sitemap.
-  const urls=[[site,today],[site+'blog/',posts[0]?.date||today],[site+'publications/',today],...publications.filter(p=>p.page).map(p=>[site+'publications/'+p.id+'/',today]),...walkthroughs.map(w=>[site+'projects/'+w.slug+'/',today]),...(interests?[[site+'interests/',today]]:[]),...(garden?[[site+'garden/',today]]:[]),[site+'timeline.md',today]];
-  fs.writeFileSync(path.join(dist,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(([u,d])=>'  <url><loc>'+esc(u)+'</loc><lastmod>'+d+'</lastmod></url>').join('\n')+'\n</urlset>\n');
+  fs.writeFileSync(path.join(dist,'sitemap.xml'),sitemap({site,files,posts,today}));
   fs.writeFileSync(path.join(dist,'robots.txt'),'User-agent: *\nAllow: /\n\nSitemap: '+site+'sitemap.xml\n');
   const llms=['# Adeel Ahmad','','> Software engineer in Melbourne, Australia. This site explains how his work across software, networks, storage, security, cloud and AI connects, mostly through one habit: learning the layer underneath whatever he depends on.','',
     intro,'',
     '## How it fits together','',...journey.chapters.map(c=>'- '+c.when+': '+c.title+'. '+c.story),'',
-    '## Pages','','- ['+'Full timeline]('+site+'timeline.md): every dated entry with the skills involved, as Markdown','- [Home]('+site+'): the same content as an interactive page','- [Writing]('+site+'blog/): blog posts, also published on Medium','- [Publications]('+site+'publications/): talks and reports',...(interests?['- [Interests]('+site+'interests/): what he has starred on GitHub, by theme and year']:[]),...(garden?['- [Garden]('+site+'garden/): articles and pages he saved to read, by theme']:[]),...walkthroughs.map(w=>'- ['+w.title+']('+site+'projects/'+w.slug+'/): '+w.summary),'',
+    '## Pages','','- ['+'Full timeline]('+site+'timeline.md): every dated entry with the skills involved, as Markdown','- [Home]('+site+'): the same content as an interactive page','- [Writing]('+site+'blog/): blog posts, also published on Medium','- [Publications]('+site+'publications/): talks and reports',...(files['cv/index.html']?['- [CV]('+site+'cv/): his CV as a PDF']:[]),...(interests?['- [Interests]('+site+'interests/): what he has starred on GitHub, by theme and year']:[]),...(garden?['- [Garden]('+site+'garden/): articles and pages he saved to read, by theme']:[]),...walkthroughs.map(w=>'- ['+w.title+']('+site+'projects/'+w.slug+'/): '+w.summary),'',
+    ...(garden?['## Garden','',...gardenPages(files,site),'']:[]),
     '## Publications','',...publications.map(p=>'- ['+p.title+']('+(p.page?site+'publications/'+p.id+'/':p.links[0].url)+'): '+p.venue+', '+p.date),'',
     '## Writing','',...posts.map(p=>{const w=withPages.find(x=>x.id===p.id);return '- ['+p.title+']('+(w?w.local:p.url)+'): '+p.date;}),'',
     '## Elsewhere','','- [GitHub](https://github.com/adeelahmad)','- [LinkedIn]('+links.linkedin+')','- [Medium]('+links.blog+')','- [Hugging Face](https://huggingface.co/adeelahmad)',''];

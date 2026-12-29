@@ -116,5 +116,5 @@ for(const period of D.periods){md.push('## '+period,'');for(const e of D.events.
 md.push('## Projects','');for(const p of D.projects)md.push('### '+p.name,'',p.description,'','Status: '+p.status+'.','',...(p.page?['['+(p.page===('projects/'+W.slug+'/')?'Walk through the screens':'More')+']('+SITE_URL+p.page+')','']:[]));
 md.push('## Everything I’ve used','',D.method.skills,'');for(const [k,skills] of Object.entries(D.domains))md.push('### '+k,'',skills.join(', ')+'.','');
 md.push('## About this page','');Object.values(D.method).forEach(p=>md.push(p,''));
-buildPages({dist,site:SITE_URL,posts:writing,intro:D.intro,journey:J,timelineMd:md.join('\n')+'\n',publications:P.items,walkthroughs:[W],interests:!!I,garden:GD.topics.length>0,links:{blog:BLOG_URL,linkedin:LINKEDIN_URL}});
+buildPages({dist,site:SITE_URL,posts:writing,intro:D.intro,journey:J,timelineMd:md.join('\n')+'\n',publications:P.items,walkthroughs:[W],interests:!!I,garden:GD.topics.length>0,links:{blog:BLOG_URL,linkedin:LINKEDIN_URL},files});
 console.log(JSON.stringify({chapters:J.chapters.length,milestones:D.events.length,projects:D.projects.length,posts:writing.length,postPages:Object.keys(articles).length,publications:P.items.length,pages:Object.keys(files).length,csp:'hashed inline script; self-hosted assets; Google Analytics only',build:'complete'}));
