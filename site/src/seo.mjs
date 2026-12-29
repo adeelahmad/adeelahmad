@@ -14,8 +14,8 @@ export function person(SITE, D) {
     name: SITE.name,
     url: SITE.url,
     image: SITE.url + 'og-image.jpg',
-    jobTitle: 'Software engineer',
-    description: 'Software engineer in Melbourne. Started with security in grade 8; now builds AI, mostly around identity and access. Most of his projects are tools he built for his own use.',
+    jobTitle: 'Staff platform engineer',
+    description: 'Staff platform engineer in Melbourne, working on AI, identity and security. Before that, tech lead on a clinical AI product, and for nine years he ran his own consultancy, Xoho Tech. Most of his projects are tools he built for his own use.',
     address: { '@type': 'PostalAddress', addressLocality: 'Melbourne', addressRegion: 'Victoria', addressCountry: 'AU' },
     knowsAbout: Object.keys((D && D.domains) || {}).map(s => s.replace(/&/g, 'and')),
     sameAs: [SITE.links.github, SITE.links.linkedin, SITE.links.medium, 'https://adeelahmadch.medium.com/', 'https://huggingface.co/adeelahmad']
@@ -40,7 +40,7 @@ function crumbs(html, pageUrl, SITE, name) {
 
 const COLLECTIONS = /^(blog|publications|garden|skills|interests)\b/;
 
-export function jsonLd(rel, html, data, SITE) {
+export function jsonLd(rel, html, data, SITE, image = '') {
   const pageUrl = SITE.url + rel.replace(/index\.html$/, '');
   const title = attr(html, /<title>([^<]*)<\/title>/);
   const name = title.split(' · ')[0];
@@ -52,6 +52,7 @@ export function jsonLd(rel, html, data, SITE) {
     person(SITE, data.timeline)
   ];
   const page = { '@type': 'WebPage', '@id': pageUrl + '#page', url: pageUrl, name, description, inLanguage: 'en-AU', isPartOf: { '@id': SITE.url + '#website' }, author: P };
+  if (image) page.primaryImageOfPage = { '@type': 'ImageObject', url: image, width: 1200, height: 630 };
   if (rel === 'index.html') Object.assign(page, { '@type': 'ProfilePage', name: title, mainEntity: P, about: P });
   else if (rel === 'cv/index.html') Object.assign(page, { '@type': 'ProfilePage', mainEntity: P, about: P });
   else if (COLLECTIONS.test(rel) && rel.split('/').length <= 3 && !/^blog\/[^/]+\/index\.html$/.test(rel) && !/^publications\/[^/]+\/index\.html$/.test(rel)) page['@type'] = 'CollectionPage';
@@ -91,10 +92,45 @@ export function jsonLd(rel, html, data, SITE) {
   return `<script type="application/ld+json">${json}</script>\n`;
 }
 
+// Which share card (static/og/<name>.jpg, made by scripts/og-images.mjs) a page uses. Sections share one card;
+// the talk, the project walkthrough and each saved post get their own.
+export function ogImageFor(rel) {
+  if (rel === 'index.html') return 'home';
+  let m;
+  if ((m = rel.match(/^blog\/([^/]+)\/index\.html$/))) return 'post-' + m[1].replace(/-[0-9a-f]{8,}$/, '').slice(0, 60).replace(/-+$/, '');
+  if ((m = rel.match(/^projects\/([^/]+)\/index\.html$/))) return 'project-' + m[1];
+  if ((m = rel.match(/^publications\/([^/]+)\/index\.html$/))) return m[1];
+  if ((m = rel.match(/^(blog|publications|garden|interests|graph|cv|skills)\//))) return m[1];
+  return '';
+}
+
+// Links that leave the site open in a new tab (Adeel, 2026-12-29), with rel="noopener". site.js does the same
+// for links that scripts add later.
+export function externalLinksNewTab(html, host) {
+  return html.replace(/<a\b([^>]*?)\shref="(https?:\/\/[^"]+)"([^>]*)>/g, (all, pre, href, post) => {
+    let h; try { h = new URL(href.replace(/&amp;/g, '&')).hostname; } catch (_) { return all; }
+    if (h === host || h === 'www.' + host) return all;
+    let attrs = pre + post;
+    if (!/\starget=/.test(attrs)) attrs += ' target="_blank"';
+    if (/\srel="/.test(attrs)) attrs = attrs.replace(/\srel="([^"]*)"/, (x, r) => ' rel="' + (/\bnoopener\b/.test(r) ? r : (r + ' noopener').trim()) + '"');
+    else attrs += ' rel="noopener"';
+    return '<a href="' + href + '"' + attrs + '>';
+  });
+}
+
 export function addJsonLd(out, data, SITE) {
+  const og = new Set(data.ogImages || []);
   for (const rel of Object.keys(out)) {
-    if (!rel.endsWith('.html') || rel === '404.html') continue;
-    out[rel] = out[rel].replace('</head>', jsonLd(rel, out[rel], data, SITE) + '</head>');
+    if (!rel.endsWith('.html')) continue;
+    let html = externalLinksNewTab(out[rel], SITE.domain);
+    const card = ogImageFor(rel);
+    if (og.has(card)) {
+      const alt = ((html.match(/<title>([^<]*)<\/title>/) || [])[1] || SITE.name).split(' · ')[0] + ' \u2014 ' + SITE.name + ', ' + SITE.domain;
+      html = html.replace(/<meta property="og:image" content="[^"]*">\n<meta property="og:image:width" content="600">\n<meta property="og:image:height" content="600">\n<meta property="og:image:alt" content="[^"]*">\n<meta name="twitter:card" content="summary">/,
+        `<meta property="og:image" content="${SITE.url}og/${card}.jpg">\n<meta property="og:image:type" content="image/jpeg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="${alt}">\n<meta name="twitter:card" content="summary_large_image">`);
+    }
+    if (rel !== '404.html') html = html.replace('</head>', jsonLd(rel, html, data, SITE, og.has(card) ? SITE.url + 'og/' + card + '.jpg' : '') + '</head>');
+    out[rel] = html;
   }
   return out;
 }

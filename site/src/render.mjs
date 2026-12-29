@@ -862,7 +862,7 @@ export function renderCV({ cvPdf }) {
   <p class="cvpdf__bar"><a class="cvpdf__download" href="${cvPdf}" download>Download PDF</a></p>
   <iframe class="cvpdf__frame" src="${cvPdf}#view=FitH&navpanes=0" title="${esc(SITE.name)} CV (PDF)"></iframe>
 </main>`;
-  return layout({ title: 'CV · ' + SITE.name, description: 'The CV of ' + SITE.name + ', software engineer in Melbourne: work, education and skills, to read here or download as a PDF.', body, root, label: '<span>CV</span>', canonical: SITE.url + 'cv/', frames: true, wide: true });
+  return layout({ title: 'CV · ' + SITE.name, description: 'The CV of ' + SITE.name + ', staff platform engineer in Melbourne: work, education and skills, to read here or download as a PDF.', body, root, label: '<span>CV</span>', canonical: SITE.url + 'cv/', frames: true, wide: true });
 }
 
 /* ---------- everything ---------- */
