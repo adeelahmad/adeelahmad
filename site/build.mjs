@@ -24,7 +24,13 @@ const G=fs.existsSync(path.join(ROOT,'data/github.json'))?JSON.parse(read('data/
 const I=fs.existsSync(path.join(ROOT,'data/interests.json'))?JSON.parse(read('data/interests.json')):null;
 if(I&&(!/^\d{4}-\d{2}-\d{2}$/.test(I.asOf)||!Number.isInteger(I.total)||!Array.isArray(I.themes)||!Array.isArray(I.years)||I.years.some(y=>!Number.isInteger(y.year)||!Number.isInteger(y.total)||y.themes.length!==I.themes.length||y.themes.some(n=>!Number.isInteger(n))||y.examples.some(e=>!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(e.url)||!/^[\w.-]+\/[\w.-]+$/.test(e.name)))))throw Error('Invalid data/interests.json.');
 // The garden: one Markdown file per topic in garden/, plus short page descriptions saved by scripts/fetch-cards.mjs.
-const GD={topics:loadGarden(path.join(ROOT,'garden')),cards:fs.existsSync(path.join(ROOT,'data/link-cards.json'))?JSON.parse(read('data/link-cards.json')):{}};
+const GD={topics:loadGarden(path.join(ROOT,'garden')),cards:fs.existsSync(path.join(ROOT,'data/link-cards.json'))?JSON.parse(read('data/link-cards.json')):{},
+  images:fs.existsSync(path.join(ROOT,'data/link-images.json'))?JSON.parse(read('data/link-images.json')):{links:{},icons:{}}};
+// Links that now land on spam (an expired or taken-over domain) are hidden; see scripts/spam.mjs.
+const GONE=new Set(fs.existsSync(path.join(ROOT,'data/link-gone.json'))?JSON.parse(read('data/link-gone.json')):[]);
+GD.topics.forEach(t=>{t.links=t.links.filter(l=>!GONE.has(l.url));});
+// Pictures are files saved under static/garden/ by scripts/fetch-images.mjs; drop any entry whose file is missing.
+for(const [kind,dir] of [['links','img'],['icons','icon']])for(const [k,f] of Object.entries(GD.images[kind]||{})){if(f&&(!/^[\w.-]+\.webp$/.test(f)||!fs.existsSync(path.join(ROOT,'static/garden',dir,f))))GD.images[kind][k]='';}
 for(const t of GD.topics){
   if(!/^[a-z0-9-]+$/.test(t.categorySlug)||!/^[a-z0-9-]*$/.test(t.slug)||!t.title)throw Error('Invalid garden file '+t.file+' (needs a # title).');
   for(const x of t.links){const u=new URL(x.url);if(u.protocol!=='https:'||u.username||u.password||!x.title)throw Error('Invalid garden link in '+t.file+': '+x.url);}
@@ -124,7 +130,7 @@ if(IT){
 }
 // The graph explorer joins the timeline, writing, publications, garden and stars; it changes when any of them does.
 const GR=buildGraph({journey:J,timeline:D,medium:{posts:writing},writingLinks:WL,publications:P,interests:I,garden:GD,gardenTree});
-const files=renderSite({graph:GR,projectImages,projectLogos,covers,timeline:D,journey:J,medium:{posts:writing},writingLinks:WL,articles,cv:CV,cvPdf,publications:P,walkthroughs:[W],github:G,interests:I,interestTopics:IT,garden:GD});
+const files=renderSite({graph:GR,projectImages,projectLogos,covers,timeline:D,journey:J,medium:{posts:writing},writingLinks:WL,articles,cv:CV,cvPdf,publications:P,walkthroughs:[W],github:G,interests:I,interestTopics:IT,interestNotes:fs.existsSync(path.join(ROOT,'data/interest-notes.json'))?JSON.parse(read('data/interest-notes.json')):{},garden:GD});
 // Everything that is published, not just the data, goes through the private-term check.
 const blocked=new Set(read('data/private-terms.sha256').split('\n').map(s=>s.trim()).filter(Boolean));
 for(const [rel,html] of Object.entries(files)){
@@ -136,7 +142,7 @@ fs.rmSync(dist,{recursive:true,force:true});
 for(const [rel,html] of Object.entries(files)){const f=path.join(dist,rel);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html);}
 fs.cpSync(path.join(ROOT,'static'),dist,{recursive:true});
 if(G)fs.writeFileSync(path.join(dist,'github-stats.svg'),renderSvg(G));
-for(const f of ['styles.css','site.js','walkthrough.css','walkthrough.js','interests.js','graph.css','graph.js'])fs.copyFileSync(path.join(ROOT,'src',f),path.join(dist,f));
+for(const f of ['styles.css','site.js','walkthrough.css','walkthrough.js','interests.js','graph.css','graph.js','garden-explore.js'])fs.copyFileSync(path.join(ROOT,'src',f),path.join(dist,f));
 const md=['# Adeel Ahmad','','Last updated December 2026','',D.intro,'','## How it fits together',''];
 for(const c of J.chapters)md.push('### '+c.when+' — '+c.title,'',c.story,'');
 md.push('# Timeline','');
