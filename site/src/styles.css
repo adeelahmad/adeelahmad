@@ -516,3 +516,4 @@ html:not(.js) .ix-js{display:none}
 }
 .card__img--area{align-items:center;justify-content:center;color:var(--blue)}.card__img--area .aicon{stroke-width:1.2}
 .card__img--cover{object-position:top center}
+.card__img.card__img--blank{background-color:var(--c0);background-image:radial-gradient(var(--c2) 1px,transparent 1.2px),linear-gradient(135deg,var(--c1),var(--c0) 75%);background-size:14px 14px,100% 100%}
