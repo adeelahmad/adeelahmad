@@ -3,19 +3,19 @@
  "since": "2010",
  "repos": 44,
  "stars": 118,
- "contributions": 6724,
- "pullRequests": 1357,
+ "contributions": 6751,
+ "pullRequests": 1363,
  "issues": 33,
  "contributedTo": 9,
  "languages": [
   {
    "name": "Rust",
-   "share": 36.6,
+   "share": 37,
    "color": "#dea584"
   },
   {
    "name": "Python",
-   "share": 32.2,
+   "share": 31.9,
    "color": "#3572A5"
   },
   {
@@ -25,7 +25,7 @@
   },
   {
    "name": "Go",
-   "share": 4.3,
+   "share": 4.2,
    "color": "#00ADD8"
   },
   {

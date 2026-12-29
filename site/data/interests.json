@@ -15,7 +15,7 @@
   "Web and apps",
   "Databases"
  ],
- "total": 6033,
+ "total": 6034,
  "years": [
   {
    "year": 2010,
@@ -306,19 +306,19 @@
    "year": 2020,
    "total": 155,
    "themes": [
-    1,
-    0,
-    3,
+    2,
+    2,
+    4,
     11,
-    6,
-    3,
-    13,
-    47,
-    34,
+    7,
+    4,
+    14,
+    50,
+    39,
     10,
-    11,
-    34,
-    3
+    13,
+    38,
+    4
    ],
    "languages": [
     {
@@ -336,8 +336,8 @@
    ],
    "examples": [
     {
-     "name": "n8n-io/n8n",
-     "url": "https://github.com/n8n-io/n8n",
+     "name": "jessfraz/dockerfiles",
+     "url": "https://github.com/jessfraz/dockerfiles",
      "theme": "Cloud and infrastructure"
     },
     {
@@ -363,17 +363,17 @@
    "themes": [
     3,
     2,
-    7,
-    13,
-    10,
-    11,
+    8,
     14,
-    33,
-    23,
     14,
+    15,
+    15,
+    40,
     28,
-    41,
-    14
+    18,
+    30,
+    49,
+    16
    ],
    "languages": [
     {
@@ -391,8 +391,8 @@
    ],
    "examples": [
     {
-     "name": "glideapps/quicktype",
-     "url": "https://github.com/glideapps/quicktype",
+     "name": "florinpop17/app-ideas",
+     "url": "https://github.com/florinpop17/app-ideas",
      "theme": "Web and apps"
     },
     {
@@ -416,19 +416,19 @@
    "year": 2022,
    "total": 163,
    "themes": [
+    16,
+    12,
+    10,
+    10,
+    25,
     14,
     8,
-    9,
-    10,
-    19,
+    32,
+    15,
     11,
-    7,
-    25,
-    13,
-    10,
-    27,
-    42,
-    12
+    34,
+    47,
+    14
    ],
    "languages": [
     {
@@ -456,8 +456,8 @@
      "theme": "Developer tools"
     },
     {
-     "name": "gethomepage/homepage",
-     "url": "https://github.com/gethomepage/homepage",
+     "name": "goldbergyoni/nodebestpractices",
+     "url": "https://github.com/goldbergyoni/nodebestpractices",
      "theme": "Cloud and infrastructure"
     },
     {
@@ -471,19 +471,19 @@
    "year": 2023,
    "total": 862,
    "themes": [
-    93,
-    248,
-    150,
-    75,
-    119,
-    48,
-    25,
-    99,
-    44,
-    39,
-    85,
-    115,
-    39
+    108,
+    277,
+    183,
+    88,
+    139,
+    57,
+    27,
+    109,
+    67,
+    49,
+    103,
+    149,
+    53
    ],
    "languages": [
     {
@@ -506,19 +506,19 @@
      "theme": "Language models"
     },
     {
-     "name": "AUTOMATIC1111/stable-diffusion-webui",
-     "url": "https://github.com/AUTOMATIC1111/stable-diffusion-webui",
+     "name": "public-apis/public-apis",
+     "url": "https://github.com/public-apis/public-apis",
      "theme": "Machine learning and data"
+    },
+    {
+     "name": "realworld-apps/realworld",
+     "url": "https://github.com/realworld-apps/realworld",
+     "theme": "Web and apps"
     },
     {
      "name": "BurntSushi/ripgrep",
      "url": "https://github.com/BurntSushi/ripgrep",
      "theme": "Search, notes and documents"
-    },
-    {
-     "name": "public-apis/public-apis",
-     "url": "https://github.com/public-apis/public-apis",
-     "theme": "Web and apps"
     }
    ]
   },
@@ -526,19 +526,19 @@
    "year": 2024,
    "total": 2010,
    "themes": [
-    195,
-    682,
-    344,
-    191,
-    182,
-    61,
-    39,
-    208,
-    64,
-    118,
-    149,
-    229,
-    67
+    239,
+    744,
+    402,
+    217,
+    219,
+    74,
+    44,
+    242,
+    93,
+    130,
+    170,
+    257,
+    84
    ],
    "languages": [
     {
@@ -547,7 +547,7 @@
     },
     {
      "name": "TypeScript",
-     "n": 131
+     "n": 130
     },
     {
      "name": "Jupyter Notebook",
@@ -556,13 +556,13 @@
    ],
    "examples": [
     {
-     "name": "open-webui/open-webui",
-     "url": "https://github.com/open-webui/open-webui",
+     "name": "rasbt/LLMs-from-scratch",
+     "url": "https://github.com/rasbt/LLMs-from-scratch",
      "theme": "Language models"
     },
     {
-     "name": "tensorflow/models",
-     "url": "https://github.com/tensorflow/models",
+     "name": "Asabeneh/30-Days-Of-Python",
+     "url": "https://github.com/Asabeneh/30-Days-Of-Python",
      "theme": "Machine learning and data"
     },
     {
@@ -579,21 +579,21 @@
   },
   {
    "year": 2025,
-   "total": 994,
+   "total": 993,
    "themes": [
-    204,
-    307,
-    117,
-    123,
+    215,
+    341,
+    164,
+    135,
+    72,
+    65,
+    62,
+    103,
     63,
-    49,
-    58,
-    80,
-    51,
-    60,
-    93,
-    118,
-    42
+    67,
+    117,
+    133,
+    57
    ],
    "languages": [
     {
@@ -621,47 +621,47 @@
      "theme": "Agents and coding assistants"
     },
     {
-     "name": "facebookresearch/audiocraft",
-     "url": "https://github.com/facebookresearch/audiocraft",
-     "theme": "Speech, audio and video"
+     "name": "microsoft/ML-For-Beginners",
+     "url": "https://github.com/microsoft/ML-For-Beginners",
+     "theme": "Machine learning and data"
     },
     {
-     "name": "deepseek-ai/awesome-deepseek-integration",
-     "url": "https://github.com/deepseek-ai/awesome-deepseek-integration",
-     "theme": "Web and apps"
+     "name": "readest/readest",
+     "url": "https://github.com/readest/readest",
+     "theme": "Speech, audio and video"
     }
    ]
   },
   {
    "year": 2026,
-   "total": 1601,
+   "total": 1603,
    "themes": [
-    385,
-    297,
-    63,
-    128,
-    139,
-    168,
-    204,
-    180,
-    266,
-    207,
-    257,
-    199,
-    55
+    413,
+    355,
+    93,
+    150,
+    174,
+    232,
+    229,
+    217,
+    337,
+    231,
+    300,
+    250,
+    77
    ],
    "languages": [
     {
      "name": "Python",
-     "n": 414
+     "n": 413
     },
     {
      "name": "Rust",
-     "n": 307
+     "n": 308
     },
     {
      "name": "TypeScript",
-     "n": 188
+     "n": 190
     }
    ],
    "examples": [
@@ -671,8 +671,8 @@
      "theme": "Agents and coding assistants"
     },
     {
-     "name": "666ghj/MiroFish",
-     "url": "https://github.com/666ghj/MiroFish",
+     "name": "debpalash/VoiceStudio",
+     "url": "https://github.com/debpalash/VoiceStudio",
      "theme": "Language models"
     },
     {
