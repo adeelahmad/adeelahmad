@@ -4,6 +4,7 @@
 import crypto from 'node:crypto';
 import { gaHead, gaCsp } from '../scripts/analytics.mjs';
 import { rows as githubRows } from '../scripts/github-stats.mjs';
+import { columns as interestColumns, levels as interestLevels } from '../scripts/interests.mjs';
 
 export const SITE = {
   name: 'Adeel Ahmad',
@@ -160,7 +161,7 @@ function renderChapter(c, i, D) {
 }
 
 /* ---------- home ---------- */
-function renderGithub(G) {
+function renderGithub(G, I) {
   if (!G) return '';
   let x = 0;
   const sum = G.languages.reduce((a, l) => a + l.share, 0) || 1;
@@ -173,11 +174,11 @@ function renderGithub(G) {
   <h3 class="label gh__label">Languages, by share of code in my public repositories</h3>
   <svg class="gh__bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">${bar}</svg>
   <ul class="gh__langs">${G.languages.map(l => `<li><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="5" fill="${esc(l.color)}"/></svg>${esc(l.name)} <span class="count">${l.share}%</span></li>`).join('')}</ul>
-  <p class="more more--small"><a href="${SITE.links.github}" rel="noopener">Profile on GitHub \u2197</a></p>
+  <p class="more more--small">${I ? '<a href="interests/">What I star, by theme and year</a> · ' : ''}<a href="${SITE.links.github}" rel="noopener">Profile on GitHub \u2197</a></p>
 </section>`;
 }
 
-export function renderHome({ timeline: D, journey: J, medium: M, github: G }) {
+export function renderHome({ timeline: D, journey: J, medium: M, github: G, interests: I }) {
   const skillMap = new Map();
   D.events.forEach(e => e.skills.forEach(s => { if (!skillMap.has(s)) skillMap.set(s, []); skillMap.get(s).push(e.id); }));
   const kinds = Array.from(new Set(D.events.map(e => e.kind))).sort();
@@ -199,7 +200,7 @@ export function renderHome({ timeline: D, journey: J, medium: M, github: G }) {
   </div>
 </section>
 
-<nav class="toc" aria-label="On this page"><span>On this page</span><a href="#journey">How it fits together</a><a href="#timeline">Timeline</a><a href="#skills">Skills</a><a href="#projects">Projects</a>${G ? '<a href="#github">GitHub</a>' : ''}<a href="#writing">Writing</a><a href="cv/">CV</a></nav>
+<nav class="toc" aria-label="On this page"><span>On this page</span><a href="#journey">How it fits together</a><a href="#timeline">Timeline</a><a href="#skills">Skills</a><a href="#projects">Projects</a>${G ? '<a href="#github">GitHub</a>' : ''}<a href="#writing">Writing</a>${I ? '<a href="interests/">Interests</a>' : ''}<a href="cv/">CV</a></nav>
 
 <section class="section section--first" id="journey" aria-labelledby="journey-title">
   <h2 class="h2" id="journey-title">How it fits together</h2>
@@ -253,7 +254,7 @@ export function renderHome({ timeline: D, journey: J, medium: M, github: G }) {
     <span class="project__status${/merged/i.test(p.status) ? ' project__status--merged' : ''}">${esc(p.status)}</span>
   </div>`).join('')}<div class="hair"></div></div>`).join('\n')}
 </section>
-${renderGithub(G)}
+${renderGithub(G, I)}
 <section class="section section--writing" id="writing" aria-labelledby="writing-title">
   <h2 class="h2" id="writing-title">Writing</h2>
   <p class="lede">Things I've written, newest first. Each first appeared on Medium; readable copies live here.</p>
@@ -414,6 +415,60 @@ ${siteFooter(D, root)}`;
   return layout({ title: W.title + ' · ' + SITE.name, description: W.summary, body, root, label: `<a class="q" href="${root}#projects">Projects</a>`, canonical: SITE.url + 'projects/' + W.slug + '/', ogType: 'article', extra });
 }
 
+/* ---------- interests (from GitHub stars) ---------- */
+const num = n => n.toLocaleString('en-AU');
+const andList = xs => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
+export function renderInterests({ timeline: D, interests: I }) {
+  const root = '../';
+  const cols = interestColumns(I);
+  const lv = interestLevels(cols, I.themes.length);
+  const pct = (c, t) => c.total ? Math.round(c.themes[t] / c.total * 100) : 0;
+  const head = `<div class="hm__row hm__row--head" aria-hidden="true"><span class="hm__theme"></span>${cols.map(c => `<span class="hm__year">${esc(c.label)}</span>`).join('')}</div>`;
+  const rows = I.themes.map((th, t) => `<div class="hm__row"><span class="hm__theme">${esc(th)}</span>${cols.map((c, j) => `<span class="hm__cell hm--${lv[j][t]}" title="${esc(th)}, ${esc(c.label)}: ${c.themes[t]} of ${num(c.total)} stars">${pct(c, t)}<span class="sr-only">% in ${esc(c.label)}</span></span>`).join('')}</div>`).join('\n');
+  const totals = `<div class="hm__row hm__row--foot"><span class="hm__theme">Stars that year</span>${cols.map(c => `<span class="hm__year">${num(c.total)}</span>`).join('')}</div>`;
+  const items = cols.slice().reverse().map(c => {
+    const years = I.years.filter(y => y.year >= c.from && y.year <= c.to);
+    const top = c.themes.map((n, t) => [n, t]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => I.themes[x[1]].toLowerCase());
+    const langs = {}; years.forEach(y => y.languages.forEach(l => { langs[l.name] = (langs[l.name] || 0) + l.n; }));
+    const lang = Object.entries(langs).sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => x[0]);
+    const ex = years.flatMap(y => y.examples).slice(-4);
+    return `<article class="chapter">
+  <div class="chapter__when">${esc(c.label)}<br>${num(c.total)} stars</div>
+  <div class="chapter__body">
+    <span class="chapter__dot" aria-hidden="true"></span>
+    <p>Most went to ${esc(top.length > 1 ? top.slice(0, -1).join('; ') + '; and ' + top[top.length - 1] : top.join(''))}.${lang.length ? ` Written mostly in ${esc(andList(lang))}.` : ''}</p>
+    ${ex.length ? `<p class="chapter__meta">A few I starred: ${ex.map(e => `<a href="${esc(e.url)}" rel="noopener">${esc(e.name)}</a>`).join(' · ')}</p>` : ''}
+  </div>
+</article>`;
+  }).join('\n');
+  const body = `
+<main id="main">
+  <h1 class="h2 page-title">Interests</h1>
+  <p class="lede page-lede">I star repositories on GitHub as bookmarks: things I want to read, try or come back to. Sorting ${num(I.total)} of them by year and theme shows what I was curious about, and when. A star means I wanted a closer look, not that I use it.</p>
+
+  <section class="section section--first" id="heatmap" aria-labelledby="heatmap-title">
+    <h2 class="h2" id="heatmap-title">By theme and year</h2>
+    <p class="lede">Each number is the share of that year\u2019s stars in the theme. Darker cells are the years a theme was at its strongest for me. One repository can count for more than one theme.</p>
+    <div class="hm" role="group" aria-label="Share of starred repositories by theme and year">
+${head}
+${rows}
+${totals}
+    </div>
+  </section>
+
+  <section class="section" id="by-year" aria-labelledby="by-year-title">
+    <h2 class="h2" id="by-year-title">Year by year</h2>
+    <p class="lede">Newest first. Early years are grouped because I starred little before 2020.</p>
+    <div class="chapters">${items}</div>
+  </section>
+
+  <p class="more more--small">Counted from my public GitHub stars, last on ${esc(I.asOf)}. Themes come from each repository\u2019s topics and description, so a few land in the wrong row. <a href="${SITE.links.github}?tab=stars" rel="noopener">All my stars on GitHub \u2197</a></p>
+  <div class="hair"></div>
+</main>
+${siteFooter(D, root)}`;
+  return layout({ title: 'Interests · ' + SITE.name, description: 'What ' + SITE.name + ' has been curious about over the years, from the repositories he starred on GitHub.', body, root, label: '<span>Interests</span>', canonical: SITE.url + 'interests/' });
+}
+
 /* ---------- CV ---------- */
 export function renderCV({ cvPdf }) {
   const root = '../';
@@ -432,6 +487,7 @@ export function renderSite(data) {
   out['index.html'] = renderHome(data);
   out['blog/index.html'] = renderWritingIndex(data);
   if (data.cvPdf) out['cv/index.html'] = renderCV(data);
+  if (data.interests) out['interests/index.html'] = renderInterests(data);
   (data.walkthroughs || []).forEach(W => { out[`projects/${W.slug}/index.html`] = renderWalkthrough(W, data); });
   if (data.publications) {
     out['publications/index.html'] = renderPublications(data);
