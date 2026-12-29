@@ -46,7 +46,7 @@ const permittedTop=['schemaVersion','edition','asOf','author','title','location'
 // Hosts public links may point to. hdl.handle.net and raw.githubusercontent.com carry the 2018 report and the 2017 slides, which Adeel asked to link.
 const LINK_HOSTS=['github.com','www.linkedin.com','www.youtube.com','hdl.handle.net','raw.githubusercontent.com'];
 const approvedLink=url=>{const u=new URL(url);return u.protocol==='https:'&&LINK_HOSTS.includes(u.hostname)&&!u.username&&!u.password;};
-const permittedEvent=['id','date','period','title','body','skills','kind','track','evidence','note','links','featured','page','pageLabel'];
+const permittedEvent=['id','date','period','title','body','skills','kind','track','evidence','note','links','featured','page','pageLabel','story'];
 const pages=new Set(['projects/'+W.slug+'/']);
 function validate(){
   if(Object.keys(D).some(k=>!permittedTop.includes(k)))throw Error('Unexpected top-level field in public data.');
@@ -59,6 +59,7 @@ function validate(){
     ids.add(e.id);
     if(!D.periods.includes(e.period)||!Array.isArray(e.skills)||!e.skills.length)throw Error('Invalid period or skills.');
     if(e.page!==undefined&&!pages.has(e.page))throw Error('Unknown page on '+e.id+'.');
+    if(e.story!==undefined&&(!Array.isArray(e.story)||!e.story.length||e.story.some(t=>typeof t!=='string'||!t)))throw Error('Invalid story on '+e.id+'.');
     for(const l of e.links){
       if(!approvedLink(l.url))throw Error('Unapproved public reference.');
     }

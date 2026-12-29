@@ -179,13 +179,14 @@ export function renderEntry(e, root = '', level = 4) {
   const permalink = `${root}#${e.id}`;
   const links = e.links.map(l => `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)} ↗</a> · `).join('');
   const page = e.page ? `<p class="entry__page"><a href="${root}${esc(e.page)}">${esc(e.pageLabel || 'More')} →</a></p>` : '';
-  const text = norm([e.date, e.title, e.body, e.kind, e.track, ...e.skills].join(' '));
+  const story = e.story && e.story.length ? `<details class="notes entry__story"><summary>How it came about</summary><div>${e.story.map(t => `<p>${esc(t)}</p>`).join('')}</div></details>` : '';
+  const text = norm([e.date, e.title, e.body, ...(e.story || []), e.kind, e.track, ...e.skills].join(' '));
   return `<article class="entry" id="${e.id}" data-period="${esc(e.period)}" data-kind="${esc(e.kind)}" data-track="${esc(e.track)}" data-skills="${esc(e.skills.join('|'))}" data-text="${esc(text)}">
   <div class="entry__when"><a href="${permalink}" title="Link to this entry">${esc(e.date)}</a><div class="entry__kind${e.kind === 'Merged' ? ' entry__kind--merged' : ''}">${esc(e.kind)}</div></div>
   <div class="entry__main">
     <h${level} class="entry__title">${esc(e.title)}</h${level}>
     <p>${esc(e.body)}</p>
-    <p class="entry__skills">${skillLinks(e.skills, root)}</p>
+    ${story}<p class="entry__skills">${skillLinks(e.skills, root)}</p>
     ${page}<details class="notes"><summary>Notes &amp; links</summary><div>${esc(e.evidence)}.${e.note ? ' ' + esc(e.note) : ''} ${links}<a href="${permalink}">Link to this entry</a></div></details>
   </div>
 </article>`;
