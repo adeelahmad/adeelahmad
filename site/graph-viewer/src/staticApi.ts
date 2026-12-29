@@ -6,7 +6,7 @@
 import type { GraphNode, GraphEdge, Document } from "./types";
 import type { DocMetadata } from "./components/SourceMeta";
 
-export interface SiteNode { id: string; type: string; label: string; href?: string; sub?: string; text?: string; n?: number; stars?: number; reads?: number; area?: string; years?: [number, number][]; links?: { title: string; url: string; month: string }[] }
+export interface SiteNode { id: string; type: string; label: string; href?: string; sub?: string; text?: string; n?: number; stars?: number; reads?: number; area?: string; when?: string; years?: [number, number][]; links?: { title: string; url: string; month: string }[] }
 export interface SiteGraph { asOf: string; nodes: SiteNode[]; edges: [number, number][]; tour: { when: string; title: string; text: string; node: string }[] }
 
 export const NS = "site";
@@ -32,7 +32,7 @@ export interface Store {
   ownerNames: string[]; sectionNames: string[]; edgeById: Map<string, GraphEdge>; adj: Map<string, GraphEdge[]>;
 }
 
-const dateOf = (sub?: string) => { const m = /^(\d{4})(-\d{2}-\d{2})?/.exec(sub ?? ""); return m ? m[1] + (m[2] ?? "-01-01") : null; };
+const dateOf = (when?: string) => { const m = /^(\d{4})(-\d{2})?(-\d{2})?$/.exec(when ?? ""); return m ? m[1] + (m[2] ?? "-01") + (m[3] ?? "-01") : null; };
 const urlOf = (n: SiteNode) => (!n.href ? ORIGIN : /^https:\/\//.test(n.href) ? n.href : n.href.startsWith("#") ? ORIGIN + n.href : ORIGIN + n.href.replace(/^\//, ""));
 
 export function readSite(): SiteGraph {
@@ -50,7 +50,7 @@ export function buildStore(site: SiteGraph): Store {
     const body = [n.label, n.sub, n.text].filter(Boolean).join("\n\n");
     text.set(n.id, body);
     const md: DocMetadata = {
-      kind: DOC_KIND[n.type], display_title: n.label, source_date: dateOf(n.sub), source_date_kind: "published", source_url: urlOf(n),
+      kind: DOC_KIND[n.type], display_title: n.label, source_date: dateOf(n.when), source_date_kind: "published", source_url: urlOf(n),
       words: body.split(/\s+/).filter(Boolean).length, chars: body.length, language: "en", converter: "site build",
     };
     documents.push({ id: n.id, namespace_id: NS, title: n.label, source_type: "url", source_url: urlOf(n), content_summary: n.text || n.sub || "", created_at: md.source_date ?? undefined, metadata: md });
@@ -104,8 +104,8 @@ export function buildStore(site: SiteGraph): Store {
     const ids = doc ? [n.id] : docsOf(n.id);
     return {
       id: n.id, namespace_id: NS, name: n.label, type: TYPE_NAMES[n.type] ?? n.type, description: n.text || n.sub || (n.type === "theme" ? `${(n.stars ?? 0).toLocaleString("en-AU")} starred repositories and ${(n.reads ?? 0).toLocaleString("en-AU")} saved links on this theme.` : n.type === "reading" ? `${n.n ?? 0} saved links in the garden.` : ""),
-      source_document_id: doc ? n.id : undefined, created_at: dateOf(n.sub) ?? undefined,
-      properties: { href: urlOf(n), ...(n.sub ? { detail: n.sub } : {}), ...(n.stars ? { stars: n.stars } : {}), ...(n.reads ? { saved_links: n.reads } : {}), ...(n.n && n.type === "reading" ? { saved_links: n.n } : {}), ...(n.area ? { area: n.area } : {}), ...(n.years ? { stars_by_year: Object.fromEntries(n.years) } : {}), ...(n.links ? { newest_links: n.links } : {}) },
+      source_document_id: doc ? n.id : undefined, created_at: dateOf(n.when) ?? undefined,
+      properties: { href: urlOf(n), when: n.when || "undated", ...(n.sub ? { detail: n.sub } : {}), ...(n.stars ? { stars: n.stars } : {}), ...(n.reads ? { saved_links: n.reads } : {}), ...(n.n && n.type === "reading" ? { saved_links: n.n } : {}), ...(n.area ? { area: n.area } : {}), ...(n.years ? { stars_by_year: Object.fromEntries(n.years) } : {}), ...(n.links ? { newest_links: n.links } : {}) },
       doc_count: doc ? 0 : ids.length, doc_ids: doc ? [] : ids,
     };
   });

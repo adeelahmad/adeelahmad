@@ -136,7 +136,7 @@ export default function GraphWalkPanel({
         {link && (
           <div className="border-l-2 border-indigo-200 pl-2 text-gray-600 italic">
             {evidence === null ? <span className="text-gray-400 not-italic">Loading evidence…</span>
-              : evidence === "none" ? <span className="text-gray-400 not-italic">No stored evidence sentence for this link.</span>
+              : evidence === "none" ? <span className="text-gray-400 not-italic">No quote: this link comes from how the site is organised.</span>
               : evidence === "error" ? <span className="text-red-500 not-italic">Could not load the evidence for this link.</span>
               : <>“{evidence.quote.length > 260 ? `${evidence.quote.slice(0, 260)}…` : evidence.quote}” <span className="not-italic text-gray-400">· {evidence.document_title}</span></>}
           </div>

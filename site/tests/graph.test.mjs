@@ -33,3 +33,24 @@ test('the graph joins every public item and nothing floats alone',()=>{
     for(const x of n.links||[])assert.match(x.url,/^https:\/\//);
   }
 });
+
+test('whenOf reads dates and leaves the rest undated', async () => {
+  const { whenOf } = await import('../scripts/graph.mjs');
+  assert.equal(whenOf('2024-03-01'), '2024-03-01');
+  assert.equal(whenOf('Oct 2006'), '2006-10');
+  assert.equal(whenOf('2013 to 2022'), '2013');
+  assert.equal(whenOf('Grade 8'), '');
+});
+
+test('graphMarkdown puts Adeel first and lists each kind with dates', async () => {
+  const { graphMarkdown } = await import('../scripts/graph.mjs');
+  const g = { asOf: '2026-12-29', nodes: [
+    { id: 'me', type: 'me', label: 'Adeel Ahmad' },
+    { id: 'theme:x', type: 'theme', label: 'X', href: 'garden/x/', when: '2010' },
+    { id: 'skill:y', type: 'skill', label: 'Y' },
+  ], edges: [[0, 1], [1, 2]], tour: [] };
+  const md = graphMarkdown(g);
+  assert.ok(md.indexOf('## Adeel Ahmad') < md.indexOf('## Themes'));
+  assert.match(md, /\[X\]\(https:\/\/adeelahmad\.net\/garden\/x\/\) \(2010\)\. Skills: Y\./);
+  assert.match(md, /- Y \(undated\)\. Themes: X\./);
+});

@@ -3,7 +3,7 @@ import { formatSourceDate } from "./SourceMeta";
 import ForceGraph2D, { ForceGraphMethods } from "react-force-graph-2d";
 import { forceCollide, forceX, forceY } from "d3";
 import { GraphNode, GraphEdge, Document } from "../types";
-import { Maximize2, Minimize2, Compass, Download, Footprints, GitMerge, MousePointer2, Pause, Play, X, ZoomIn, ZoomOut } from "lucide-react";
+import { Boxes, Route, Maximize2, Minimize2, Compass, Download, Footprints, GitMerge, MousePointer2, Pause, Play, X, ZoomIn, ZoomOut } from "lucide-react";
 import {
   Direction, LOOSE_ENDS, Traversal, TreeOrientation, adjacency, bfs, bfsQueue, clusterGraph, dfs, endId, linksByPair, nextSteps, nodeRadius,
   pathTo, reach, treePositions,
@@ -12,6 +12,9 @@ import GraphWalkPanel from "./GraphWalkPanel";
 import GraphExplorePanel, { WalkMode } from "./GraphExplorePanel";
 import GraphClusterPanel from "./GraphClusterPanel";
 import DuplicatesPanel from "./DuplicatesPanel";
+import GraphPathPanel from "./GraphPathPanel";
+import type { Node3D, Link3D } from "./Graph3D";
+const Graph3D = React.lazy(() => import("./Graph3D"));
 import SelectionActions, { ALL_NAMESPACES, SelectionUnit, membersOf } from "./SelectionActions";
 import SelectionBox from "./SelectionBox";
 
@@ -91,7 +94,6 @@ const LAYOUTS: { value: Layout; label: string }[] = [
   { value: "td", label: "Tree, top-down" },
   { value: "lr", label: "Tree, left-right" },
   { value: "radial", label: "Radial tree" },
-  { value: "clusters", label: "Clusters" },
 ];
 const isTree = (l: Layout): l is TreeOrientation => l === "td" || l === "lr" || l === "radial";
 const DEPTHS = [1, 2, 3, 4, 5, 6, 8, 10];
@@ -142,6 +144,16 @@ export default function GraphCanvas({
   const [hiddenTypes, setHiddenTypes] = useState<Set<string>>(new Set());
   const [layout, setLayout] = useState<Layout>("force");
   const [showLabels, setShowLabels] = useState(true);
+  // Time: show what existed by a year. Dates are real (timeline, posts, talks, first star, first saved link);
+  // undated things stay shown, marked undated, unless "Undated" is unticked.
+  const [is3d, setIs3d] = useState(false);
+  const [pathOpen, setPathOpen] = useState(false);
+  const [pathFrom, setPathFrom] = useState<string | null>(null);
+  const [pathEnd, setPathEnd] = useState<string | null>(null);
+  const [timeOn, setTimeOn] = useState(false);
+  const [yearTo, setYearTo] = useState(0);
+  const [showUndated, setShowUndated] = useState(true);
+  const [yearsPlaying, setYearsPlaying] = useState(false);
   // Colour by the server's stored GraphRAG communities (level 0) instead of node type.
   const [storedCommunities, setStoredCommunities] = useState<Map<string, number> | null>(null);
   const toggleStoredCommunities = async (on: boolean) => {
@@ -193,6 +205,9 @@ export default function GraphCanvas({
   const [trail, setTrail] = useState<string[]>([]);
   // A cluster is remembered by its top member, since cluster numbers change when the data does.
   const [activeClusterKey, setActiveClusterKey] = useState<string | null>(null);
+  // Clusters start folded into one bubble each; a click on a bubble opens it. Adeel never folds away.
+  const [collapsed, setCollapsed] = useState<Set<number>>(new Set());
+  const bubblesRef = useRef(new Map<string, GNode>());
   // Node objects are reused across updates so live additions keep existing positions.
   const cacheRef = useRef(new Map<string, GNode>());
   const cacheNsRef = useRef(namespaceId);
@@ -291,6 +306,27 @@ export default function GraphCanvas({
     return [...counts.entries()].sort((a, b) => b[1] - a[1]);
   }, [nodes]);
 
+  const yearOf = (n: GraphNode) => { const w = String(n.properties?.when ?? ""); return /^\d{4}/.test(w) ? Number(w.slice(0, 4)) : null; };
+  const years = useMemo(() => {
+    const ys = allNodes.map(yearOf).filter((y): y is number => y !== null);
+    return ys.length ? { min: Math.min(...ys), max: Math.max(...ys) } : null;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [allNodes]);
+  const until = yearTo || years?.max || 0;
+  const inTime = (n: GraphNode) => {
+    if (!timeOn || n.id === "me" || n.type === "Section") return true;
+    const y = yearOf(n);
+    return y === null ? showUndated : y <= until;
+  };
+  useEffect(() => {
+    if (!yearsPlaying || !years) return;
+    const t = setInterval(() => setYearTo(y => {
+      const next = (y || years.min) + 1;
+      if (next >= years.max) { setYearsPlaying(false); return years.max; }
+      return next;
+    }), 900);
+    return () => clearInterval(t);
+  }, [yearsPlaying, years]);
   const baseData = useMemo(() => {
     if (cacheNsRef.current !== namespaceId) { cacheNsRef.current = namespaceId; cacheRef.current = new Map(); }
     const degree = new Map<string, number>();
@@ -308,7 +344,7 @@ export default function GraphCanvas({
       const d = degree.get(n.id) ?? 0;
       const visible = focusSet
         ? focusSet.has(n.id)
-        : !hiddenTypes.has(n.type) && (!oldView || d >= deferredMinDegree || n.id === selectedNodeId);
+        : !hiddenTypes.has(n.type) && (!oldView || d >= deferredMinDegree || n.id === selectedNodeId) && inTime(n);
       if (!visible) continue;
       next.set(n.id, Object.assign(cache.get(n.id) ?? ({} as GNode), n, { degree: d }));
     }
@@ -319,11 +355,17 @@ export default function GraphCanvas({
     };
     // selectedNodeId only keeps a hidden selection visible; it must not reshape the graph on every click.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [namespaceId, nodes, edges, deferredMinDegree, hiddenTypes, focusId, oldView]);
+  }, [namespaceId, nodes, edges, deferredMinDegree, hiddenTypes, focusId, oldView, timeOn, yearTo, showUndated]);
 
   const nodeById = useMemo(() => new Map(baseData.nodes.map(n => [n.id, n])), [baseData]);
   const nameOf = useCallback((id: string) => nodeById.get(id)?.name ?? id, [nodeById]);
-  const typeOf = useCallback((id: string) => nodeById.get(id)?.type ?? "", [nodeById]);
+  // Panels show the type with the date, so a walk says when each thing happened.
+  const typeOf = useCallback((id: string) => {
+    const n = nodeById.get(id);
+    if (!n) return "";
+    const w = n.properties?.when;
+    return w && w !== "undated" ? `${n.type}, ${w}` : n.id === "me" || n.type === "Section" ? n.type : `${n.type}, undated`;
+  }, [nodeById]);
 
   // The walk starts from the chosen root, or else the best-linked entity in view.
   const touring = walkOpen && walkMode === "tour";
@@ -351,7 +393,7 @@ export default function GraphCanvas({
   useEffect(() => { setWalkStep(0); setWalkPlaying(false); }, [effectiveRoot, traversal, follow, maxDepth]);
 
   // Tree layouts draw only what the walk reached, with its tree links (other links on request).
-  const graphData = useMemo(() => {
+  const treeData = useMemo(() => {
     if (!isTree(layout) || !walk) return baseData;
     const treeLinks = new Set(walk.steps.map(s => s.link));
     return {
@@ -361,10 +403,59 @@ export default function GraphCanvas({
     };
   }, [layout, walk, baseData, crossLinks]);
 
-  const clustering = useMemo(
-    () => (layout === "clusters" ? clusterGraph(baseData.nodes, baseData.links) : null),
-    [layout, baseData],
-  );
+  const clustering = useMemo(() => {
+    if (layout !== "clusters") return null;
+    const c = clusterGraph(baseData.nodes, baseData.links);
+    for (const x of c.clusters) c.of.set(`cluster:${x.id}`, x.id);
+    return c;
+  }, [layout, baseData]);
+  const folded = (id: string) => id !== "me" && !!clustering && collapsed.has(clustering.of.get(id) ?? LOOSE_ENDS);
+  const graphData = useMemo(() => {
+    if (!clustering || !collapsed.size) return treeData;
+    const shown = (id: string) => (folded(id) ? `cluster:${clustering.of.get(id) ?? LOOSE_ENDS}` : id);
+    const nodes: GNode[] = treeData.nodes.filter(n => !folded(n.id));
+    for (const c of clustering.clusters) {
+      if (!collapsed.has(c.id) || !c.members.some(m => m !== "me")) continue;
+      const id = `cluster:${c.id}`;
+      const size = c.members.filter(m => m !== "me").length;
+      const old = bubblesRef.current.get(id);
+      const b = { ...(old ?? {}), id, name: `${c.name} (${size})`, type: "Cluster", degree: size * 4, doc_ids: [], properties: {} } as unknown as GNode;
+      bubblesRef.current.set(id, b);
+      nodes.push(b);
+    }
+    const seen = new Set<string>();
+    const links: GLink[] = [];
+    for (const l of treeData.links) {
+      const a = endId(l.source), b = endId(l.target);
+      const a2 = shown(a), b2 = shown(b);
+      if (a2 === b2) continue;
+      if (a2 === a && b2 === b) { links.push(l); continue; }
+      const k = a2 < b2 ? `${a2}|${b2}` : `${b2}|${a2}`;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      links.push({ ...l, id: k, source: a2, target: b2 } as GLink);
+    }
+    return { nodes, links };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [treeData, clustering, collapsed]);
+  // Turning clusters on shows the bubbles first; a picked node, or the path finder, opens what it needs.
+  useEffect(() => {
+    setCollapsed(layout === "clusters" && clustering ? new Set(clustering.clusters.map(c => c.id)) : new Set());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [layout]);
+  useEffect(() => {
+    if (selectedNodeId && folded(selectedNodeId)) setCollapsed(prev => { const n = new Set(prev); n.delete(clustering!.of.get(selectedNodeId) ?? LOOSE_ENDS); return n; });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedNodeId, collapsed]);
+  useEffect(() => { if (pathOpen) setCollapsed(new Set()); }, [pathOpen]);
+  const openBubble = (id: string) => {
+    const c = clustering?.of.get(id);
+    if (c === undefined) return;
+    expandCluster(c);
+    const members = new Set(clustering!.clusters.find(x => x.id === c)?.members ?? []);
+    setTimeout(() => fgRef.current?.zoomToFit(600, 60, n => members.has(n.id as string)), 900);
+  };
+  const expandCluster = (id: number) => setCollapsed(prev => { const n = new Set(prev); n.delete(id); return n; });
   const activeCluster = clustering?.clusters.find(c => c.members[0] === activeClusterKey)?.id ?? null;
   const pickCluster = (id: number | null) => setActiveClusterKey(clustering?.clusters.find(c => c.id === id)?.members[0] ?? null);
   followActiveRef.current = walkOpen && walkFollow;
@@ -499,9 +590,40 @@ export default function GraphCanvas({
   }, [layout]);
 
   // Everything reachable from the selection stays bright; the rest dims.
+  // The shortest way from the path's start to its end over the links drawn, ignoring direction.
+  const path = useMemo(() => {
+    if (!pathOpen || !pathFrom || !pathEnd || pathFrom === pathEnd) return null;
+    const nb = new Map<string, { id: string; l: GLink }[]>();
+    for (const l of graphData.links) {
+      const a = endId(l.source), b = endId(l.target);
+      (nb.get(a) ?? nb.set(a, []).get(a)!).push({ id: b, l });
+      (nb.get(b) ?? nb.set(b, []).get(b)!).push({ id: a, l });
+    }
+    const prev = new Map<string, { id: string; l: GLink }>([[pathFrom, { id: "", l: null as unknown as GLink }]]);
+    const queue = [pathFrom];
+    while (queue.length && !prev.has(pathEnd)) {
+      const cur = queue.shift()!;
+      for (const x of (nb.get(cur) ?? []).sort((p, q) => (nodeById.get(q.id)?.degree ?? 0) - (nodeById.get(p.id)?.degree ?? 0)))
+        if (!prev.has(x.id)) { prev.set(x.id, { id: cur, l: x.l }); queue.push(x.id); }
+    }
+    if (!prev.has(pathEnd)) return { hops: null, nodes: new Set<string>(), links: new Set<GLink>() };
+    const hops: { from: string; to: string; rel: string; description?: string; edgeId?: string; l: GLink }[] = [];
+    for (let at = pathEnd; at !== pathFrom;) {
+      const p = prev.get(at)!;
+      hops.unshift({ from: p.id, to: at, rel: p.l.relationship_type, description: p.l.description ?? undefined, edgeId: p.l.id, l: p.l });
+      at = p.id;
+    }
+    return { hops, nodes: new Set([pathFrom, ...hops.map(h => h.to)]), links: new Set(hops.map(h => h.l)) };
+  }, [pathOpen, pathFrom, pathEnd, graphData, nodeById]);
+  useEffect(() => {
+    if (!path?.hops) return;
+    const ids = path.nodes;
+    const t = setTimeout(() => fgRef.current?.zoomToFit(600, 60, n => ids.has(n.id as string)), 300);
+    return () => clearTimeout(t);
+  }, [path]);
   const highlight = useMemo(
-    () => (selectedNodeId ? reach(selectedNodeId, adjacency(graphData.links, "any", noOrder)) : null),
-    [selectedNodeId, graphData],
+    () => (path?.hops ? path.nodes : selectedNodeId ? reach(selectedNodeId, adjacency(graphData.links, "any", noOrder)) : null),
+    [selectedNodeId, graphData, path],
   );
 
   const walkView = useMemo(() => {
@@ -666,6 +788,19 @@ export default function GraphCanvas({
     download(URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })), `graph-${namespaceId}.svg`);
   };
 
+  // The 3D view takes plain copies: colours and labels follow the same rules as the 2D canvas.
+  const top3d = useMemo(() => new Set([...graphData.nodes].sort((a, b) => b.degree - a.degree).slice(0, 16).map(n => n.id)), [graphData]);
+  const nodes3d: Node3D[] = is3d ? graphData.nodes.map(n => ({
+    id: n.id, name: n.type === "Cluster" ? n.name.replace(/^([^·]+·[^·]+?) · .*?( \(\d+\))$/, "$1$2") : n.name, type: n.type, degree: n.degree, color: nodeFill(n),
+    label: showLabels && (n.id === "me" || n.type === "Cluster" || n.id === selectedNodeId || !!path?.nodes.has(n.id) || top3d.has(n.id)),
+    ring: n.id === pathFrom && pathOpen ? "#059669" : n.id === pathEnd && pathOpen ? "#dc2626" : n.id === selectedNodeId ? "#4338ca" : undefined,
+  })) : [];
+  const links3d: Link3D[] = is3d ? graphData.links.map(l => {
+    const a = endId(l.source), b = endId(l.target), onPath = !!path?.links.has(l);
+    const touch = !!selectedNodeId && (a === selectedNodeId || b === selectedNodeId);
+    return { source: a, target: b, key: l.id ?? `${a}|${b}|${l.relationship_type}`, strong: onPath || touch, color: onPath ? "#4f46e5" : touch ? "#6366f1" : "#94a3b8" };
+  }) : [];
+
   const zoomBy = (f: number) => { const fg = fgRef.current; if (fg) fg.zoom(fg.zoom() * f, 250); };
 
   const btn = "bg-white/95 border border-gray-200 rounded-lg px-2 py-1 shadow-sm text-xs font-bold text-gray-700 hover:bg-gray-50 flex items-center gap-1";
@@ -673,7 +808,7 @@ export default function GraphCanvas({
   return (
     <div className="kg-graph flex flex-col w-full h-full bg-white">
       <div className="relative z-20 flex flex-wrap gap-1.5 items-center px-2 py-2 border-b border-gray-100 bg-white" onClick={e => e.stopPropagation()}>
-        <select value={layout} title="Layout" className={btn} onChange={e => {
+        <select value={layout === "clusters" ? "force" : layout} title="Layout" disabled={is3d} className={btn} onChange={e => {
           const next = e.target.value as Layout;
           if (isTree(next) && !isTree(layout) && selectedNodeId && nodeById.has(selectedNodeId)) setRootId(selectedNodeId);
           if (next === "clusters") setRunning(true);
@@ -681,6 +816,13 @@ export default function GraphCanvas({
         }}>
           {LAYOUTS.map(l => <option key={l.value} value={l.value}>{l.label}</option>)}
         </select>
+        <div className="flex rounded-lg border border-gray-200 overflow-hidden text-xs font-bold shadow-sm" role="group" aria-label="2D or 3D">
+          {[false, true].map(v => (
+            <button key={String(v)} onClick={() => { setIs3d(v); setMenu(null); if (v && isTree(layout)) setLayout("force"); }}
+              className={`px-2 py-1 ${is3d === v ? "bg-indigo-600 text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
+              title={v ? "Turn the graph in 3D: drag to rotate, scroll to zoom" : "Flat graph"}>{v ? "3D" : "2D"}</button>
+          ))}
+        </div>
         {needsWalk && walk && (
           <div className={`${btn} !gap-1.5`}>
             <div className="flex rounded border border-gray-200 overflow-hidden" role="group" aria-label="Traversal">
@@ -710,7 +852,17 @@ export default function GraphCanvas({
             )}
           </div>
         )}
-        <button className={`${btn} ${walkOpen ? "!bg-indigo-600 !text-white !border-indigo-600" : ""}`} onClick={() => (walkOpen ? closeWalk() : openWalk())}
+        <button className={`${btn} ${layout === "clusters" ? "!bg-indigo-600 !text-white !border-indigo-600" : ""}`}
+          onClick={() => { setRunning(true); setLayout(layout === "clusters" ? "force" : "clusters"); }} aria-pressed={layout === "clusters"}
+          title="Group the graph into clusters of things that link a lot; click a bubble to open it">
+          <Boxes size={12} /> Clusters
+        </button>
+        <button className={`${btn} ${pathOpen ? "!bg-indigo-600 !text-white !border-indigo-600" : ""}`}
+          onClick={() => { if (pathOpen) { setPathOpen(false); return; } closeWalk(); setPathOpen(true); if (!pathFrom && selectedNodeId) setPathFrom(selectedNodeId); }}
+          title="Find the way from one thing to another">
+          <Route size={12} /> Path
+        </button>
+        <button className={`${btn} ${walkOpen ? "!bg-indigo-600 !text-white !border-indigo-600" : ""}`} onClick={() => { setPathOpen(false); if (walkOpen) closeWalk(); else openWalk(); }}
           title="Walk from entity to entity, choosing each next step">
           <Footprints size={12} /> Walk through
         </button>
@@ -743,13 +895,30 @@ export default function GraphCanvas({
         <label className={btn}>
           <input type="checkbox" checked={showLabels} onChange={e => setShowLabels(e.target.checked)} /> Labels
         </label>
+        {years && (
+          <div className={`${btn} !gap-1.5 whitespace-nowrap`} title="Show what existed by a year. Undated things are marked undated.">
+            <label className="flex items-center gap-1"><input type="checkbox" checked={timeOn} onChange={e => { setTimeOn(e.target.checked); if (!e.target.checked) setYearsPlaying(false); }} /> By year</label>
+            {timeOn && <>
+              <button type="button" aria-label={yearsPlaying ? "Stop growing" : "Grow the graph year by year"} title={yearsPlaying ? "Stop" : "Grow the graph year by year"}
+                onClick={() => { if (!yearsPlaying && until >= years.max) setYearTo(years.min); setYearsPlaying(p => !p); }} className="px-1 rounded hover:bg-gray-100">
+                {yearsPlaying ? <Pause size={12} /> : <Play size={12} />}
+              </button>
+              <input type="range" min={years.min} max={years.max} value={until} aria-label="Up to year"
+                onChange={e => { setYearsPlaying(false); setYearTo(Number(e.target.value)); }} className="w-28 accent-indigo-600" />
+              <span className="tabular-nums text-indigo-700">up to {until}</span>
+              <label className="flex items-center gap-1 font-normal"><input type="checkbox" checked={showUndated} onChange={e => setShowUndated(e.target.checked)} /> undated</label>
+            </>}
+          </div>
+        )}
         <label className={btn} title="Colour each node by the theme it belongs to">
           <input type="checkbox" checked={Boolean(storedCommunities)} onChange={e => toggleStoredCommunities(e.target.checked)} /> Colour by theme
         </label>
-        <button className={btn} onClick={() => zoomBy(1.4)} title="Zoom in"><ZoomIn size={12} /></button>
-        <button className={btn} onClick={() => zoomBy(1 / 1.4)} title="Zoom out"><ZoomOut size={12} /></button>
-        <button className={btn} onClick={() => fgRef.current?.zoomToFit(500, 40, coreNode)} title="Fit to view"><Compass size={12} /></button>
+        {!is3d && <>
+        <button className={btn} onClick={() => zoomBy(1.4)} title="Zoom in" aria-label="Zoom in"><ZoomIn size={12} /></button>
+        <button className={btn} onClick={() => zoomBy(1 / 1.4)} title="Zoom out" aria-label="Zoom out"><ZoomOut size={12} /></button>
+        <button className={btn} onClick={() => fgRef.current?.zoomToFit(500, 40, coreNode)} title="Fit the graph to the view" aria-label="Fit the graph to the view"><Compass size={12} /></button>
         <button className={btn} onClick={exportPng} title="Save the graph as a picture"><Download size={12} />Save image</button>
+        </>}
         <button className={btn} onClick={onToggleFullView} aria-label={fullView ? "Exit full view" : "Expand canvas to full view"}>
           {fullView ? <Minimize2 size={12} /> : <Maximize2 size={12} />}
         </button>
@@ -766,6 +935,18 @@ export default function GraphCanvas({
           <div className="absolute inset-0 flex items-center justify-center text-sm text-gray-400">
             {allNodes.length === 0 ? "No graph data yet." : viewError ? `Graph view failed: ${viewError}` : view ? "No entities match these rules." : "Loading…"}
           </div>
+        ) : is3d ? (
+          <React.Suspense fallback={<div className="absolute inset-0 flex items-center justify-center text-sm text-gray-400">Loading 3D…</div>}>
+            <Graph3D width={size.width} height={size.height} nodes={nodes3d} links={links3d} focusId={selectedNodeId ?? null}
+              onClick={id => {
+                if (id.startsWith("cluster:")) { openBubble(id); return; }
+                const n = nodeById.get(id);
+                if (!n) return;
+                onSelectNode(allNodes.find(x => x.id === id) ?? n);
+                if (pathOpen) { if (!pathFrom || (pathFrom && pathEnd)) { setPathFrom(id); setPathEnd(null); } else if (id !== pathFrom) setPathEnd(id); }
+              }}
+              onRightClick={(id, x, y) => { const n = nodeById.get(id); if (n) setMenu({ x, y, node: n }); }} />
+          </React.Suspense>
         ) : (
           <ForceGraph2D<GNode, GLink>
             ref={fgRef}
@@ -781,7 +962,7 @@ export default function GraphCanvas({
               fgRef.current?.zoomToFit(500, 40, coreNode);
             }}
             nodeId="id"
-            nodeLabel={n => `${esc(n.name)} (${esc(n.type)}) · ${n.degree} links${n.doc_count !== undefined ? ` · ${n.doc_count} docs` : ""}${docSpan(n.doc_ids)}`}
+            nodeLabel={n => `${esc(n.name)} (${esc(n.type)}) · ${esc(String(n.properties?.when ?? "undated"))} · ${n.degree} links${n.doc_count !== undefined ? ` · ${n.doc_count} docs` : ""}${docSpan(n.doc_ids)}`}
             nodeRelSize={1}
             nodeVal={n => nodeRadius(n.degree) ** 2}
             nodeColor={nodeFill}
@@ -802,6 +983,8 @@ export default function GraphCanvas({
               else if (w === "queued") ring("#d97706", 1.5, 1);
               else if (w === "choice") ring("#d97706", 2, 2);
               if (selected) ring("#4f46e5", 2, w === "current" ? 8 : 3);
+            if (n.id === pathFrom && pathOpen) ring("#059669", 3, 5);
+            if (n.id === pathEnd && pathOpen) ring("#dc2626", 3, 5);
               if (selectedSet.has(n.id)) ring("#f59e0b", 2.5, selected ? 6 : 3);
               // In All namespaces, a small square in the namespace's colour marks where each node lives.
               if (isAll) {
@@ -810,7 +993,7 @@ export default function GraphCanvas({
                 ctx.fillRect(n.x! + r * 0.6, n.y! - r * 0.6 - s, s, s);
               }
               // Labels only where readable: hubs first, everything once zoomed in. The walk labels its current hop.
-              const hop = !!guide?.labelled.has(n.id) || (selectedSet.size <= 30 && selectedSet.has(n.id));
+              const hop = n.type === "Cluster" || !!path?.nodes.has(n.id) || !!guide?.labelled.has(n.id) || (selectedSet.size <= 30 && selectedSet.has(n.id));
               const lit = w ? w !== "unvisited" : isLit(n);
               const readable = n.degree * scale * scale >= 2 || (isTree(layout) && (scale >= 0.85 || n.id === walk?.steps[0].id));
               if (!hop && !selected && (!showLabels || !lit || !readable)) return;
@@ -847,6 +1030,7 @@ export default function GraphCanvas({
               // A soft circle around each cluster, labelled when it is big enough on screen.
               const halos: { id: number; x: number; y: number; r: number }[] = [];
               for (const c of clustering.clusters) {
+                if (collapsed.has(c.id)) continue;
                 const ms = c.members.map(id => nodeById.get(id)).filter((m): m is GNode => m?.x !== undefined && m.y !== undefined);
                 if (!ms.length) continue;
                 const x = ms.reduce((t, m) => t + m.x!, 0) / ms.length, y = ms.reduce((t, m) => t + m.y!, 0) / ms.length;
@@ -881,6 +1065,7 @@ export default function GraphCanvas({
               return isLit(l.source as GNode) && isLit(l.target as GNode) ? "rgba(148,163,184,0.55)" : "rgba(226,232,240,0.25)";
             }}
             linkWidth={l => {
+              if (path?.links.has(l)) return 3.5;
               if (guide) {
                 const m = guide.link(l);
                 return m === "hop" ? 3 : m === "choice" ? 1.6 : m === "tree" || m === "trail" ? 1.3 : m === "option" ? 0.8 : 0.5;
@@ -894,10 +1079,12 @@ export default function GraphCanvas({
             linkDirectionalParticleColor={() => "#4f46e5"}
             linkLabel={l => `${esc((l.source as GNode).name)} → ${esc(l.relationship_type)} → ${esc((l.target as GNode).name)}`}
             onNodeClick={(n, e) => {
+              if (n.type === "Cluster") { openBubble(n.id); return; }
               const additive = e.shiftKey || e.metaKey || e.ctrlKey;
               toggleUnits([{ kind: "node", id: n.id }], additive);
               if (additive) return;
               onSelectNode(allNodes.find(x => x.id === n.id) ?? n);
+            if (pathOpen) { if (!pathFrom || (pathFrom && pathEnd)) { setPathFrom(n.id); setPathEnd(null); } else if (n.id !== pathFrom) setPathEnd(n.id); return; }
               // In Explore a click on a next step takes it; in the tour it jumps to that node's step.
               const m = guide?.mark(n.id);
               if (exploring && (m === "choice" || m === "option")) setTrail([...liveTrail, n.id]);
@@ -945,17 +1132,18 @@ export default function GraphCanvas({
             <button className="block w-full text-left px-3 py-1.5 hover:bg-indigo-50" onClick={() => { openWalk(node.id); setMenu(null); }}>
               Walk from here
             </button>
-            <button className="block w-full text-left px-3 py-1.5 hover:bg-indigo-50" onClick={() => { setRootId(node.id); setMenu(null); }}>
-              Use as tree root
+            <button className="block w-full text-left px-3 py-1.5 hover:bg-indigo-50" onClick={() => { closeWalk(); setPathOpen(true); setPathFrom(node.id); if (pathEnd === node.id) setPathEnd(null); setMenu(null); }}>
+              Path starts here
+            </button>
+            <button className="block w-full text-left px-3 py-1.5 hover:bg-indigo-50" onClick={() => { closeWalk(); setPathOpen(true); setPathEnd(node.id); if (pathFrom === node.id) setPathFrom(null); setMenu(null); }}>
+              Path ends here
             </button>
             <button className="block w-full text-left px-3 py-1.5 hover:bg-indigo-50" onClick={() => { setFocusId(node.id); setMenu(null); }}>
-              Start from here
+              Show only its links
             </button>
-            {!isTree(layout) && (
-              <button className="block w-full text-left px-3 py-1.5 hover:bg-indigo-50" onClick={() => {
-                delete node.fx; delete node.fy; pinnedRef.current.delete(node.id); fgRef.current?.d3ReheatSimulation(); setMenu(null);
-              }}>
-                Unpin
+            {isTree(layout) && (
+              <button className="block w-full text-left px-3 py-1.5 hover:bg-indigo-50" onClick={() => { setRootId(node.id); setMenu(null); }}>
+                Use as tree root
               </button>
             )}
           </div>
@@ -968,8 +1156,13 @@ export default function GraphCanvas({
           }} />
         )}
         </div>
-      {(touring && walk) || (exploring && explore) || clustering ? (
+      {pathOpen || (touring && walk) || (exploring && explore) || clustering ? (
         <aside className="kg-side flex flex-col min-h-0 border-gray-100 bg-white" onClick={e => e.stopPropagation()}>
+        {pathOpen ? (
+          <GraphPathPanel namespaceId={namespaceId} from={pathFrom} to={pathEnd} onFrom={setPathFrom} onTo={setPathEnd} hops={path ? path.hops : null}
+            candidates={baseData.nodes.map(n => ({ id: n.id, name: n.name, type: n.type }))} nameOf={nameOf} typeOf={typeOf}
+            onFocus={id => { const n = allNodes.find(x => x.id === id); if (n) onSelectNode(n); }} onClose={() => setPathOpen(false)} />
+        ) : <>
       {touring && walk && (
           <GraphWalkPanel namespaceId={namespaceId} walk={walk} step={walkStep} onStep={setWalkStep} playing={walkPlaying} onPlaying={setWalkPlaying}
             speedMs={walkSpeed} onSpeed={setWalkSpeed} follow={walkFollow} onFollow={setWalkFollow} nameOf={nameOf} typeOf={typeOf} onClose={closeWalk}
@@ -981,14 +1174,18 @@ export default function GraphCanvas({
             follow={walkFollow} onFollow={setWalkFollow} mode={walkMode} onMode={switchMode} onClose={closeWalk} />
         )}
             {!walkOpen && clustering && (
-  <GraphClusterPanel clustering={clustering} active={activeCluster} colorOf={clusterColor} onPick={id => {
+  <GraphClusterPanel clustering={clustering} active={activeCluster} colorOf={clusterColor} collapsed={collapsed}
+            onFold={(id, fold) => setCollapsed(prev => { const n = new Set(prev); if (id === null) return fold ? new Set(clustering.clusters.map(c => c.id)) : new Set(); if (fold) n.add(id); else n.delete(id); return n; })}
+            onPick={id => {
+            if (id !== null) expandCluster(id);
             pickCluster(id);
             const unit = id === null ? null : clusterUnit(id);
             setSelection(unit ? [unit] : []);
             const c = clustering.clusters.find(x => x.id === id);
-            if (c) { const ids = new Set(c.members); fgRef.current?.zoomToFit(600, 60, n => ids.has(n.id as string)); }
+            if (c) { const ids = new Set(c.members); setTimeout(() => fgRef.current?.zoomToFit(600, 60, n => ids.has(n.id as string)), collapsed.has(c.id) ? 900 : 0); }
           }} />
           )}
+        </>}
         </aside>
       ) : null}
       </div>

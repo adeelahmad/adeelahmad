@@ -151,7 +151,7 @@ fs.rmSync(dist,{recursive:true,force:true});
 for(const [rel,html] of Object.entries(files)){const f=path.join(dist,rel);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html);}
 fs.cpSync(path.join(ROOT,'static'),dist,{recursive:true});
 if(G)fs.writeFileSync(path.join(dist,'github-stats.svg'),renderSvg(G));
-if(graphViewer&&files['graph/index.html'])for(const f of ['graph-viewer.js','graph-viewer.css','sql-wasm.wasm'])if(fs.existsSync(path.join(VIEWER,f)))fs.copyFileSync(path.join(VIEWER,f),path.join(dist,'graph',f));
+if(graphViewer&&files['graph/index.html'])for(const f of fs.readdirSync(VIEWER).filter(f=>/^graph-viewer[\w.-]*\.(js|css)$|^sql-wasm\.wasm$/.test(f)))if(fs.existsSync(path.join(VIEWER,f)))fs.copyFileSync(path.join(VIEWER,f),path.join(dist,'graph',f));
 for(const f of ['styles.css','site.js','walkthrough.css','walkthrough.js','interests.js','graph.css','graph.js','garden.js'])fs.copyFileSync(path.join(ROOT,'src',f),path.join(dist,f));
 const md=['# Adeel Ahmad','','Last updated December 2026','',D.intro,'','## How it fits together',''];
 for(const c of J.chapters)md.push('### '+c.when+' — '+c.title,'',c.story,'');
