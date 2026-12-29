@@ -115,9 +115,12 @@
     if (!card || !t || img.classList.contains('gd__pic')) return;
     var s = t.content.querySelector('[data-k="' + card.getAttribute('data-kind') + '"] svg');
     if (!s) return;
-    var c = s.cloneNode(true), size = img.getAttribute('width') || '16';
+    var pic = img.parentNode && img.parentNode.classList.contains('gc-tile--pic');
+    var c = s.cloneNode(true), size = pic ? '26' : img.getAttribute('width') || '16';
     c.setAttribute('width', size); c.setAttribute('height', size);
+    if (pic) img.parentNode.classList.remove('gc-tile--pic');
     if (img.classList.contains('gd__icon')) c.setAttribute('class', 'gd__icon kicon');
+    if (img.classList.contains('gc-fav')) c.setAttribute('class', 'gc-fav kicon');
     img.replaceWith(c);
   }, true);
 
@@ -357,4 +360,36 @@
       st = setTimeout(function () { if (v.trim().length > 1) track('search', { search_term: sq.value.trim(), search_area: 'skills' }); }, 1500);
     });
   }
+})();
+
+/* Copy Markdown: the header link to this page's index.md copies the file instead of opening it.
+   Without JavaScript, or if copying is refused, it stays a plain link to the Markdown file. */
+(function () {
+  var a = document.querySelector('[data-copy-md]');
+  if (!a || !navigator.clipboard || !window.fetch) return;
+  var label = a.querySelector('[data-copy-md-label]');
+  var live = document.createElement('span');
+  live.className = 'sr-only'; live.setAttribute('aria-live', 'polite'); a.after(live);
+  label.textContent = 'Copy Markdown';
+  a.setAttribute('role', 'button');
+  a.title = 'Copy this page as Markdown, for AI tools';
+  a.setAttribute('aria-label', 'Copy this page as Markdown');
+  var t;
+  function done(text) {
+    label.textContent = text; a.classList.toggle('is-copied', text === 'Copied'); live.textContent = text === 'Copied' ? 'Markdown copied' : '';
+    clearTimeout(t); t = setTimeout(function () { label.textContent = 'Copy Markdown'; a.classList.remove('is-copied'); }, 2000);
+  }
+  function copy(e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // let people open the file in a new tab
+    e.preventDefault();
+    // Start the clipboard write inside the click, so Safari allows it while the file loads.
+    var text = fetch(a.href).then(function (r) { if (!r.ok) throw Error(r.status); return r.text(); });
+    var write = window.ClipboardItem && navigator.clipboard.write
+      ? navigator.clipboard.write([new ClipboardItem({ 'text/plain': text.then(function (s) { return new Blob([s], { type: 'text/plain' }); }) })])
+      : text.then(function (s) { return navigator.clipboard.writeText(s); });
+    write.then(function () { done('Copied'); if (window.trackEvent) window.trackEvent('copy_markdown', { link_url: a.pathname }); },
+      function () { location.href = a.href; });
+  }
+  a.addEventListener('click', copy);
+  a.addEventListener('keydown', function (e) { if (e.key === ' ') copy(e); });
 })();

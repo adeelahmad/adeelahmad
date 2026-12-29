@@ -79,7 +79,7 @@ export function sitemap({site,files,posts=[],today}){
 
 // Garden topic pages for llms.txt, by title.
 export function gardenPages(files,site){
-  return Object.entries(files).filter(([rel])=>/^garden\/[^/]+\/[^/]+\/index\.html$/.test(rel)||/^garden\/[^/]+\/index\.html$/.test(rel)).sort(([a],[b])=>a.localeCompare(b))
+  return Object.entries(files).filter(([rel])=>/^garden\/[^/]+\/[^/]+\/index\.html$/.test(rel)||/^garden\/[^/]+\/index\.html$/.test(rel)&&rel!=='garden/explore/index.html').sort(([a],[b])=>a.localeCompare(b))
     .map(([rel,html])=>'- ['+((html.match(/<title>([^<·]+)/)||[])[1]||rel).trim()+']('+site+rel.replace(/index\.html$/,'')+')');
 }
 
@@ -88,16 +88,34 @@ export function buildPages({dist,site,projects=[],usageText=()=>'',posts,intro,j
   fs.writeFileSync(path.join(dist,'timeline.md'),timelineMd);
   const today=new Date().toISOString().slice(0,10);
   fs.writeFileSync(path.join(dist,'sitemap.xml'),sitemap({site,files,posts,today}));
+  fs.mkdirSync(path.join(dist,'.well-known'),{recursive:true});
+  fs.writeFileSync(path.join(dist,'.well-known/security.txt'),securityTxt({site,contact:links.linkedin,now:new Date()}));
   fs.writeFileSync(path.join(dist,'robots.txt'),'User-agent: *\nAllow: /\n\nSitemap: '+site+'sitemap.xml\n');
-  const llms=['# Adeel Ahmad','','> Staff platform engineer in Melbourne, Australia, working on AI, identity and security. This site explains how his work across software, networks, storage, security, cloud and AI connects, mostly through one habit: learning the layer underneath whatever he depends on.','',
+  const llms=['# Adeel Ahmad','','> Staff platform engineer in Melbourne, Australia, working on AI and identity. This site explains how his work across software, networks, storage, security, cloud and AI connects, mostly through one habit: learning the layer underneath whatever he depends on.','',
     intro,'',
+    'Every page on this site has a Markdown copy at the same address plus `index.md` (for example '+site+'index.md), linked from the page with `rel="alternate" type="text/markdown"`. The links below go to those copies. [llms-full.txt]('+site+'llms-full.txt) has the main pages in one file.','',
     '## How it fits together','',...journey.chapters.map(c=>'- '+c.when+': '+c.title+'. '+c.story),'',
-    '## Pages','','- ['+'Full timeline]('+site+'timeline.md): every dated entry with the skills involved, as Markdown','- [Home]('+site+'): the same content as an interactive page','- [Writing]('+site+'blog/): blog posts, also published on Medium','- [Publications]('+site+'publications/): talks and reports',...(files['cv/index.html']?['- [CV]('+site+'cv/): his CV as a PDF']:[]),...(interests?['- [Interests]('+site+'interests/): what he has starred on GitHub, by theme and year']:[]),...(garden?['- [Garden]('+site+'garden/): articles and pages he saved to read, by theme']:[]),...(graph?['- [Graph]('+site+'graph/): how his skills, timeline, projects, writing, readings and stars connect, by theme']:[]),...walkthroughs.map(w=>'- ['+w.title+']('+site+'projects/'+w.slug+'/): '+w.summary),'',
+    '## Pages','','- ['+'Full timeline]('+site+'timeline.md): every dated entry with the skills involved, as Markdown','- [Home]('+site+'): who I am, four stories, the map of my work, projects, writing and the whole timeline','- [Writing]('+site+'blog/): blog posts, also published on Medium','- [Publications]('+site+'publications/): talks and reports',...(files['cv/index.html']?['- [CV]('+site+'cv/): my CV as text, and the PDF']:[]),...(interests?['- [Interests]('+site+'interests/): what he has starred on GitHub, by theme and year']:[]),...(garden?['- [Garden]('+site+'garden/): articles and pages he saved to read, by theme']:[]),...(graph?['- [Graph]('+site+'graph/): how his skills, timeline, projects, writing, readings and stars connect, by theme']:[]),...walkthroughs.map(w=>'- ['+w.title+']('+site+'projects/'+w.slug+'/): '+w.summary),'',
     ...(projects.length?['## Projects','','Most of these are tools I built for my own use. Each line says what it is, its state, and how often I use it.','',...projects.map(p=>{const u=p.page?site+p.page:(p.links&&p.links[0]?p.links[0].url:'');return '- '+(u?'['+p.name+']('+u+')':p.name)+': '+p.description+' ('+p.status+')'+(usageText(p)?' '+usageText(p):'');}),'']:[]),
-    ...(garden?['## Garden','',...gardenPages(files,site),'']:[]),
     '## Publications','',...publications.map(p=>'- ['+p.title+']('+(p.page?site+'publications/'+p.id+'/':p.links[0].url)+'): '+p.venue+', '+p.date),'',
     '## Writing','',...posts.map(p=>{const w=withPages.find(x=>x.id===p.id);return '- ['+p.title+']('+(w?w.local:p.url)+'): '+p.date;}),'',
-    '## Elsewhere','','- [GitHub](https://github.com/adeelahmad)','- [LinkedIn]('+links.linkedin+')','- [Medium]('+links.blog+')','- [Hugging Face](https://huggingface.co/adeelahmad)',''];
-  fs.writeFileSync(path.join(dist,'llms.txt'),llms.join('\n'));
+    '## Elsewhere','','- [GitHub](https://github.com/adeelahmad)','- [LinkedIn]('+links.linkedin+')','- [Medium]('+links.blog+')','- [Hugging Face](https://huggingface.co/adeelahmad)','',
+    '## Optional','','Readings by topic, and one page per skill. Skip these if you only need the main story.','',
+    ...(garden?gardenPages(files,site):[]),
+    '- Skill pages: '+site+'skills/<skill>/index.md, each listing the dated entries that used that skill, for example ['+site+'skills/oidc/index.md]('+site+'skills/oidc/index.md)',''];
+  // Point links to this site's pages at their Markdown copies.
+  const toMd=t=>t.replace(new RegExp('\\]\\('+site.replace(/[.\/]/g,'\\$&')+'([^)#\\s]*?/)?\\)','g'),(m,dir='')=>files[dir+'index.md']?']('+site+dir+'index.md)':m);
+  fs.writeFileSync(path.join(dist,'llms.txt'),toMd(llms.join('\n')));
+  // llms-full.txt: the main pages' Markdown copies in one file, for tools that read a single document.
+  const main=['index.md','cv/index.md','publications/index.md',...publications.filter(p=>p.page).map(p=>'publications/'+p.id+'/index.md'),...walkthroughs.map(w=>'projects/'+w.slug+'/index.md'),'blog/index.md',...withPages.map(p=>'blog/'+p.slug+'/index.md'),'interests/index.md','garden/index.md','graph/index.md'].filter(f=>files[f]);
+  fs.writeFileSync(path.join(dist,'llms-full.txt'),'# Adeel Ahmad: the main pages of '+site+' as Markdown\n\n'+main.map(f=>files[f].trim()).join('\n\n---\n\n')+'\n');
   return withPages;
+}
+
+// RFC 9116 security.txt. The contact is my public LinkedIn profile (no email address published). Expires is set
+// 180 days ahead on every build, and the site builds daily, so it never lapses.
+export function securityTxt({site,contact,now}){
+  const exp=new Date(now.getTime()+180*864e5);exp.setUTCHours(0,0,0,0);
+  return ['# Security contact for '+site.replace(/^https:\/\/|\/$/g,'')+'. Please report a problem with this site privately, by message, not in public.',
+    'Contact: '+contact,'Expires: '+exp.toISOString().replace(/\.\d{3}Z$/,'Z'),'Preferred-Languages: en','Canonical: '+site+'.well-known/security.txt',''].join('\n');
 }
